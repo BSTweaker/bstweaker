@@ -1,0 +1,840 @@
+using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Management;
+using System.Reflection;
+using System.Security.Principal;
+using System.Text;
+using System.Windows.Forms;
+using BlueStacksTweaker2.Properties;
+using bs;
+
+namespace BlueStacksTweaker2
+{
+	public partial class MainForm : Form
+	{
+		private bool ANDREY;
+
+		public Timer timerAdb;
+
+		internal TabMain gTabMain;
+
+		internal TabSettings gTabSettings;
+
+		internal TabConfig gTabGonfig;
+
+		internal TabHelpers gTabHelpers;
+
+		internal TabFileCommander gTabFileCommander;
+
+		internal TabUtils gTabUtils;
+
+		internal TabOem gTabOem;
+
+		internal TabBackup gTabBackup;
+
+		internal TabAbout gTabAbout;
+
+		public FormFolderFileDialog gFormFolderFileDialog;
+
+		public FormProgress gFormProgress;
+
+		private static Size fcSize;
+
+		private static Size defSize;
+
+		private Size fSize = new Size
+		{
+			Width = defSize.Width,
+			Height = defSize.Height
+		};
+
+		private FormWindowState fWindowState;
+
+		private bool DEBUG { get; set; }
+
+		private bool isElevated
+		{
+			get
+			{
+				return new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
+			}
+		}
+
+		public MainForm()
+		{
+			DEBUG = false;
+			Utils.FirstTimeInitialize(false);
+			InitializeComponent();
+			VisualStyle.Buttons(tabPageBackup);
+			if (!DEBUG)
+			{
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 2", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 2.7.xx. + BS 3 (2.10.xx test mode)");
+				button1.Visible = button2.Visible = button3.Visible = false;
+			}
+			else
+			{
+				Text = string.Format("{0} ({1} {2})", "BlueStacks Tweaker 2", Assembly.GetExecutingAssembly().GetName().Version.ToString(), "Debug");
+			}
+			if (!ANDREY)
+			{
+				buttonDataVdiPatchBuildProp.Visible = false;
+				buttonPatchFrontend.Visible = false;
+				numericUpDownStart.Visible = false;
+			}
+			MinimumSize = new Size(defSize.Width, defSize.Height);
+			Utils.FirstTimeInitialize(false);
+			Timer timer = new Timer();
+			timer.Enabled = true;
+			timer.Interval = 100;
+			timer.Tick += TimerLog_Tick;
+			Timer timer2 = new Timer();
+			timer2.Enabled = true;
+			timer2.Interval = 1000;
+			timer2.Tick += TimerInfo_Tick;
+			timerAdb = new Timer
+			{
+				Enabled = true,
+				Interval = 1000
+			};
+			timerAdb.Tick += TimerAdb_Tick;
+			Global.CurrentPathFCLeft = new FileInfoExtend
+			{
+				FullName = Path.GetPathRoot(P.DIR.BST_SHARED_FOLDER)
+			};
+			Global.CurrentPathFCRight = new FileInfoExtend
+			{
+				Name = "/",
+				FullName = "/",
+				Parent = new FileInfoExtend
+				{
+					FullName = "/"
+				},
+				Length = -1L,
+				SLength = "Folder",
+				Group = "0",
+				Owner = "0",
+				Attr = "0775"
+			};
+			OnLoadInitialize(this, new EventArgs());
+			Language.Load(BSTweaker.ReadLanguage());
+			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
+			Global.BlueStacks3 = Info.Version.Contains("2.10");
+		}
+
+		public void OnLoadInitialize(object sender, EventArgs e)
+		{
+			gTabMain = new TabMain(this);
+			gTabSettings = new TabSettings(this);
+			gTabGonfig = new TabConfig(this);
+			gTabHelpers = new TabHelpers(this);
+			gTabFileCommander = new TabFileCommander(this);
+			gTabUtils = new TabUtils(this);
+			gTabOem = new TabOem(this);
+			gTabAbout = new TabAbout(this);
+			gTabBackup = new TabBackup(this);
+			gFormFolderFileDialog = new FormFolderFileDialog();
+			gFormProgress = new FormProgress();
+			new Language(this);
+		}
+
+		private void button1_Click_1(object sender, EventArgs e)
+		{
+			Language.Save("English.xml");
+		}
+
+		private void checkBoxWriteToFile_CheckedChanged(object sender, EventArgs e)
+		{
+			if (checkBoxWriteToFile.Checked)
+			{
+				Global.LogLevelCurrent = LogLevel.L_0;
+				LogBase.WRITE_LOGGING = true;
+				Utils.FirstTimeInitialize(false);
+				try
+				{
+					StringBuilder stringBuilder = new StringBuilder();
+					object obj = new ManagementObjectSearcher("SELECT Caption FROM Win32_OperatingSystem").Get().Cast<ManagementObject>().Select((ManagementObject x) => x.GetPropertyValue("Caption"))
+						.FirstOrDefault();
+					obj = ((obj != null) ? obj.ToString() : "Unknown");
+					obj = string.Concat(obj, Environment.Is64BitOperatingSystem ? "x64" : "x86");
+					obj = string.Concat(obj, " ", Environment.OSVersion);
+					stringBuilder.AppendLine("WindowsVersion: " + obj);
+					stringBuilder.AppendLine("Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
+					stringBuilder.AppendLine("IsProcessElevated: " + isElevated.ToString());
+					stringBuilder.AppendLine("Environment: " + P.DIR.CURRENT);
+					stringBuilder.AppendLine("Phones exist: " + Directory.Exists(P.DIR.PHONES).ToString());
+					stringBuilder.AppendLine("Utils exist: " + Directory.Exists(P.DIR.UTILS).ToString());
+					stringBuilder.AppendLine("suX86 exist: " + File.Exists(Path.Combine(P.DIR.UTILS, P.FILE.SU_X86)).ToString());
+					stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker);
+					string guid = Info.Guid;
+					stringBuilder.AppendLine("GUID: " + guid);
+					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
+					stringBuilder.AppendLine("AndroidID: " + Info.GetAndroidID(guid));
+					stringBuilder.AppendLine("WiFiMAC: " + Info.GetWiFiMAC(guid));
+					new Log(S.ACTION.INFO + "\r\n", stringBuilder.ToString(), LogLevel.L_0).Write();
+					gTabSettings.TabPageSettings_Enter(sender, e);
+					gTabGonfig.TabPageConfig_Enter(sender, e);
+					gTabUtils.TabPageUtils_Enter(sender, e);
+					gTabFileCommander.TabPageFileCommander_Enter(sender, e);
+					new Log(S.ACTION.INFO, "Get Info", true, LogLevel.L_0).Write();
+					return;
+				}
+				catch (Exception e2)
+				{
+					new LogCatch(S.ACTION.INFO, e2).Write();
+					return;
+				}
+			}
+			LogBase.WRITE_LOGGING = false;
+			Global.LogLevelCurrent = LogLevel.L_4;
+			Utils.FirstTimeInitialize(false);
+		}
+
+		private void TimerAdb_Tick(object sender, EventArgs e)
+		{
+			labelBlueStacksRunning.Text = S.INFO.BS_RUNNING;
+			pictureBoxBlueStacksRunning.Image = (Global.IsBlueStacksRunning ? Resources.GreenSphere : Resources.RedSphere);
+			if (Global.IsBlueStacksRunning)
+			{
+				if (!Global.WorkerAdb.IsBusy)
+				{
+					Global.WorkerAdb = new BackgroundWorker
+					{
+						WorkerSupportsCancellation = true,
+						WorkerReportsProgress = true
+					};
+					Global.WorkerAdb.DoWork += WorkerAdb_DoWork;
+					Global.WorkerAdb.RunWorkerCompleted += WorkerAdb_RunWorkerCompleted;
+					Global.WorkerAdb.RunWorkerAsync();
+				}
+			}
+			else
+			{
+				Global.IsAdbConnected = false;
+				Global.IsRWMount = false;
+			}
+			labelAdbStatus.Text = S.INFO.ADB_CONNECTED;
+			pictureBoxAdbStatus.Image = (Global.IsAdbConnected ? Resources.GreenSphere : Resources.RedSphere);
+		}
+
+		private void WorkerAdb_DoWork(object sender, DoWorkEventArgs e)
+		{
+			if (!(Global.IsAdbConnected = Adb.AdbStatus() == Adb.State.Connected))
+			{
+				Adb.KillAdb();
+			}
+		}
+
+		private void WorkerAdb_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+		{
+		}
+
+		private void ToolStripDropDownButtonLng_Click(object sender, EventArgs e)
+		{
+			toolStripDropDownButtonLng.DropDownItems.Clear();
+			new Language(this);
+		}
+
+		private void TimerLog_Tick(object sender, EventArgs e)
+		{
+			if (Global.QueueLog.Count > 0)
+			{
+				toolStripStatusLabelLog.Text = Global.QueueLog.Dequeue();
+			}
+			if (toolStripStatusLabelLog.Text.Contains("True"))
+			{
+				toolStripStatusLabelLog.ForeColor = Color.Green;
+			}
+			else if (toolStripStatusLabelLog.Text.Contains("False"))
+			{
+				toolStripStatusLabelLog.ForeColor = Color.Black;
+			}
+			else
+			{
+				toolStripStatusLabelLog.ForeColor = Color.Red;
+			}
+			if (Global.Worker.IsBusy)
+			{
+				tabControlMain.Enabled = false;
+			}
+			else
+			{
+				tabControlMain.Enabled = true;
+			}
+		}
+
+		public void DataGridViewSettings(DataGridView dgv)
+		{
+			dgv.AllowUserToAddRows = false;
+			dgv.AllowUserToDeleteRows = false;
+			dgv.AllowUserToResizeColumns = false;
+			dgv.AllowUserToResizeRows = false;
+			dgv.AutoGenerateColumns = false;
+			dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+			dgv.BackgroundColor = SystemColors.Window;
+			dgv.BorderStyle = BorderStyle.None;
+			dgv.CellBorderStyle = DataGridViewCellBorderStyle.None;
+			dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			dgv.ColumnHeadersVisible = false;
+			dgv.Dock = DockStyle.Fill;
+			dgv.GridColor = SystemColors.Window;
+			dgv.MultiSelect = false;
+			dgv.ReadOnly = true;
+			dgv.RowHeadersVisible = false;
+			dgv.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+			dgv.ScrollBars = ScrollBars.None;
+			dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+		}
+
+		public void DataGridView_SelectionChanged(object sender, EventArgs e)
+		{
+			(sender as DataGridView).ClearSelection();
+		}
+
+		private void buttonHowTo_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.LINK.CHANNEL);
+		}
+
+		private void toolStripMenuItemFCMakeFolderLeft_TextChanged(object sender, EventArgs e)
+		{
+			toolStripMenuItemFCMakeFolderRight.Text = (sender as ToolStripMenuItem).Text;
+		}
+
+		private void toolStripMenuItemFCDeleteLeft_TextChanged(object sender, EventArgs e)
+		{
+			toolStripMenuItemFCDeleteRight.Text = (sender as ToolStripMenuItem).Text;
+		}
+
+		private void buttonForceKillBS_Click(object sender, EventArgs e)
+		{
+			gTabMain.ButtonForceKillBS_Click(sender, e);
+		}
+
+		private void buttonFullStopBS_Click(object sender, EventArgs e)
+		{
+			gTabMain.ButtonFullStopBS_Click(sender, e);
+		}
+
+		private void buttonStartBS_Click(object sender, EventArgs e)
+		{
+			gTabMain.ButtonStartBS_Click(sender, e);
+		}
+
+		private void buttonStopBS_Click(object sender, EventArgs e)
+		{
+			gTabMain.ButtonStopBS_Click(sender, e);
+		}
+
+		private void buttonPatchGUID_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonPatchGUID_Click(sender, e);
+		}
+
+		private void buttonUnpatchGUID_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonPatchGUID_Click(sender, e);
+		}
+
+		private void buttonGUIDRandom_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonGUIDRandom_Click(sender, e);
+		}
+
+		private void buttonGUIDApply_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonGUIDApply_Click(sender, e);
+		}
+
+		private void buttonOpenPhones_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonOpenPhones_Click(sender, e);
+		}
+
+		private void buttonRefreshPhones_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonRefreshPhones_Click(sender, e);
+		}
+
+		private void buttonPhoneApply_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonPhoneApply_Click(sender, e);
+		}
+
+		private void buttonGoogleAdvIDRead_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonGoogleAdvIDRead_Click(sender, e);
+		}
+
+		private void buttonGoogleAdvIDChange_Click(object sender, EventArgs e)
+		{
+			gTabSettings.ButtonGoogleAdvIDChange_Click(sender, e);
+		}
+
+		private void buttonResolutionApply_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.ButtonResolutionApply_Click(sender, e);
+		}
+
+		private void buttonDPIApply_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.ButtonDPIApply_Click(sender, e);
+		}
+
+		private void buttonRAMApply_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.ButtonRAMApply_Click(sender, e);
+		}
+
+		private void buttonRootOn_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonRoot_Click(sender, e);
+		}
+
+		private void buttonRootOff_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonRoot_Click(sender, e);
+		}
+
+		private void buttonDisablePurchaseOn_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonDisablePurchase_Click(sender, e);
+		}
+
+		private void buttonDisablePurchaseOff_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonDisablePurchase_Click(sender, e);
+		}
+
+		private void buttonShell_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonShell_Click(sender, e);
+		}
+
+		private void buttonPreinstalledShortcutsRemove_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonPreinstalledShortcuts_Click(sender, e);
+		}
+
+		private void buttonPreinstalledShortcutsRestore_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonPreinstalledShortcuts_Click(sender, e);
+		}
+
+		private void buttonFCUpLeft_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCUpLeft(sender, e);
+		}
+
+		private void buttonFCUpRight_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCUpRight(sender, e);
+		}
+
+		private void buttonFCUpdateLeft_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FillFCLeft(sender, e);
+		}
+
+		private void buttonFCUpdateRight_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FillFCRight(sender, e);
+		}
+
+		private void buttonFCCopyRight_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCCopyRight();
+		}
+
+		private void buttonFCCopyLeft_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCCopyLeft();
+		}
+
+		private void toolStripMenuItemFCDelete_Click(object sender, EventArgs e)
+		{
+			bool leftRight = (sender as ToolStripMenuItem).GetCurrentParent().Tag.ToString() == "Left";
+			gTabFileCommander.FCDelete(leftRight);
+		}
+
+		private void toolStripMenuItemFCMakeFolder_Click(object sender, EventArgs e)
+		{
+			bool leftRight = (sender as ToolStripMenuItem).GetCurrentParent().Tag.ToString() == "Left";
+			gTabFileCommander.FCCreateFolder(leftRight);
+		}
+
+		private void toolStripMenuItemFCChown_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCChown();
+		}
+
+		private void toolStripMenuItemFCRename_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCRename();
+		}
+
+		private void toolStripMenuItemFCChmod_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCChmod();
+		}
+
+		private void buttonUtilsCompressFull_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonUtilsCompressFull(sender, e);
+		}
+
+		private void buttonOpenFolderBS_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonOpenFolderBS(sender, e);
+		}
+
+		private void toolStripMenuItemGoToFolder_Click(object sender, EventArgs e)
+		{
+			gTabFileCommander.FCGoToFolder((sender as ToolStripMenuItem).Tag.ToString());
+		}
+
+		private void MainForm_Load(object sender, EventArgs e)
+		{
+			defSize = base.Size;
+			if (defSize.Width < 700)
+			{
+				defSize.Width = 700;
+			}
+			if (defSize.Height < 380)
+			{
+				defSize.Height = 380;
+			}
+			MaximumSize = defSize;
+			MinimumSize = defSize;
+			MainForm_Resize(sender, e);
+		}
+
+		private void MainForm_Resize(object sender, EventArgs e)
+		{
+			if (tabControlMain.SelectedTab == tabPageFileCommander)
+			{
+				fcSize = base.Size;
+				fWindowState = base.WindowState;
+			}
+			tabControlMain.Size = new Size(base.Size.Width - 20, base.Size.Height - 65);
+			tabPageFileCommander.Size = new Size(tabControlMain.Size.Width - 8, tabControlMain.Size.Height - 26);
+			panelFCRight.Location = new Point(tabPageFileCommander.Size.Width / 2, 0);
+			Panel panel = panelFCLeft;
+			Size size = (panelFCRight.Size = new Size
+			{
+				Width = tabPageFileCommander.Size.Width / 2,
+				Height = tabPageFileCommander.Size.Height
+			});
+			panel.Size = size;
+			DataGridView dataGridView = dataGridViewFCLeft;
+			size = dataGridViewFCRight.Size = new Size
+			{
+				Width = tabPageFileCommander.Size.Width / 2 - 3,
+				Height = tabPageFileCommander.Size.Height - 89
+			};
+			dataGridView.Size = size;
+			Label label = labelFCFreeSpaceLeft;
+			label.Location = labelFCFreeSpaceRight.Location = new Point(3, base.Size.Height - 104);
+			if (defSize.Width == 640)
+			{
+				panelStatus.Location = new Point(base.Size.Width - 168, 3);
+			}
+			else
+			{
+				panelStatus.Location = new Point(base.Size.Width - 168 * base.Size.Width / 640, 3);
+			}
+		}
+
+		private void tabControlMain_Selecting(object sender, TabControlCancelEventArgs e)
+		{
+			bool flag = tabControlMain.SelectedTab == tabPageFileCommander;
+			base.FormBorderStyle = (flag ? FormBorderStyle.Sizable : FormBorderStyle.Sizable);
+			base.MaximizeBox = flag;
+			if (flag)
+			{
+				MaximumSize = new Size(0, 0);
+				base.SizeGripStyle = SizeGripStyle.Auto;
+			}
+			else
+			{
+				MaximumSize = defSize;
+				base.SizeGripStyle = SizeGripStyle.Hide;
+			}
+			base.WindowState = (flag ? fWindowState : FormWindowState.Normal);
+			base.Size = (flag ? fcSize : new Size(defSize.Width, defSize.Height));
+		}
+
+		private void MainForm_Shown(object sender, EventArgs e)
+		{
+			checkBoxWriteToFile.Checked = DEBUG;
+			checkBoxWriteToFile_CheckedChanged(sender, e);
+			try
+			{
+				if (File.Exists(Path.Combine(P.DIR.CURRENT, P.FILE.OFFSET)))
+				{
+					long result = 0L;
+					long.TryParse(File.ReadAllText(Path.Combine(P.DIR.CURRENT, P.FILE.OFFSET)).Trim(), out result);
+					numericUpDownStart.Value = result;
+				}
+			}
+			catch
+			{
+			}
+		}
+
+		private void buttonProfileCreate_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.ButtonProfileCreate_Click(sender, e);
+		}
+
+		private void buttonProfileLoad_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.ButtonProfileLoad_Click(sender, e);
+		}
+
+		private void buttonProfileSaveUpdate_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.ButtonProfileSaveUpdate_Click(sender, e);
+		}
+
+		private void buttonPatchFrontend_Click(object sender, EventArgs e)
+		{
+			BsGUID.HdFrontendUserControlPatch();
+		}
+
+		private void buttonDataVdiPatchBuildProp_Click(object sender, EventArgs e)
+		{
+			BsGUID.DataVdiPatchBuildProp(Path.Combine(P.DIR.CURRENT, P.FILE.BSPROP), (long)numericUpDownStart.Value);
+		}
+
+		private void buttonDisableLogRotator_Click(object sender, EventArgs e)
+		{
+			bool flag = Convert.ToBoolean((sender as Button).Tag);
+			string startType = (flag ? "disabled" : "auto");
+			Bs.ForceKillAll();
+			Global.QueueLog.Clear();
+			BsServices.ServiceStartType(BsServices.NameOfService.BstHdLogRotatorSvc, startType);
+			gTabUtils.ButtonDisableLogRotator(flag);
+		}
+
+		private void buttonBackupCreateNew_Click(object sender, EventArgs e)
+		{
+			gTabSettings.TabPageSettings_Enter(sender, e);
+			gTabBackup.CreateNewDevice(sender, e);
+		}
+
+		private void buttonBackupNewSave_Click(object sender, EventArgs e)
+		{
+			gTabBackup.SaveNewDevice(sender, e);
+		}
+
+		private void buttonBackupLoad_Click(object sender, EventArgs e)
+		{
+			gTabBackup.LoadBackup(sender, e);
+		}
+
+		private void buttonStartRunApp_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonStartRunApp_Click(sender, e);
+		}
+
+		private void buttonBackupAccount_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonBackupAccount_Click(sender, e);
+		}
+
+		private void buttonBackupAccountLoad_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonBackupAccountLoad_Click(sender, e);
+		}
+
+		private void buttonSaveListApps_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonSaveListApps_Click(sender, e);
+		}
+
+		private void buttonOpenApp_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonOpenApp_Click(sender, e);
+		}
+
+		private void buttonCloseApp_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonCloseApp_Click(sender, e);
+		}
+
+		private void buttonSaveAppData_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonSaveAppData_Click(sender, e);
+		}
+
+		private void buttonLoadAppData_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonLoadAppData_Click(sender, e);
+		}
+
+		private void buttonTest_Click(object sender, EventArgs e)
+		{
+			(listBoxBackupApps.SelectedValue as App).GetUidGuid();
+		}
+
+		private void buttonCleanApp_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonCleanApp_Click(sender, e);
+		}
+
+		private void buttonInstallApp_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonInstallApp_Click(sender, e);
+		}
+
+		private void buttonUninstallApp_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonUninstallApp_Click(sender, e);
+		}
+
+		private void buttonSendText_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonSendText_Click(sender, e);
+		}
+
+		private void buttonBackupTest_Click(object sender, EventArgs e)
+		{
+		}
+
+		private void buttonSendTap_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonSendTap_Click(sender, e);
+		}
+
+		private void checkBoxOnOff_CheckedChanged(object sender, EventArgs e)
+		{
+			gTabOem.CheckBoxOnOff_CheckedChanged(sender, e);
+		}
+
+		private void checkBoxOnOff_Click(object sender, EventArgs e)
+		{
+			gTabOem.CheckBoxOnOff_Click(sender, e);
+		}
+
+		private void toolStripStatusLabel4PDA_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.LINK.PDA);
+		}
+
+		private void buttonOffAnimation_Click(object sender, EventArgs e)
+		{
+			gTabBackup.ButtonOffAnimation_Click(sender, e);
+		}
+
+		private void buttonProfileDelete_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.ButtonProfileDelete_Click(sender, e);
+		}
+
+		private void labelDisableLogRotatorSvc_Click(object sender, EventArgs e)
+		{
+		}
+
+		private void checkBoxLogRotator_Click(object sender, EventArgs e)
+		{
+			gTabUtils.CheckBoxLogRotator_Click(sender, e);
+		}
+
+		private void buttonCheckUpd_Click(object sender, EventArgs e)
+		{
+			gTabAbout.ButtonCheckUpd_Click(sender, e);
+		}
+
+		private void TimerInfo_Tick(object sender, EventArgs e)
+		{
+			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
+			Global.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
+			buttonStartBS.Enabled = !Global.IsBlueStacksRunning;
+			buttonStopBS.Enabled = Global.IsBlueStacksRunning;
+			buttonFullStopBS.Enabled = Global.IsBlueStacksRunning;
+			buttonShell.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+			Button button = buttonGoogleSigninRemove;
+			Button button2 = buttonGoogleSigninRestore;
+			Button button3 = buttonDisablePurchaseOn;
+			bool flag2 = (button3.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning);
+			bool enabled = (button2.Enabled = flag2);
+			button.Enabled = enabled;
+			Button button4 = buttonRootOn;
+			enabled = buttonRootOff.Enabled = Global.IsBlueStacksRunning;
+			button4.Enabled = enabled;
+			Button button5 = buttonPreinstalledShortcutsRemove;
+			enabled = buttonPreinstalledShortcutsRestore.Enabled = Global.IsBlueStacksRunning;
+			button5.Enabled = enabled;
+			buttonPhoneApply.Enabled = Global.IsBlueStacksRunning;
+			Button button6 = buttonGoogleAdvIDRead;
+			enabled = buttonGoogleAdvIDChange.Enabled = Global.IsBlueStacksRunning;
+			button6.Enabled = enabled;
+			Button button7 = buttonDPIApply;
+			enabled = buttonResolutionApply.Enabled = !Global.IsBlueStacksRunning;
+			button7.Enabled = enabled;
+			buttonRAMApply.Enabled = !Global.IsBlueStacksRunning;
+			buttonBackupLoad.Enabled = Global.IsBlueStacksRunning;
+			if (tabControlMain.SelectedTab == tabPageSettings)
+			{
+				BsGUID.HdPlusDevicesState hdPlusDevicesStateChecker = BsGUID.HdPlusDevicesStateChecker;
+				buttonPatchGUID.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.NotPatched;
+				buttonUnpatchGUID.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched;
+				buttonGUIDRandom.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched && maskedTextBoxGUID_Data.MaskFull;
+				buttonGUIDApply.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched && maskedTextBoxGUID_Data.MaskFull;
+				maskedTextBoxGUID_Data.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched;
+			}
+			labelStopBSForUseGUID.Visible = Global.IsBlueStacksRunning;
+			labelStopBSForUseResolution.Visible = Global.IsBlueStacksRunning;
+			labelStartBSForUseHelpers.Visible = !Global.IsBlueStacksRunning;
+			labelStartBSForUsePhone.Visible = !Global.IsBlueStacksRunning;
+			labelStartBSForUseUtilsCompress.Visible = !Global.IsBlueStacksRunning;
+			buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
+			buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
+			buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+			Button button8 = buttonFCUpRight;
+			Button button9 = buttonFCUpdateRight;
+			flag2 = toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected;
+			enabled = button9.Enabled = flag2;
+			button8.Enabled = enabled;
+			toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
+			toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
+			toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+			ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
+			ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
+			flag2 = toolStripMenuItemFCChmod.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+			enabled = toolStripMenuItem2.Enabled = flag2;
+			toolStripMenuItem.Enabled = enabled;
+			dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
+			buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
+			buttonProfileCreate.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
+			buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? S.INFO.UPDATE_PROFILE : S.INFO.ENABLE_PROFILE);
+			buttonBackupCreateNew.Enabled = Global.IsBlueStacksRunning;
+		}
+
+		private void button2_Click(object sender, EventArgs e)
+		{
+		}
+
+		private void button3_Click(object sender, EventArgs e)
+		{
+			if (Global.WorkerCounter.IsBusy)
+			{
+				Global.WorkerCounter.CancelAsync();
+			}
+		}
+
+		private void buttonGoogleSignin_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonGoogleSignin_Click(sender, e);
+		}
+
+		private void toolStripStatusLabelXDA_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.LINK.XDA);
+		}
+	}
+}

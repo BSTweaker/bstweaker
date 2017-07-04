@@ -1,0 +1,13 @@
+<Project>
+  <ItemGroup>
+    <!-- The compiler of the time, so that the result is the same as the original. -->
+    <PackageReference Include="Microsoft.Net.Compilers" Version="$(CompilerVersion)" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OutputType)' == 'WinExe' And '$(Shipped)' != 'false'">
+    <Shipped Include="$(MSBuildThisFileDirectory)files\**" />
+  </ItemGroup>
+  <!-- What was shipped with the program as it is. -->
+  <Target Name="CopyShipped" AfterTargets="Build" Condition="'$(OutputType)' == 'WinExe' And '$(Shipped)' != 'false'">
+    <Copy SourceFiles="@(Shipped)" DestinationFiles="@(Shipped->'$(BuildRoot)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

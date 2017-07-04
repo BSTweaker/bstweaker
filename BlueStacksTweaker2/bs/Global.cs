@@ -1,0 +1,254 @@
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Diagnostics;
+using System.IO;
+using System.ServiceProcess;
+using System.Windows.Forms;
+
+namespace bs
+{
+	public static class Global
+	{
+		private static Queue<string> queueLog = new Queue<string>(100);
+
+		private static Queue<string> queueMessage = new Queue<string>(100);
+
+		private static LogLevel logLevelCurrent = LogLevel.L_4;
+
+		private static LogLevel logLevelMessage = LogLevel.L_5;
+
+		private static BackgroundWorker worker = new BackgroundWorker();
+
+		private static BackgroundWorker workerAdb = new BackgroundWorker();
+
+		private static BackgroundWorker workerFC = new BackgroundWorker();
+
+		private static BackgroundWorker workerScreen = new BackgroundWorker();
+
+		private static BackgroundWorker workerCounter = new BackgroundWorker();
+
+		private static BackgroundWorker workerCycle = new BackgroundWorker();
+
+		private static object workerFCResult = new object();
+
+		private static long dDBlockSize = 16777216L;
+
+		private static BindingSource bsServicesList = new BindingSource();
+
+		private static BindingSource bsDataSizeList = new BindingSource();
+
+		public static bool BlueStacks3 { get; set; }
+
+		public static Queue<string> QueueLog
+		{
+			get
+			{
+				return queueLog;
+			}
+			set
+			{
+				queueLog = value;
+			}
+		}
+
+		public static Queue<string> QueueMessage
+		{
+			get
+			{
+				return queueMessage;
+			}
+			set
+			{
+				queueMessage = value;
+			}
+		}
+
+		public static LogLevel LogLevelCurrent
+		{
+			get
+			{
+				return logLevelCurrent;
+			}
+			set
+			{
+				logLevelCurrent = value;
+			}
+		}
+
+		public static LogLevel LogLevelMessage
+		{
+			get
+			{
+				return logLevelMessage;
+			}
+			set
+			{
+				logLevelMessage = value;
+			}
+		}
+
+		public static BindingSource BsServicesList
+		{
+			get
+			{
+				return bsServicesList;
+			}
+			set
+			{
+				bsServicesList = value;
+			}
+		}
+
+		public static BindingSource BsDataSizeList
+		{
+			get
+			{
+				return bsDataSizeList;
+			}
+			set
+			{
+				bsDataSizeList = value;
+			}
+		}
+
+		public static BackgroundWorker Worker
+		{
+			get
+			{
+				return worker;
+			}
+			set
+			{
+				worker = value;
+			}
+		}
+
+		public static BackgroundWorker WorkerAdb
+		{
+			get
+			{
+				return workerAdb;
+			}
+			set
+			{
+				workerAdb = value;
+			}
+		}
+
+		public static BackgroundWorker WorkerFC
+		{
+			get
+			{
+				return workerFC;
+			}
+			set
+			{
+				workerFC = value;
+			}
+		}
+
+		public static BackgroundWorker WorkerCounter
+		{
+			get
+			{
+				return workerCounter;
+			}
+			set
+			{
+				workerCounter = value;
+			}
+		}
+
+		public static DataTable DtDirectoryAndFileLeft { get; set; }
+
+		public static DataTable DtDirectoryAndFileRight { get; set; }
+
+		public static DataTable DtProfiles { get; set; }
+
+		public static DataTable DtBackups { get; set; }
+
+		public static FileInfoExtend CurrentPathFCLeft { get; set; }
+
+		public static FileInfoExtend CurrentPathFCRight { get; set; }
+
+		public static List<App> BackupAppList { get; set; }
+
+		public static object WorkerFCResult
+		{
+			get
+			{
+				return workerFCResult;
+			}
+			set
+			{
+				workerFCResult = value;
+			}
+		}
+
+		public static long DDBlockSize
+		{
+			get
+			{
+				return dDBlockSize;
+			}
+			set
+			{
+				dDBlockSize = value;
+			}
+		}
+
+		public static bool IsBlueStacksRunning
+		{
+			get
+			{
+				List<BsServices.bsService> list = (List<BsServices.bsService>)BsServicesList.DataSource;
+				if (list != null)
+				{
+					foreach (BsServices.bsService item in list)
+					{
+						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running))
+						{
+							return true;
+						}
+					}
+				}
+				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BLUESTACKS)).Length != 0)
+				{
+					return true;
+				}
+				return false;
+			}
+		}
+
+		public static bool IsRWMount { get; set; }
+
+		public static bool IsCompressionStageOK { get; set; }
+
+		public static bool IsAdbConnected { get; set; }
+
+		public static BackgroundWorker WorkerScreen
+		{
+			get
+			{
+				return workerScreen;
+			}
+			set
+			{
+				workerScreen = value;
+			}
+		}
+
+		public static BackgroundWorker WorkerCycle
+		{
+			get
+			{
+				return workerCycle;
+			}
+			set
+			{
+				workerCycle = value;
+			}
+		}
+	}
+}

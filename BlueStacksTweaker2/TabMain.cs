@@ -1,0 +1,92 @@
+using System;
+using System.ComponentModel;
+using System.Windows.Forms;
+using bs;
+
+namespace BlueStacksTweaker2
+{
+	public class TabMain
+	{
+		private static MainForm main;
+
+		public TabMain(MainForm Main)
+		{
+			main = Main;
+			main.DataGridViewSettings(main.dataGridViewServices);
+			main.dataGridViewServices.DataSource = Global.BsServicesList;
+			main.dataGridViewServices.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				Name = "Name",
+				DataPropertyName = "NameOfService",
+				FillWeight = 70f
+			});
+			main.dataGridViewServices.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				Name = "Status",
+				DataPropertyName = "StatusOfService",
+				FillWeight = 30f
+			});
+			main.dataGridViewServices.SelectionChanged += main.DataGridView_SelectionChanged;
+			main.DataGridViewSettings(main.dataGridViewDiskSize);
+			main.dataGridViewDiskSize.DataSource = Global.BsDataSizeList;
+			main.dataGridViewDiskSize.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				Name = "Name",
+				DataPropertyName = "DiskName",
+				FillWeight = 70f
+			});
+			main.dataGridViewDiskSize.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				Name = "Size",
+				DataPropertyName = "DiskSize",
+				FillWeight = 30f
+			});
+			main.dataGridViewDiskSize.SelectionChanged += main.DataGridView_SelectionChanged;
+			main.DataGridViewSettings(main.dataGridViewStaticInfo);
+			main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
+			main.dataGridViewStaticInfo.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				Name = "Name",
+				DataPropertyName = "Name",
+				FillWeight = 30f
+			});
+			main.dataGridViewStaticInfo.Columns.Add(new DataGridViewTextBoxColumn
+			{
+				Name = "Path",
+				DataPropertyName = "Path",
+				FillWeight = 70f
+			});
+			main.dataGridViewStaticInfo.SelectionChanged += main.DataGridView_SelectionChanged;
+		}
+
+		internal void ButtonStartBS_Click(object sender, EventArgs e)
+		{
+			Bs.Start();
+		}
+
+		internal void ButtonStopBS_Click(object sender, EventArgs e)
+		{
+			Bs.Stop();
+		}
+
+		internal void ButtonFullStopBS_Click(object sender, EventArgs e)
+		{
+			UniversalMethods.WorkerUniversal(WorkerForButtonFullStopBS_DoWork);
+		}
+
+		private void WorkerForButtonFullStopBS_DoWork(object sender, DoWorkEventArgs e)
+		{
+			Bs.FullStop();
+		}
+
+		internal void ButtonForceKillBS_Click(object sender, EventArgs e)
+		{
+			UniversalMethods.WorkerUniversal(WorkerForButtonForceKillBS_DoWork);
+		}
+
+		private void WorkerForButtonForceKillBS_DoWork(object sender, DoWorkEventArgs e)
+		{
+			Bs.ForceKillAll();
+		}
+	}
+}

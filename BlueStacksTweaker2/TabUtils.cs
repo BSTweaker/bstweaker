@@ -1,0 +1,382 @@
+using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Windows.Forms;
+using bs;
+
+namespace BlueStacksTweaker2
+{
+	public class TabUtils
+	{
+		private class CopyArg
+		{
+			public string Name;
+
+			public string Partition;
+
+			public string FileNameVDI;
+		}
+
+		private static MainForm main;
+
+		public TabUtils(MainForm Main)
+		{
+			main = Main;
+			for (int i = 0; i < main.checkedListBoxCompress.Items.Count; i++)
+			{
+				main.checkedListBoxCompress.SetItemChecked(i, true);
+			}
+			main.tabPageUtils.Enter += TabPageUtils_Enter;
+		}
+
+		internal void TabPageUtils_Enter(object sender, EventArgs e)
+		{
+			main.listBoxCompressInfo.Items.Clear();
+			main.listBoxCompressInfo.Visible = true;
+			main.listBoxCompressInfo.Items.Add(S.INFO.BEFORE);
+			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
+			{
+				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
+			}
+			SetStateLogLotator();
+		}
+
+		private CopyArg GetCopyArgsForPartition(int index)
+		{
+			CopyArg copyArg = new CopyArg
+			{
+				Name = "System",
+				Partition = "/system",
+				FileNameVDI = P.FILE.ROOT_VDI
+			};
+			if (index == 1)
+			{
+				copyArg.Name = "Data";
+				copyArg.Partition = "/data";
+				copyArg.FileNameVDI = P.FILE.DATA_VDI;
+			}
+			if (index == 2)
+			{
+				copyArg.Name = "SDCard";
+				copyArg.Partition = "/storage/sdcard";
+				copyArg.FileNameVDI = P.FILE.SD_CARD_VDI;
+			}
+			return copyArg;
+		}
+
+		internal void buttonUtilsCompressFull(object sender, EventArgs e)
+		{
+			if (!File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR)))
+			{
+				MessageBox.Show(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				return;
+			}
+			main.listBoxCompressInfo.Items.Clear();
+			main.listBoxCompressInfo.Items.Add(S.INFO.BEFORE);
+			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
+			{
+				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
+			}
+			CheckedListBox.CheckedIndexCollection checkedIndices = main.checkedListBoxCompress.CheckedIndices;
+			foreach (int item in checkedIndices)
+			{
+				CopyArg copyArgsForPartition = GetCopyArgsForPartition(item);
+				UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage1_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, copyArgsForPartition);
+				main.gFormProgress.ShowDialog();
+				if (!Global.IsCompressionStageOK)
+				{
+					break;
+				}
+			}
+			if (Global.IsCompressionStageOK)
+			{
+				Bs.ForceKillAll();
+				Global.QueueLog.Clear();
+				Thread.Sleep(1000);
+				foreach (int item2 in checkedIndices)
+				{
+					CopyArg copyArgsForPartition2 = GetCopyArgsForPartition(item2);
+					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage2_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, copyArgsForPartition2);
+					main.gFormProgress.ShowDialog();
+					if (!Global.IsCompressionStageOK)
+					{
+						break;
+					}
+				}
+				Bs.ForceKillAll();
+				Global.QueueLog.Clear();
+			}
+			new Log(S.ACTION.COMPRESS, Global.IsCompressionStageOK, LogLevel.L_5).Write();
+			main.listBoxCompressInfo.Items.Add(new string('-', 10));
+			main.listBoxCompressInfo.Items.Add(S.INFO.AFTER);
+			foreach (Info.BsDiskInfo bsDiskInfo2 in Info.GetBsDiskInfoList())
+			{
+				main.listBoxCompressInfo.Items.Add(bsDiskInfo2.DiskName + ":  " + bsDiskInfo2.DiskSize);
+			}
+		}
+
+		private void WorkerForButtonUtilsStage1_DoWork(object sender, DoWorkEventArgs e)
+		{
+			_subWorkerForButtonUtilsAddZero_DoWork(sender, e);
+		}
+
+		private void WorkerForButtonUtilsStage2_DoWork(object sender, DoWorkEventArgs e)
+		{
+			_subWorkerForButtonUtilsCompress_DoWork(sender, e);
+		}
+
+		private void _subWorkerForButtonUtilsAddZero_DoWork(object sender, DoWorkEventArgs e)
+		{
+			string partition = (e.Argument as CopyArg).Partition;
+			string name = (e.Argument as CopyArg).Name;
+			e.Result = false;
+			if (!Global.IsRWMount)
+			{
+				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount rw / & /system/xbin/bstk/su 0 mount -o remount rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
+				new Log(S.ACTION.REMOUNT, Global.IsRWMount, LogLevel.L_0).Write();
+			}
+			long freeSpace = TabFileCommander.GetFreeSpace(false, partition);
+			UniversalMethods.WorkerFC(WorkerFCForButtonUtilsAddZero_DoWork, e.Argument);
+			while (Global.WorkerFC.IsBusy)
+			{
+				long freeSpace2 = TabFileCommander.GetFreeSpace(false, partition);
+				Global.Worker.ReportProgress((int)((freeSpace > 0) ? ((freeSpace - freeSpace2) * 100 / freeSpace) : 0), new string[2]
+				{
+					name,
+					S.INFO.PREPARE
+				});
+				if (freeSpace2 <= Global.DDBlockSize)
+				{
+					Global.WorkerFC.CancelAsync();
+					e.Result = true;
+				}
+				if (Global.WorkerFC.CancellationPending)
+				{
+					new Adb("shell \" system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
+					e.Result = TabFileCommander.GetFreeSpace(false, partition) <= Global.DDBlockSize;
+					new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
+					break;
+				}
+				Thread.Sleep(100);
+			}
+		}
+
+		private void _subWorkerForButtonUtilsCompress_DoWork(object sender, DoWorkEventArgs e)
+		{
+			string fileNameVDI = (e.Argument as CopyArg).FileNameVDI;
+			string name = (e.Argument as CopyArg).Name;
+			e.Result = false;
+			string fileName = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR);
+			string arguments = "modifyhd \"" + Path.Combine(P.DIR.ANDROID, fileNameVDI) + "\" --compact";
+			StringBuilder stringBuilder = new StringBuilder();
+			try
+			{
+				using (Process process = new Process())
+				{
+					process.StartInfo.FileName = fileName;
+					process.StartInfo.Arguments = arguments;
+					process.StartInfo.CreateNoWindow = true;
+					process.StartInfo.RedirectStandardOutput = true;
+					process.StartInfo.RedirectStandardError = true;
+					process.StartInfo.UseShellExecute = false;
+					process.StartInfo.WindowStyle = ProcessWindowStyle.Normal;
+					process.Start();
+					string empty = string.Empty;
+					int num = 0;
+					while (!Global.Worker.CancellationPending && !process.StandardError.EndOfStream)
+					{
+						empty = ((char)process.StandardError.Read()).ToString();
+						stringBuilder.Append(empty);
+						int percentFromStringVB = GetPercentFromStringVB(stringBuilder.ToString());
+						if (percentFromStringVB != num)
+						{
+							Global.Worker.ReportProgress(percentFromStringVB, new string[2]
+							{
+								name,
+								S.INFO.COMPLETIONS
+							});
+							num = percentFromStringVB;
+							Thread.Sleep(100);
+						}
+						e.Result = percentFromStringVB == 100;
+					}
+				}
+			}
+			catch (Exception e2)
+			{
+				new LogCatch(S.ACTION.START, e2).Write();
+			}
+			Bs.ForceKillAll();
+			Global.QueueLog.Clear();
+		}
+
+		private int GetPercentFromStringVB(string input)
+		{
+			int result = -1;
+			int num = input.LastIndexOf("%");
+			if (num != -1 && num != 1)
+			{
+				int.TryParse(input.Substring(num - 2, 2), out result);
+			}
+			switch (result)
+			{
+			default:
+				return result;
+			case 0:
+				return 100;
+			case -1:
+				return 0;
+			}
+		}
+
+		private void WorkerFCForButtonUtilsAddZero_DoWork(object sender, DoWorkEventArgs e)
+		{
+			string partition = (e.Argument as CopyArg).Partition;
+			new Adb("shell \"/system/xbin/bstk/su 0 mkdir " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
+			for (int i = 0; i < 100; i++)
+			{
+				if (Global.WorkerFC.CancellationPending)
+				{
+					break;
+				}
+				e.Result = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " count=20 if=/dev/zero of=" + partition + "/Tmp/zero" + i + "_" + Utils.RandomHEX(4) + "\"", Adb.Redirect.RedirectStandardOutput).Run();
+			}
+		}
+
+		private void WorkerForButtonUtilsStageBoth_ProgressChanged(object sender, ProgressChangedEventArgs e)
+		{
+			main.gFormProgress.customProgressBarTransfer.Value = ((e.ProgressPercentage > 100) ? 100 : e.ProgressPercentage);
+			if (e.UserState != null)
+			{
+				main.gFormProgress.labelTranferFile.Text = (e.UserState as string[])[1] + ":" + (e.UserState as string[])[0];
+			}
+		}
+
+		private void WorkerForButtonUtilsStageBoth_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+		{
+			main.gFormProgress.customProgressBarTransfer.Value = 0;
+			main.gFormProgress.Close();
+			new Log(S.ACTION.COMPRESS, (bool)e.Result, LogLevel.L_5).Write();
+			Global.IsCompressionStageOK = (bool)e.Result;
+		}
+
+		internal void buttonOpenFolderBS(object sender, EventArgs e)
+		{
+			string dataDir = Info.DataDir;
+			if (Directory.Exists(dataDir))
+			{
+				Process.Start(dataDir);
+			}
+			else
+			{
+				MessageBox.Show(dataDir + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+			}
+		}
+
+		internal void ButtonDisableLogRotator(bool Patch)
+		{
+			bool flag = false;
+			string pattern = "6100750074006F00";
+			string replacement = "6F0066006F006600";
+			if (!Patch)
+			{
+				pattern = "6F0066006F006600";
+				replacement = "6100750074006F00";
+			}
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_FRONTEND_USER_CONTROL), FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex(pattern);
+				if (regex.Match(input).Success)
+				{
+					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement, 1));
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_FRONTEND_USER_CONTROL), FileMode.Create, FileAccess.ReadWrite))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+					flag = true;
+				}
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+			}
+			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+		}
+
+		internal void CheckBoxLogRotator_Click(object sender, EventArgs e)
+		{
+			bool onOff = Convert.ToBoolean((sender as CheckBox).Checked);
+			CheckBoxLogRotator(onOff);
+		}
+
+		private void SetStateLogLotator()
+		{
+			string text = BsServices.SdShow(BsServices.NameOfService.BstHdLogRotatorSvc);
+			if (text.Contains("CCLCSWRPWPDT"))
+			{
+				main.checkBoxLogRotator.Enabled = true;
+				main.checkBoxLogRotator.Checked = true;
+			}
+			else if (text.Contains("LCSWWPDT"))
+			{
+				main.checkBoxLogRotator.Enabled = true;
+				main.checkBoxLogRotator.Checked = false;
+			}
+			else
+			{
+				main.checkBoxLogRotator.Enabled = false;
+				main.checkBoxLogRotator.Checked = true;
+			}
+		}
+
+		private bool CheckBoxLogRotator(bool OnOff)
+		{
+			bool flag = false;
+			string text = BsServices.SdShow(BsServices.NameOfService.BstHdLogRotatorSvc);
+			if (OnOff)
+			{
+				text = text.Replace("DCLCSWWPDT", "CCDCLCSWRPWPDT");
+				text = text.Replace("LCSWWPDT", "CCLCSWRPWPDT");
+			}
+			else
+			{
+				string text2 = text.Replace("DCLCSWWPDT", "CCDCLCSWRPWPDT");
+				text2 = text.Replace("LCSWWPDT", "CCLCSWRPWPDT");
+				BsServices.SdSet(BsServices.NameOfService.BstHdLogRotatorSvc, text2);
+				text = text.Replace("CCDCLCSWRPWPDT", "DCLCSWWPDT");
+				text = text.Replace("CCLCSWRPWPDT", "LCSWWPDT");
+			}
+			string startType = (OnOff ? "auto" : "disabled");
+			BsServices.StopService(BsServices.NameOfService.BstHdLogRotatorSvc);
+			BsServices.ServiceStartType(BsServices.NameOfService.BstHdLogRotatorSvc, startType);
+			BsServices.SdSet(BsServices.NameOfService.BstHdLogRotatorSvc, text);
+			BsServices.ServiceStartType(BsServices.NameOfService.BstHdLogRotatorSvc, startType);
+			string text3 = BsServices.SdShow(BsServices.NameOfService.BstHdLogRotatorSvc);
+			if (OnOff)
+			{
+				if (text3.Contains("CCLCSWRPWPDT"))
+				{
+					flag = true;
+				}
+			}
+			else if (text3.Contains("LCSWWPDT"))
+			{
+				flag = true;
+			}
+			new Log(OnOff ? S.ACTION.UNPATCH : S.ACTION.PATCH, BsServices.NameOfService.BstHdLogRotatorSvc.ToString(), flag, LogLevel.L_5).Write();
+			SetStateLogLotator();
+			return flag;
+		}
+	}
+}

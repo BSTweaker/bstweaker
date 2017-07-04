@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<Lng xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tabs>
+    <Main>Главная</Main>
+    <Settings>Настройки</Settings>
+    <Config>Конфигурация</Config>
+    <Helpers>Полезное</Helpers>
+	<Utils>Утилиты</Utils>
+	<Backup>Бэкап</Backup>
+  </Tabs>
+  <GroupBoxes>
+    <Info>Информация</Info>
+    <Actions>Действия</Actions>
+    <DiskSize>Размеры дисков</DiskSize>
+    <Services>Службы</Services>
+    <GUID>GUID</GUID>
+	<CalculatedValues>Рассчитанные значения</CalculatedValues>
+    <Resolution>Разрешение</Resolution>
+    <Phone>Устройство</Phone>
+	<RAM>ОЗУ</RAM>
+	<CompressData>Сжатие данных</CompressData>
+	<Profiles>Профили</Profiles>
+  </GroupBoxes>
+  <Columns>
+    <Name>Имя</Name>
+	<SLength>Размер</SLength>
+	<Attr>Атрибуты</Attr>
+    <Owner>Владелец</Owner>
+    <Group>Группа</Group>
+	<ProfileActive>Активный</ProfileActive>
+    <ProfileName>Название</ProfileName>
+	<ProfileDataDir>Данные</ProfileDataDir>
+  </Columns>
+  <MenuItems>
+    <CreateFolder>Создать папку</CreateFolder>
+	<DeleteFolderFile>Удалить</DeleteFolderFile>
+	<Rename>Переименовать</Rename>
+    <ChangeOwner>Сменить владельца</ChangeOwner>
+	<ChangePermissions>Изменить разрешения</ChangePermissions>
+	<GoToFolder>Перейти к папке</GoToFolder>
+  </MenuItems>
+  <Buttons>
+    <Apply>Применить</Apply>
+	<Read>Прочитать</Read>
+    <Change>Изменить</Change>
+	<Refresh>Обновить список</Refresh>
+	<ProfileLoad>Загрузить</ProfileLoad>
+    <ProfileCreate>Создать</ProfileCreate>
+	<ProfileDelete>Удалить</ProfileDelete>
+    <OpenFolder>Открыть папку</OpenFolder>
+    <Random>Случайное</Random>
+	<UpFC>Вверх</UpFC>
+    <CopyFC>Копировать</CopyFC>
+    <RefreshFC>Обновить</RefreshFC>
+	<ProgressCancel>Отмена</ProgressCancel>
+    <DialogCancel>Отмена</DialogCancel>
+	<GoTo>Перейти</GoTo>
+	<CheckUpd>Проверить</CheckUpd>
+	<BackupSave>Сохранить</BackupSave>
+    <BackupLoad>Загрузить</BackupLoad>
+  </Buttons>
+  <Labels>	
+    <StopBSForUse>Остановите BlueStacks!</StopBSForUse>
+    <StartBSForUse>Запустите BlueStacks!</StartBSForUse>
+    <GuestResolution>Внутреннее разрешение</GuestResolution>
+    <RootForBlueStacks>Получить Root для BlueStacks</RootForBlueStacks>
+    <DisableWindowOfPurchase>Отключить окно об оплате, рекламу и One Time Setup</DisableWindowOfPurchase>
+	<DPI>DPI (Плотность)</DPI>	
+	<DialogName>Название</DialogName>
+    <DialogOwner>Владелец</DialogOwner>
+    <DialogGroup>Группа</DialogGroup>
+	<DialogOthers>Другие</DialogOthers>
+    <DialogRead>Чтение</DialogRead>
+    <DialogWrite>Запись</DialogWrite>
+    <DialogExecute>Выполнение</DialogExecute>    
+	<CopyRecommend>Перед запуском рекомендуется сделать копию папки "Android"</CopyRecommend>
+	<RemovePreinstalledShortcuts>Удалить предустановленные иконки с рабочего стола</RemovePreinstalledShortcuts>
+	<DisableLogRotatorSvc>Автозапуск BstHdLogLotatorSvc</DisableLogRotatorSvc>
+	<IsAddGoLiveButton>Кнопка Смотреть видео</IsAddGoLiveButton>
+    <IsAddChatButton>Кнопка Чат</IsAddChatButton>
+    <IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>В меню в трее только Выход</IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>
+    <IsGamePadEnabled>Геймпад</IsGamePadEnabled>    
+	<IsUseFrontendBanner>Показывать баннер (&gt;2.6.100)</IsUseFrontendBanner>
+	<RestartBStoApllyChanges>Перезагрузите BlueStacks для применения настроек</RestartBStoApllyChanges>
+	<CheckForUpdBST>BSTweaker. Проверить обновления.</CheckForUpdBST>
+	 <SignInWithGoogle>BlueStacks 3 поддерживается в тестовом режиме</SignInWithGoogle>
+	<RemoveGoogleSignin>Отключить вход в аккаунт Google (не рекомендуется)</RemoveGoogleSignin>
+  </Labels>
+  <StaticStrings>
+    <Version>Версия</Version>
+	<ProgramDir>Система</ProgramDir>
+    <UserDataDir>Данные</UserDataDir>
+	<BSRunning>BlueStacks</BSRunning>
+    <ADBConnected>ADB</ADBConnected>
+	<TotalRam>Всего ОЗУ</TotalRam>
+	<FreeSpace>Свободно</FreeSpace>
+	<AcceptDeleteFolder>Вы уверены, что хотите удалить эту папку?</AcceptDeleteFolder>
+    <AcceptDeleteFile>Вы уверены, что хотите удалить этот файл?</AcceptDeleteFile>
+	<Before>До</Before>
+    <After>После</After>
+	<EnableProfile>Включить</EnableProfile>
+    <UpdateProfile>Обновить</UpdateProfile>
+	<NewVersion>Найдена новая версия</NewVersion>
+    <NoUpdate>Обновлений не найдено</NoUpdate>
+  </StaticStrings>
+  <CheckBoxes>
+    <EnableLog>Включить лог</EnableLog>	
+	<DialogIncudeSubfolders>Применить к вложенным папкам и файлам</DialogIncudeSubfolders>
+	<DontSetExecuteChild>Не устанавливать аттрибут выполнение для дочерних файлов</DontSetExecuteChild>
+  </CheckBoxes>
+</Lng>

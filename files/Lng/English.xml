@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<Lng xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tabs>
+    <Main>Main</Main>
+    <Settings>Settings</Settings>
+    <Config>Config</Config>
+    <Helpers>Helpers</Helpers>
+    <Utils>Utils</Utils>
+    <Backup>Backup</Backup>
+  </Tabs>
+  <GroupBoxes>
+    <Info>Info</Info>
+    <Actions>Actions</Actions>
+    <DiskSize>Disk Size</DiskSize>
+    <Services>Services</Services>
+    <GUID>GUID</GUID>
+    <CalculatedValues>Calculated values</CalculatedValues>
+    <Resolution>Resolution</Resolution>
+    <Phone>Phone</Phone>
+    <RAM>RAM</RAM>
+    <CompressData>Compress data</CompressData>
+    <Profiles>Profiles</Profiles>
+  </GroupBoxes>
+  <Columns>
+    <Name>Name</Name>
+    <SLength>Size</SLength>
+    <Attr>Attr</Attr>
+    <Owner>Owner</Owner>
+    <Group>Group</Group>
+    <ProfileActive>Active</ProfileActive>
+    <ProfileName>Name</ProfileName>
+    <ProfileDataDir>DataDir</ProfileDataDir>
+  </Columns>
+  <MenuItems>
+    <CreateFolder>Create Folder</CreateFolder>
+    <DeleteFolderFile>Delete file</DeleteFolderFile>
+    <Rename>Rename</Rename>
+    <ChangeOwner>Change Owner</ChangeOwner>
+    <ChangePermissions>Change Permissions</ChangePermissions>
+    <GoToFolder>Go to Folder</GoToFolder>
+  </MenuItems>
+  <Buttons>
+    <Apply>Apply</Apply>
+    <Read>Read</Read>
+    <Change>Change</Change>
+    <Refresh>Refresh</Refresh>
+    <ProfileLoad>Load</ProfileLoad>
+    <ProfileCreate>Create</ProfileCreate>
+    <ProfileDelete>Delete</ProfileDelete>
+    <OpenFolder>Open Folder</OpenFolder>
+    <Random>Random</Random>
+    <UpFC>Up</UpFC>
+    <CopyFC>Copy</CopyFC>
+    <RefreshFC>Refresh</RefreshFC>
+    <ProgressCancel>Cancel</ProgressCancel>
+    <DialogCancel>Cancel</DialogCancel>
+    <GoTo>Go To</GoTo>
+    <CheckUpd>Check</CheckUpd>
+    <BackupSave>Save</BackupSave>
+    <BackupLoad>Load</BackupLoad>
+  </Buttons>
+  <Labels>
+    <StopBSForUse>Stop BlueStacks for use!</StopBSForUse>
+    <StartBSForUse>Start BlueStacks for use!</StartBSForUse>
+    <GuestResolution>Guest Resolution</GuestResolution>
+    <RootForBlueStacks>Root for BlueStacks</RootForBlueStacks>
+    <DisableWindowOfPurchase>Disable the Window of Purchase (+ the big Advert) and One Time Setup</DisableWindowOfPurchase>
+    <DPI>DPI</DPI>
+    <DialogName>Name</DialogName>
+    <DialogOwner>Owner</DialogOwner>
+    <DialogGroup>Group</DialogGroup>
+    <DialogOthers>Others</DialogOthers>
+    <DialogRead>Read</DialogRead>
+    <DialogWrite>Write</DialogWrite>
+    <DialogExecute>Execute</DialogExecute>
+    <CopyRecommend>Before start is recommended to make a copy of the folder "Android"</CopyRecommend>
+    <RemovePreinstalledShortcuts>Remove preinstalled shortcuts from the desktop</RemovePreinstalledShortcuts>
+    <DisableLogRotatorSvc>BstHdLogLotatorSvc Autostart</DisableLogRotatorSvc>
+    <IsAddGoLiveButton>Button Watch Videos</IsAddGoLiveButton>
+    <IsAddChatButton>Button Chat</IsAddChatButton>
+    <IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>Only Stop in SysTrayMenu </IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>
+    <IsGamePadEnabled>GamePad</IsGamePadEnabled>
+    <IsUseFrontendBanner>Frontend Banner (&gt;2.6.100)</IsUseFrontendBanner>
+    <RestartBStoApllyChanges>Restart BlueStacks to aplly changes</RestartBStoApllyChanges>
+    <CheckForUpdBST>BSTweaker. Check for updates.</CheckForUpdBST>
+    <SignInWithGoogle>BlueStacks 3 supported  (test mode)</SignInWithGoogle>
+    <RemoveGoogleSignin>Disable Google sign in (not recommended)</RemoveGoogleSignin>
+  </Labels>
+  <StaticStrings>
+    <Version>Version</Version>
+    <ProgramDir>Program Dir</ProgramDir>
+    <UserDataDir>User Data Dir</UserDataDir>
+    <BSRunning>BlueStacks</BSRunning>
+    <ADBConnected>ADB</ADBConnected>
+    <TotalRam>Total RAM</TotalRam>
+    <FreeSpace>Free</FreeSpace>
+    <AcceptDeleteFolder>Are you sure you want to delete this folder?</AcceptDeleteFolder>
+    <AcceptDeleteFile>Are you sure you want to delete this file?</AcceptDeleteFile>
+    <Before>Before</Before>
+    <After>After</After>
+    <EnableProfile>Enable</EnableProfile>
+    <UpdateProfile>Update</UpdateProfile>
+    <NewVersion>New version found</NewVersion>
+    <NoUpdate>No updates were found</NoUpdate>
+  </StaticStrings>
+  <CheckBoxes>
+    <EnableLog>Enable log</EnableLog>
+    <DialogIncudeSubfolders>Set on all subfolders and files</DialogIncudeSubfolders>
+    <DontSetExecuteChild>Don`t set execute on child files</DontSetExecuteChild>
+  </CheckBoxes>
+</Lng>

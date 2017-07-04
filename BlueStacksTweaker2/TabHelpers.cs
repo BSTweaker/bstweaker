@@ -1,0 +1,72 @@
+using System;
+using System.ComponentModel;
+using System.Windows.Forms;
+using bs;
+
+namespace BlueStacksTweaker2
+{
+	internal class TabHelpers
+	{
+		private static MainForm main;
+
+		public TabHelpers(MainForm Main)
+		{
+			main = Main;
+		}
+
+		internal void ButtonShell_Click(object sender, EventArgs e)
+		{
+			Utils.Shell();
+		}
+
+		internal void ButtonRoot_Click(object sender, EventArgs e)
+		{
+			UniversalMethods.WorkerUniversal(WorkerForButtonRoot_DoWork, (sender as Button).Tag);
+		}
+
+		private void WorkerForButtonRoot_DoWork(object sender, DoWorkEventArgs e)
+		{
+			Helpers.Root(Convert.ToBoolean(e.Argument));
+		}
+
+		internal void ButtonDisablePurchase_Click(object sender, EventArgs e)
+		{
+			UniversalMethods.WorkerUniversal(WorkerForButtonDisablePurchase_DoWork, (sender as Button).Tag);
+		}
+
+		private void WorkerForButtonDisablePurchase_DoWork(object sender, DoWorkEventArgs e)
+		{
+			Helpers.DisablePurchase(Convert.ToBoolean(e.Argument));
+		}
+
+		internal void ButtonPreinstalledShortcuts_Click(object sender, EventArgs e)
+		{
+			UniversalMethods.WorkerUniversal(WorkerButtonPreinstalledShortcuts_DoWork, (sender as Button).Tag);
+		}
+
+		private void WorkerButtonPreinstalledShortcuts_DoWork(object sender, DoWorkEventArgs e)
+		{
+			Helpers.PreinstalledShortcuts(Convert.ToBoolean(e.Argument));
+		}
+
+		internal void ButtonGoogleSignin_Click(object sender, EventArgs e)
+		{
+			UniversalMethods.WorkerUniversal(WorkerButtonGoogleSignin_DoWork, (sender as Button).Tag);
+		}
+
+		private void WorkerButtonGoogleSignin_DoWork(object sender, DoWorkEventArgs e)
+		{
+			Helpers.GoogleSignin(Convert.ToBoolean(e.Argument));
+		}
+
+		internal void ButtonFrontendBanner_Click(object sender, EventArgs e)
+		{
+			UniversalMethods.WorkerUniversal(WorkerButtonFrontendBanner_DoWork, (sender as Button).Tag);
+		}
+
+		private void WorkerButtonFrontendBanner_DoWork(object sender, DoWorkEventArgs e)
+		{
+			Helpers.FrontendBanner(Convert.ToBoolean(e.Argument));
+		}
+	}
+}

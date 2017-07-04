@@ -1,0 +1,843 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace bs
+{
+	public static class Info
+	{
+		public class BsStaticInfo
+		{
+			private string name;
+
+			private string path;
+
+			public string Name
+			{
+				get
+				{
+					return name;
+				}
+				set
+				{
+					name = value;
+				}
+			}
+
+			public string Path
+			{
+				get
+				{
+					return path;
+				}
+				set
+				{
+					path = value;
+				}
+			}
+
+			public BsStaticInfo(string Name, string Path)
+			{
+				name = Name;
+				path = Path;
+			}
+		}
+
+		public class BsDiskInfo
+		{
+			private string diskName;
+
+			private string diskSize;
+
+			public string DiskName
+			{
+				get
+				{
+					return diskName;
+				}
+				set
+				{
+					diskName = value;
+				}
+			}
+
+			public string DiskSize
+			{
+				get
+				{
+					return diskSize;
+				}
+				set
+				{
+					diskSize = value;
+				}
+			}
+
+			public BsDiskInfo(string DiskName, string DiskSize)
+			{
+				diskName = DiskName;
+				diskSize = DiskSize;
+			}
+		}
+
+		public static class GM
+		{
+			public static string InstallDir
+			{
+				get
+				{
+					return (string)BsRegistry.Read(BsRegistry.GM_INSTALL_DIR);
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_INSTALL_DIR, value);
+				}
+			}
+
+			public static string AvatarUrl
+			{
+				get
+				{
+					return (string)BsRegistry.Read(BsRegistry.GM_USER_AVATAR_URL);
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_USER_AVATAR_URL, value);
+				}
+			}
+
+			public static string Nickname
+			{
+				get
+				{
+					return (string)BsRegistry.Read(BsRegistry.GM_USER_NICKNAME);
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_USER_NICKNAME, value);
+				}
+			}
+
+			public static string RegisteredEmail
+			{
+				get
+				{
+					return (string)BsRegistry.Read(BsRegistry.GM_USER_REGISTERED_EMAIL);
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_USER_REGISTERED_EMAIL, value);
+				}
+			}
+
+			public static string Token
+			{
+				get
+				{
+					return (string)BsRegistry.Read(BsRegistry.GM_USER_TOKEN);
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_USER_TOKEN, value);
+				}
+			}
+
+			public static int OneTimeSetupDone
+			{
+				get
+				{
+					int result = 0;
+					int.TryParse(BsRegistry.Read(BsRegistry.GM_ONE_TIME_SETUP_DONE).ToString(), out result);
+					return result;
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_ONE_TIME_SETUP_DONE, value);
+				}
+			}
+
+			public static int IsFirstTimeLaunch
+			{
+				get
+				{
+					int result = 0;
+					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_FIRST_TIME_LAUNCH).ToString(), out result);
+					return result;
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_IS_FIRST_TIME_LAUNCH, value);
+				}
+			}
+
+			public static int IsPremium
+			{
+				get
+				{
+					int result = 0;
+					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_PREMIUM).ToString(), out result);
+					return result;
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_IS_PREMIUM, value);
+				}
+			}
+
+			public static int IsUpgraded
+			{
+				get
+				{
+					int result = 0;
+					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_UPGRADED).ToString(), out result);
+					return result;
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_IS_UPGRADED, value);
+				}
+			}
+
+			public static int IsUserSignedIn
+			{
+				get
+				{
+					int result = 0;
+					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_USER_SIGNED_IN).ToString(), out result);
+					return result;
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.GM_IS_USER_SIGNED_IN, value);
+				}
+			}
+
+			public static int IsOneTimeSetupDone
+			{
+				get
+				{
+					int result = 1;
+					if (BsRegistry.IsExist(BsRegistry.IsOneTimeSetupDone))
+					{
+						int.TryParse(BsRegistry.Read(BsRegistry.IsOneTimeSetupDone).ToString(), out result);
+						result = ((result != 1) ? 1 : 0);
+					}
+					return result;
+				}
+				set
+				{
+					BsRegistry.Write(BsRegistry.IsOneTimeSetupDone, value);
+				}
+			}
+		}
+
+		public static string InstallDir
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.INSTALL_DIR);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.INSTALL_DIR, value);
+			}
+		}
+
+		public static string PartnerExePath
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.PARTNER_EXE_PATH);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.PARTNER_EXE_PATH, value);
+			}
+		}
+
+		public static string DataDir
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.DATA_DIR);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.DATA_DIR, value);
+			}
+		}
+
+		public static string LogDir
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.LOG_DIR);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.LOG_DIR, value);
+			}
+		}
+
+		public static string UserDefinedDir
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.USER_DEFINED_DIR);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.USER_DEFINED_DIR, value);
+			}
+		}
+
+		public static string Version
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.VERSION);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.VERSION, value);
+			}
+		}
+
+		public static string Initrd
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.INITRD);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.INITRD, value);
+			}
+		}
+
+		public static string Kernel
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.KERNEL);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.KERNEL, value);
+			}
+		}
+
+		public static string RootVdi
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.DEVICE_0);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.DEVICE_0, value);
+			}
+		}
+
+		public static string DataVdi
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.DEVICE_1);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.DEVICE_1, value);
+			}
+		}
+
+		public static string SDCardVdi
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.DEVICE_2);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.DEVICE_2, value);
+			}
+		}
+
+		public static string PrebundledVdi
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.DEVICE_3);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.DEVICE_3, value);
+			}
+		}
+
+		public static string SharedFolder0
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.Shared_FOLDER_0);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.Shared_FOLDER_0, value);
+			}
+		}
+
+		public static string SharedFolder1
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.Shared_FOLDER_1_Path);
+			}
+			set
+			{
+				if (string.IsNullOrEmpty(value))
+				{
+					value = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+				}
+				BsRegistry.Write(BsRegistry.Shared_FOLDER_1_Path, value);
+			}
+		}
+
+		public static string SharedFolder3
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.Shared_FOLDER_3_Path);
+			}
+			set
+			{
+				if (string.IsNullOrEmpty(value))
+				{
+					value = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
+				}
+				BsRegistry.Write(BsRegistry.Shared_FOLDER_3_Path, value);
+			}
+		}
+
+		public static string SharedFolder5
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.Shared_FOLDER_5);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.Shared_FOLDER_5, value);
+			}
+		}
+
+		public static int GlRenderMode
+		{
+			get
+			{
+				int result = 4;
+				int.TryParse(BsRegistry.Read(BsRegistry.GL_RENDER_MODE).ToString(), out result);
+				return result;
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.GL_RENDER_MODE, value);
+			}
+		}
+
+		public static int RAM
+		{
+			get
+			{
+				int result = 1856;
+				int.TryParse(BsRegistry.Read(BsRegistry.RAM).ToString(), out result);
+				return result;
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.RAM, value);
+				VirtualBox.SetRam(value);
+			}
+		}
+
+		public static string Guid
+		{
+			get
+			{
+				List<string> list = new List<string>();
+				if (BsGUID.HdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched && (list = Utils.GetTextFromFile(Utils.NativeSystemPath, "csproduct_get_UUID")).Count > 0)
+				{
+					return list[0];
+				}
+				return Utils.ProcessStartWithRedirectStandardOutput("wmic", "csproduct get UUID").Replace("UUID", string.Empty).Trim();
+			}
+			set
+			{
+				bool flag = true;
+				try
+				{
+					using (StreamWriter streamWriter = new StreamWriter(new FileStream(Path.Combine(Utils.NativeSystemPath, "csproduct_get_UUID"), FileMode.Create, FileAccess.Write)))
+					{
+						streamWriter.WriteLine(value.ToString());
+					}
+				}
+				catch (Exception e)
+				{
+					new LogCatch(S.CATCH.WRITE_TO_FILE, e);
+					flag = false;
+				}
+				new Log(S.ACTION.GUID, flag, LogLevel.L_5).Write();
+			}
+		}
+
+		public static string UserGUID
+		{
+			get
+			{
+				Dictionary<string, string> boot_Param_Dictionary = Boot_Param_Dictionary;
+				if (!boot_Param_Dictionary.ContainsKey("GUID"))
+				{
+					return string.Empty;
+				}
+				return boot_Param_Dictionary["GUID"];
+			}
+			set
+			{
+				string userGUID = UserGUID;
+				string value2 = ((string)BsRegistry.Read(BsRegistry.BOOT_PARAMETERS)).Replace("GUID=" + userGUID, "GUID=" + value);
+				BsRegistry.Write(BsRegistry.BOOT_PARAMETERS, value2);
+				BsRegistry.Write(BsRegistry.USER_GUID, value);
+				BsRegistry.Write(BsRegistry.OPEN_SENSOR_DEVICE_ID, value);
+			}
+		}
+
+		public static Dictionary<string, string> Boot_Param_Dictionary
+		{
+			get
+			{
+				Dictionary<string, string> dictionary = new Dictionary<string, string>();
+				string[] array = ((string)BsRegistry.Read(BsRegistry.BOOT_PARAMETERS)).Split(' ');
+				foreach (string text in array)
+				{
+					if (!string.IsNullOrEmpty(text) && text.Contains('='))
+					{
+						string key = text.Split('=')[0];
+						string value = text.Split('=')[1];
+						dictionary.Add(key, value);
+					}
+				}
+				return dictionary;
+			}
+		}
+
+		public static string RootSize
+		{
+			get
+			{
+				return getSize(P.FILE.ROOT_VDI);
+			}
+		}
+
+		public static string DataSize
+		{
+			get
+			{
+				return getSize(P.FILE.DATA_VDI);
+			}
+		}
+
+		public static string SDCardSize
+		{
+			get
+			{
+				return getSize(P.FILE.SD_CARD_VDI);
+			}
+		}
+
+		public static string AndroidID
+		{
+			get
+			{
+				string text = null;
+				if (Adb.AdbConnected())
+				{
+					text = new Adb("shell \"echo \"\"\"select value from secure where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
+				}
+				new Log(S.ACTION.ADB, S.ADB.GET_ANDROID_ID, text, !string.IsNullOrEmpty(text), LogLevel.L_4).Write();
+				return text;
+			}
+			set
+			{
+				string value2 = null;
+				if (Adb.AdbConnected())
+				{
+					if (string.IsNullOrEmpty(value))
+					{
+						value = Utils.RandomHEX(16);
+					}
+					value2 = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardError).Run();
+				}
+				new Log(S.ACTION.ADB, S.ADB.SET_ANDROID_ID, value2, string.IsNullOrEmpty(value2), LogLevel.L_4).Write();
+			}
+		}
+
+		public static string Phone
+		{
+			set
+			{
+				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run()) && new Adb("push \"" + Path.Combine(P.DIR.PHONES, value) + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run());
+				new Log(S.ACTION.ADB, S.ADB.SET_PHONE, flag, LogLevel.L_4).Write();
+				if (flag)
+				{
+					BSTweaker.WritePhone(value);
+				}
+			}
+		}
+
+		public static string GoogleAdvID
+		{
+			get
+			{
+				string result = string.Empty;
+				if (Adb.AdbConnected())
+				{
+					string[] array = new Adb("shell \" /system/xbin/bstk/su 0 cat /data/data/com.google.android.gms/shared_prefs/adid_settings.xml \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
+					foreach (string text in array)
+					{
+						if (text.Contains("adid_key"))
+						{
+							result = text.Trim().Replace("<string name=\"adid_key\">", "").Replace("</string>", "");
+							break;
+						}
+					}
+				}
+				return result;
+			}
+			set
+			{
+				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardError).Run());
+				new Log(S.ACTION.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag, LogLevel.L_4).Write();
+			}
+		}
+
+		public static int DPI
+		{
+			get
+			{
+				int result = 160;
+				Dictionary<string, string> boot_Param_Dictionary = Boot_Param_Dictionary;
+				if (boot_Param_Dictionary.ContainsKey("DPI"))
+				{
+					result = Convert.ToInt32(boot_Param_Dictionary["DPI"]);
+				}
+				return result;
+			}
+			set
+			{
+				bool flag = false;
+				try
+				{
+					string text = (string)BsRegistry.Read(BsRegistry.BOOT_PARAMETERS);
+					string text2 = string.Empty;
+					string text3 = string.Empty;
+					string[] array = text.Split(' ');
+					foreach (string text4 in array)
+					{
+						if (text4.StartsWith("DPI=", StringComparison.OrdinalIgnoreCase))
+						{
+							text2 = text4;
+							text3 = "DPI=" + value;
+						}
+					}
+					if (text2 != text3)
+					{
+						text = text.Replace(text2, text3);
+						flag = BsRegistry.Write(BsRegistry.BOOT_PARAMETERS, text);
+					}
+					else
+					{
+						flag = true;
+					}
+				}
+				catch (Exception e)
+				{
+					new LogCatch("DPI", e).Write();
+				}
+				new Log(S.ACTION.DPI, value, flag, LogLevel.L_5).Write();
+			}
+		}
+
+		public static Gps GPS
+		{
+			set
+			{
+				BsRegistry.Write(BsRegistry.GPS_SOURCE, value.Source);
+				BsRegistry.Write(BsRegistry.GPS_LONGITUDE, value.Longitude);
+				BsRegistry.Write(BsRegistry.GPS_LATITUDE, value.Latitude);
+			}
+		}
+
+		public static List<BsStaticInfo> GetBsStaticInfoList()
+		{
+			return new List<BsStaticInfo>
+			{
+				new BsStaticInfo(S.INFO.PROGRAM_DIR, InstallDir),
+				new BsStaticInfo(S.INFO.USERDATA_DIR, DataDir),
+				new BsStaticInfo(S.INFO.VERSION, Version)
+			};
+		}
+
+		public static List<BsDiskInfo> GetBsDiskInfoList()
+		{
+			return new List<BsDiskInfo>
+			{
+				new BsDiskInfo(P.FILE.ROOT_VDI, RootSize + "Mb"),
+				new BsDiskInfo(P.FILE.DATA_VDI, DataSize + "Mb"),
+				new BsDiskInfo(P.FILE.SD_CARD_VDI, SDCardSize + "Mb")
+			};
+		}
+
+		public static List<BsGUID> GetBsGUIDInfoList()
+		{
+			return new List<BsGUID>
+			{
+				new BsGUID(S.INFO.IMEI, GetIMEI(Guid)),
+				new BsGUID(S.INFO.ANDROID_ID, GetAndroidID(Guid)),
+				new BsGUID(S.INFO.WIFI_MAC, GetWiFiMAC(Guid))
+			};
+		}
+
+		public static List<Phone> GetPhoneList()
+		{
+			return Utils.GetPhoneList(P.DIR.PHONES);
+		}
+
+		public static string GetIMEI(string source)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			try
+			{
+				if (!string.IsNullOrEmpty(source))
+				{
+					byte[] array = MD5.Create().ComputeHash(Encoding.UTF8.GetBytes(source));
+					for (int i = 0; i < array.Length; i++)
+					{
+						int num = 0xFF & array[i];
+						if (i < 15)
+						{
+							stringBuilder.Append(Convert.ToByte(num % 10));
+						}
+					}
+				}
+				return stringBuilder.ToString();
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.GET, "IMEI Source:" + source + " Result:" + stringBuilder.ToString(), e);
+				return string.Empty;
+			}
+		}
+
+		public static string GetAndroidID(string source)
+		{
+			long num = 0L;
+			try
+			{
+				byte[] array = null;
+				if (!string.IsNullOrEmpty(source))
+				{
+					array = MD5.Create().ComputeHash(Encoding.UTF8.GetBytes(source));
+					for (int i = 0; i < array.Length; i++)
+					{
+						num |= (long)(0xFF & array[i]) << 8 * (-1 + array.Length - i);
+					}
+				}
+				return new Utils.JavaRnd(num).NextLong().ToString("X");
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.GET, "AndroidID Source:" + source + " Result:" + num, e);
+				return string.Empty;
+			}
+		}
+
+		public static string GetSimSerialNumber(string source)
+		{
+			string text = "8901260";
+			string text2 = null;
+			string text3 = null;
+			if (!string.IsNullOrEmpty(source))
+			{
+				byte[] array = MD5.Create().ComputeHash(Encoding.UTF8.GetBytes(source));
+				for (int num = -1 + array.Length; num >= 0; num--)
+				{
+					int num2 = 0xFF & array[num];
+					if (text3 == null || text3.Trim().Length != 3)
+					{
+						text3 += (1 + num2 % 9).ToString();
+					}
+					else
+					{
+						if (text2 != null && text2.Trim().Length == 9)
+						{
+							break;
+						}
+						text2 += 1 + num2 % 9;
+					}
+				}
+			}
+			return text + "-" + text3.ToUpper() + text2.ToUpper();
+		}
+
+		public static string GetWiFiMAC(string source)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			try
+			{
+				if (!string.IsNullOrEmpty(source))
+				{
+					byte[] array = MD5.Create().ComputeHash(Encoding.UTF8.GetBytes(source));
+					string text = null;
+					for (int i = 0; i < array.Length; i++)
+					{
+						int num = 0xFF & array[i];
+						if (num <= 15)
+						{
+							text += "0";
+						}
+						text += num.ToString("X");
+					}
+					int num2 = 4;
+					for (int j = 1; j <= 12; j++)
+					{
+						stringBuilder.Append(text.ToUpper()[num2]);
+						num2 += 2;
+						if (j % 2 == 0)
+						{
+							stringBuilder.Append(":");
+						}
+					}
+				}
+				return stringBuilder.ToString().Substring(0, -1 + stringBuilder.Length);
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.GET, "WiFiMAC Source:" + source + " Result:" + stringBuilder, e);
+				return string.Empty;
+			}
+		}
+
+		private static string getSize(string fileName)
+		{
+			string text = Path.Combine(P.DIR.ANDROID, fileName);
+			if (!File.Exists(text))
+			{
+				return "---";
+			}
+			return Convert.ToInt32(Math.Round(Convert.ToDecimal(new FileInfo(text).Length) / 1024m / 1024m)).ToString();
+		}
+	}
+}

@@ -1,0 +1,245 @@
+namespace bs
+{
+	public class Lng
+	{
+		public class Tab
+		{
+			public string Main;
+
+			public string Settings;
+
+			public string Config;
+
+			public string Helpers;
+
+			public string Utils;
+
+			public string Backup;
+		}
+
+		public class GroupBox
+		{
+			public string Info;
+
+			public string Actions;
+
+			public string DiskSize;
+
+			public string Services;
+
+			public string GUID;
+
+			public string CalculatedValues;
+
+			public string Resolution;
+
+			public string Phone;
+
+			public string RAM;
+
+			public string CompressData;
+
+			public string Profiles;
+		}
+
+		public class Column
+		{
+			public string Name;
+
+			public string SLength;
+
+			public string Attr;
+
+			public string Owner;
+
+			public string Group;
+
+			public string ProfileActive;
+
+			public string ProfileName;
+
+			public string ProfileDataDir;
+		}
+
+		public class MenuItem
+		{
+			public string CreateFolder;
+
+			public string DeleteFolderFile;
+
+			public string Rename;
+
+			public string ChangeOwner;
+
+			public string ChangePermissions;
+
+			public string GoToFolder;
+		}
+
+		public class Button
+		{
+			public string Apply;
+
+			public string Read;
+
+			public string Change;
+
+			public string Refresh;
+
+			public string ProfileLoad;
+
+			public string ProfileCreate;
+
+			public string ProfileDelete;
+
+			public string OpenFolder;
+
+			public string Random;
+
+			public string UpFC;
+
+			public string CopyFC;
+
+			public string RefreshFC;
+
+			public string ProgressCancel;
+
+			public string DialogCancel;
+
+			public string GoTo;
+
+			public string CheckUpd;
+
+			public string BackupSave;
+
+			public string BackupLoad;
+		}
+
+		public class Label
+		{
+			public string StopBSForUse;
+
+			public string StartBSForUse;
+
+			public string GuestResolution;
+
+			public string RootForBlueStacks;
+
+			public string DisableWindowOfPurchase;
+
+			public string DPI;
+
+			public string DialogName;
+
+			public string DialogOwner;
+
+			public string DialogGroup;
+
+			public string DialogOthers;
+
+			public string DialogRead;
+
+			public string DialogWrite;
+
+			public string DialogExecute;
+
+			public string CopyRecommend;
+
+			public string RemovePreinstalledShortcuts;
+
+			public string DisableLogRotatorSvc;
+
+			public string IsAddGoLiveButton;
+
+			public string IsAddChatButton;
+
+			public string IsOnlyStopButtonToBeAddedInContextMenuOFSysTray;
+
+			public string IsGamePadEnabled;
+
+			public string IsUseFrontendBanner;
+
+			public string RestartBStoApllyChanges;
+
+			public string CheckForUpdBST;
+
+			public string SignInWithGoogle;
+
+			public string RemoveGoogleSignin;
+		}
+
+		public class CheckBox
+		{
+			public string EnableLog;
+
+			public string DialogIncudeSubfolders;
+
+			public string DontSetExecuteChild;
+		}
+
+		public class StaticString
+		{
+			public string YES;
+
+			public string NO;
+
+			public string Version;
+
+			public string ProgramDir;
+
+			public string UserDataDir;
+
+			public string BSRunning;
+
+			public string ADBConnected;
+
+			public string TotalRam;
+
+			public string FreeSpace;
+
+			public string AcceptDeleteFolder;
+
+			public string AcceptDeleteFile;
+
+			public string Before;
+
+			public string After;
+
+			public string EnableProfile;
+
+			public string UpdateProfile;
+
+			public string NewVersion;
+
+			public string NoUpdate;
+		}
+
+		public Tab Tabs;
+
+		public GroupBox GroupBoxes;
+
+		public Column Columns;
+
+		public MenuItem MenuItems;
+
+		public Button Buttons;
+
+		public Label Labels;
+
+		public StaticString StaticStrings;
+
+		public CheckBox CheckBoxes;
+
+		public Lng()
+		{
+			Tabs = new Tab();
+			GroupBoxes = new GroupBox();
+			Columns = new Column();
+			MenuItems = new MenuItem();
+			Buttons = new Button();
+			Labels = new Label();
+			CheckBoxes = new CheckBox();
+			StaticStrings = new StaticString();
+		}
+	}
+}
