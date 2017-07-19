@@ -137,11 +137,11 @@ namespace bs
 			{
 				get
 				{
-					return (string)BsRegistry.Read(BsRegistry.GM_USER_TOKEN);
+					return (string)BsRegistry.Read(BsRegistry.GM_USER_TOKEN, false);
 				}
 				set
 				{
-					BsRegistry.Write(BsRegistry.GM_USER_TOKEN, value);
+					BsRegistry.Write(BsRegistry.GM_USER_TOKEN, value, false);
 				}
 			}
 
@@ -255,6 +255,14 @@ namespace bs
 			set
 			{
 				BsRegistry.Write(BsRegistry.PARTNER_EXE_PATH, value);
+			}
+		}
+
+		public static bool IsSystemGuidExist
+		{
+			get
+			{
+				return !string.IsNullOrEmpty((string)BsRegistry.Read(BsRegistry.SYSTEM_GUID));
 			}
 		}
 
@@ -467,27 +475,43 @@ namespace bs
 		{
 			get
 			{
-				List<string> list = new List<string>();
-				if (BsGUID.HdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched && (list = Utils.GetTextFromFile(Utils.NativeSystemPath, "csproduct_get_UUID")).Count > 0)
+				string empty = string.Empty;
+				if (Global.IsSystemGuidExist)
 				{
-					return list[0];
+					empty = (string)BsRegistry.Read(BsRegistry.SYSTEM_GUID, false);
+					if (string.IsNullOrEmpty(empty))
+					{
+						empty = (string)BsRegistry.Read(BsRegistry.SYSTEM_UUID, false);
+					}
 				}
-				return Utils.ProcessStartWithRedirectStandardOutput("wmic", "csproduct get UUID").Replace("UUID", string.Empty).Trim();
+				else
+				{
+					List<string> list = new List<string>();
+					empty = ((BsGUID.HdPlusDevicesStateChecker != BsGUID.HdUUIDState.Patched || (list = Utils.GetTextFromFile(Utils.NativeSystemPath, "csproduct_get_UUID")).Count <= 0) ? Utils.ProcessStartWithRedirectStandardOutput("wmic", "csproduct get UUID").Replace("UUID", string.Empty).Trim() : list[0]);
+				}
+				return empty;
 			}
 			set
 			{
 				bool flag = true;
-				try
+				if (Global.IsSystemGuidExist)
 				{
-					using (StreamWriter streamWriter = new StreamWriter(new FileStream(Path.Combine(Utils.NativeSystemPath, "csproduct_get_UUID"), FileMode.Create, FileAccess.Write)))
-					{
-						streamWriter.WriteLine(value.ToString());
-					}
+					BsRegistry.Write(BsRegistry.SYSTEM_GUID, value);
 				}
-				catch (Exception e)
+				else
 				{
-					new LogCatch(S.CATCH.WRITE_TO_FILE, e);
-					flag = false;
+					try
+					{
+						using (StreamWriter streamWriter = new StreamWriter(new FileStream(Path.Combine(Utils.NativeSystemPath, "csproduct_get_UUID"), FileMode.Create, FileAccess.Write)))
+						{
+							streamWriter.WriteLine(value.ToString());
+						}
+					}
+					catch (Exception e)
+					{
+						new LogCatch(S.CATCH.WRITE_TO_FILE, e);
+						flag = false;
+					}
 				}
 				new Log(S.ACTION.GUID, flag, LogLevel.L_5).Write();
 			}

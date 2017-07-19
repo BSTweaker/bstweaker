@@ -224,6 +224,7 @@ namespace BlueStacksTweaker2
 			this.labelCheckForUpdateBST = new System.Windows.Forms.Label();
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.buttonCheckUpd = new System.Windows.Forms.Button();
+			this.labelPatchUUIDBS3 = new System.Windows.Forms.Label();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBoxHelpers.SuspendLayout();
@@ -294,7 +295,7 @@ namespace BlueStacksTweaker2
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
 			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(0, 17);
 			this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-			this.toolStripStatusLabel1.Size = new System.Drawing.Size(474, 17);
+			this.toolStripStatusLabel1.Size = new System.Drawing.Size(473, 17);
 			this.toolStripStatusLabel1.Spring = true;
 			this.toolStripStatusLabelXDA.ActiveLinkColor = System.Drawing.Color.Black;
 			this.toolStripStatusLabelXDA.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
@@ -303,7 +304,7 @@ namespace BlueStacksTweaker2
 			this.toolStripStatusLabelXDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelXDA.LinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Name = "toolStripStatusLabelXDA";
-			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(84, 17);
+			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(85, 17);
 			this.toolStripStatusLabelXDA.Text = "XDA-dev.com";
 			this.toolStripStatusLabelXDA.VisitedLinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
@@ -850,6 +851,7 @@ namespace BlueStacksTweaker2
 			this.comboBoxPhones.Name = "comboBoxPhones";
 			this.comboBoxPhones.Size = new System.Drawing.Size(361, 21);
 			this.comboBoxPhones.TabIndex = 7;
+			this.groupBoxGUID.Controls.Add(this.labelPatchUUIDBS3);
 			this.groupBoxGUID.Controls.Add(this.buttonGUIDApply);
 			this.groupBoxGUID.Controls.Add(this.buttonUnpatchGUID);
 			this.groupBoxGUID.Controls.Add(this.buttonPatchFrontend);
@@ -866,7 +868,7 @@ namespace BlueStacksTweaker2
 			this.groupBoxGUID.Text = "GUID";
 			this.buttonGUIDApply.Image = BlueStacksTweaker2.Properties.Resources.Apply;
 			this.buttonGUIDApply.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonGUIDApply.Location = new System.Drawing.Point(182, 198);
+			this.buttonGUIDApply.Location = new System.Drawing.Point(182, 200);
 			this.buttonGUIDApply.Name = "buttonGUIDApply";
 			this.buttonGUIDApply.Size = new System.Drawing.Size(75, 50);
 			this.buttonGUIDApply.TabIndex = 1;
@@ -877,7 +879,7 @@ namespace BlueStacksTweaker2
 			this.buttonUnpatchGUID.AutoSize = true;
 			this.buttonUnpatchGUID.Image = BlueStacksTweaker2.Properties.Resources.Cancel;
 			this.buttonUnpatchGUID.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonUnpatchGUID.Location = new System.Drawing.Point(182, 19);
+			this.buttonUnpatchGUID.Location = new System.Drawing.Point(182, 13);
 			this.buttonUnpatchGUID.Name = "buttonUnpatchGUID";
 			this.buttonUnpatchGUID.Size = new System.Drawing.Size(75, 50);
 			this.buttonUnpatchGUID.TabIndex = 6;
@@ -890,7 +892,7 @@ namespace BlueStacksTweaker2
 			this.buttonPatchFrontend.Enabled = false;
 			this.buttonPatchFrontend.Image = BlueStacksTweaker2.Properties.Resources.Apply;
 			this.buttonPatchFrontend.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPatchFrontend.Location = new System.Drawing.Point(90, 20);
+			this.buttonPatchFrontend.Location = new System.Drawing.Point(90, 13);
 			this.buttonPatchFrontend.Name = "buttonPatchFrontend";
 			this.buttonPatchFrontend.Size = new System.Drawing.Size(75, 50);
 			this.buttonPatchFrontend.TabIndex = 5;
@@ -902,7 +904,7 @@ namespace BlueStacksTweaker2
 			this.buttonPatchGUID.AutoSize = true;
 			this.buttonPatchGUID.Image = BlueStacksTweaker2.Properties.Resources.Apply;
 			this.buttonPatchGUID.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPatchGUID.Location = new System.Drawing.Point(9, 20);
+			this.buttonPatchGUID.Location = new System.Drawing.Point(9, 13);
 			this.buttonPatchGUID.Name = "buttonPatchGUID";
 			this.buttonPatchGUID.Size = new System.Drawing.Size(75, 50);
 			this.buttonPatchGUID.TabIndex = 5;
@@ -918,9 +920,9 @@ namespace BlueStacksTweaker2
 			this.labelStopBSForUseGUID.TabIndex = 4;
 			this.labelStopBSForUseGUID.Text = "Stop BlueStacks for use!";
 			this.groupBoxGUIDCalculated.Controls.Add(this.dataGridViewGUID);
-			this.groupBoxGUIDCalculated.Location = new System.Drawing.Point(6, 101);
+			this.groupBoxGUIDCalculated.Location = new System.Drawing.Point(6, 110);
 			this.groupBoxGUIDCalculated.Name = "groupBoxGUIDCalculated";
-			this.groupBoxGUIDCalculated.Size = new System.Drawing.Size(251, 94);
+			this.groupBoxGUIDCalculated.Size = new System.Drawing.Size(251, 90);
 			this.groupBoxGUIDCalculated.TabIndex = 3;
 			this.groupBoxGUIDCalculated.TabStop = false;
 			this.groupBoxGUIDCalculated.Text = "Calculated values";
@@ -930,11 +932,11 @@ namespace BlueStacksTweaker2
 			this.dataGridViewGUID.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.dataGridViewGUID.Location = new System.Drawing.Point(3, 16);
 			this.dataGridViewGUID.Name = "dataGridViewGUID";
-			this.dataGridViewGUID.Size = new System.Drawing.Size(245, 75);
+			this.dataGridViewGUID.Size = new System.Drawing.Size(245, 71);
 			this.dataGridViewGUID.TabIndex = 3;
 			this.buttonGUIDRandom.Image = BlueStacksTweaker2.Properties.Resources.Random;
 			this.buttonGUIDRandom.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonGUIDRandom.Location = new System.Drawing.Point(6, 198);
+			this.buttonGUIDRandom.Location = new System.Drawing.Point(6, 200);
 			this.buttonGUIDRandom.Name = "buttonGUIDRandom";
 			this.buttonGUIDRandom.Size = new System.Drawing.Size(75, 50);
 			this.buttonGUIDRandom.TabIndex = 1;
@@ -942,7 +944,7 @@ namespace BlueStacksTweaker2
 			this.buttonGUIDRandom.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonGUIDRandom.UseVisualStyleBackColor = true;
 			this.buttonGUIDRandom.Click += new System.EventHandler(buttonGUIDRandom_Click);
-			this.maskedTextBoxGUID_Data.Location = new System.Drawing.Point(9, 75);
+			this.maskedTextBoxGUID_Data.Location = new System.Drawing.Point(9, 85);
 			this.maskedTextBoxGUID_Data.Mask = "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA";
 			this.maskedTextBoxGUID_Data.Name = "maskedTextBoxGUID_Data";
 			this.maskedTextBoxGUID_Data.Size = new System.Drawing.Size(251, 20);
@@ -1967,6 +1969,12 @@ namespace BlueStacksTweaker2
 			this.buttonCheckUpd.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonCheckUpd.UseVisualStyleBackColor = true;
 			this.buttonCheckUpd.Click += new System.EventHandler(buttonCheckUpd_Click);
+			this.labelPatchUUIDBS3.Location = new System.Drawing.Point(0, 66);
+			this.labelPatchUUIDBS3.Name = "labelPatchUUIDBS3";
+			this.labelPatchUUIDBS3.Size = new System.Drawing.Size(263, 13);
+			this.labelPatchUUIDBS3.TabIndex = 7;
+			this.labelPatchUUIDBS3.Text = "BlueStacks 3 supported  (test mode)";
+			this.labelPatchUUIDBS3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.ClientSize = new System.Drawing.Size(684, 342);
@@ -2441,5 +2449,7 @@ namespace BlueStacksTweaker2
 		internal PictureBox pictureBoxSignInWithGoogle;
 
 		private ToolStripStatusLabel toolStripStatusLabelXDA;
+
+		internal Label labelPatchUUIDBS3;
 	}
 }

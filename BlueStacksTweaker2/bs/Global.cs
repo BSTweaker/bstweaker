@@ -227,6 +227,8 @@ namespace bs
 
 		public static bool IsAdbConnected { get; set; }
 
+		public static bool IsSystemGuidExist { get; set; }
+
 		public static BackgroundWorker WorkerScreen
 		{
 			get

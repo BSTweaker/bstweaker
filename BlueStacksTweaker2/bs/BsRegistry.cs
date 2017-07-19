@@ -125,7 +125,11 @@ namespace bs
 
 		internal static BsRegSummary GPS_SOURCE = new BsRegSummary(PATH_TO_CONFIG, "GpsSource", RegistryValueKind.DWord);
 
-		internal static BsRegSummary PARTNER_EXE_PATH = new BsRegSummary(PATH_TO_NEW_CONFIG, "PartnerExePath", RegistryValueKind.DWord);
+		internal static BsRegSummary PARTNER_EXE_PATH = new BsRegSummary(PATH_TO_NEW_CONFIG, "PartnerExePath", RegistryValueKind.String);
+
+		internal static BsRegSummary SYSTEM_GUID = new BsRegSummary(PATH_TO_NEW_CONFIG, "SYSTEM_GUID", RegistryValueKind.String);
+
+		internal static BsRegSummary SYSTEM_UUID = new BsRegSummary(PATH_TO_NEW_CONFIG, "SYSTEM_UUID", RegistryValueKind.String);
 
 		internal static BsRegSummary GUEST_WIDTH = new BsRegSummary(PATH_TO_FRAME_BUFFER_0, "GuestWidth", RegistryValueKind.DWord);
 
@@ -239,7 +243,7 @@ namespace bs
 			}
 		}
 
-		internal static object Read(BsRegSummary bsRegSummary)
+		internal static object Read(BsRegSummary bsRegSummary, bool NeedLog = true)
 		{
 			object obj = string.Empty;
 			try
@@ -255,7 +259,10 @@ namespace bs
 					new LogCatch(S.ACTION.READ, bsRegSummary.ToString(), e).Write();
 				}
 			}
-			new Log(S.ACTION.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()), LogLevel.L_1).Write();
+			if (NeedLog)
+			{
+				new Log(S.ACTION.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()), LogLevel.L_1).Write();
+			}
 			return obj;
 		}
 
@@ -278,7 +285,7 @@ namespace bs
 			return flag;
 		}
 
-		internal static bool Write(BsRegSummary bsRegSummary, object value)
+		internal static bool Write(BsRegSummary bsRegSummary, object value, bool NeedLog = true)
 		{
 			bool flag = false;
 			if (value != null)
@@ -294,7 +301,10 @@ namespace bs
 				{
 					new LogCatch(S.ACTION.WRITE, bsRegSummary.ToString(), e).Write();
 				}
-				new Log(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag, LogLevel.L_1).Write();
+				if (NeedLog)
+				{
+					new Log(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag, LogLevel.L_1).Write();
+				}
 			}
 			return flag;
 		}

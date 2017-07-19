@@ -243,6 +243,14 @@ namespace bs
 					}
 				}
 
+				public static string HD_COMMON
+				{
+					get
+					{
+						return "HD-Common.dll";
+					}
+				}
+
 				public static string HD_FRONTEND_USER_CONTROL
 				{
 					get

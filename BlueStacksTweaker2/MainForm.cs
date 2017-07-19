@@ -123,6 +123,7 @@ namespace BlueStacksTweaker2
 			Language.Load(BSTweaker.ReadLanguage());
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
 			Global.BlueStacks3 = Info.Version.Contains("2.10");
+			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 		}
 
 		public void OnLoadInitialize(object sender, EventArgs e)
@@ -169,6 +170,7 @@ namespace BlueStacksTweaker2
 					stringBuilder.AppendLine("Utils exist: " + Directory.Exists(P.DIR.UTILS).ToString());
 					stringBuilder.AppendLine("suX86 exist: " + File.Exists(Path.Combine(P.DIR.UTILS, P.FILE.SU_X86)).ToString());
 					stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker);
+					stringBuilder.AppendLine("HdCommonState: " + BsGUID.HdCommonStateChecker);
 					string guid = Info.Guid;
 					stringBuilder.AppendLine("GUID: " + guid);
 					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
@@ -780,12 +782,12 @@ namespace BlueStacksTweaker2
 			buttonBackupLoad.Enabled = Global.IsBlueStacksRunning;
 			if (tabControlMain.SelectedTab == tabPageSettings)
 			{
-				BsGUID.HdPlusDevicesState hdPlusDevicesStateChecker = BsGUID.HdPlusDevicesStateChecker;
-				buttonPatchGUID.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.NotPatched;
-				buttonUnpatchGUID.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched;
-				buttonGUIDRandom.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched && maskedTextBoxGUID_Data.MaskFull;
-				buttonGUIDApply.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched && maskedTextBoxGUID_Data.MaskFull;
-				maskedTextBoxGUID_Data.Enabled = !Global.IsBlueStacksRunning && hdPlusDevicesStateChecker == BsGUID.HdPlusDevicesState.Patched;
+				BsGUID.HdUUIDState hdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
+				buttonPatchGUID.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.NotPatched;
+				buttonUnpatchGUID.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.Patched;
+				buttonGUIDRandom.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.Patched;
+				buttonGUIDApply.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.Patched && maskedTextBoxGUID_Data.MaskFull;
+				maskedTextBoxGUID_Data.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.Patched;
 			}
 			labelStopBSForUseGUID.Visible = Global.IsBlueStacksRunning;
 			labelStopBSForUseResolution.Visible = Global.IsBlueStacksRunning;
@@ -817,6 +819,7 @@ namespace BlueStacksTweaker2
 
 		private void button2_Click(object sender, EventArgs e)
 		{
+			Console.WriteLine(Info.GetIMEI("e7278eae-21ec-8f43-ed6a-ef5ae9eba7dd"));
 		}
 
 		private void button3_Click(object sender, EventArgs e)

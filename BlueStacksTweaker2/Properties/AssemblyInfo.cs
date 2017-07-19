@@ -21,5 +21,5 @@ using System.Security.Permissions;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyDescription("")]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
-[assembly: AssemblyVersion("0.10.1.0")]
+[assembly: AssemblyVersion("0.12.0.0")]
 [module: UnverifiableCode]

@@ -8,7 +8,7 @@ namespace bs
 {
 	public class BsGUID
 	{
-		public enum HdPlusDevicesState
+		public enum HdUUIDState
 		{
 			Error,
 			PatternNotFound,
@@ -44,12 +44,12 @@ namespace bs
 			}
 		}
 
-		public static HdPlusDevicesState HdPlusDevicesStateChecker
+		public static HdUUIDState HdPlusDevicesStateChecker
 		{
 			get
 			{
 				new Stopwatch().Start();
-				HdPlusDevicesState hdPlusDevicesState = HdPlusDevicesState.Error;
+				HdUUIDState hdUUIDState = HdUUIDState.Error;
 				if (File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES)))
 				{
 					try
@@ -61,15 +61,44 @@ namespace bs
 							fileStream.Read(array, 0, (int)fileStream.Length);
 						}
 						string input = BitConverter.ToString(array).Replace("-", "");
-						hdPlusDevicesState = (new Regex("776D6963.{6,14}20637370.{6,14}726F6475.{6,14}63742067.{6,14}65742055.{6,14}554944").Match(input).Success ? HdPlusDevicesState.NotPatched : ((!new Regex("74797065.{6,14}20637370.{6,14}726F6475.{6,14}63745F67.{6,14}65745F55.{6,14}554944").Match(input).Success) ? HdPlusDevicesState.PatternNotFound : HdPlusDevicesState.Patched));
+						hdUUIDState = (new Regex("776D6963.{6,14}20637370.{6,14}726F6475.{6,14}63742067.{6,14}65742055.{6,14}554944").Match(input).Success ? HdUUIDState.NotPatched : ((!new Regex("74797065.{6,14}20637370.{6,14}726F6475.{6,14}63745F67.{6,14}65745F55.{6,14}554944").Match(input).Success) ? HdUUIDState.PatternNotFound : HdUUIDState.Patched));
 					}
 					catch (Exception e)
 					{
 						new LogCatch(S.ACTION.FIND_PATTERN, e).Write();
 					}
 				}
-				new Log(S.ACTION.FIND_PATTERN, hdPlusDevicesState, hdPlusDevicesState == HdPlusDevicesState.Patched || hdPlusDevicesState == HdPlusDevicesState.NotPatched, LogLevel.L_00).Write();
-				return hdPlusDevicesState;
+				new Log(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched, LogLevel.L_00).Write();
+				return hdUUIDState;
+			}
+		}
+
+		public static HdUUIDState HdCommonStateChecker
+		{
+			get
+			{
+				new Stopwatch().Start();
+				HdUUIDState hdUUIDState = HdUUIDState.Error;
+				if (File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON)))
+				{
+					try
+					{
+						byte[] array;
+						using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Open, FileAccess.Read))
+						{
+							array = new byte[fileStream.Length];
+							fileStream.Read(array, 0, (int)fileStream.Length);
+						}
+						string input = BitConverter.ToString(array).Replace("-", "");
+						hdUUIDState = (new Regex("530059005300540045004D005F0047005500490044").Match(input).Success ? HdUUIDState.NotPatched : ((!new Regex("530059005300540045004D005F0055005500490044").Match(input).Success) ? HdUUIDState.PatternNotFound : HdUUIDState.Patched));
+					}
+					catch (Exception e)
+					{
+						new LogCatch(S.ACTION.FIND_PATTERN, e).Write();
+					}
+				}
+				new Log(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched, LogLevel.L_00).Write();
+				return hdUUIDState;
 			}
 		}
 
@@ -98,6 +127,70 @@ namespace bs
 					string replacement = "74797065" + match.Groups[1].Value + "20637370" + match.Groups[2].Value + "726F6475" + match.Groups[3].Value + "63745F67" + match.Groups[4].Value + "65745F55" + match.Groups[5].Value + "554944";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
 					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES), FileMode.Create, FileAccess.ReadWrite))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+					flag = true;
+				}
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+			}
+			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			return flag;
+		}
+
+		public static bool HdCommonPatch()
+		{
+			bool flag = false;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("530059005300540045004D005F0047005500490044");
+				if (regex.Match(input).Success)
+				{
+					string replacement = "530059005300540045004D005F0055005500490044";
+					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Create, FileAccess.ReadWrite))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+					flag = true;
+				}
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+			}
+			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			return flag;
+		}
+
+		public static bool HdCommonUnPatch()
+		{
+			bool flag = false;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("530059005300540045004D005F0055005500490044");
+				if (regex.Match(input).Success)
+				{
+					string replacement = "530059005300540045004D005F0047005500490044";
+					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}

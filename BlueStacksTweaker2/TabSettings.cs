@@ -39,7 +39,18 @@ namespace BlueStacksTweaker2
 		{
 			if (Convert.ToBoolean((sender as Button).Tag))
 			{
-				BsGUID.HdPlusDevicesPatch();
+				if (Global.IsSystemGuidExist)
+				{
+					BsGUID.HdCommonPatch();
+				}
+				else
+				{
+					BsGUID.HdPlusDevicesPatch();
+				}
+			}
+			else if (Global.IsSystemGuidExist)
+			{
+				BsGUID.HdCommonUnPatch();
 			}
 			else
 			{

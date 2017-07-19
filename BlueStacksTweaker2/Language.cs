@@ -78,6 +78,7 @@ namespace BlueStacksTweaker2
 				FillControl(main.labelDisableLogRotatorSvc, ref lng.Labels.DisableLogRotatorSvc, Load);
 				FillControl(main.labelRemoveSetupWizard, ref lng.Labels.RemoveGoogleSignin, Load);
 				FillControl(main.labelSignInWithGoogle, ref lng.Labels.SignInWithGoogle, Load);
+				FillControl(main.labelPatchUUIDBS3, ref lng.Labels.SignInWithGoogle, Load);
 				FillControl(main.labelIsAddGoLiveButton, ref lng.Labels.IsAddGoLiveButton, Load);
 				FillControl(main.labelIsAddChatButton, ref lng.Labels.IsAddChatButton, Load);
 				FillControl(main.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray, ref lng.Labels.IsOnlyStopButtonToBeAddedInContextMenuOFSysTray, Load);
