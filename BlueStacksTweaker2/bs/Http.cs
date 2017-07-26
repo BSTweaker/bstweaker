@@ -78,17 +78,20 @@ namespace bs
 			try
 			{
 				url += arguments;
+				Console.WriteLine(url);
 				request = (HttpWebRequest)WebRequest.Create(url);
 				request.Timeout = TimeOut * 1000;
 				request.AllowAutoRedirect = false;
 				request.Method = "GET";
 				request.ContentType = "text/html; charset=utf-8";
+				request.KeepAlive = true;
 				if (webProxy != null)
 				{
 					request.Proxy = webProxy;
 				}
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
 				new Log(S.ACTION.HTTP_GET, "Answer", text, LogLevel.L_0).Write();
+				Console.WriteLine(text);
 			}
 			catch (Exception e)
 			{

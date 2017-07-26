@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net452</TargetFramework>
+    <TargetFramework>net40</TargetFramework>
     <AssemblyName>BlueStacksTweaker2</AssemblyName>
     <RootNamespace>BlueStacksTweaker2</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
