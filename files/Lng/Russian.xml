@@ -75,6 +75,7 @@
     <DialogExecute>Выполнение</DialogExecute>    
 	<CopyRecommend>Перед запуском рекомендуется сделать копию папки "Android"</CopyRecommend>
 	<RemovePreinstalledShortcuts>Удалить предустановленные иконки с рабочего стола</RemovePreinstalledShortcuts>
+	<RemoveAppCenter>Убрать вкладки "Центр приложений" &amp;&amp; "Обратная связь" </RemoveAppCenter>
 	<DisableLogRotatorSvc>Автозапуск BstHdLogLotatorSvc</DisableLogRotatorSvc>
 	<IsAddGoLiveButton>Кнопка Смотреть видео</IsAddGoLiveButton>
     <IsAddChatButton>Кнопка Чат</IsAddChatButton>
@@ -88,6 +89,7 @@
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>
+	<ClientVersion>Версия клиента</ClientVersion>
 	<ProgramDir>Система</ProgramDir>
     <UserDataDir>Данные</UserDataDir>
 	<BSRunning>BlueStacks</BSRunning>

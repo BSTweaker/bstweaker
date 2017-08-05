@@ -314,6 +314,18 @@ namespace bs
 			}
 		}
 
+		public static string ClientVersion
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.CLIENT_VERSION);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.CLIENT_VERSION, value);
+			}
+		}
+
 		public static string Initrd
 		{
 			get
@@ -706,12 +718,16 @@ namespace bs
 
 		public static List<BsStaticInfo> GetBsStaticInfoList()
 		{
-			return new List<BsStaticInfo>
+			List<BsStaticInfo> list = new List<BsStaticInfo>();
+			list.Add(new BsStaticInfo(S.INFO.PROGRAM_DIR, InstallDir));
+			list.Add(new BsStaticInfo(S.INFO.USERDATA_DIR, DataDir));
+			list.Add(new BsStaticInfo(S.INFO.VERSION, Version));
+			string clientVersion;
+			if (Global.BlueStacks3 && !string.IsNullOrEmpty(clientVersion = ClientVersion))
 			{
-				new BsStaticInfo(S.INFO.PROGRAM_DIR, InstallDir),
-				new BsStaticInfo(S.INFO.USERDATA_DIR, DataDir),
-				new BsStaticInfo(S.INFO.VERSION, Version)
-			};
+				list.Add(new BsStaticInfo(S.INFO.CLIENT_VERSION, clientVersion));
+			}
+			return list;
 		}
 
 		public static List<BsDiskInfo> GetBsDiskInfoList()

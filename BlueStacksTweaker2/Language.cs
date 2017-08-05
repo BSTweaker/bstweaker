@@ -76,6 +76,7 @@ namespace BlueStacksTweaker2
 				FillControl(main.labelCopyRecommend, ref lng.Labels.CopyRecommend, Load);
 				FillControl(main.labelRemovePreinstalledShortcuts, ref lng.Labels.RemovePreinstalledShortcuts, Load);
 				FillControl(main.labelDisableLogRotatorSvc, ref lng.Labels.DisableLogRotatorSvc, Load);
+				FillControl(main.labelRemoveAppCenter, ref lng.Labels.RemoveAppCenter, Load);
 				FillControl(main.labelRemoveSetupWizard, ref lng.Labels.RemoveGoogleSignin, Load);
 				FillControl(main.labelSignInWithGoogle, ref lng.Labels.SignInWithGoogle, Load);
 				FillControl(main.labelPatchUUIDBS3, ref lng.Labels.SignInWithGoogle, Load);
@@ -122,6 +123,7 @@ namespace BlueStacksTweaker2
 				FillControl(main.gFormProgress.buttonFCCancelCopy, ref lng.Buttons.ProgressCancel, Load);
 				FillControl(main.gFormFolderFileDialog.buttonDialogCancel, ref lng.Buttons.DialogCancel, Load);
 				FillControl(main.buttonCheckUpd, ref lng.Buttons.CheckUpd, Load);
+				main.buttonFindPatchMyAppsOnly.Text = main.buttonCheckUpd.Text;
 				FillControl(main.labelCheckForUpdateBST, ref lng.Labels.CheckForUpdBST, Load);
 				FillControl(main.toolStripMenuItemFCMakeFolderLeft, ref lng.MenuItems.CreateFolder, Load);
 				FillControl(main.toolStripMenuItemFCDeleteLeft, ref lng.MenuItems.DeleteFolderFile, Load);
@@ -145,6 +147,7 @@ namespace BlueStacksTweaker2
 				FillControl(ref S.INFO.PROGRAM_DIR, ref lng.StaticStrings.ProgramDir, Load);
 				FillControl(ref S.INFO.USERDATA_DIR, ref lng.StaticStrings.UserDataDir, Load);
 				FillControl(ref S.INFO.VERSION, ref lng.StaticStrings.Version, Load);
+				FillControl(ref S.INFO.CLIENT_VERSION, ref lng.StaticStrings.ClientVersion, Load);
 				FillControl(ref S.INFO.TOTAL_RAM, ref lng.StaticStrings.TotalRam, Load);
 				FillControl(ref S.INFO.FREE_SPACE, ref lng.StaticStrings.FreeSpace, Load);
 				FillControl(ref S.INFO.ACCEPT_DELETE_FOLDER, ref lng.StaticStrings.AcceptDeleteFolder, Load);

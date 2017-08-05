@@ -29,8 +29,8 @@ namespace BlueStacksTweaker2
 
 		private void WorkerForButtonCheckUpd_DoWork(object sender, DoWorkEventArgs e)
 		{
-			string arg = (string)(e.Result = new Http(S.LINK.CHECK_UPDATE).Get());
-			Console.WriteLine("answer {0}", arg);
+			string result = new Http(S.LINK.CHECK_UPDATE).Get();
+			e.Result = result;
 		}
 
 		private void WorkerForButtonCheckUpd_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)

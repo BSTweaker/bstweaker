@@ -147,6 +147,8 @@ namespace bs
 
 			public string RemovePreinstalledShortcuts;
 
+			public string RemoveAppCenter;
+
 			public string DisableLogRotatorSvc;
 
 			public string IsAddGoLiveButton;
@@ -184,6 +186,8 @@ namespace bs
 			public string NO;
 
 			public string Version;
+
+			public string ClientVersion;
 
 			public string ProgramDir;
 

@@ -111,6 +111,8 @@ namespace bs
 
 		internal static BsRegSummary VERSION = new BsRegSummary(PATH_TO_BLUESTACKS, "Version", RegistryValueKind.String);
 
+		internal static BsRegSummary CLIENT_VERSION = new BsRegSummary(PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
+
 		internal static BsRegSummary BOOT_PARAMETERS = new BsRegSummary(PATH_TO_ANDROID, "BootParameters", RegistryValueKind.String);
 
 		internal static BsRegSummary RAM = new BsRegSummary(PATH_TO_ANDROID, "Memory", RegistryValueKind.DWord);

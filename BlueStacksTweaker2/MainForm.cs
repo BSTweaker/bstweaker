@@ -119,11 +119,11 @@ namespace BlueStacksTweaker2
 				Owner = "0",
 				Attr = "0775"
 			};
+			Global.BlueStacks3 = Info.Version.Contains("2.10");
+			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			OnLoadInitialize(this, new EventArgs());
 			Language.Load(BSTweaker.ReadLanguage());
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			Global.BlueStacks3 = Info.Version.Contains("2.10");
-			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 		}
 
 		public void OnLoadInitialize(object sender, EventArgs e)
@@ -838,6 +838,11 @@ namespace BlueStacksTweaker2
 		private void toolStripStatusLabelXDA_Click(object sender, EventArgs e)
 		{
 			Process.Start(S.LINK.XDA);
+		}
+
+		private void buttonFindPatchMyAppsOnly_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.LINK.TAB_MY_APPS);
 		}
 	}
 }

@@ -75,6 +75,7 @@
     <DialogExecute>Execute</DialogExecute>
     <CopyRecommend>Before start is recommended to make a copy of the folder "Android"</CopyRecommend>
     <RemovePreinstalledShortcuts>Remove preinstalled shortcuts from the desktop</RemovePreinstalledShortcuts>
+    <RemoveAppCenter>Remove Tabs "App Center" &amp;&amp; "Help Center" </RemoveAppCenter>
     <DisableLogRotatorSvc>BstHdLogLotatorSvc Autostart</DisableLogRotatorSvc>
     <IsAddGoLiveButton>Button Watch Videos</IsAddGoLiveButton>
     <IsAddChatButton>Button Chat</IsAddChatButton>
@@ -88,6 +89,7 @@
   </Labels>
   <StaticStrings>
     <Version>Version</Version>
+    <ClientVersion>Client Version</ClientVersion>
     <ProgramDir>Program Dir</ProgramDir>
     <UserDataDir>User Data Dir</UserDataDir>
     <BSRunning>BlueStacks</BSRunning>

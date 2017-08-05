@@ -227,6 +227,14 @@ namespace BlueStacksTweaker2.Properties
 			}
 		}
 
+		internal static Bitmap Youtube
+		{
+			get
+			{
+				return (Bitmap)ResourceManager.GetObject("Youtube", resourceCulture);
+			}
+		}
+
 		internal Resources()
 		{
 		}

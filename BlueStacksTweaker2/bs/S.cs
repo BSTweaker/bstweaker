@@ -13,6 +13,8 @@ namespace bs
 			public static string CHECK_UPDATE = "http://ajacobs-com.1gb.ru/BSTVersion.php";
 
 			public static string GOOGLE = "http://bit.ly/2mmetHl";
+
+			public static string TAB_MY_APPS = "http://bit.ly/2ucJYe4";
 		}
 
 		public class INFO
@@ -28,6 +30,8 @@ namespace bs
 			public static string USERDATA_DIR = "User Data Dir";
 
 			public static string VERSION = "Version";
+
+			public static string CLIENT_VERSION = "Client Version";
 
 			public static string IMEI = "IMEI";
 

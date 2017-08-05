@@ -228,6 +228,8 @@ namespace bs
 
 			public static string NoSync { get; set; }
 
+			public static string Share { get; set; }
+
 			public static string Images { get; set; }
 		}
 
@@ -542,6 +544,8 @@ namespace bs
 			public static string PROXY_ORIGINAL_PPX = "proxy_original.ppx";
 
 			public static string PROXY_FOR_USE = "proxy_for_use.ppx";
+
+			public static string PROXY_BLACKLIST = "ProxyBlackList.txt";
 
 			public static string Script = "script.txt";
 
