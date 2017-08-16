@@ -80,6 +80,7 @@ namespace BlueStacksTweaker2
 				FillControl(main.labelRemoveSetupWizard, ref lng.Labels.RemoveGoogleSignin, Load);
 				FillControl(main.labelSignInWithGoogle, ref lng.Labels.SignInWithGoogle, Load);
 				FillControl(main.labelPatchUUIDBS3, ref lng.Labels.SignInWithGoogle, Load);
+				FillControl(main.labelInstance, ref lng.Labels.Instance, Load);
 				FillControl(main.labelIsAddGoLiveButton, ref lng.Labels.IsAddGoLiveButton, Load);
 				FillControl(main.labelIsAddChatButton, ref lng.Labels.IsAddChatButton, Load);
 				FillControl(main.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray, ref lng.Labels.IsOnlyStopButtonToBeAddedInContextMenuOFSysTray, Load);
@@ -93,6 +94,7 @@ namespace BlueStacksTweaker2
 				FillControl(main.gFormFolderFileDialog.labelDialogRead, ref lng.Labels.DialogRead, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogWrite, ref lng.Labels.DialogWrite, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogExecute, ref lng.Labels.DialogExecute, Load);
+				FillControl(main.checkBoxWithChild, ref lng.CheckBoxes.InstanceChild, Load);
 				FillControl(main.checkBoxWriteToFile, ref lng.CheckBoxes.EnableLog, Load);
 				FillControl(main.gFormFolderFileDialog.checkBoxDialogIncludeSubfolderOwner, ref lng.CheckBoxes.DialogIncudeSubfolders, Load);
 				FillControl(main.gFormFolderFileDialog.checkBoxDontSetExecuteChild, ref lng.CheckBoxes.DontSetExecuteChild, Load);

@@ -40,6 +40,14 @@ namespace bs
 
 		public static bool BlueStacks3 { get; set; }
 
+		public static List<Child> ChildsRoot { get; set; }
+
+		public static List<Child> ChildsData { get; set; }
+
+		public static List<Child> ChildsSDCard { get; set; }
+
+		public static bool IsStopUpdate { get; set; }
+
 		public static Queue<string> QueueLog
 		{
 			get

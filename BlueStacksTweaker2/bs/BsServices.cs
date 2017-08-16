@@ -50,7 +50,8 @@ namespace bs
 			BstHdDrv,
 			BstHdPlusAndroidSvc,
 			BstkDrv,
-			BstHdLogRotatorSvc
+			BstHdLogRotatorSvc,
+			BstkDrvERROR
 		}
 
 		private enum Controller
@@ -142,6 +143,10 @@ namespace bs
 						serviceController.WaitForStatus(ServiceControllerStatus.Stopped, new TimeSpan(0, 0, TIMEOUT));
 					}
 					flag = serviceController.Status.Equals(ServiceControllerStatus.Stopped);
+				}
+				else
+				{
+					flag = true;
 				}
 				new Log(S.ACTION.STOP, nameOfService, flag, LogLevel.L_4).Write();
 			}

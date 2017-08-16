@@ -18,7 +18,7 @@ namespace bs
 
 				private static string installDir = Info.InstallDir;
 
-				private static string android = Path.Combine(DataDir, "Android");
+				private static string android = Path.Combine(DataDir, BSTweaker.BlueStacksAndroid);
 
 				private static string sharedFolder = Path.Combine(DataDir, "UserData", "SharedFolder");
 
@@ -96,6 +96,8 @@ namespace bs
 				private static string save = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Save");
 
 				private static string rand = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Rand");
+
+				private static string scripts = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Scripts");
 
 				private static string localData = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AppData");
 
@@ -198,13 +200,23 @@ namespace bs
 						device = value;
 					}
 				}
+
+				public static string Scripts
+				{
+					get
+					{
+						return scripts;
+					}
+					set
+					{
+						scripts = value;
+					}
+				}
 			}
 
 			public static string CURRENT = AppDomain.CurrentDomain.BaseDirectory;
 
 			public static string LOG = Path.Combine(CURRENT, "Log");
-
-			public static string ANDROID = Path.Combine(Info.DataDir, "Android");
 
 			public static string INSTALL_DIR = Info.InstallDir;
 
@@ -231,6 +243,14 @@ namespace bs
 			public static string Share { get; set; }
 
 			public static string Images { get; set; }
+
+			public static string ANDROID
+			{
+				get
+				{
+					return Path.Combine(Info.DataDir, BSTweaker.BlueStacksAndroid);
+				}
+			}
 		}
 
 		public class FILE
@@ -398,6 +418,8 @@ namespace bs
 
 				private const string deviceList = "device_list.xml";
 
+				private const string orderList = "order_list.xml";
+
 				public static string Android_bstk
 				{
 					get
@@ -515,6 +537,14 @@ namespace bs
 					get
 					{
 						return "phones_static.xml";
+					}
+				}
+
+				public static string OrderList
+				{
+					get
+					{
+						return "order_list.xml";
 					}
 				}
 			}

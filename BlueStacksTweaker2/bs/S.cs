@@ -127,6 +127,8 @@ namespace bs
 
 			public static string ADB = "Adb";
 
+			public static string VBOX = "VBOX";
+
 			public static string GET = "Get";
 
 			public static string SET = "Set";

@@ -86,6 +86,7 @@
 	<CheckForUpdBST>BSTweaker. Проверить обновления.</CheckForUpdBST>
 	 <SignInWithGoogle>BlueStacks 3 поддерживается в тестовом режиме</SignInWithGoogle>
 	<RemoveGoogleSignin>Отключить вход в аккаунт Google (не рекомендуется)</RemoveGoogleSignin>
+	<Instance>Экземпляр</Instance>
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>
@@ -109,5 +110,6 @@
     <EnableLog>Включить лог</EnableLog>	
 	<DialogIncudeSubfolders>Применить к вложенным папкам и файлам</DialogIncudeSubfolders>
 	<DontSetExecuteChild>Не устанавливать аттрибут выполнение для дочерних файлов</DontSetExecuteChild>
+	<InstanceChild>С потомками</InstanceChild>
   </CheckBoxes>
 </Lng>

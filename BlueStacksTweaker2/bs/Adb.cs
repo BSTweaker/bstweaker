@@ -23,6 +23,8 @@ namespace bs
 
 		private static bool realPhone = false;
 
+		private static string specificDevice;
+
 		private ProcessStartInfo psi;
 
 		private Redirect redirect;
@@ -39,12 +41,32 @@ namespace bs
 			}
 		}
 
+		public static string SpecificDevice
+		{
+			get
+			{
+				if (RealPhone)
+				{
+					return specificDevice;
+				}
+				if (string.IsNullOrEmpty(specificDevice))
+				{
+					specificDevice = "emulator-5554";
+				}
+				return specificDevice;
+			}
+			set
+			{
+				specificDevice = value;
+			}
+		}
+
 		public Adb(string arguments, Redirect redirect)
 		{
 			psi = new ProcessStartInfo
 			{
 				FileName = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.HD_ADB),
-				Arguments = string.Format("{0} {1}", RealPhone ? "-d" : "-e", arguments),
+				Arguments = string.Format("{0} {1} {2}", RealPhone ? "-d" : "-e", string.IsNullOrEmpty(SpecificDevice) ? "" : ("-s " + SpecificDevice), arguments),
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
 				RedirectStandardError = true,

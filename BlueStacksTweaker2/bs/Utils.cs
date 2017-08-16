@@ -541,7 +541,8 @@ namespace bs
 		{
 			try
 			{
-				new Cmd(P.DIR.INSTALL_DIR, P.FILE.EXE.HD_ADB, "shell").Run();
+				string text = string.Format("{0} {1} ", Adb.RealPhone ? "-d" : "-e", string.IsNullOrEmpty(Adb.SpecificDevice) ? "" : ("-s " + Adb.SpecificDevice));
+				new Cmd(P.DIR.INSTALL_DIR, P.FILE.EXE.HD_ADB, text + "shell").Run();
 			}
 			catch (Exception e)
 			{

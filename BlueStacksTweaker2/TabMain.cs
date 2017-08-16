@@ -33,14 +33,15 @@ namespace BlueStacksTweaker2
 			{
 				Name = "Name",
 				DataPropertyName = "DiskName",
-				FillWeight = 70f
+				FillWeight = 80f
 			});
 			main.dataGridViewDiskSize.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				Name = "Size",
 				DataPropertyName = "DiskSize",
-				FillWeight = 30f
+				FillWeight = 20f
 			});
+			main.dataGridViewDiskSize.Columns["Size"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 			main.dataGridViewDiskSize.SelectionChanged += main.DataGridView_SelectionChanged;
 			main.DataGridViewSettings(main.dataGridViewStaticInfo);
 			main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
@@ -57,6 +58,9 @@ namespace BlueStacksTweaker2
 				FillWeight = 70f
 			});
 			main.dataGridViewStaticInfo.SelectionChanged += main.DataGridView_SelectionChanged;
+			main.comboBoxInstance.DataSource = Instance.GetList();
+			main.comboBoxInstance.DisplayMember = "Name";
+			main.comboBoxInstance.ValueMember = "";
 		}
 
 		internal void ButtonStartBS_Click(object sender, EventArgs e)

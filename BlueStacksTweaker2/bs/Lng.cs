@@ -168,6 +168,8 @@ namespace bs
 			public string SignInWithGoogle;
 
 			public string RemoveGoogleSignin;
+
+			public string Instance;
 		}
 
 		public class CheckBox
@@ -177,6 +179,8 @@ namespace bs
 			public string DialogIncudeSubfolders;
 
 			public string DontSetExecuteChild;
+
+			public string InstanceChild;
 		}
 
 		public class StaticString

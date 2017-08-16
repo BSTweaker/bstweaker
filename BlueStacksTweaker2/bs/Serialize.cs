@@ -153,5 +153,15 @@ namespace bs
 		{
 			return LoadUniversal<DeviceInfo>(Path.Combine(P.DIR.ACCHANGER.Device, P.FILE.XML.DeviceList));
 		}
+
+		public static void SaveListOrders(List<Order> listOrder)
+		{
+			SaveUniversal(listOrder, Path.Combine(P.DIR.ACCHANGER.Utils, P.FILE.XML.OrderList));
+		}
+
+		public static List<Order> LoadListOrders()
+		{
+			return LoadUniversal<Order>(Path.Combine(P.DIR.ACCHANGER.Utils, P.FILE.XML.OrderList));
+		}
 	}
 }

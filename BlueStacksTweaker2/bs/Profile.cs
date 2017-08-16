@@ -64,7 +64,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, "Android", "initrd.img");
+				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "initrd.img");
 			}
 		}
 
@@ -72,7 +72,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, "Android", "kernel.elf");
+				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "kernel.elf");
 			}
 		}
 
@@ -80,7 +80,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, "Android", "Root.vdi");
+				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "Root.vdi");
 			}
 		}
 
@@ -88,7 +88,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, "Android", "Data.vdi");
+				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "Data.vdi");
 			}
 		}
 
@@ -96,7 +96,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, "Android", "SDCard.vdi");
+				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "SDCard.vdi");
 			}
 		}
 
@@ -104,7 +104,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, "Android", "Prebundled.vdi");
+				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "Prebundled.vdi");
 			}
 		}
 

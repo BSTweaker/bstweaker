@@ -19,6 +19,10 @@ namespace bs
 
 		public bool IsUsed { get; set; }
 
+		public string ScriptName { get; set; }
+
+		public string Comment { get; set; }
+
 		public DateTime SavedDateTime
 		{
 			get

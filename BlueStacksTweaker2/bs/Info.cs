@@ -48,38 +48,17 @@ namespace bs
 
 		public class BsDiskInfo
 		{
-			private string diskName;
+			public string DiskName { get; set; }
 
-			private string diskSize;
+			public string DiskSize { get; set; }
 
-			public string DiskName
+			public string FullPath { get; set; }
+
+			public BsDiskInfo(string DiskName, string DiskSize, string FullPath)
 			{
-				get
-				{
-					return diskName;
-				}
-				set
-				{
-					diskName = value;
-				}
-			}
-
-			public string DiskSize
-			{
-				get
-				{
-					return diskSize;
-				}
-				set
-				{
-					diskSize = value;
-				}
-			}
-
-			public BsDiskInfo(string DiskName, string DiskSize)
-			{
-				diskName = DiskName;
-				diskSize = DiskSize;
+				this.DiskName = DiskName;
+				this.DiskSize = DiskSize;
+				this.FullPath = FullPath;
 			}
 		}
 
@@ -270,7 +249,7 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.DATA_DIR);
+				return (string)BsRegistry.Read(BsRegistry.DATA_DIR, false);
 			}
 			set
 			{
@@ -732,12 +711,32 @@ namespace bs
 
 		public static List<BsDiskInfo> GetBsDiskInfoList()
 		{
-			return new List<BsDiskInfo>
+			List<BsDiskInfo> list = new List<BsDiskInfo>();
+			list.Add(new BsDiskInfo(P.FILE.ROOT_VDI, RootSize + "Mb", Path.Combine(P.DIR.ANDROID, P.FILE.ROOT_VDI)));
+			list.Add(new BsDiskInfo(P.FILE.DATA_VDI, DataSize + "Mb", Path.Combine(P.DIR.ANDROID, P.FILE.DATA_VDI)));
+			list.Add(new BsDiskInfo(P.FILE.SD_CARD_VDI, SDCardSize + "Mb", Path.Combine(P.DIR.ANDROID, P.FILE.SD_CARD_VDI)));
+			if (Global.ChildsRoot != null)
 			{
-				new BsDiskInfo(P.FILE.ROOT_VDI, RootSize + "Mb"),
-				new BsDiskInfo(P.FILE.DATA_VDI, DataSize + "Mb"),
-				new BsDiskInfo(P.FILE.SD_CARD_VDI, SDCardSize + "Mb")
-			};
+				foreach (Child item in Global.ChildsRoot)
+				{
+					list.Add(new BsDiskInfo(P.FILE.ROOT_VDI + " child: " + Path.GetFileName(item.FullPath), getSizeSnapshot(item.FullPath) + "Mb", item.FullPath));
+				}
+			}
+			if (Global.ChildsData != null)
+			{
+				foreach (Child childsDatum in Global.ChildsData)
+				{
+					list.Add(new BsDiskInfo(P.FILE.DATA_VDI + " child: " + Path.GetFileName(childsDatum.FullPath), getSizeSnapshot(childsDatum.FullPath) + "Mb", childsDatum.FullPath));
+				}
+			}
+			if (Global.ChildsSDCard != null)
+			{
+				foreach (Child item2 in Global.ChildsSDCard)
+				{
+					list.Add(new BsDiskInfo(P.FILE.SD_CARD_VDI + " child: " + Path.GetFileName(item2.FullPath), getSizeSnapshot(item2.FullPath) + "Mb", item2.FullPath));
+				}
+			}
+			return list;
 		}
 
 		public static List<BsGUID> GetBsGUIDInfoList()
@@ -878,6 +877,15 @@ namespace bs
 				return "---";
 			}
 			return Convert.ToInt32(Math.Round(Convert.ToDecimal(new FileInfo(text).Length) / 1024m / 1024m)).ToString();
+		}
+
+		private static string getSizeSnapshot(string fullPath)
+		{
+			if (!File.Exists(fullPath))
+			{
+				return "---";
+			}
+			return Convert.ToInt32(Math.Round(Convert.ToDecimal(new FileInfo(fullPath).Length) / 1024m / 1024m)).ToString();
 		}
 	}
 }

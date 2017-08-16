@@ -86,6 +86,7 @@
     <CheckForUpdBST>BSTweaker. Check for updates.</CheckForUpdBST>
     <SignInWithGoogle>BlueStacks 3 supported  (test mode)</SignInWithGoogle>
     <RemoveGoogleSignin>Disable Google sign in (not recommended)</RemoveGoogleSignin>
+    <Instance>Instance</Instance>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>
@@ -109,5 +110,6 @@
     <EnableLog>Enable log</EnableLog>
     <DialogIncudeSubfolders>Set on all subfolders and files</DialogIncudeSubfolders>
     <DontSetExecuteChild>Don`t set execute on child files</DontSetExecuteChild>
+    <InstanceChild>With childs</InstanceChild>
   </CheckBoxes>
 </Lng>

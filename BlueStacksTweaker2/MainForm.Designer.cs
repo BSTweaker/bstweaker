@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -8,6 +9,7 @@ using System.Management;
 using System.Reflection;
 using System.Security.Principal;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 using BlueStacksTweaker2.Properties;
 using bs;
@@ -57,6 +59,7 @@ namespace BlueStacksTweaker2
 			this.tabPageConfig = new System.Windows.Forms.TabPage();
 			this.groupBoxConfig = new System.Windows.Forms.GroupBox();
 			this.groupBoxProfiles = new System.Windows.Forms.GroupBox();
+			this.labelNotSupport = new System.Windows.Forms.Label();
 			this.dataGridViewProfiles = new System.Windows.Forms.DataGridView();
 			this.buttonProfileDelete = new System.Windows.Forms.Button();
 			this.buttonProfileLoad = new System.Windows.Forms.Button();
@@ -110,6 +113,9 @@ namespace BlueStacksTweaker2
 			this.maskedTextBoxGUID_Data = new System.Windows.Forms.MaskedTextBox();
 			this.tabPageMain = new System.Windows.Forms.TabPage();
 			this.groupBoxStaticInfo = new System.Windows.Forms.GroupBox();
+			this.labelInstance = new System.Windows.Forms.Label();
+			this.comboBoxInstance = new System.Windows.Forms.ComboBox();
+			this.checkBoxWithChild = new System.Windows.Forms.CheckBox();
 			this.checkBoxWriteToFile = new System.Windows.Forms.CheckBox();
 			this.groupBoxDiskSize = new System.Windows.Forms.GroupBox();
 			this.dataGridViewDiskSize = new System.Windows.Forms.DataGridView();
@@ -139,6 +145,7 @@ namespace BlueStacksTweaker2
 			this.labelRemoveAppCenter = new System.Windows.Forms.Label();
 			this.labelDisableLogRotatorSvc = new System.Windows.Forms.Label();
 			this.groupBoxCompress = new System.Windows.Forms.GroupBox();
+			this.checkBoxWithChild2 = new System.Windows.Forms.CheckBox();
 			this.buttonOpenFolderBS = new System.Windows.Forms.Button();
 			this.labelCopyRecommend = new System.Windows.Forms.Label();
 			this.listBoxCompressInfo = new System.Windows.Forms.ListBox();
@@ -147,6 +154,7 @@ namespace BlueStacksTweaker2
 			this.labelStartBSForUseUtilsCompress = new System.Windows.Forms.Label();
 			this.tabPageOem = new System.Windows.Forms.TabPage();
 			this.groupBox6 = new System.Windows.Forms.GroupBox();
+			this.buttonHowToOem = new System.Windows.Forms.Button();
 			this.pictureBoxSignInWithGoogle = new System.Windows.Forms.PictureBox();
 			this.labelRestartBStoApllyChanges = new System.Windows.Forms.Label();
 			this.label2 = new System.Windows.Forms.Label();
@@ -227,7 +235,6 @@ namespace BlueStacksTweaker2
 			this.labelCheckForUpdateBST = new System.Windows.Forms.Label();
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.buttonCheckUpd = new System.Windows.Forms.Button();
-			this.buttonHowToOem = new System.Windows.Forms.Button();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBoxHelpers.SuspendLayout();
@@ -298,7 +305,7 @@ namespace BlueStacksTweaker2
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
 			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(0, 17);
 			this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-			this.toolStripStatusLabel1.Size = new System.Drawing.Size(474, 17);
+			this.toolStripStatusLabel1.Size = new System.Drawing.Size(473, 17);
 			this.toolStripStatusLabel1.Spring = true;
 			this.toolStripStatusLabelXDA.ActiveLinkColor = System.Drawing.Color.Black;
 			this.toolStripStatusLabelXDA.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
@@ -307,7 +314,7 @@ namespace BlueStacksTweaker2
 			this.toolStripStatusLabelXDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelXDA.LinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Name = "toolStripStatusLabelXDA";
-			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(84, 17);
+			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(85, 17);
 			this.toolStripStatusLabelXDA.Text = "XDA-dev.com";
 			this.toolStripStatusLabelXDA.VisitedLinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
@@ -500,6 +507,7 @@ namespace BlueStacksTweaker2
 			this.groupBoxConfig.Size = new System.Drawing.Size(660, 275);
 			this.groupBoxConfig.TabIndex = 15;
 			this.groupBoxConfig.TabStop = false;
+			this.groupBoxProfiles.Controls.Add(this.labelNotSupport);
 			this.groupBoxProfiles.Controls.Add(this.dataGridViewProfiles);
 			this.groupBoxProfiles.Location = new System.Drawing.Point(244, 9);
 			this.groupBoxProfiles.Name = "groupBoxProfiles";
@@ -507,6 +515,13 @@ namespace BlueStacksTweaker2
 			this.groupBoxProfiles.TabIndex = 18;
 			this.groupBoxProfiles.TabStop = false;
 			this.groupBoxProfiles.Text = "Profiles";
+			this.labelNotSupport.AutoSize = true;
+			this.labelNotSupport.Location = new System.Drawing.Point(6, 188);
+			this.labelNotSupport.Name = "labelNotSupport";
+			this.labelNotSupport.Size = new System.Drawing.Size(74, 13);
+			this.labelNotSupport.TabIndex = 6;
+			this.labelNotSupport.Text = "Not supported";
+			this.labelNotSupport.Visible = false;
 			this.dataGridViewProfiles.BackgroundColor = System.Drawing.SystemColors.Window;
 			this.dataGridViewProfiles.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.dataGridViewProfiles.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -968,6 +983,9 @@ namespace BlueStacksTweaker2
 			this.tabPageMain.TabIndex = 0;
 			this.tabPageMain.Text = "Main";
 			this.tabPageMain.UseVisualStyleBackColor = true;
+			this.groupBoxStaticInfo.Controls.Add(this.labelInstance);
+			this.groupBoxStaticInfo.Controls.Add(this.comboBoxInstance);
+			this.groupBoxStaticInfo.Controls.Add(this.checkBoxWithChild);
 			this.groupBoxStaticInfo.Controls.Add(this.checkBoxWriteToFile);
 			this.groupBoxStaticInfo.Controls.Add(this.groupBoxDiskSize);
 			this.groupBoxStaticInfo.Controls.Add(this.dataGridViewStaticInfo);
@@ -977,18 +995,40 @@ namespace BlueStacksTweaker2
 			this.groupBoxStaticInfo.TabIndex = 4;
 			this.groupBoxStaticInfo.TabStop = false;
 			this.groupBoxStaticInfo.Text = "Info";
+			this.labelInstance.AutoSize = true;
+			this.labelInstance.Location = new System.Drawing.Point(6, 130);
+			this.labelInstance.Name = "labelInstance";
+			this.labelInstance.Size = new System.Drawing.Size(48, 13);
+			this.labelInstance.TabIndex = 6;
+			this.labelInstance.Text = "Instance";
+			this.comboBoxInstance.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+			this.comboBoxInstance.FormattingEnabled = true;
+			this.comboBoxInstance.Location = new System.Drawing.Point(82, 127);
+			this.comboBoxInstance.Name = "comboBoxInstance";
+			this.comboBoxInstance.Size = new System.Drawing.Size(121, 21);
+			this.comboBoxInstance.TabIndex = 5;
+			this.comboBoxInstance.SelectedIndexChanged += new System.EventHandler(comboBoxInstance_SelectedIndexChanged);
+			this.checkBoxWithChild.AutoSize = true;
+			this.checkBoxWithChild.Location = new System.Drawing.Point(209, 131);
+			this.checkBoxWithChild.Name = "checkBoxWithChild";
+			this.checkBoxWithChild.Size = new System.Drawing.Size(78, 17);
+			this.checkBoxWithChild.TabIndex = 4;
+			this.checkBoxWithChild.Text = "With childs";
+			this.checkBoxWithChild.UseVisualStyleBackColor = true;
+			this.checkBoxWithChild.CheckedChanged += new System.EventHandler(checkBoxWithChild_CheckedChanged);
 			this.checkBoxWriteToFile.AutoSize = true;
-			this.checkBoxWriteToFile.Location = new System.Drawing.Point(212, 249);
+			this.checkBoxWriteToFile.Location = new System.Drawing.Point(311, 131);
 			this.checkBoxWriteToFile.Name = "checkBoxWriteToFile";
 			this.checkBoxWriteToFile.Size = new System.Drawing.Size(76, 17);
 			this.checkBoxWriteToFile.TabIndex = 4;
 			this.checkBoxWriteToFile.Text = "Enable log";
+			this.checkBoxWriteToFile.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.checkBoxWriteToFile.UseVisualStyleBackColor = true;
 			this.checkBoxWriteToFile.CheckedChanged += new System.EventHandler(checkBoxWriteToFile_CheckedChanged);
 			this.groupBoxDiskSize.Controls.Add(this.dataGridViewDiskSize);
 			this.groupBoxDiskSize.Location = new System.Drawing.Point(3, 154);
 			this.groupBoxDiskSize.Name = "groupBoxDiskSize";
-			this.groupBoxDiskSize.Size = new System.Drawing.Size(203, 115);
+			this.groupBoxDiskSize.Size = new System.Drawing.Size(410, 115);
 			this.groupBoxDiskSize.TabIndex = 3;
 			this.groupBoxDiskSize.TabStop = false;
 			this.groupBoxDiskSize.Text = "Disk Size";
@@ -998,8 +1038,9 @@ namespace BlueStacksTweaker2
 			this.dataGridViewDiskSize.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.dataGridViewDiskSize.Location = new System.Drawing.Point(3, 16);
 			this.dataGridViewDiskSize.Name = "dataGridViewDiskSize";
-			this.dataGridViewDiskSize.Size = new System.Drawing.Size(197, 96);
+			this.dataGridViewDiskSize.Size = new System.Drawing.Size(404, 96);
 			this.dataGridViewDiskSize.TabIndex = 2;
+			this.dataGridViewDiskSize.Scroll += new System.Windows.Forms.ScrollEventHandler(dataGridViewDiskSize_Scroll);
 			this.dataGridViewStaticInfo.BackgroundColor = System.Drawing.SystemColors.Window;
 			this.dataGridViewStaticInfo.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.dataGridViewStaticInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -1234,6 +1275,7 @@ namespace BlueStacksTweaker2
 			this.labelDisableLogRotatorSvc.TabIndex = 15;
 			this.labelDisableLogRotatorSvc.Text = "BstHdLogLotatorSvc Autostart";
 			this.labelDisableLogRotatorSvc.Click += new System.EventHandler(labelDisableLogRotatorSvc_Click);
+			this.groupBoxCompress.Controls.Add(this.checkBoxWithChild2);
 			this.groupBoxCompress.Controls.Add(this.buttonOpenFolderBS);
 			this.groupBoxCompress.Controls.Add(this.labelCopyRecommend);
 			this.groupBoxCompress.Controls.Add(this.listBoxCompressInfo);
@@ -1246,6 +1288,14 @@ namespace BlueStacksTweaker2
 			this.groupBoxCompress.TabIndex = 4;
 			this.groupBoxCompress.TabStop = false;
 			this.groupBoxCompress.Text = "Compress data";
+			this.checkBoxWithChild2.AutoSize = true;
+			this.checkBoxWithChild2.Location = new System.Drawing.Point(147, 130);
+			this.checkBoxWithChild2.Name = "checkBoxWithChild2";
+			this.checkBoxWithChild2.Size = new System.Drawing.Size(75, 17);
+			this.checkBoxWithChild2.TabIndex = 11;
+			this.checkBoxWithChild2.Text = "with childs";
+			this.checkBoxWithChild2.UseVisualStyleBackColor = true;
+			this.checkBoxWithChild2.CheckedChanged += new System.EventHandler(checkBoxWithChild2_CheckedChanged);
 			this.buttonOpenFolderBS.Image = BlueStacksTweaker2.Properties.Resources.Folder;
 			this.buttonOpenFolderBS.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonOpenFolderBS.Location = new System.Drawing.Point(147, 76);
@@ -1262,9 +1312,10 @@ namespace BlueStacksTweaker2
 			this.labelCopyRecommend.TabIndex = 9;
 			this.labelCopyRecommend.Text = "Before start is recommended to make a copy of the folder \"Android\"";
 			this.listBoxCompressInfo.FormattingEnabled = true;
-			this.listBoxCompressInfo.Location = new System.Drawing.Point(9, 140);
+			this.listBoxCompressInfo.HorizontalScrollbar = true;
+			this.listBoxCompressInfo.Location = new System.Drawing.Point(9, 153);
 			this.listBoxCompressInfo.Name = "listBoxCompressInfo";
-			this.listBoxCompressInfo.Size = new System.Drawing.Size(213, 95);
+			this.listBoxCompressInfo.Size = new System.Drawing.Size(213, 82);
 			this.listBoxCompressInfo.TabIndex = 8;
 			this.listBoxCompressInfo.Visible = false;
 			this.checkedListBoxCompress.CheckOnClick = true;
@@ -1320,6 +1371,16 @@ namespace BlueStacksTweaker2
 			this.groupBox6.Size = new System.Drawing.Size(660, 277);
 			this.groupBox6.TabIndex = 0;
 			this.groupBox6.TabStop = false;
+			this.buttonHowToOem.Image = BlueStacksTweaker2.Properties.Resources.Youtube;
+			this.buttonHowToOem.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonHowToOem.Location = new System.Drawing.Point(578, 221);
+			this.buttonHowToOem.Name = "buttonHowToOem";
+			this.buttonHowToOem.Size = new System.Drawing.Size(75, 50);
+			this.buttonHowToOem.TabIndex = 13;
+			this.buttonHowToOem.Text = "How-To";
+			this.buttonHowToOem.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonHowToOem.UseVisualStyleBackColor = true;
+			this.buttonHowToOem.Click += new System.EventHandler(buttonHowTo_Click);
 			this.pictureBoxSignInWithGoogle.Image = BlueStacksTweaker2.Properties.Resources.GoogleSignin;
 			this.pictureBoxSignInWithGoogle.Location = new System.Drawing.Point(318, 13);
 			this.pictureBoxSignInWithGoogle.Name = "pictureBoxSignInWithGoogle";
@@ -1999,16 +2060,6 @@ namespace BlueStacksTweaker2
 			this.buttonCheckUpd.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonCheckUpd.UseVisualStyleBackColor = true;
 			this.buttonCheckUpd.Click += new System.EventHandler(buttonCheckUpd_Click);
-			this.buttonHowToOem.Image = BlueStacksTweaker2.Properties.Resources.Youtube;
-			this.buttonHowToOem.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonHowToOem.Location = new System.Drawing.Point(578, 221);
-			this.buttonHowToOem.Name = "buttonHowToOem";
-			this.buttonHowToOem.Size = new System.Drawing.Size(75, 50);
-			this.buttonHowToOem.TabIndex = 13;
-			this.buttonHowToOem.Text = "How-To";
-			this.buttonHowToOem.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonHowToOem.UseVisualStyleBackColor = true;
-			this.buttonHowToOem.Click += new System.EventHandler(buttonHowTo_Click);
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.ClientSize = new System.Drawing.Size(684, 342);
@@ -2034,6 +2085,7 @@ namespace BlueStacksTweaker2
 			this.groupBoxConfig.ResumeLayout(false);
 			this.groupBoxConfig.PerformLayout();
 			this.groupBoxProfiles.ResumeLayout(false);
+			this.groupBoxProfiles.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewProfiles).EndInit();
 			this.groupBoxResolution.ResumeLayout(false);
 			this.groupBoxResolution.PerformLayout();
@@ -2491,5 +2543,15 @@ namespace BlueStacksTweaker2
 		internal Label labelRemoveAppCenter;
 
 		public Button buttonHowToOem;
+
+		internal ComboBox comboBoxInstance;
+
+		internal CheckBox checkBoxWithChild;
+
+		internal CheckBox checkBoxWithChild2;
+
+		internal Label labelNotSupport;
+
+		internal Label labelInstance;
 	}
 }

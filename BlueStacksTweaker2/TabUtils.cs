@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -17,8 +18,6 @@ namespace BlueStacksTweaker2
 			public string Name;
 
 			public string Partition;
-
-			public string FileNameVDI;
 		}
 
 		private static MainForm main;
@@ -50,41 +49,44 @@ namespace BlueStacksTweaker2
 			CopyArg copyArg = new CopyArg
 			{
 				Name = "System",
-				Partition = "/system",
-				FileNameVDI = P.FILE.ROOT_VDI
+				Partition = "/system"
 			};
 			if (index == 1)
 			{
 				copyArg.Name = "Data";
 				copyArg.Partition = "/data";
-				copyArg.FileNameVDI = P.FILE.DATA_VDI;
 			}
 			if (index == 2)
 			{
 				copyArg.Name = "SDCard";
 				copyArg.Partition = "/storage/sdcard";
-				copyArg.FileNameVDI = P.FILE.SD_CARD_VDI;
 			}
 			return copyArg;
 		}
 
 		internal void buttonUtilsCompressFull(object sender, EventArgs e)
 		{
+			main.gFormProgress = new FormProgress();
 			if (!File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR)))
 			{
 				MessageBox.Show(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 				return;
 			}
+			if (Global.BlueStacks3 && !main.checkBoxWithChild2.Checked)
+			{
+				main.checkBoxWithChild2.Checked = true;
+				main.gFormProgress.ShowDialog();
+			}
 			main.listBoxCompressInfo.Items.Clear();
 			main.listBoxCompressInfo.Items.Add(S.INFO.BEFORE);
-			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
+			List<Info.BsDiskInfo> bsDiskInfoList = Info.GetBsDiskInfoList();
+			foreach (Info.BsDiskInfo item in bsDiskInfoList)
 			{
-				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
+				main.listBoxCompressInfo.Items.Add(item.DiskName + ":  " + item.DiskSize);
 			}
-			CheckedListBox.CheckedIndexCollection checkedIndices = main.checkedListBoxCompress.CheckedIndices;
-			foreach (int item in checkedIndices)
+			foreach (int checkedIndex in main.checkedListBoxCompress.CheckedIndices)
 			{
-				CopyArg copyArgsForPartition = GetCopyArgsForPartition(item);
+				CopyArg copyArgsForPartition = GetCopyArgsForPartition(checkedIndex);
 				UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage1_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, copyArgsForPartition);
 				main.gFormProgress.ShowDialog();
 				if (!Global.IsCompressionStageOK)
@@ -92,15 +94,21 @@ namespace BlueStacksTweaker2
 					break;
 				}
 			}
+			Global.IsCompressionStageOK = true;
 			if (Global.IsCompressionStageOK)
 			{
-				Bs.ForceKillAll();
-				Global.QueueLog.Clear();
-				Thread.Sleep(1000);
-				foreach (int item2 in checkedIndices)
+				for (int i = 0; i < 5; i++)
 				{
-					CopyArg copyArgsForPartition2 = GetCopyArgsForPartition(item2);
-					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage2_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, copyArgsForPartition2);
+					if (Bs.ForceKillAll())
+					{
+						break;
+					}
+					Thread.Sleep(5000);
+				}
+				Global.QueueLog.Clear();
+				foreach (Info.BsDiskInfo item2 in bsDiskInfoList)
+				{
+					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage2_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, item2);
 					main.gFormProgress.ShowDialog();
 					if (!Global.IsCompressionStageOK)
 					{
@@ -113,9 +121,9 @@ namespace BlueStacksTweaker2
 			new Log(S.ACTION.COMPRESS, Global.IsCompressionStageOK, LogLevel.L_5).Write();
 			main.listBoxCompressInfo.Items.Add(new string('-', 10));
 			main.listBoxCompressInfo.Items.Add(S.INFO.AFTER);
-			foreach (Info.BsDiskInfo bsDiskInfo2 in Info.GetBsDiskInfoList())
+			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
 			{
-				main.listBoxCompressInfo.Items.Add(bsDiskInfo2.DiskName + ":  " + bsDiskInfo2.DiskSize);
+				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
 			}
 		}
 
@@ -167,11 +175,11 @@ namespace BlueStacksTweaker2
 
 		private void _subWorkerForButtonUtilsCompress_DoWork(object sender, DoWorkEventArgs e)
 		{
-			string fileNameVDI = (e.Argument as CopyArg).FileNameVDI;
-			string name = (e.Argument as CopyArg).Name;
+			string fullPath = (e.Argument as Info.BsDiskInfo).FullPath;
+			string diskName = (e.Argument as Info.BsDiskInfo).DiskName;
 			e.Result = false;
 			string fileName = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR);
-			string arguments = "modifyhd \"" + Path.Combine(P.DIR.ANDROID, fileNameVDI) + "\" --compact";
+			string arguments = "modifyhd \"" + fullPath + "\" --compact";
 			StringBuilder stringBuilder = new StringBuilder();
 			try
 			{
@@ -196,7 +204,7 @@ namespace BlueStacksTweaker2
 						{
 							Global.Worker.ReportProgress(percentFromStringVB, new string[2]
 							{
-								name,
+								diskName,
 								S.INFO.COMPLETIONS
 							});
 							num = percentFromStringVB;

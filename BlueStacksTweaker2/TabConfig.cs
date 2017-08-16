@@ -332,7 +332,6 @@ namespace BlueStacksTweaker2
 		private bool UpdateAllPaths()
 		{
 			P.DIR.INSTALL_DIR = Info.InstallDir;
-			P.DIR.ANDROID = Path.Combine(Info.DataDir, "Android");
 			P.DIR.BST_SHARED_FOLDER = Path.Combine(Info.DataDir, "UserData", "SharedFolder");
 			main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
 			return true;

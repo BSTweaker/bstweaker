@@ -9,6 +9,8 @@ namespace bs
 
 		public static string BlueStacksGPReg = "BlueStacksGP";
 
+		public static string BlueStacksAndroid = "Android";
+
 		private static string PATH_TO_BSTWEAKER = Path.Combine("SOFTWARE", BlueStacksReg, "BSTweaker");
 
 		internal static BsRegistry.BsRegSummary Phone = new BsRegistry.BsRegSummary(PATH_TO_BSTWEAKER, "Phone", RegistryValueKind.String);

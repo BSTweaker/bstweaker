@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -8,6 +9,7 @@ using System.Management;
 using System.Reflection;
 using System.Security.Principal;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 using BlueStacksTweaker2.Properties;
 using bs;
@@ -18,7 +20,7 @@ namespace BlueStacksTweaker2
 	{
 		private bool ANDREY;
 
-		public Timer timerAdb;
+		public System.Windows.Forms.Timer timerAdb;
 
 		internal TabMain gTabMain;
 
@@ -56,6 +58,8 @@ namespace BlueStacksTweaker2
 
 		private bool DEBUG { get; set; }
 
+		private bool IsShown { get; set; }
+
 		private bool isElevated
 		{
 			get
@@ -87,15 +91,15 @@ namespace BlueStacksTweaker2
 			}
 			MinimumSize = new Size(defSize.Width, defSize.Height);
 			Utils.FirstTimeInitialize(false);
-			Timer timer = new Timer();
+			System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
 			timer.Enabled = true;
 			timer.Interval = 100;
 			timer.Tick += TimerLog_Tick;
-			Timer timer2 = new Timer();
+			System.Windows.Forms.Timer timer2 = new System.Windows.Forms.Timer();
 			timer2.Enabled = true;
 			timer2.Interval = 1000;
 			timer2.Tick += TimerInfo_Tick;
-			timerAdb = new Timer
+			timerAdb = new System.Windows.Forms.Timer
 			{
 				Enabled = true,
 				Interval = 1000
@@ -124,6 +128,12 @@ namespace BlueStacksTweaker2
 			OnLoadInitialize(this, new EventArgs());
 			Language.Load(BSTweaker.ReadLanguage());
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
+			if (Global.BlueStacks3)
+			{
+				labelNotSupport.Visible = true;
+				dataGridViewProfiles.Visible = false;
+				buttonProfileLoad.Visible = buttonProfileSaveUpdate.Visible = buttonProfileCreate.Visible = buttonProfileDelete.Visible = false;
+			}
 		}
 
 		public void OnLoadInitialize(object sender, EventArgs e)
@@ -224,6 +234,16 @@ namespace BlueStacksTweaker2
 
 		private void WorkerAdb_DoWork(object sender, DoWorkEventArgs e)
 		{
+			if (Global.IsAdbConnected = Adb.AdbStatus() == Adb.State.Connected)
+			{
+				return;
+			}
+			if (Adb.SpecificDevice == "emulator-5554")
+			{
+				Adb.KillAdb();
+				return;
+			}
+			Thread.Sleep(10000);
 			if (!(Global.IsAdbConnected = Adb.AdbStatus() == Adb.State.Connected))
 			{
 				Adb.KillAdb();
@@ -287,7 +307,7 @@ namespace BlueStacksTweaker2
 			dgv.ReadOnly = true;
 			dgv.RowHeadersVisible = false;
 			dgv.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-			dgv.ScrollBars = ScrollBars.None;
+			dgv.ScrollBars = ScrollBars.Vertical;
 			dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 		}
 
@@ -571,6 +591,7 @@ namespace BlueStacksTweaker2
 
 		private void MainForm_Shown(object sender, EventArgs e)
 		{
+			IsShown = true;
 			checkBoxWriteToFile.Checked = DEBUG;
 			checkBoxWriteToFile_CheckedChanged(sender, e);
 			try
@@ -754,7 +775,10 @@ namespace BlueStacksTweaker2
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
-			Global.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
+			if (!dataGridViewDiskSize.Focused)
+			{
+				Global.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
+			}
 			buttonStartBS.Enabled = !Global.IsBlueStacksRunning;
 			buttonStopBS.Enabled = Global.IsBlueStacksRunning;
 			buttonFullStopBS.Enabled = Global.IsBlueStacksRunning;
@@ -762,24 +786,24 @@ namespace BlueStacksTweaker2
 			Button button = buttonGoogleSigninRemove;
 			Button button2 = buttonGoogleSigninRestore;
 			Button button3 = buttonDisablePurchaseOn;
-			bool flag2 = (button3.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning);
-			bool enabled = (button2.Enabled = flag2);
+			bool flag3 = (button3.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected);
+			bool enabled = (button2.Enabled = flag3);
 			button.Enabled = enabled;
 			Button button4 = buttonRootOn;
-			enabled = buttonRootOff.Enabled = Global.IsBlueStacksRunning;
+			enabled = buttonRootOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			button4.Enabled = enabled;
 			Button button5 = buttonPreinstalledShortcutsRemove;
-			enabled = buttonPreinstalledShortcutsRestore.Enabled = Global.IsBlueStacksRunning;
+			enabled = buttonPreinstalledShortcutsRestore.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			button5.Enabled = enabled;
-			buttonPhoneApply.Enabled = Global.IsBlueStacksRunning;
+			buttonPhoneApply.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			Button button6 = buttonGoogleAdvIDRead;
-			enabled = buttonGoogleAdvIDChange.Enabled = Global.IsBlueStacksRunning;
+			enabled = buttonGoogleAdvIDChange.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			button6.Enabled = enabled;
 			Button button7 = buttonDPIApply;
 			enabled = buttonResolutionApply.Enabled = !Global.IsBlueStacksRunning;
 			button7.Enabled = enabled;
 			buttonRAMApply.Enabled = !Global.IsBlueStacksRunning;
-			buttonBackupLoad.Enabled = Global.IsBlueStacksRunning;
+			buttonBackupLoad.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			if (tabControlMain.SelectedTab == tabPageSettings)
 			{
 				BsGUID.HdUUIDState hdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
@@ -791,24 +815,23 @@ namespace BlueStacksTweaker2
 			}
 			labelStopBSForUseGUID.Visible = Global.IsBlueStacksRunning;
 			labelStopBSForUseResolution.Visible = Global.IsBlueStacksRunning;
-			labelStartBSForUseHelpers.Visible = !Global.IsBlueStacksRunning;
-			labelStartBSForUsePhone.Visible = !Global.IsBlueStacksRunning;
-			labelStartBSForUseUtilsCompress.Visible = !Global.IsBlueStacksRunning;
-			buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
+			labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
+			labelStartBSForUsePhone.Visible = !Global.IsAdbConnected;
+			labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
 			buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
 			buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
 			Button button8 = buttonFCUpRight;
 			Button button9 = buttonFCUpdateRight;
-			flag2 = toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected;
-			enabled = button9.Enabled = flag2;
+			flag3 = toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected;
+			enabled = button9.Enabled = flag3;
 			button8.Enabled = enabled;
 			toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
 			toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 			toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
 			ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
 			ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
-			flag2 = toolStripMenuItemFCChmod.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-			enabled = toolStripMenuItem2.Enabled = flag2;
+			flag3 = toolStripMenuItemFCChmod.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+			enabled = toolStripMenuItem2.Enabled = flag3;
 			toolStripMenuItem.Enabled = enabled;
 			dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
 			buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
@@ -819,7 +842,6 @@ namespace BlueStacksTweaker2
 
 		private void button2_Click(object sender, EventArgs e)
 		{
-			Console.WriteLine(Info.GetIMEI("e7278eae-21ec-8f43-ed6a-ef5ae9eba7dd"));
 		}
 
 		private void button3_Click(object sender, EventArgs e)
@@ -843,6 +865,61 @@ namespace BlueStacksTweaker2
 		private void buttonFindPatchMyAppsOnly_Click(object sender, EventArgs e)
 		{
 			Process.Start(S.LINK.TAB_MY_APPS);
+		}
+
+		private void comboBoxInstance_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			Instance obj = comboBoxInstance.SelectedValue as Instance;
+			Adb.SpecificDevice = obj.BstEmulatorName;
+			BSTweaker.BlueStacksAndroid = obj.Name;
+			if (IsShown)
+			{
+				UniversalMethods.WorkerUniversal(WorkerForChildList_DoWork, WorkerForChildList_RunWorkerCompleted, checkBoxWithChild.Checked);
+			}
+		}
+
+		private void WorkerForChildList_DoWork(object sender, DoWorkEventArgs e)
+		{
+			if ((bool)e.Argument)
+			{
+				Global.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
+				Global.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
+				Global.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
+			}
+			else
+			{
+				Global.ChildsRoot = new List<Child>();
+				Global.ChildsData = new List<Child>();
+				Global.ChildsSDCard = new List<Child>();
+			}
+		}
+
+		private void WorkerForChildList_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+		{
+			if (tabControlMain.SelectedTab == tabPageUtils)
+			{
+				if (gFormProgress != null)
+				{
+					gFormProgress.Close();
+				}
+				gTabUtils.TabPageUtils_Enter(sender, new EventArgs());
+			}
+		}
+
+		private void dataGridViewDiskSize_Scroll(object sender, ScrollEventArgs e)
+		{
+			dataGridViewDiskSize.Focus();
+		}
+
+		private void checkBoxWithChild_CheckedChanged(object sender, EventArgs e)
+		{
+			comboBoxInstance_SelectedIndexChanged(sender, e);
+			checkBoxWithChild2.Checked = checkBoxWithChild.Checked;
+		}
+
+		private void checkBoxWithChild2_CheckedChanged(object sender, EventArgs e)
+		{
+			checkBoxWithChild.Checked = checkBoxWithChild2.Checked;
 		}
 	}
 }
