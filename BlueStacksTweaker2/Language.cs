@@ -63,10 +63,13 @@ namespace BlueStacksTweaker2
 				FillControl(main.groupBoxRAM, ref lng.GroupBoxes.RAM, Load);
 				FillControl(main.groupBoxCompress, ref lng.GroupBoxes.CompressData, Load);
 				FillControl(main.groupBoxProfiles, ref lng.GroupBoxes.Profiles, Load);
+				FillControl(main.groupBoxFactoryReset, ref lng.GroupBoxes.FactoryReset, Load);
 				FillControl(main.labelStartBSForUsePhone, ref lng.Labels.StartBSForUse, Load);
 				Label labelStartBSForUseHelpers = main.labelStartBSForUseHelpers;
-				string text = (main.labelStartBSForUseUtilsCompress.Text = main.labelStartBSForUsePhone.Text);
-				labelStartBSForUseHelpers.Text = text;
+				Label labelStartBSForUseUtilsCompress = main.labelStartBSForUseUtilsCompress;
+				string text = (main.labelStartBSForUseUtilsFactoryReset.Text = main.labelStartBSForUsePhone.Text);
+				string text3 = (labelStartBSForUseUtilsCompress.Text = text);
+				labelStartBSForUseHelpers.Text = text3;
 				FillControl(main.labelStopBSForUseGUID, ref lng.Labels.StopBSForUse, Load);
 				main.labelStopBSForUseResolution.Text = main.labelStopBSForUseGUID.Text;
 				FillControl(main.labelGuestResolution, ref lng.Labels.GuestResolution, Load);
@@ -103,8 +106,9 @@ namespace BlueStacksTweaker2
 				Button buttonUtilsCompressFull = main.buttonUtilsCompressFull;
 				Button buttonPhoneApply = main.buttonPhoneApply;
 				Button buttonRAMApply = main.buttonRAMApply;
-				text = buttonUtilsCompressFull.Text = buttonPhoneApply.Text = buttonRAMApply.Text = main.buttonResolutionApply.Text = main.buttonGUIDApply.Text;
-				buttonDPIApply.Text = text;
+				text = buttonPhoneApply.Text = buttonRAMApply.Text = main.buttonResolutionApply.Text = main.buttonGUIDApply.Text;
+				text3 = buttonUtilsCompressFull.Text = text;
+				buttonDPIApply.Text = text3;
 				FillControl(main.buttonGoogleAdvIDRead, ref lng.Buttons.Read, Load);
 				FillControl(main.buttonGoogleAdvIDChange, ref lng.Buttons.Change, Load);
 				FillControl(main.buttonGUIDRandom, ref lng.Buttons.Random, Load);

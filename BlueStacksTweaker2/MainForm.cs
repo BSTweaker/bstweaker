@@ -818,13 +818,18 @@ namespace BlueStacksTweaker2
 			labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
 			labelStartBSForUsePhone.Visible = !Global.IsAdbConnected;
 			labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
+			labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
+			buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
+			Button button8 = buttonWipeData;
+			enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
+			button8.Enabled = enabled;
 			buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
 			buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-			Button button8 = buttonFCUpRight;
-			Button button9 = buttonFCUpdateRight;
+			Button button9 = buttonFCUpRight;
+			Button button10 = buttonFCUpdateRight;
 			flag3 = toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected;
-			enabled = button9.Enabled = flag3;
-			button8.Enabled = enabled;
+			enabled = button10.Enabled = flag3;
+			button9.Enabled = enabled;
 			toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
 			toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 			toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
@@ -920,6 +925,16 @@ namespace BlueStacksTweaker2
 		private void checkBoxWithChild2_CheckedChanged(object sender, EventArgs e)
 		{
 			checkBoxWithChild.Checked = checkBoxWithChild2.Checked;
+		}
+
+		private void buttonWipeData_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeData_Click(sender, e);
+		}
+
+		private void buttonWipeSDCard_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeSDCard_Click(sender, e);
 		}
 	}
 }

@@ -20,6 +20,7 @@
 	<RAM>ОЗУ</RAM>
 	<CompressData>Сжатие данных</CompressData>
 	<Profiles>Профили</Profiles>
+	<FactoryReset>Полный сброс</FactoryReset>
   </GroupBoxes>
   <Columns>
     <Name>Имя</Name>

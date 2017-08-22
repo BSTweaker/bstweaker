@@ -235,6 +235,11 @@ namespace BlueStacksTweaker2
 			this.labelCheckForUpdateBST = new System.Windows.Forms.Label();
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.buttonCheckUpd = new System.Windows.Forms.Button();
+			this.buttonWipeSDCard = new System.Windows.Forms.Button();
+			this.buttonWipeData = new System.Windows.Forms.Button();
+			this.groupBoxFactoryReset = new System.Windows.Forms.GroupBox();
+			this.labelStartBSForUseUtilsFactoryReset = new System.Windows.Forms.Label();
+			this.checkBoxLockFactoryReset = new System.Windows.Forms.CheckBox();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBoxHelpers.SuspendLayout();
@@ -292,6 +297,7 @@ namespace BlueStacksTweaker2
 			this.panel1.SuspendLayout();
 			this.tabPageAbout.SuspendLayout();
 			this.groupBox7.SuspendLayout();
+			this.groupBoxFactoryReset.SuspendLayout();
 			base.SuspendLayout();
 			this.statusStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
 			this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[5] { this.toolStripStatusLabelLog, this.toolStripStatusLabel1, this.toolStripStatusLabelXDA, this.toolStripStatusLabel4PDA, this.toolStripDropDownButtonLng });
@@ -305,7 +311,7 @@ namespace BlueStacksTweaker2
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
 			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(0, 17);
 			this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-			this.toolStripStatusLabel1.Size = new System.Drawing.Size(473, 17);
+			this.toolStripStatusLabel1.Size = new System.Drawing.Size(474, 17);
 			this.toolStripStatusLabel1.Spring = true;
 			this.toolStripStatusLabelXDA.ActiveLinkColor = System.Drawing.Color.Black;
 			this.toolStripStatusLabelXDA.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
@@ -314,7 +320,7 @@ namespace BlueStacksTweaker2
 			this.toolStripStatusLabelXDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelXDA.LinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Name = "toolStripStatusLabelXDA";
-			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(85, 17);
+			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(84, 17);
 			this.toolStripStatusLabelXDA.Text = "XDA-dev.com";
 			this.toolStripStatusLabelXDA.VisitedLinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
@@ -1211,6 +1217,7 @@ namespace BlueStacksTweaker2
 			this.groupBoxUtils.Size = new System.Drawing.Size(658, 275);
 			this.groupBoxUtils.TabIndex = 16;
 			this.groupBoxUtils.TabStop = false;
+			this.groupBox3.Controls.Add(this.groupBoxFactoryReset);
 			this.groupBox3.Controls.Add(this.checkBoxLogRotator);
 			this.groupBox3.Controls.Add(this.buttonFindPatchMyAppsOnly);
 			this.groupBox3.Controls.Add(this.buttonHowToUtils);
@@ -1230,7 +1237,7 @@ namespace BlueStacksTweaker2
 			this.checkBoxLogRotator.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Window;
 			this.checkBoxLogRotator.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.checkBoxLogRotator.Image = (System.Drawing.Image)resources.GetObject("checkBoxLogRotator.Image");
-			this.checkBoxLogRotator.Location = new System.Drawing.Point(331, 18);
+			this.checkBoxLogRotator.Location = new System.Drawing.Point(325, 18);
 			this.checkBoxLogRotator.Margin = new System.Windows.Forms.Padding(0);
 			this.checkBoxLogRotator.Name = "checkBoxLogRotator";
 			this.checkBoxLogRotator.Size = new System.Drawing.Size(75, 35);
@@ -1241,7 +1248,7 @@ namespace BlueStacksTweaker2
 			this.checkBoxLogRotator.Click += new System.EventHandler(checkBoxLogRotator_Click);
 			this.buttonFindPatchMyAppsOnly.Image = BlueStacksTweaker2.Properties.Resources.Question;
 			this.buttonFindPatchMyAppsOnly.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonFindPatchMyAppsOnly.Location = new System.Drawing.Point(331, 76);
+			this.buttonFindPatchMyAppsOnly.Location = new System.Drawing.Point(325, 73);
 			this.buttonFindPatchMyAppsOnly.Name = "buttonFindPatchMyAppsOnly";
 			this.buttonFindPatchMyAppsOnly.Size = new System.Drawing.Size(75, 50);
 			this.buttonFindPatchMyAppsOnly.TabIndex = 12;
@@ -1251,7 +1258,7 @@ namespace BlueStacksTweaker2
 			this.buttonFindPatchMyAppsOnly.Click += new System.EventHandler(buttonFindPatchMyAppsOnly_Click);
 			this.buttonHowToUtils.Image = BlueStacksTweaker2.Properties.Resources.Youtube;
 			this.buttonHowToUtils.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonHowToUtils.Location = new System.Drawing.Point(331, 204);
+			this.buttonHowToUtils.Location = new System.Drawing.Point(325, 198);
 			this.buttonHowToUtils.Name = "buttonHowToUtils";
 			this.buttonHowToUtils.Size = new System.Drawing.Size(75, 50);
 			this.buttonHowToUtils.TabIndex = 12;
@@ -2060,6 +2067,51 @@ namespace BlueStacksTweaker2
 			this.buttonCheckUpd.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonCheckUpd.UseVisualStyleBackColor = true;
 			this.buttonCheckUpd.Click += new System.EventHandler(buttonCheckUpd_Click);
+			this.buttonWipeSDCard.Image = BlueStacksTweaker2.Properties.Resources.Recycle;
+			this.buttonWipeSDCard.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonWipeSDCard.Location = new System.Drawing.Point(232, 9);
+			this.buttonWipeSDCard.Name = "buttonWipeSDCard";
+			this.buttonWipeSDCard.Size = new System.Drawing.Size(75, 50);
+			this.buttonWipeSDCard.TabIndex = 12;
+			this.buttonWipeSDCard.Text = "Wipe sdcard";
+			this.buttonWipeSDCard.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonWipeSDCard.UseVisualStyleBackColor = true;
+			this.buttonWipeSDCard.Click += new System.EventHandler(buttonWipeSDCard_Click);
+			this.buttonWipeData.Image = BlueStacksTweaker2.Properties.Resources.Recycle;
+			this.buttonWipeData.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonWipeData.Location = new System.Drawing.Point(151, 9);
+			this.buttonWipeData.Name = "buttonWipeData";
+			this.buttonWipeData.Size = new System.Drawing.Size(75, 50);
+			this.buttonWipeData.TabIndex = 12;
+			this.buttonWipeData.Text = "Wipe data";
+			this.buttonWipeData.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonWipeData.UseVisualStyleBackColor = true;
+			this.buttonWipeData.Click += new System.EventHandler(buttonWipeData_Click);
+			this.groupBoxFactoryReset.Controls.Add(this.checkBoxLockFactoryReset);
+			this.groupBoxFactoryReset.Controls.Add(this.labelStartBSForUseUtilsFactoryReset);
+			this.groupBoxFactoryReset.Controls.Add(this.buttonWipeSDCard);
+			this.groupBoxFactoryReset.Controls.Add(this.buttonWipeData);
+			this.groupBoxFactoryReset.Location = new System.Drawing.Point(6, 189);
+			this.groupBoxFactoryReset.Name = "groupBoxFactoryReset";
+			this.groupBoxFactoryReset.Size = new System.Drawing.Size(313, 65);
+			this.groupBoxFactoryReset.TabIndex = 18;
+			this.groupBoxFactoryReset.TabStop = false;
+			this.groupBoxFactoryReset.Text = "Factory reset";
+			this.labelStartBSForUseUtilsFactoryReset.AutoSize = true;
+			this.labelStartBSForUseUtilsFactoryReset.Location = new System.Drawing.Point(6, 46);
+			this.labelStartBSForUseUtilsFactoryReset.Name = "labelStartBSForUseUtilsFactoryReset";
+			this.labelStartBSForUseUtilsFactoryReset.Size = new System.Drawing.Size(124, 13);
+			this.labelStartBSForUseUtilsFactoryReset.TabIndex = 16;
+			this.labelStartBSForUseUtilsFactoryReset.Text = "Start BlueStacks for use!";
+			this.checkBoxLockFactoryReset.AutoSize = true;
+			this.checkBoxLockFactoryReset.Checked = true;
+			this.checkBoxLockFactoryReset.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.checkBoxLockFactoryReset.Location = new System.Drawing.Point(95, 9);
+			this.checkBoxLockFactoryReset.Name = "checkBoxLockFactoryReset";
+			this.checkBoxLockFactoryReset.Size = new System.Drawing.Size(50, 17);
+			this.checkBoxLockFactoryReset.TabIndex = 17;
+			this.checkBoxLockFactoryReset.Text = "Lock";
+			this.checkBoxLockFactoryReset.UseVisualStyleBackColor = true;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.ClientSize = new System.Drawing.Size(684, 342);
@@ -2150,6 +2202,8 @@ namespace BlueStacksTweaker2
 			this.tabPageAbout.ResumeLayout(false);
 			this.groupBox7.ResumeLayout(false);
 			this.groupBox7.PerformLayout();
+			this.groupBoxFactoryReset.ResumeLayout(false);
+			this.groupBoxFactoryReset.PerformLayout();
 			base.ResumeLayout(false);
 			base.PerformLayout();
 		}
@@ -2553,5 +2607,15 @@ namespace BlueStacksTweaker2
 		internal Label labelNotSupport;
 
 		internal Label labelInstance;
+
+		public Button buttonWipeData;
+
+		public Button buttonWipeSDCard;
+
+		internal Label labelStartBSForUseUtilsFactoryReset;
+
+		internal CheckBox checkBoxLockFactoryReset;
+
+		internal GroupBox groupBoxFactoryReset;
 	}
 }

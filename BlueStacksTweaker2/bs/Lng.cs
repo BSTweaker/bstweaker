@@ -40,6 +40,8 @@ namespace bs
 			public string CompressData;
 
 			public string Profiles;
+
+			public string FactoryReset;
 		}
 
 		public class Column

@@ -386,5 +386,17 @@ namespace BlueStacksTweaker2
 			SetStateLogLotator();
 			return flag;
 		}
+
+		internal void buttonWipeData_Click(object sender, EventArgs e)
+		{
+			bool flag = new Adb("shell /system/xbin/bstk/su 0 wipe data", Adb.Redirect.RedirectStandardOutput).RunWOLog().Contains("Done");
+			new Log("Wipe Data", flag, LogLevel.L_4).Write();
+		}
+
+		internal void buttonWipeSDCard_Click(object sender, EventArgs e)
+		{
+			bool flag = new Adb("shell /system/xbin/bstk/su 0 newfs_msdos -F 32 -O android -c 8 /dev/block/vold/8:33", Adb.Redirect.RedirectStandardOutput).RunWOLog().Contains("4096");
+			new Log("Wipe SDCard", flag, LogLevel.L_4).Write();
+		}
 	}
 }

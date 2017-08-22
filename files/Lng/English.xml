@@ -20,6 +20,7 @@
     <RAM>RAM</RAM>
     <CompressData>Compress data</CompressData>
     <Profiles>Profiles</Profiles>
+    <FactoryReset>Factory reset</FactoryReset>
   </GroupBoxes>
   <Columns>
     <Name>Name</Name>
