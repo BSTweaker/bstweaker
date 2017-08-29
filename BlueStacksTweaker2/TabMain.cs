@@ -65,7 +65,7 @@ namespace BlueStacksTweaker2
 
 		internal void ButtonStartBS_Click(object sender, EventArgs e)
 		{
-			Bs.Start();
+			Bs.Start(BSTweaker.BlueStacksAndroid);
 		}
 
 		internal void ButtonStopBS_Click(object sender, EventArgs e)

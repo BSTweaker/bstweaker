@@ -145,5 +145,11 @@ namespace bs
 			new Adb(S.ADB.KILL_SERVER, Redirect.RedirectStandardError).Run();
 			new Log(S.ACTION.ADB, S.ADB.KILL_SERVER, true, LogLevel.L_00).Write();
 		}
+
+		public static void ConnectTcp()
+		{
+			new Adb("connect " + SpecificDevice, Redirect.RedirectStandardError).Run();
+			new Log(S.ACTION.ADB, SpecificDevice, true, LogLevel.L_0).Write();
+		}
 	}
 }

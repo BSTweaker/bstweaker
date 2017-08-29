@@ -72,9 +72,9 @@ namespace BlueStacksTweaker2
 				MessageBox.Show(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 				return;
 			}
-			if (Global.BlueStacks3 && !main.checkBoxWithChild2.Checked)
+			if (Global.BlueStacks3 && !main.checkBoxWithChild.Checked)
 			{
-				main.checkBoxWithChild2.Checked = true;
+				main.checkBoxWithChild.Checked = true;
 				main.gFormProgress.ShowDialog();
 			}
 			main.listBoxCompressInfo.Items.Clear();

@@ -12,9 +12,17 @@ namespace bs
 			return flag;
 		}
 
-		public static void Start()
+		public static void Start(string args = null)
 		{
 			string workingDirectory = Info.InstallDir;
+			if (args.Equals("Android"))
+			{
+				args = null;
+			}
+			if (!string.IsNullOrEmpty(args))
+			{
+				args = "-vmname " + args;
+			}
 			if (File.Exists(Path.Combine(Info.InstallDir, P.FILE.EXE.BLUESTACKS)))
 			{
 				workingDirectory = Info.InstallDir;
@@ -27,7 +35,7 @@ namespace bs
 			{
 				workingDirectory = Path.GetDirectoryName(Info.PartnerExePath);
 			}
-			new Cmd(workingDirectory, P.FILE.EXE.BLUESTACKS, null).Run();
+			new Cmd(workingDirectory, P.FILE.EXE.BLUESTACKS, args).Run();
 		}
 
 		public static void StartRunApp()

@@ -202,6 +202,21 @@ namespace BlueStacksTweaker2
 			}
 		}
 
+		private static void FillControl(ToolStripItem MenuItem, ref string LngText, bool Load)
+		{
+			if (Load)
+			{
+				if (!string.IsNullOrEmpty(LngText))
+				{
+					MenuItem.Text = LngText;
+				}
+			}
+			else
+			{
+				LngText = MenuItem.Text;
+			}
+		}
+
 		private static void FillControl(DataGridViewColumn Column, ref string LngText, bool Load)
 		{
 			if (Load)

@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -48,7 +47,6 @@ namespace bs
 		{
 			get
 			{
-				new Stopwatch().Start();
 				HdUUIDState hdUUIDState = HdUUIDState.Error;
 				if (File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES)))
 				{
@@ -77,7 +75,6 @@ namespace bs
 		{
 			get
 			{
-				new Stopwatch().Start();
 				HdUUIDState hdUUIDState = HdUUIDState.Error;
 				if (File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON)))
 				{
@@ -280,7 +277,6 @@ namespace bs
 			}
 			string text = "235354415254424C5545535441434B5350524F500A";
 			string text2 = "0A23454E44424C5545535441434B5350524F50";
-			new Stopwatch().Start();
 			bool flag = false;
 			try
 			{

@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Drawing;
 
 namespace bs
@@ -35,8 +34,6 @@ namespace bs
 
 		public static bool SendText(string Text)
 		{
-			Stopwatch stopwatch = new Stopwatch();
-			stopwatch.Start();
 			bool flag = Adb.AdbConnected();
 			if (flag)
 			{
@@ -55,7 +52,6 @@ namespace bs
 				}
 			}
 			new Log(string.Format("Send text:{0}", Text), flag, LogLevel.L_0).Write();
-			stopwatch.Stop();
 			return flag;
 		}
 

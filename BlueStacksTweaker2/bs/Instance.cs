@@ -8,9 +8,13 @@ namespace bs
 	{
 		public string Name { get; set; }
 
+		public string DisplayName { get; set; }
+
 		public int BstAdbPort { get; set; }
 
 		public string BstEmulatorName { get; set; }
+
+		public string BstEmulatorNameTcp { get; set; }
 
 		public Instance(string Name)
 		{
@@ -18,7 +22,9 @@ namespace bs
 			int result = 5555;
 			int.TryParse(BsRegistry.Read(new BsRegistry.BsRegSummary(Path.Combine(BsRegistry.PATH_TO_GUEST, Name, "Config"), "BstAdbPort", RegistryValueKind.DWord)).ToString(), out result);
 			BstAdbPort = ((result == 0) ? 5555 : result);
+			BstEmulatorNameTcp = "localhost:" + BstAdbPort;
 			BstEmulatorName = "emulator-" + (BstAdbPort - 1);
+			DisplayName = BsRegistry.Read(new BsRegistry.BsRegSummary(Path.Combine(BsRegistry.PATH_TO_GUEST, Name, "Config"), "DisplayName", RegistryValueKind.String)).ToString();
 		}
 
 		public static List<Instance> GetList()

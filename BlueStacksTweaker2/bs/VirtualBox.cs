@@ -65,33 +65,42 @@ namespace bs
 			}
 		}
 
+		public void RunWORead()
+		{
+			try
+			{
+				psi.RedirectStandardOutput = false;
+				psi.RedirectStandardError = false;
+				Process.Start(psi);
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+			}
+		}
+
 		public static List<Child> GetChildForVdi(string FullPathToVdi)
 		{
 			List<Child> list = new List<Child>();
-			string input = new VirtualBox("showhdinfo " + FullPathToVdi, Redirect.RedirectStandardOutput).RunWOLog();
+			string input = new VirtualBox("showhdinfo " + FullPathToVdi, Redirect.RedirectStandardOutput).Run();
 			Match match = new Regex("Child UUIDs:([\\s\\S]*)").Match(input);
 			if (match.Success)
 			{
 				string[] array = match.Groups[1].ToString().Trim().Split();
 				foreach (string text in array)
 				{
-					if (string.IsNullOrEmpty(text))
+					if (!string.IsNullOrEmpty(text))
 					{
-						continue;
-					}
-					foreach (Child item in GetChildForVdi(text))
-					{
-						list.Add(item);
-					}
-					string pathForVdi = GetPathForVdi(text);
-					if (!string.IsNullOrEmpty(pathForVdi))
-					{
-						list.Add(new Child
+						string pathForVdi = GetPathForVdi(text);
+						if (!string.IsNullOrEmpty(pathForVdi) && !pathForVdi.Contains("_fd"))
 						{
-							Name = "Child",
-							UUID = text,
-							FullPath = pathForVdi
-						});
+							list.Add(new Child
+							{
+								Name = "Child",
+								UUID = text,
+								FullPath = pathForVdi
+							});
+						}
 					}
 				}
 			}

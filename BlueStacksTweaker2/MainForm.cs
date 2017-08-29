@@ -9,7 +9,6 @@ using System.Management;
 using System.Reflection;
 using System.Security.Principal;
 using System.Text;
-using System.Threading;
 using System.Windows.Forms;
 using BlueStacksTweaker2.Properties;
 using bs;
@@ -20,7 +19,7 @@ namespace BlueStacksTweaker2
 	{
 		private bool ANDREY;
 
-		public System.Windows.Forms.Timer timerAdb;
+		public Timer timerAdb;
 
 		internal TabMain gTabMain;
 
@@ -70,14 +69,52 @@ namespace BlueStacksTweaker2
 
 		public MainForm()
 		{
-			DEBUG = false;
+			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
+			DEBUG = (fileName.ToLower().Contains("debug") ? true : false);
+			if (DEBUG)
+			{
+				try
+				{
+					Go();
+					return;
+				}
+				catch (Exception e)
+				{
+					new LogCatch("GO", e).Write();
+					return;
+				}
+			}
+			Go();
+		}
+
+		private void Go()
+		{
+			if (DEBUG)
+			{
+				Global.LogLevelCurrent = LogLevel.L_0;
+				LogBase.WRITE_LOGGING = true;
+			}
 			Utils.FirstTimeInitialize(false);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 01", LogLevel.L_0).Write();
+			}
 			InitializeComponent();
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 02", LogLevel.L_0).Write();
+			}
 			VisualStyle.Buttons(tabPageBackup);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 03", LogLevel.L_0).Write();
+			}
 			if (!DEBUG)
 			{
 				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 2", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 2.7.xx. + BS 3 (2.10.xx test mode)");
-				button1.Visible = button2.Visible = button3.Visible = false;
+				Button button = button1;
+				Button button2 = this.button2;
+				button.Visible = button2.Visible = this.button3.Visible = false;
 			}
 			else
 			{
@@ -89,26 +126,41 @@ namespace BlueStacksTweaker2
 				buttonPatchFrontend.Visible = false;
 				numericUpDownStart.Visible = false;
 			}
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 04", LogLevel.L_0).Write();
+			}
 			MinimumSize = new Size(defSize.Width, defSize.Height);
-			Utils.FirstTimeInitialize(false);
-			System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+			Timer timer = new Timer();
 			timer.Enabled = true;
 			timer.Interval = 100;
 			timer.Tick += TimerLog_Tick;
-			System.Windows.Forms.Timer timer2 = new System.Windows.Forms.Timer();
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 05", LogLevel.L_0).Write();
+			}
+			Timer timer2 = new Timer();
 			timer2.Enabled = true;
 			timer2.Interval = 1000;
 			timer2.Tick += TimerInfo_Tick;
-			timerAdb = new System.Windows.Forms.Timer
+			timerAdb = new Timer
 			{
 				Enabled = true,
 				Interval = 1000
 			};
 			timerAdb.Tick += TimerAdb_Tick;
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 06", LogLevel.L_0).Write();
+			}
 			Global.CurrentPathFCLeft = new FileInfoExtend
 			{
 				FullName = Path.GetPathRoot(P.DIR.BST_SHARED_FOLDER)
 			};
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 07", LogLevel.L_0).Write();
+			}
 			Global.CurrentPathFCRight = new FileInfoExtend
 			{
 				Name = "/",
@@ -125,28 +177,87 @@ namespace BlueStacksTweaker2
 			};
 			Global.BlueStacks3 = Info.Version.Contains("2.10");
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08", LogLevel.L_0).Write();
+			}
 			OnLoadInitialize(this, new EventArgs());
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 09", LogLevel.L_0).Write();
+			}
 			Language.Load(BSTweaker.ReadLanguage());
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 10", LogLevel.L_0).Write();
+			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
 			if (Global.BlueStacks3)
 			{
 				labelNotSupport.Visible = true;
 				dataGridViewProfiles.Visible = false;
-				buttonProfileLoad.Visible = buttonProfileSaveUpdate.Visible = buttonProfileCreate.Visible = buttonProfileDelete.Visible = false;
+				Button button3 = buttonProfileLoad;
+				Button button4 = buttonProfileSaveUpdate;
+				Button button5 = buttonProfileCreate;
+				button3.Visible = button4.Visible = button5.Visible = buttonProfileDelete.Visible = false;
+			}
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage END", LogLevel.L_0).Write();
 			}
 		}
 
 		public void OnLoadInitialize(object sender, EventArgs e)
 		{
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/01", LogLevel.L_0).Write();
+			}
 			gTabMain = new TabMain(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/02", LogLevel.L_0).Write();
+			}
 			gTabSettings = new TabSettings(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/03", LogLevel.L_0).Write();
+			}
 			gTabGonfig = new TabConfig(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/04", LogLevel.L_0).Write();
+			}
 			gTabHelpers = new TabHelpers(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/05", LogLevel.L_0).Write();
+			}
 			gTabFileCommander = new TabFileCommander(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/06", LogLevel.L_0).Write();
+			}
 			gTabUtils = new TabUtils(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/07", LogLevel.L_0).Write();
+			}
 			gTabOem = new TabOem(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/08", LogLevel.L_0).Write();
+			}
 			gTabAbout = new TabAbout(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/09", LogLevel.L_0).Write();
+			}
 			gTabBackup = new TabBackup(this);
+			if (DEBUG)
+			{
+				new Log(S.ACTION.DEBUG, "Stage 08/10", LogLevel.L_0).Write();
+			}
 			gFormFolderFileDialog = new FormFolderFileDialog();
 			gFormProgress = new FormProgress();
 			new Language(this);
@@ -173,6 +284,7 @@ namespace BlueStacksTweaker2
 					obj = string.Concat(obj, Environment.Is64BitOperatingSystem ? "x64" : "x86");
 					obj = string.Concat(obj, " ", Environment.OSVersion);
 					stringBuilder.AppendLine("WindowsVersion: " + obj);
+					stringBuilder.AppendLine("NET Version: " + Environment.Version.ToString());
 					stringBuilder.AppendLine("Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
 					stringBuilder.AppendLine("IsProcessElevated: " + isElevated.ToString());
 					stringBuilder.AppendLine("Environment: " + P.DIR.CURRENT);
@@ -243,7 +355,7 @@ namespace BlueStacksTweaker2
 				Adb.KillAdb();
 				return;
 			}
-			Thread.Sleep(10000);
+			Adb.ConnectTcp();
 			if (!(Global.IsAdbConnected = Adb.AdbStatus() == Adb.State.Connected))
 			{
 				Adb.KillAdb();
@@ -525,9 +637,9 @@ namespace BlueStacksTweaker2
 			{
 				defSize.Width = 700;
 			}
-			if (defSize.Height < 380)
+			if (defSize.Height < 410)
 			{
-				defSize.Height = 380;
+				defSize.Height = 410;
 			}
 			MaximumSize = defSize;
 			MinimumSize = defSize;
@@ -555,19 +667,20 @@ namespace BlueStacksTweaker2
 			size = dataGridViewFCRight.Size = new Size
 			{
 				Width = tabPageFileCommander.Size.Width / 2 - 3,
-				Height = tabPageFileCommander.Size.Height - 89
+				Height = tabPageFileCommander.Size.Height - 119
 			};
 			dataGridView.Size = size;
 			Label label = labelFCFreeSpaceLeft;
-			label.Location = labelFCFreeSpaceRight.Location = new Point(3, base.Size.Height - 104);
-			if (defSize.Width == 640)
+			label.Location = labelFCFreeSpaceRight.Location = new Point(3, base.Size.Height - 134);
+			if (defSize.Width == 700)
 			{
 				panelStatus.Location = new Point(base.Size.Width - 168, 3);
 			}
 			else
 			{
-				panelStatus.Location = new Point(base.Size.Width - 168 * base.Size.Width / 640, 3);
+				panelStatus.Location = new Point(base.Size.Width - 168 * base.Size.Width / 700, 3);
 			}
+			panelBotttomInstance.Location = new Point(3, base.Size.Height - 90);
 		}
 
 		private void tabControlMain_Selecting(object sender, TabControlCancelEventArgs e)
@@ -593,7 +706,6 @@ namespace BlueStacksTweaker2
 		{
 			IsShown = true;
 			checkBoxWriteToFile.Checked = DEBUG;
-			checkBoxWriteToFile_CheckedChanged(sender, e);
 			try
 			{
 				if (File.Exists(Path.Combine(P.DIR.CURRENT, P.FILE.OFFSET)))
@@ -779,7 +891,6 @@ namespace BlueStacksTweaker2
 			{
 				Global.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
 			}
-			buttonStartBS.Enabled = !Global.IsBlueStacksRunning;
 			buttonStopBS.Enabled = Global.IsBlueStacksRunning;
 			buttonFullStopBS.Enabled = Global.IsBlueStacksRunning;
 			buttonShell.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
@@ -875,7 +986,7 @@ namespace BlueStacksTweaker2
 		private void comboBoxInstance_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			Instance obj = comboBoxInstance.SelectedValue as Instance;
-			Adb.SpecificDevice = obj.BstEmulatorName;
+			Adb.SpecificDevice = obj.BstEmulatorNameTcp;
 			BSTweaker.BlueStacksAndroid = obj.Name;
 			if (IsShown)
 			{
@@ -919,12 +1030,6 @@ namespace BlueStacksTweaker2
 		private void checkBoxWithChild_CheckedChanged(object sender, EventArgs e)
 		{
 			comboBoxInstance_SelectedIndexChanged(sender, e);
-			checkBoxWithChild2.Checked = checkBoxWithChild.Checked;
-		}
-
-		private void checkBoxWithChild2_CheckedChanged(object sender, EventArgs e)
-		{
-			checkBoxWithChild.Checked = checkBoxWithChild2.Checked;
 		}
 
 		private void buttonWipeData_Click(object sender, EventArgs e)
@@ -935,6 +1040,10 @@ namespace BlueStacksTweaker2
 		private void buttonWipeSDCard_Click(object sender, EventArgs e)
 		{
 			gTabUtils.buttonWipeSDCard_Click(sender, e);
+		}
+
+		private void toolStripDropDownButton1_Click(object sender, EventArgs e)
+		{
 		}
 	}
 }

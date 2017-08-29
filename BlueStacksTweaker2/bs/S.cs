@@ -97,6 +97,8 @@ namespace bs
 
 			public static readonly object STOP_PROXY = "Stop Proxy";
 
+			public static string DEBUG = "Debug";
+
 			public static string START = "Start";
 
 			public static string STOP = "Stop";

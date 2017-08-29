@@ -144,9 +144,7 @@ namespace bs
 				try
 				{
 					List<string> list2 = new List<string> { "de.robv.android.xposed.installer", "com.lab.acchanger", "com.teslacoilsw.launcher" };
-					List<string> list3 = AllInstalledAppsWithPath();
-					new Stopwatch().Start();
-					foreach (string item in list3)
+					foreach (string item in AllInstalledAppsWithPath())
 					{
 						if (item.Contains("="))
 						{

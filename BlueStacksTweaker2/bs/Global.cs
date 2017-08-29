@@ -210,6 +210,7 @@ namespace bs
 		{
 			get
 			{
+				Process[] processesByName = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BLUESTACKS));
 				List<BsServices.bsService> list = (List<BsServices.bsService>)BsServicesList.DataSource;
 				if (list != null)
 				{
@@ -221,7 +222,7 @@ namespace bs
 						}
 					}
 				}
-				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BLUESTACKS)).Length != 0)
+				if (processesByName.Length != 0)
 				{
 					return true;
 				}
