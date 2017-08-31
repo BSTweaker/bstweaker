@@ -207,11 +207,27 @@ namespace bs
 			}
 		}
 
+		internal static string PATH_TO_BLUESTACKS_USER
+		{
+			get
+			{
+				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "User");
+			}
+		}
+
 		internal static string PATH_TO_ANDROID_GP
 		{
 			get
 			{
 				return Path.Combine(PATH_TO_BLUESTACKS_GP, BSTweaker.BlueStacksAndroid);
+			}
+		}
+
+		internal static BsRegSummary CLIENT_INSTALL_DIR
+		{
+			get
+			{
+				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, "ClientInstallDir", RegistryValueKind.String);
 			}
 		}
 
@@ -463,6 +479,14 @@ namespace bs
 			}
 		}
 
+		internal static BsRegSummary IS_PREMIUM
+		{
+			get
+			{
+				return new BsRegSummary(PATH_TO_BLUESTACKS_USER, "IsPremium", RegistryValueKind.DWord);
+			}
+		}
+
 		internal static BsRegSummary GM_IS_UPGRADED
 		{
 			get
@@ -602,7 +626,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				if (!bsRegSummary.RegPath.Contains("BSTweaker"))
+				if (!bsRegSummary.RegPath.Contains("BSTweaker") && NeedLog)
 				{
 					new LogCatch(S.ACTION.READ, bsRegSummary.ToString(), e).Write();
 				}

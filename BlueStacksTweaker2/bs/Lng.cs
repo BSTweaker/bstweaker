@@ -172,6 +172,14 @@ namespace bs
 			public string RemoveGoogleSignin;
 
 			public string Instance;
+
+			public string IsGiftPackEnabled;
+
+			public string IsFriendsEnabled;
+
+			public string IsWallpaperChangeAllowed;
+
+			public string WallPaperTempHack;
 		}
 
 		public class CheckBox

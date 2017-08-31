@@ -81,7 +81,6 @@ namespace BlueStacksTweaker2
 				FillControl(main.labelDisableLogRotatorSvc, ref lng.Labels.DisableLogRotatorSvc, Load);
 				FillControl(main.labelRemoveAppCenter, ref lng.Labels.RemoveAppCenter, Load);
 				FillControl(main.labelRemoveSetupWizard, ref lng.Labels.RemoveGoogleSignin, Load);
-				FillControl(main.labelSignInWithGoogle, ref lng.Labels.SignInWithGoogle, Load);
 				FillControl(main.labelPatchUUIDBS3, ref lng.Labels.SignInWithGoogle, Load);
 				FillControl(main.labelInstance, ref lng.Labels.Instance, Load);
 				FillControl(main.labelIsAddGoLiveButton, ref lng.Labels.IsAddGoLiveButton, Load);
@@ -89,6 +88,10 @@ namespace BlueStacksTweaker2
 				FillControl(main.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray, ref lng.Labels.IsOnlyStopButtonToBeAddedInContextMenuOFSysTray, Load);
 				FillControl(main.labelIsGamePadEnabled, ref lng.Labels.IsGamePadEnabled, Load);
 				FillControl(main.labelIsUseFrontendBanner, ref lng.Labels.IsUseFrontendBanner, Load);
+				FillControl(main.labelIsGiftPackEnabled, ref lng.Labels.IsGiftPackEnabled, Load);
+				FillControl(main.labelIsFriendsEnabled, ref lng.Labels.IsFriendsEnabled, Load);
+				FillControl(main.labelIsWallpaperChangeAllowed, ref lng.Labels.IsWallpaperChangeAllowed, Load);
+				FillControl(main.labelWallPaperTempHack, ref lng.Labels.WallPaperTempHack, Load);
 				FillControl(main.labelRestartBStoApllyChanges, ref lng.Labels.RestartBStoApllyChanges, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogName, ref lng.Labels.DialogName, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogOwner, ref lng.Labels.DialogOwner, Load);

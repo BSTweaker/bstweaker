@@ -225,6 +225,18 @@ namespace bs
 			}
 		}
 
+		public static string ClientInstallDir
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.CLIENT_INSTALL_DIR, false);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.CLIENT_INSTALL_DIR, value);
+			}
+		}
+
 		public static string PartnerExePath
 		{
 			get
@@ -692,6 +704,20 @@ namespace bs
 				BsRegistry.Write(BsRegistry.GPS_SOURCE, value.Source);
 				BsRegistry.Write(BsRegistry.GPS_LONGITUDE, value.Longitude);
 				BsRegistry.Write(BsRegistry.GPS_LATITUDE, value.Latitude);
+			}
+		}
+
+		public static int IsPremium
+		{
+			get
+			{
+				int result = 0;
+				int.TryParse(BsRegistry.Read(BsRegistry.IS_PREMIUM, false).ToString(), out result);
+				return result;
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.IS_PREMIUM, value);
 			}
 		}
 

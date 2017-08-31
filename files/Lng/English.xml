@@ -88,6 +88,10 @@
     <SignInWithGoogle>BlueStacks 3 supported  (test mode)</SignInWithGoogle>
     <RemoveGoogleSignin>Disable Google sign in (not recommended)</RemoveGoogleSignin>
     <Instance>Instance</Instance>
+    <IsGiftPackEnabled>Tab Gift</IsGiftPackEnabled>
+    <IsFriendsEnabled>Addon Friends</IsFriendsEnabled>
+    <IsWallpaperChangeAllowed>Wallpaper Change</IsWallpaperChangeAllowed>
+    <WallPaperTempHack>Temporary Hack to change Wallpaper</WallPaperTempHack>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>

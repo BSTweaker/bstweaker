@@ -55,6 +55,8 @@ namespace BlueStacksTweaker2
 
 		private FormWindowState fWindowState;
 
+		private Stopwatch sw = new Stopwatch();
+
 		private bool DEBUG { get; set; }
 
 		private bool IsShown { get; set; }
@@ -112,9 +114,8 @@ namespace BlueStacksTweaker2
 			if (!DEBUG)
 			{
 				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 2", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 2.7.xx. + BS 3 (2.10.xx test mode)");
-				Button button = button1;
-				Button button2 = this.button2;
-				button.Visible = button2.Visible = this.button3.Visible = false;
+				Button button = this.button2;
+				button.Visible = this.button3.Visible = false;
 			}
 			else
 			{
@@ -177,6 +178,7 @@ namespace BlueStacksTweaker2
 			};
 			Global.BlueStacks3 = Info.Version.Contains("2.10");
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
+			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			if (DEBUG)
 			{
 				new Log(S.ACTION.DEBUG, "Stage 08", LogLevel.L_0).Write();
@@ -196,10 +198,10 @@ namespace BlueStacksTweaker2
 			{
 				labelNotSupport.Visible = true;
 				dataGridViewProfiles.Visible = false;
-				Button button3 = buttonProfileLoad;
-				Button button4 = buttonProfileSaveUpdate;
-				Button button5 = buttonProfileCreate;
-				button3.Visible = button4.Visible = button5.Visible = buttonProfileDelete.Visible = false;
+				Button button2 = buttonProfileLoad;
+				Button button3 = buttonProfileSaveUpdate;
+				Button button4 = buttonProfileCreate;
+				button2.Visible = button3.Visible = button4.Visible = buttonProfileDelete.Visible = false;
 			}
 			if (DEBUG)
 			{
@@ -886,35 +888,16 @@ namespace BlueStacksTweaker2
 
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
-			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
-			if (!dataGridViewDiskSize.Focused)
+			if (tabControlMain.SelectedTab == tabPageMain)
 			{
-				Global.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
+				Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
+				buttonStopBS.Enabled = Global.IsBlueStacksRunning;
+				buttonFullStopBS.Enabled = Global.IsBlueStacksRunning;
+				if (!dataGridViewDiskSize.Focused)
+				{
+					Global.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
+				}
 			}
-			buttonStopBS.Enabled = Global.IsBlueStacksRunning;
-			buttonFullStopBS.Enabled = Global.IsBlueStacksRunning;
-			buttonShell.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-			Button button = buttonGoogleSigninRemove;
-			Button button2 = buttonGoogleSigninRestore;
-			Button button3 = buttonDisablePurchaseOn;
-			bool flag3 = (button3.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected);
-			bool enabled = (button2.Enabled = flag3);
-			button.Enabled = enabled;
-			Button button4 = buttonRootOn;
-			enabled = buttonRootOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-			button4.Enabled = enabled;
-			Button button5 = buttonPreinstalledShortcutsRemove;
-			enabled = buttonPreinstalledShortcutsRestore.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-			button5.Enabled = enabled;
-			buttonPhoneApply.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-			Button button6 = buttonGoogleAdvIDRead;
-			enabled = buttonGoogleAdvIDChange.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-			button6.Enabled = enabled;
-			Button button7 = buttonDPIApply;
-			enabled = buttonResolutionApply.Enabled = !Global.IsBlueStacksRunning;
-			button7.Enabled = enabled;
-			buttonRAMApply.Enabled = !Global.IsBlueStacksRunning;
-			buttonBackupLoad.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			if (tabControlMain.SelectedTab == tabPageSettings)
 			{
 				BsGUID.HdUUIDState hdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
@@ -923,37 +906,82 @@ namespace BlueStacksTweaker2
 				buttonGUIDRandom.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.Patched;
 				buttonGUIDApply.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.Patched && maskedTextBoxGUID_Data.MaskFull;
 				maskedTextBoxGUID_Data.Enabled = !Global.IsBlueStacksRunning && hdUUIDState == BsGUID.HdUUIDState.Patched;
+				buttonPhoneApply.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				Button button = buttonGoogleAdvIDRead;
+				button.Enabled = buttonGoogleAdvIDChange.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				labelStopBSForUseGUID.Visible = Global.IsBlueStacksRunning;
+				labelStartBSForUsePhone.Visible = !Global.IsAdbConnected;
 			}
-			labelStopBSForUseGUID.Visible = Global.IsBlueStacksRunning;
-			labelStopBSForUseResolution.Visible = Global.IsBlueStacksRunning;
-			labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
-			labelStartBSForUsePhone.Visible = !Global.IsAdbConnected;
-			labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
-			labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
-			buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
-			Button button8 = buttonWipeData;
-			enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
-			button8.Enabled = enabled;
-			buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
-			buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-			Button button9 = buttonFCUpRight;
-			Button button10 = buttonFCUpdateRight;
-			flag3 = toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected;
-			enabled = button10.Enabled = flag3;
-			button9.Enabled = enabled;
-			toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
-			toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
-			toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-			ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
-			ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
-			flag3 = toolStripMenuItemFCChmod.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-			enabled = toolStripMenuItem2.Enabled = flag3;
-			toolStripMenuItem.Enabled = enabled;
-			dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
-			buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
-			buttonProfileCreate.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
-			buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? S.INFO.UPDATE_PROFILE : S.INFO.ENABLE_PROFILE);
-			buttonBackupCreateNew.Enabled = Global.IsBlueStacksRunning;
+			if (tabControlMain.SelectedTab == tabPageConfig)
+			{
+				Button button2 = buttonDPIApply;
+				button2.Enabled = buttonResolutionApply.Enabled = !Global.IsBlueStacksRunning;
+				buttonRAMApply.Enabled = !Global.IsBlueStacksRunning;
+				if (!Global.BlueStacks3)
+				{
+					dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
+					buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
+					buttonProfileCreate.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
+					buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? S.INFO.UPDATE_PROFILE : S.INFO.ENABLE_PROFILE);
+				}
+				labelStopBSForUseResolution.Visible = Global.IsBlueStacksRunning;
+			}
+			if (tabControlMain.SelectedTab == tabPageHelpers)
+			{
+				Button button3 = buttonRootOn;
+				Button button4 = buttonRootOff;
+				Button button5 = buttonPreinstalledShortcutsRemove;
+				Button button6 = buttonPreinstalledShortcutsRestore;
+				Button button7 = buttonGoogleSigninRemove;
+				Button button8 = buttonGoogleSigninRestore;
+				Button button9 = buttonDisablePurchaseOn;
+				button3.Enabled = button4.Enabled = button5.Enabled = button6.Enabled = button7.Enabled = button8.Enabled = button9.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
+			}
+			if (tabControlMain.SelectedTab == tabPageUtils)
+			{
+				buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
+				Button button10 = buttonWipeData;
+				button10.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
+				labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
+				labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
+			}
+			if (tabControlMain.SelectedTab == tabPageOem)
+			{
+				if (Global.BlueStacks3 && checkBoxIsWallpaperChangeAllowed.Checked)
+				{
+					checkBoxIsWallpaperTempHack.Enabled = true;
+					checkBoxIsWallpaperTempHack.Checked = Convert.ToBoolean(Info.IsPremium);
+				}
+				else
+				{
+					checkBoxIsWallpaperTempHack.Enabled = false;
+				}
+			}
+			if (tabControlMain.SelectedTab == tabPageFileCommander)
+			{
+				buttonShell.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
+				buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+				Button button11 = buttonFCUpRight;
+				Button button12 = buttonFCUpdateRight;
+				bool flag13 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected);
+				bool enabled = (button12.Enabled = flag13);
+				button11.Enabled = enabled;
+				toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
+				toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
+				toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+				ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
+				ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
+				flag13 = toolStripMenuItemFCChmod.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+				enabled = toolStripMenuItem2.Enabled = flag13;
+				toolStripMenuItem.Enabled = enabled;
+			}
+			if (tabControlMain.SelectedTab == tabPageBackup)
+			{
+				buttonBackupCreateNew.Enabled = Global.IsBlueStacksRunning;
+				buttonBackupLoad.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+			}
 		}
 
 		private void button2_Click(object sender, EventArgs e)

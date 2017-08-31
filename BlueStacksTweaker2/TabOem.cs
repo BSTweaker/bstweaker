@@ -30,6 +30,9 @@ namespace BlueStacksTweaker2
 			{
 				FillCheckBoxOnOff(main.checkBoxIsShowSigninScreen, OemEnum.IsShowSigninScreen);
 			}
+			FillCheckBoxOnOff(main.checkBoxIsGiftPackEnabled, BstConfigEnum.IsGiftPackEnabled);
+			FillCheckBoxOnOff(main.checkBoxIsFriendsEnabled, BstConfigEnum.IsFriendsEnabled);
+			FillCheckBoxOnOff(main.checkBoxIsWallpaperChangeAllowed, BstConfigEnum.IsWallpaperChangeAllowed);
 		}
 
 		private void FillCheckBoxOnOff(CheckBox checkBox, OemEnum oemEnum)
@@ -37,6 +40,13 @@ namespace BlueStacksTweaker2
 			Oem oem = new Oem(oemEnum.ToString(), true);
 			checkBox.Enabled = oem.Available;
 			checkBox.Checked = oem.OnOff;
+		}
+
+		private void FillCheckBoxOnOff(CheckBox checkBox, BstConfigEnum bstConfigEnum)
+		{
+			BstConfig bstConfig = new BstConfig(bstConfigEnum.ToString(), true);
+			checkBox.Enabled = bstConfig.Available;
+			checkBox.Checked = bstConfig.OnOff;
 		}
 
 		internal void CheckBoxOnOff_CheckedChanged(object sender, EventArgs e)
@@ -52,11 +62,29 @@ namespace BlueStacksTweaker2
 				oem.OnOff = (sender as CheckBox).Checked;
 				oem.Save();
 				TabPageOem_Enter(sender, e);
+				return;
 			}
-			else
+			if ((sender as CheckBox).Name.Replace("checkBox", string.Empty) == OemEnum.IsShowSigninScreen.ToString())
 			{
 				Info.GM.IsOneTimeSetupDone = Convert.ToInt32(!Convert.ToBoolean(main.checkBoxIsShowSigninScreen.Checked));
 			}
+			else if ((sender as CheckBox).Name.Replace("checkBox", string.Empty) == OemEnum.IsOnlyStopButtonToBeAddedInContextMenuOFSysTray.ToString())
+			{
+				Oem oem2 = new Oem((sender as CheckBox).Name.Replace("checkBox", string.Empty));
+				oem2.OnOff = (sender as CheckBox).Checked;
+				oem2.Save();
+			}
+			else if ((sender as CheckBox).Name.Replace("checkBox", string.Empty) == BstConfigEnum.IsWallpaperTempHack.ToString())
+			{
+				Info.IsPremium = Convert.ToInt32(Convert.ToBoolean(main.checkBoxIsWallpaperTempHack.Checked));
+			}
+			else
+			{
+				BstConfig bstConfig = new BstConfig((sender as CheckBox).Name.Replace("checkBox", string.Empty));
+				bstConfig.OnOff = (sender as CheckBox).Checked;
+				bstConfig.Save();
+			}
+			TabPageOem_Enter(sender, e);
 		}
 	}
 }

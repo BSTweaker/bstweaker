@@ -420,6 +420,8 @@ namespace bs
 
 				private const string orderList = "order_list.xml";
 
+				private const string bst_config = "bst_config";
+
 				public static string Android_bstk
 				{
 					get
@@ -545,6 +547,14 @@ namespace bs
 					get
 					{
 						return "order_list.xml";
+					}
+				}
+
+				public static string Bst_config
+				{
+					get
+					{
+						return "bst_config";
 					}
 				}
 			}

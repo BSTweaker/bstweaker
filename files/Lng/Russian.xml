@@ -88,6 +88,10 @@
 	 <SignInWithGoogle>BlueStacks 3 поддерживается в тестовом режиме</SignInWithGoogle>
 	<RemoveGoogleSignin>Отключить вход в аккаунт Google (не рекомендуется)</RemoveGoogleSignin>
 	<Instance>Экземпляр</Instance>
+	<IsGiftPackEnabled>Вкладка Подарки</IsGiftPackEnabled>
+    <IsFriendsEnabled>Аддон Friends</IsFriendsEnabled>
+    <IsWallpaperChangeAllowed>Смена обоев</IsWallpaperChangeAllowed>
+    <WallPaperTempHack>Временный хак для смены обоев</WallPaperTempHack>
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>

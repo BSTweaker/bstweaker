@@ -161,7 +161,6 @@ namespace BlueStacksTweaker2
 			this.buttonHowToOem = new System.Windows.Forms.Button();
 			this.pictureBoxSignInWithGoogle = new System.Windows.Forms.PictureBox();
 			this.labelRestartBStoApllyChanges = new System.Windows.Forms.Label();
-			this.label2 = new System.Windows.Forms.Label();
 			this.labelIsUseFrontendBanner = new System.Windows.Forms.Label();
 			this.labelIsGamePadEnabled = new System.Windows.Forms.Label();
 			this.checkBoxIsUseFrontendBanner = new System.Windows.Forms.CheckBox();
@@ -169,10 +168,17 @@ namespace BlueStacksTweaker2
 			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray = new System.Windows.Forms.Label();
 			this.checkBoxIsOnlyStopButtonToBeAddedInContextMenuOFSysTray = new System.Windows.Forms.CheckBox();
 			this.labelIsAddChatButton = new System.Windows.Forms.Label();
-			this.labelSignInWithGoogle = new System.Windows.Forms.Label();
+			this.labelWallPaperTempHack = new System.Windows.Forms.Label();
+			this.labelIsWallpaperChangeAllowed = new System.Windows.Forms.Label();
+			this.labelIsFriendsEnabled = new System.Windows.Forms.Label();
+			this.labelIsGiftPackEnabled = new System.Windows.Forms.Label();
 			this.labelIsAddGoLiveButton = new System.Windows.Forms.Label();
 			this.checkBoxIsAddChatButton = new System.Windows.Forms.CheckBox();
 			this.checkBoxIsShowSigninScreen = new System.Windows.Forms.CheckBox();
+			this.checkBoxIsWallpaperTempHack = new System.Windows.Forms.CheckBox();
+			this.checkBoxIsWallpaperChangeAllowed = new System.Windows.Forms.CheckBox();
+			this.checkBoxIsFriendsEnabled = new System.Windows.Forms.CheckBox();
+			this.checkBoxIsGiftPackEnabled = new System.Windows.Forms.CheckBox();
 			this.checkBoxIsAddGoLiveButton = new System.Windows.Forms.CheckBox();
 			this.tabPageFileCommander = new System.Windows.Forms.TabPage();
 			this.panelFCRight = new System.Windows.Forms.Panel();
@@ -1415,7 +1421,6 @@ namespace BlueStacksTweaker2
 			this.groupBox6.Controls.Add(this.buttonHowToOem);
 			this.groupBox6.Controls.Add(this.pictureBoxSignInWithGoogle);
 			this.groupBox6.Controls.Add(this.labelRestartBStoApllyChanges);
-			this.groupBox6.Controls.Add(this.label2);
 			this.groupBox6.Controls.Add(this.labelIsUseFrontendBanner);
 			this.groupBox6.Controls.Add(this.labelIsGamePadEnabled);
 			this.groupBox6.Controls.Add(this.checkBoxIsUseFrontendBanner);
@@ -1423,10 +1428,17 @@ namespace BlueStacksTweaker2
 			this.groupBox6.Controls.Add(this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray);
 			this.groupBox6.Controls.Add(this.checkBoxIsOnlyStopButtonToBeAddedInContextMenuOFSysTray);
 			this.groupBox6.Controls.Add(this.labelIsAddChatButton);
-			this.groupBox6.Controls.Add(this.labelSignInWithGoogle);
+			this.groupBox6.Controls.Add(this.labelWallPaperTempHack);
+			this.groupBox6.Controls.Add(this.labelIsWallpaperChangeAllowed);
+			this.groupBox6.Controls.Add(this.labelIsFriendsEnabled);
+			this.groupBox6.Controls.Add(this.labelIsGiftPackEnabled);
 			this.groupBox6.Controls.Add(this.labelIsAddGoLiveButton);
 			this.groupBox6.Controls.Add(this.checkBoxIsAddChatButton);
 			this.groupBox6.Controls.Add(this.checkBoxIsShowSigninScreen);
+			this.groupBox6.Controls.Add(this.checkBoxIsWallpaperTempHack);
+			this.groupBox6.Controls.Add(this.checkBoxIsWallpaperChangeAllowed);
+			this.groupBox6.Controls.Add(this.checkBoxIsFriendsEnabled);
+			this.groupBox6.Controls.Add(this.checkBoxIsGiftPackEnabled);
 			this.groupBox6.Controls.Add(this.checkBoxIsAddGoLiveButton);
 			this.groupBox6.Location = new System.Drawing.Point(6, 6);
 			this.groupBox6.Name = "groupBox6";
@@ -1456,12 +1468,6 @@ namespace BlueStacksTweaker2
 			this.labelRestartBStoApllyChanges.Size = new System.Drawing.Size(178, 13);
 			this.labelRestartBStoApllyChanges.TabIndex = 3;
 			this.labelRestartBStoApllyChanges.Text = "Restart BlueStacks to aplly changes";
-			this.label2.AutoSize = true;
-			this.label2.Location = new System.Drawing.Point(242, 224);
-			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(55, 13);
-			this.label2.TabIndex = 3;
-			this.label2.Text = "(Unstable)";
 			this.labelIsUseFrontendBanner.AutoSize = true;
 			this.labelIsUseFrontendBanner.Location = new System.Drawing.Point(6, 224);
 			this.labelIsUseFrontendBanner.Name = "labelIsUseFrontendBanner";
@@ -1540,12 +1546,30 @@ namespace BlueStacksTweaker2
 			this.labelIsAddChatButton.Size = new System.Drawing.Size(63, 13);
 			this.labelIsAddChatButton.TabIndex = 1;
 			this.labelIsAddChatButton.Text = "Button Chat";
-			this.labelSignInWithGoogle.AutoSize = true;
-			this.labelSignInWithGoogle.Location = new System.Drawing.Point(318, 63);
-			this.labelSignInWithGoogle.Name = "labelSignInWithGoogle";
-			this.labelSignInWithGoogle.Size = new System.Drawing.Size(178, 13);
-			this.labelSignInWithGoogle.TabIndex = 1;
-			this.labelSignInWithGoogle.Text = "BlueStacks 3 supported  (test mode)";
+			this.labelWallPaperTempHack.Location = new System.Drawing.Point(318, 213);
+			this.labelWallPaperTempHack.Name = "labelWallPaperTempHack";
+			this.labelWallPaperTempHack.Size = new System.Drawing.Size(123, 35);
+			this.labelWallPaperTempHack.TabIndex = 1;
+			this.labelWallPaperTempHack.Text = "Temporary Hack to change Wallpaper ";
+			this.labelWallPaperTempHack.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.labelIsWallpaperChangeAllowed.AutoSize = true;
+			this.labelIsWallpaperChangeAllowed.Location = new System.Drawing.Point(318, 174);
+			this.labelIsWallpaperChangeAllowed.Name = "labelIsWallpaperChangeAllowed";
+			this.labelIsWallpaperChangeAllowed.Size = new System.Drawing.Size(95, 13);
+			this.labelIsWallpaperChangeAllowed.TabIndex = 1;
+			this.labelIsWallpaperChangeAllowed.Text = "Wallpaper Change";
+			this.labelIsFriendsEnabled.AutoSize = true;
+			this.labelIsFriendsEnabled.Location = new System.Drawing.Point(318, 124);
+			this.labelIsFriendsEnabled.Name = "labelIsFriendsEnabled";
+			this.labelIsFriendsEnabled.Size = new System.Drawing.Size(75, 13);
+			this.labelIsFriendsEnabled.TabIndex = 1;
+			this.labelIsFriendsEnabled.Text = "Addon Friends";
+			this.labelIsGiftPackEnabled.AutoSize = true;
+			this.labelIsGiftPackEnabled.Location = new System.Drawing.Point(318, 74);
+			this.labelIsGiftPackEnabled.Name = "labelIsGiftPackEnabled";
+			this.labelIsGiftPackEnabled.Size = new System.Drawing.Size(45, 13);
+			this.labelIsGiftPackEnabled.TabIndex = 1;
+			this.labelIsGiftPackEnabled.Text = "Tab Gift";
 			this.labelIsAddGoLiveButton.AutoSize = true;
 			this.labelIsAddGoLiveButton.Location = new System.Drawing.Point(6, 24);
 			this.labelIsAddGoLiveButton.Name = "labelIsAddGoLiveButton";
@@ -1588,6 +1612,78 @@ namespace BlueStacksTweaker2
 			this.checkBoxIsShowSigninScreen.UseVisualStyleBackColor = false;
 			this.checkBoxIsShowSigninScreen.CheckedChanged += new System.EventHandler(checkBoxOnOff_CheckedChanged);
 			this.checkBoxIsShowSigninScreen.Click += new System.EventHandler(checkBoxOnOff_Click);
+			this.checkBoxIsWallpaperTempHack.Appearance = System.Windows.Forms.Appearance.Button;
+			this.checkBoxIsWallpaperTempHack.BackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsWallpaperTempHack.Checked = true;
+			this.checkBoxIsWallpaperTempHack.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.checkBoxIsWallpaperTempHack.FlatAppearance.BorderSize = 0;
+			this.checkBoxIsWallpaperTempHack.FlatAppearance.MouseDownBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsWallpaperTempHack.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsWallpaperTempHack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.checkBoxIsWallpaperTempHack.Image = (System.Drawing.Image)resources.GetObject("checkBoxIsWallpaperTempHack.Image");
+			this.checkBoxIsWallpaperTempHack.Location = new System.Drawing.Point(460, 213);
+			this.checkBoxIsWallpaperTempHack.Margin = new System.Windows.Forms.Padding(0);
+			this.checkBoxIsWallpaperTempHack.Name = "checkBoxIsWallpaperTempHack";
+			this.checkBoxIsWallpaperTempHack.Size = new System.Drawing.Size(75, 35);
+			this.checkBoxIsWallpaperTempHack.TabIndex = 0;
+			this.checkBoxIsWallpaperTempHack.Tag = "";
+			this.checkBoxIsWallpaperTempHack.UseVisualStyleBackColor = false;
+			this.checkBoxIsWallpaperTempHack.CheckedChanged += new System.EventHandler(checkBoxOnOff_CheckedChanged);
+			this.checkBoxIsWallpaperTempHack.Click += new System.EventHandler(checkBoxOnOff_Click);
+			this.checkBoxIsWallpaperChangeAllowed.Appearance = System.Windows.Forms.Appearance.Button;
+			this.checkBoxIsWallpaperChangeAllowed.BackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsWallpaperChangeAllowed.Checked = true;
+			this.checkBoxIsWallpaperChangeAllowed.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.checkBoxIsWallpaperChangeAllowed.FlatAppearance.BorderSize = 0;
+			this.checkBoxIsWallpaperChangeAllowed.FlatAppearance.MouseDownBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsWallpaperChangeAllowed.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsWallpaperChangeAllowed.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.checkBoxIsWallpaperChangeAllowed.Image = (System.Drawing.Image)resources.GetObject("checkBoxIsWallpaperChangeAllowed.Image");
+			this.checkBoxIsWallpaperChangeAllowed.Location = new System.Drawing.Point(578, 163);
+			this.checkBoxIsWallpaperChangeAllowed.Margin = new System.Windows.Forms.Padding(0);
+			this.checkBoxIsWallpaperChangeAllowed.Name = "checkBoxIsWallpaperChangeAllowed";
+			this.checkBoxIsWallpaperChangeAllowed.Size = new System.Drawing.Size(75, 35);
+			this.checkBoxIsWallpaperChangeAllowed.TabIndex = 0;
+			this.checkBoxIsWallpaperChangeAllowed.Tag = "";
+			this.checkBoxIsWallpaperChangeAllowed.UseVisualStyleBackColor = false;
+			this.checkBoxIsWallpaperChangeAllowed.CheckedChanged += new System.EventHandler(checkBoxOnOff_CheckedChanged);
+			this.checkBoxIsWallpaperChangeAllowed.Click += new System.EventHandler(checkBoxOnOff_Click);
+			this.checkBoxIsFriendsEnabled.Appearance = System.Windows.Forms.Appearance.Button;
+			this.checkBoxIsFriendsEnabled.BackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsFriendsEnabled.Checked = true;
+			this.checkBoxIsFriendsEnabled.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.checkBoxIsFriendsEnabled.FlatAppearance.BorderSize = 0;
+			this.checkBoxIsFriendsEnabled.FlatAppearance.MouseDownBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsFriendsEnabled.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsFriendsEnabled.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.checkBoxIsFriendsEnabled.Image = (System.Drawing.Image)resources.GetObject("checkBoxIsFriendsEnabled.Image");
+			this.checkBoxIsFriendsEnabled.Location = new System.Drawing.Point(578, 113);
+			this.checkBoxIsFriendsEnabled.Margin = new System.Windows.Forms.Padding(0);
+			this.checkBoxIsFriendsEnabled.Name = "checkBoxIsFriendsEnabled";
+			this.checkBoxIsFriendsEnabled.Size = new System.Drawing.Size(75, 35);
+			this.checkBoxIsFriendsEnabled.TabIndex = 0;
+			this.checkBoxIsFriendsEnabled.Tag = "";
+			this.checkBoxIsFriendsEnabled.UseVisualStyleBackColor = false;
+			this.checkBoxIsFriendsEnabled.CheckedChanged += new System.EventHandler(checkBoxOnOff_CheckedChanged);
+			this.checkBoxIsFriendsEnabled.Click += new System.EventHandler(checkBoxOnOff_Click);
+			this.checkBoxIsGiftPackEnabled.Appearance = System.Windows.Forms.Appearance.Button;
+			this.checkBoxIsGiftPackEnabled.BackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsGiftPackEnabled.Checked = true;
+			this.checkBoxIsGiftPackEnabled.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.checkBoxIsGiftPackEnabled.FlatAppearance.BorderSize = 0;
+			this.checkBoxIsGiftPackEnabled.FlatAppearance.MouseDownBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsGiftPackEnabled.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Window;
+			this.checkBoxIsGiftPackEnabled.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.checkBoxIsGiftPackEnabled.Image = (System.Drawing.Image)resources.GetObject("checkBoxIsGiftPackEnabled.Image");
+			this.checkBoxIsGiftPackEnabled.Location = new System.Drawing.Point(578, 63);
+			this.checkBoxIsGiftPackEnabled.Margin = new System.Windows.Forms.Padding(0);
+			this.checkBoxIsGiftPackEnabled.Name = "checkBoxIsGiftPackEnabled";
+			this.checkBoxIsGiftPackEnabled.Size = new System.Drawing.Size(75, 35);
+			this.checkBoxIsGiftPackEnabled.TabIndex = 0;
+			this.checkBoxIsGiftPackEnabled.Tag = "";
+			this.checkBoxIsGiftPackEnabled.UseVisualStyleBackColor = false;
+			this.checkBoxIsGiftPackEnabled.CheckedChanged += new System.EventHandler(checkBoxOnOff_CheckedChanged);
+			this.checkBoxIsGiftPackEnabled.Click += new System.EventHandler(checkBoxOnOff_Click);
 			this.checkBoxIsAddGoLiveButton.Appearance = System.Windows.Forms.Appearance.Button;
 			this.checkBoxIsAddGoLiveButton.BackColor = System.Drawing.SystemColors.Window;
 			this.checkBoxIsAddGoLiveButton.Checked = true;
@@ -2579,8 +2675,6 @@ namespace BlueStacksTweaker2
 
 		internal Button buttonShell;
 
-		internal Label label2;
-
 		internal CheckBox checkBoxLogRotator;
 
 		internal Button buttonCheckUpd;
@@ -2592,8 +2686,6 @@ namespace BlueStacksTweaker2
 		internal TabPage tabPageAbout;
 
 		internal Label labelCheckForUpdateBST;
-
-		internal Label labelSignInWithGoogle;
 
 		internal CheckBox checkBoxIsShowSigninScreen;
 
@@ -2640,5 +2732,21 @@ namespace BlueStacksTweaker2
 		public Button buttonHowToHelpers;
 
 		private Panel panelBotttomInstance;
+
+		internal Label labelWallPaperTempHack;
+
+		internal Label labelIsWallpaperChangeAllowed;
+
+		internal Label labelIsFriendsEnabled;
+
+		internal Label labelIsGiftPackEnabled;
+
+		internal CheckBox checkBoxIsWallpaperTempHack;
+
+		internal CheckBox checkBoxIsWallpaperChangeAllowed;
+
+		internal CheckBox checkBoxIsFriendsEnabled;
+
+		internal CheckBox checkBoxIsGiftPackEnabled;
 	}
 }
