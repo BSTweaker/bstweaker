@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -15,10 +16,19 @@ namespace BlueStacksTweaker2
 		{
 			if (onlyInstance)
 			{
-				Application.EnableVisualStyles();
-				Application.SetCompatibleTextRenderingDefault(false);
-				Application.Run(new MainForm());
-				GC.KeepAlive(mtx);
+				if (!File.Exists("bs.dll"))
+				{
+					MessageBox.Show("Please unpack all files from archive! (bs.dll not found)");
+					Environment.Exit(1);
+					Application.Exit();
+				}
+				else
+				{
+					Application.EnableVisualStyles();
+					Application.SetCompatibleTextRenderingDefault(false);
+					Application.Run(new MainForm());
+					GC.KeepAlive(mtx);
+				}
 			}
 			else
 			{

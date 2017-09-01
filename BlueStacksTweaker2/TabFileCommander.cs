@@ -575,7 +575,7 @@ namespace BlueStacksTweaker2
 			int countDown = list.Count();
 			while (true)
 			{
-				IL_00d3:
+				IL_00d1:
 				foreach (string item in list)
 				{
 					if (string.IsNullOrEmpty(item))
@@ -606,7 +606,7 @@ namespace BlueStacksTweaker2
 							if (fileInfoExtend2.Length >= GetFreeSpace(true))
 							{
 								MessageBox.Show("Not enough free space", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
-								goto IL_00d3;
+								goto IL_00d1;
 							}
 							(e.Argument as CopyArg).From = fileInfoExtend2;
 							(e.Argument as CopyArg).To = to;
