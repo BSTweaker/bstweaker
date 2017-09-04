@@ -42,6 +42,8 @@ namespace bs
 			public string Profiles;
 
 			public string FactoryReset;
+
+			public string FactoryResetWipe;
 		}
 
 		public class Column
@@ -230,6 +232,8 @@ namespace bs
 			public string NewVersion;
 
 			public string NoUpdate;
+
+			public string RemoveInstances;
 		}
 
 		public Tab Tabs;

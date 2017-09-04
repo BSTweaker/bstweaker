@@ -21,6 +21,7 @@
     <CompressData>Compress data</CompressData>
     <Profiles>Profiles</Profiles>
     <FactoryReset>Factory reset</FactoryReset>
+    <FactoryResetWipe>Total Reset &amp;&amp; Resize Data + SDCard</FactoryResetWipe>
   </GroupBoxes>
   <Columns>
     <Name>Name</Name>
@@ -82,7 +83,7 @@
     <IsAddChatButton>Button Chat</IsAddChatButton>
     <IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>Only Stop in SysTrayMenu </IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>
     <IsGamePadEnabled>GamePad</IsGamePadEnabled>
-    <IsUseFrontendBanner>Frontend Banner (&gt;2.6.100)</IsUseFrontendBanner>
+    <IsUseFrontendBanner>Frontend Banner (2.6 - 2.7)</IsUseFrontendBanner>
     <RestartBStoApllyChanges>Restart BlueStacks to aplly changes</RestartBStoApllyChanges>
     <CheckForUpdBST>BSTweaker. Check for updates.</CheckForUpdBST>
     <SignInWithGoogle>BlueStacks 3 supported  (test mode)</SignInWithGoogle>
@@ -110,6 +111,7 @@
     <UpdateProfile>Update</UpdateProfile>
     <NewVersion>New version found</NewVersion>
     <NoUpdate>No updates were found</NoUpdate>
+    <RemoveInstances>You must first delete all additional instances!</RemoveInstances>
   </StaticStrings>
   <CheckBoxes>
     <EnableLog>Enable log</EnableLog>

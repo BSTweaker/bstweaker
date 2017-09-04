@@ -151,6 +151,27 @@ namespace bs
 			return list;
 		}
 
+		public static List<FileInfo> GetFilesInfo(string CurrentPath, string Mask = "*.*")
+		{
+			List<FileInfo> list = new List<FileInfo>();
+			try
+			{
+				if (Directory.Exists(CurrentPath))
+				{
+					FileInfo[] files = new DirectoryInfo(CurrentPath).GetFiles(Mask);
+					foreach (FileInfo item in files)
+					{
+						list.Add(item);
+					}
+				}
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+			}
+			return list;
+		}
+
 		public static List<string> GetImages(string CurrentPath, string Mask = "*.png")
 		{
 			List<string> list = new List<string>();

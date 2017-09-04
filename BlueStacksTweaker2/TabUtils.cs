@@ -13,6 +13,19 @@ namespace BlueStacksTweaker2
 {
 	public class TabUtils
 	{
+		private class Vdi
+		{
+			public string FileName { get; set; }
+
+			public string Size { get; set; }
+		}
+
+		private enum VdiEnum
+		{
+			Data,
+			SDCard
+		}
+
 		private class CopyArg
 		{
 			public string Name;
@@ -30,6 +43,14 @@ namespace BlueStacksTweaker2
 				main.checkedListBoxCompress.SetItemChecked(i, true);
 			}
 			main.tabPageUtils.Enter += TabPageUtils_Enter;
+			main.comboBoxSDCardSizes.DataSource = GetVdi(VdiEnum.SDCard);
+			main.comboBoxSDCardSizes.ValueMember = "FileName";
+			main.comboBoxSDCardSizes.DisplayMember = "Size";
+			main.comboBoxSDCardSizes.SelectedValue = "SDCard016.vdi.gz";
+			main.comboBoxDataSizes.DataSource = GetVdi(VdiEnum.Data);
+			main.comboBoxDataSizes.ValueMember = "FileName";
+			main.comboBoxDataSizes.DisplayMember = "Size";
+			main.comboBoxDataSizes.SelectedValue = "Data032.vdi.gz";
 		}
 
 		internal void TabPageUtils_Enter(object sender, EventArgs e)
@@ -41,7 +62,34 @@ namespace BlueStacksTweaker2
 			{
 				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
 			}
+			object selectedValue = main.comboBoxSDCardSizes.SelectedValue;
+			main.comboBoxSDCardSizes.DataSource = GetVdi(VdiEnum.SDCard);
+			if (selectedValue != null)
+			{
+				main.comboBoxSDCardSizes.SelectedValue = selectedValue;
+			}
+			object selectedValue2 = main.comboBoxDataSizes.SelectedValue;
+			main.comboBoxDataSizes.DataSource = GetVdi(VdiEnum.Data);
+			if (selectedValue2 != null)
+			{
+				main.comboBoxDataSizes.SelectedValue = selectedValue2;
+			}
 			SetStateLogLotator();
+		}
+
+		private List<Vdi> GetVdi(VdiEnum vdiEnum)
+		{
+			List<Vdi> list = new List<Vdi>();
+			foreach (string file in Utils.GetFiles(P.DIR.VDI, vdiEnum.ToString() + "*.vdi.gz"))
+			{
+				list.Add(new Vdi
+				{
+					FileName = file,
+					Size = file.Replace(vdiEnum.ToString() + "00", "").Replace(vdiEnum.ToString() + "0", "").Replace(vdiEnum.ToString(), "")
+						.Replace(".vdi.gz", "") + "Gb"
+				});
+			}
+			return list;
 		}
 
 		private CopyArg GetCopyArgsForPartition(int index)
@@ -397,6 +445,143 @@ namespace BlueStacksTweaker2
 		{
 			bool flag = new Adb("shell /system/xbin/bstk/su 0 newfs_msdos -F 32 -O android -c 8 /dev/block/vold/8:33", Adb.Redirect.RedirectStandardOutput).RunWOLog().Contains("4096");
 			new Log("Wipe SDCard", flag, LogLevel.L_4).Write();
+		}
+
+		internal void buttonWipeSDCardResize_Click(object sender, EventArgs e)
+		{
+			WipeResize(VdiEnum.SDCard);
+		}
+
+		internal void buttonWipeDataResize_Click(object sender, EventArgs e)
+		{
+			WipeResize(VdiEnum.Data);
+		}
+
+		private void WipeResize(VdiEnum vdiEnum)
+		{
+			if (Instance.GetList().Count > 1)
+			{
+				MessageBox.Show(S.INFO.REMOVE_INSTANCES, "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				return;
+			}
+			bool flag = false;
+			main.comboBoxInstance.SelectedIndex = 0;
+			ComboBox comboBox = ((vdiEnum == VdiEnum.Data) ? main.comboBoxDataSizes : main.comboBoxSDCardSizes);
+			if (!((comboBox.Items.Count == 0) | (comboBox.SelectedIndex == -1)))
+			{
+				string text = comboBox.SelectedValue.ToString();
+				if (text != null)
+				{
+					Bs.ForceKillAll();
+					Global.QueueLog.Clear();
+					flag = Zip.Decompress(new FileInfo(Path.Combine(P.DIR.VDI, text)), Path.Combine(P.DIR.VDI, vdiEnum.ToString() + ".vdi"));
+					if (flag)
+					{
+						string text2 = Path.Combine(P.DIR.ANDROID, vdiEnum.ToString() + ".vdi");
+						try
+						{
+							if (File.Exists(text2))
+							{
+								File.Delete(text2);
+							}
+							File.Move(Path.Combine(P.DIR.VDI, vdiEnum.ToString() + ".vdi"), text2);
+						}
+						catch (Exception e)
+						{
+							new LogCatch("Move files", e).Write();
+							flag = false;
+						}
+						List<FileInfo> list = new List<FileInfo>();
+						List<FileInfo> filesInfo = Utils.GetFilesInfo(Path.Combine(P.DIR.ANDROID, "Snapshots"), "{*}.vdi");
+						List<FileInfo> filesInfo2 = Utils.GetFilesInfo(P.DIR.ANDROID, "*_fd.vdi");
+						list.AddRange(filesInfo);
+						list.AddRange(filesInfo2);
+						foreach (FileInfo item in list)
+						{
+							try
+							{
+								File.Delete(item.FullName);
+							}
+							catch
+							{
+							}
+						}
+						new VirtualBox("unregistervm Android", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+						flag = CreateAndroidOrig();
+						if (!Global.BlueStacks3)
+						{
+							if (vdiEnum == VdiEnum.Data)
+							{
+								flag = SetHdUuid(text2, "e99dab6a-1e34-4579-ae6b-4a7e520933c5");
+							}
+							if (vdiEnum == VdiEnum.SDCard)
+							{
+								flag = SetHdUuid(text2, "282c22bd-9c58-44ea-8223-2e64ed82fe82");
+							}
+						}
+						new VirtualBox("registervm \"" + Path.Combine(Info.DataDir, "Android", "Android.bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+					}
+				}
+			}
+			new Log("Resize + Wipe " + vdiEnum.ToString(), flag, LogLevel.L_4).Write();
+		}
+
+		private bool CreateAndroidOrig()
+		{
+			bool result = false;
+			string path = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.XML.Android_bstk_in);
+			string empty = string.Empty;
+			if (File.Exists(path))
+			{
+				try
+				{
+					empty = File.ReadAllText(path);
+					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES));
+					empty = empty.Replace("@@BST_VM_MEMORY_SIZE@@", Info.RAM.ToString());
+					empty = empty.Replace("@@USER_PICTURES_FOLDER@@", string.Format("<SharedFolder name=\"Pictures\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder1));
+					empty = empty.Replace("@@USER_DOCUMENTS_FOLDER@@", string.Format("<SharedFolder name=\"Documents\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder3));
+					empty = empty.Replace("@@INPUT_MAPPER_FOLDER@@", Info.SharedFolder5);
+					empty = empty.Replace("@@BST_SHARED_FOLDER@@", Info.SharedFolder0);
+					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk_orig), empty);
+					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk), empty);
+					result = true;
+				}
+				catch (Exception e)
+				{
+					new LogCatch(S.ACTION.CREATE_ANDROID_BSTK, e).Write();
+				}
+			}
+			return result;
+		}
+
+		private bool CreateChild(string parentFullPath, string childFullPath)
+		{
+			bool result = false;
+			try
+			{
+				if (File.Exists(childFullPath))
+				{
+					File.Delete(childFullPath);
+				}
+				result = new VirtualBox("createhd  --filename \"" + childFullPath + "\" --diffparent \"" + parentFullPath + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress().Contains("100%");
+			}
+			catch (Exception e)
+			{
+				new LogCatch("Create child", e).Write();
+			}
+			return result;
+		}
+
+		private bool SetHdUuidChild(string childFullPath, string childUuid)
+		{
+			new VirtualBox("internalcommands sethduuid \"" + childFullPath + "\" " + childUuid, VirtualBox.Redirect.RedirectStandardOutput).Run().Contains("UUID changed to: " + childUuid);
+			return true;
+		}
+
+		private bool SetHdUuid(string vdiFullPath, string Uuid)
+		{
+			new VirtualBox("internalcommands sethduuid \"" + vdiFullPath + "\" " + Uuid, VirtualBox.Redirect.RedirectStandardOutput).Run().Contains("UUID changed to: " + Uuid);
+			return true;
 		}
 	}
 }

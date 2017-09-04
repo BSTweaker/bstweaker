@@ -64,6 +64,7 @@ namespace BlueStacksTweaker2
 				FillControl(main.groupBoxCompress, ref lng.GroupBoxes.CompressData, Load);
 				FillControl(main.groupBoxProfiles, ref lng.GroupBoxes.Profiles, Load);
 				FillControl(main.groupBoxFactoryReset, ref lng.GroupBoxes.FactoryReset, Load);
+				FillControl(main.groupBoxFactoryResetWipe, ref lng.GroupBoxes.FactoryResetWipe, Load);
 				FillControl(main.labelStartBSForUsePhone, ref lng.Labels.StartBSForUse, Load);
 				Label labelStartBSForUseHelpers = main.labelStartBSForUseHelpers;
 				Label labelStartBSForUseUtilsCompress = main.labelStartBSForUseUtilsCompress;
@@ -71,7 +72,9 @@ namespace BlueStacksTweaker2
 				string text3 = (labelStartBSForUseUtilsCompress.Text = text);
 				labelStartBSForUseHelpers.Text = text3;
 				FillControl(main.labelStopBSForUseGUID, ref lng.Labels.StopBSForUse, Load);
-				main.labelStopBSForUseResolution.Text = main.labelStopBSForUseGUID.Text;
+				Label labelStopBSForUseResolution = main.labelStopBSForUseResolution;
+				text3 = main.labelStopBSForUseUtilsFactoryReset.Text = main.labelStopBSForUseGUID.Text;
+				labelStopBSForUseResolution.Text = text3;
 				FillControl(main.labelGuestResolution, ref lng.Labels.GuestResolution, Load);
 				FillControl(main.labelRootForBlueStacks, ref lng.Labels.RootForBlueStacks, Load);
 				FillControl(main.labelDisableWindowOfPurchase, ref lng.Labels.DisableWindowOfPurchase, Load);
@@ -167,6 +170,8 @@ namespace BlueStacksTweaker2
 				FillControl(ref S.INFO.ENABLE_PROFILE, ref lng.StaticStrings.EnableProfile, Load);
 				FillControl(ref S.INFO.NEW_VERSION, ref lng.StaticStrings.NewVersion, Load);
 				FillControl(ref S.INFO.NO_UPDATES, ref lng.StaticStrings.NoUpdate, Load);
+				FillControl(ref S.INFO.REMOVE_INSTANCES, ref lng.StaticStrings.RemoveInstances, Load);
+				main.labelHintFactoryReset.Text = S.INFO.REMOVE_INSTANCES;
 				main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
 			}
 			catch (Exception e)

@@ -21,6 +21,7 @@
 	<CompressData>Сжатие данных</CompressData>
 	<Profiles>Профили</Profiles>
 	<FactoryReset>Полный сброс</FactoryReset>
+	<FactoryResetWipe>Общий сброс &amp;&amp; Изменение размера Data + SDCard</FactoryResetWipe>
   </GroupBoxes>
   <Columns>
     <Name>Имя</Name>
@@ -82,7 +83,7 @@
     <IsAddChatButton>Кнопка Чат</IsAddChatButton>
     <IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>В меню в трее только Выход</IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>
     <IsGamePadEnabled>Геймпад</IsGamePadEnabled>    
-	<IsUseFrontendBanner>Показывать баннер (&gt;2.6.100)</IsUseFrontendBanner>
+	<IsUseFrontendBanner>Показывать баннер (2.6 - 2.7)</IsUseFrontendBanner>
 	<RestartBStoApllyChanges>Перезагрузите BlueStacks для применения настроек</RestartBStoApllyChanges>
 	<CheckForUpdBST>BSTweaker. Проверить обновления.</CheckForUpdBST>
 	 <SignInWithGoogle>BlueStacks 3 поддерживается в тестовом режиме</SignInWithGoogle>
@@ -110,6 +111,7 @@
     <UpdateProfile>Обновить</UpdateProfile>
 	<NewVersion>Найдена новая версия</NewVersion>
     <NoUpdate>Обновлений не найдено</NoUpdate>
+	<RemoveInstances>Сначала необходимо удалить все дополнительные экземпляры!</RemoveInstances>
   </StaticStrings>
   <CheckBoxes>
     <EnableLog>Включить лог</EnableLog>	

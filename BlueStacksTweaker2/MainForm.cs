@@ -945,6 +945,9 @@ namespace BlueStacksTweaker2
 				button10.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
 				labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
 				labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
+				labelStopBSForUseUtilsFactoryReset.Visible = Global.IsBlueStacksRunning;
+				buttonWipeDataResize.Enabled = !Global.IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxDataSizes.Items.Count > 0;
+				buttonWipeSDCardResize.Enabled = !Global.IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxSDCardSizes.Items.Count > 0;
 			}
 			if (tabControlMain.SelectedTab == tabPageOem)
 			{
@@ -1072,6 +1075,16 @@ namespace BlueStacksTweaker2
 
 		private void toolStripDropDownButton1_Click(object sender, EventArgs e)
 		{
+		}
+
+		private void buttonWipeSDCardResize_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeSDCardResize_Click(sender, e);
+		}
+
+		private void buttonWipeDataResize_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeDataResize_Click(sender, e);
 		}
 	}
 }

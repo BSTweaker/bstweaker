@@ -62,6 +62,8 @@ namespace bs
 			public static string NEW_VERSION = "New version found";
 
 			public static string NO_UPDATES = "No updates were found";
+
+			public static string REMOVE_INSTANCES = "Remove all additional instances!";
 		}
 
 		public class ADB

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace bs
@@ -51,6 +52,31 @@ namespace bs
 			}
 		}
 
+		public string RunWithProgress()
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			try
+			{
+				string empty = string.Empty;
+				Process process = Process.Start(psi);
+				while (!process.StandardError.EndOfStream)
+				{
+					empty = ((char)process.StandardError.Read()).ToString();
+					stringBuilder.Append(empty);
+				}
+				if (!string.IsNullOrEmpty(stringBuilder.ToString()))
+				{
+					new Log(S.ACTION.VBOX, stringBuilder, LogLevel.L_0).Write();
+				}
+				return stringBuilder.ToString();
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				return string.Empty;
+			}
+		}
+
 		public string RunWOLog()
 		{
 			try
@@ -89,18 +115,23 @@ namespace bs
 				string[] array = match.Groups[1].ToString().Trim().Split();
 				foreach (string text in array)
 				{
-					if (!string.IsNullOrEmpty(text))
+					if (string.IsNullOrEmpty(text))
 					{
-						string pathForVdi = GetPathForVdi(text);
-						if (!string.IsNullOrEmpty(pathForVdi) && !pathForVdi.Contains("_fd"))
+						continue;
+					}
+					foreach (Child item in GetChildForVdi(text))
+					{
+						list.Insert(0, item);
+					}
+					string pathForVdi = GetPathForVdi(text);
+					if (!string.IsNullOrEmpty(pathForVdi) && pathForVdi.Contains("{"))
+					{
+						list.Insert(0, new Child
 						{
-							list.Add(new Child
-							{
-								Name = "Child",
-								UUID = text,
-								FullPath = pathForVdi
-							});
-						}
+							Name = "Child",
+							UUID = text,
+							FullPath = pathForVdi
+						});
 					}
 				}
 			}

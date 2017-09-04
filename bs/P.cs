@@ -224,6 +224,8 @@ namespace bs
 
 			public static string UTILS = Path.Combine(CURRENT, "Utils");
 
+			public static string VDI = Path.Combine(CURRENT, "Vdi");
+
 			public static string LNG = Path.Combine(CURRENT, "Lng");
 
 			public static string PROFILES = Path.Combine(CURRENT, "Profiles");
