@@ -46,6 +46,7 @@ namespace bs
 			string text = string.Empty;
 			try
 			{
+				Console.WriteLine(url);
 				request = (HttpWebRequest)WebRequest.Create(url);
 				request.Timeout = TimeOut * 1000;
 				request.AllowAutoRedirect = false;
@@ -61,6 +62,7 @@ namespace bs
 				requestStream.Write(bytes, 0, bytes.Length);
 				requestStream.Close();
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
+				Console.WriteLine(text);
 				new Log(S.ACTION.HTTP_POST, "Answer", text, LogLevel.L_0).Write();
 			}
 			catch (Exception e)
@@ -76,6 +78,7 @@ namespace bs
 			try
 			{
 				url += arguments;
+				Console.WriteLine(url);
 				request = (HttpWebRequest)WebRequest.Create(url);
 				request.Timeout = TimeOut * 1000;
 				request.AllowAutoRedirect = false;
@@ -88,6 +91,7 @@ namespace bs
 				}
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
 				new Log(S.ACTION.HTTP_GET, "Answer", text, LogLevel.L_0).Write();
+				Console.WriteLine(text);
 			}
 			catch (Exception e)
 			{

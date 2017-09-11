@@ -114,8 +114,6 @@ namespace BlueStacksTweaker2
 			if (!DEBUG)
 			{
 				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 2", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx-2.10.xx (BS 3)");
-				Button button = this.button2;
-				button.Visible = this.button3.Visible = false;
 			}
 			else
 			{
@@ -198,10 +196,10 @@ namespace BlueStacksTweaker2
 			{
 				labelNotSupport.Visible = true;
 				dataGridViewProfiles.Visible = false;
-				Button button2 = buttonProfileLoad;
-				Button button3 = buttonProfileSaveUpdate;
-				Button button4 = buttonProfileCreate;
-				button2.Visible = button3.Visible = button4.Visible = buttonProfileDelete.Visible = false;
+				Button button = buttonProfileLoad;
+				Button button2 = buttonProfileSaveUpdate;
+				Button button3 = buttonProfileCreate;
+				button.Visible = button2.Visible = button3.Visible = buttonProfileDelete.Visible = false;
 			}
 			if (DEBUG)
 			{
@@ -283,7 +281,7 @@ namespace BlueStacksTweaker2
 					object obj = new ManagementObjectSearcher("SELECT Caption FROM Win32_OperatingSystem").Get().Cast<ManagementObject>().Select((ManagementObject x) => x.GetPropertyValue("Caption"))
 						.FirstOrDefault();
 					obj = ((obj != null) ? obj.ToString() : "Unknown");
-					obj = string.Concat(obj, Environment.Is64BitOperatingSystem ? "x64" : "x86");
+					obj = string.Concat(obj, Environment.Is64BitOperatingSystem ? " x64" : " x86");
 					obj = string.Concat(obj, " ", Environment.OSVersion);
 					stringBuilder.AppendLine("WindowsVersion: " + obj);
 					stringBuilder.AppendLine("NET Version: " + Environment.Version.ToString());
@@ -300,6 +298,10 @@ namespace BlueStacksTweaker2
 					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
 					stringBuilder.AppendLine("AndroidID: " + Info.GetAndroidID(guid));
 					stringBuilder.AppendLine("WiFiMAC: " + Info.GetWiFiMAC(guid));
+					foreach (Info.BsStaticInfo bsStaticInfo in Info.GetBsStaticInfoList())
+					{
+						stringBuilder.AppendLine(bsStaticInfo.Name + " " + bsStaticInfo.Path);
+					}
 					new Log(S.ACTION.INFO + "\r\n", stringBuilder.ToString(), LogLevel.L_0).Write();
 					gTabSettings.TabPageSettings_Enter(sender, e);
 					gTabGonfig.TabPageConfig_Enter(sender, e);
@@ -989,14 +991,21 @@ namespace BlueStacksTweaker2
 
 		private void button2_Click(object sender, EventArgs e)
 		{
+			string arguments = "&is_portrait=true&package=com.speedsoftware.rootexplorer";
+			new Http("http://127.0.0.1:2871/changeorientaion", arguments).Post();
+			new Http("http://127.0.0.1:2871/isgmvisible").Get();
+			new Http("http://127.0.0.1:2872/refreshwindow").Get();
+			new Http("http://127.0.0.1:2872/refreshwindow").Post();
 		}
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			if (Global.WorkerCounter.IsBusy)
-			{
-				Global.WorkerCounter.CancelAsync();
-			}
+			string arguments = "&is_landscape=true&package=com.speedsoftware.rootexplorer";
+			new Http("http://127.0.0.1:2871/changeorientaion", arguments).Post();
+			new Http("http://127.0.0.1:2872/refreshwindow").Get();
+			new Http("http://127.0.0.1:2871/isgmvisible").Get();
+			new Http("http://127.0.0.1:2872/refreshwindow").Get();
+			new Http("http://127.0.0.1:2872/refreshwindow").Post();
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)

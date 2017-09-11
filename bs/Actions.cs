@@ -81,24 +81,24 @@ namespace bs
 				switch (Direction)
 				{
 				case "LEFT":
-					num = size.X - 1;
+					num = (int)((double)size.X * 0.8);
 					num3 = 0;
-					num2 = num4 = size.Y / 3;
+					num2 = num4 = size.Y / 8;
 					break;
 				case "RIGHT":
 					num = 0;
-					num3 = size.X - 1;
+					num3 = (int)((double)size.X * 0.8);
 					num2 = num4 = size.Y / 3;
 					break;
 				case "UP":
 					num = num3 = size.X / 2;
-					num2 = size.Y - 1;
-					num4 = size.Y / 4;
+					num2 = (int)((double)size.Y * 0.8);
+					num4 = (int)((double)size.Y * 0.2);
 					break;
 				case "DOWN":
 					num = num3 = size.X / 2;
-					num2 = size.Y / 4;
-					num4 = size.Y - 1;
+					num2 = (int)((double)size.Y * 0.2);
+					num4 = (int)((double)size.Y * 0.8);
 					break;
 				}
 				flag = string.IsNullOrEmpty(new Adb(string.Format("shell input swipe {0} {1} {2} {3}", num, num2, num3, num4), Adb.Redirect.RedirectStandardOutput).Run());

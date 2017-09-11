@@ -144,6 +144,7 @@ namespace BlueStacksTweaker2
 			this.comboBoxSDCardSizes = new System.Windows.Forms.ComboBox();
 			this.comboBoxDataSizes = new System.Windows.Forms.ComboBox();
 			this.checkBoxLockFactoryResetWipe = new System.Windows.Forms.CheckBox();
+			this.labelHintFactoryReset = new System.Windows.Forms.Label();
 			this.labelStopBSForUseUtilsFactoryReset = new System.Windows.Forms.Label();
 			this.buttonWipeSDCardResize = new System.Windows.Forms.Button();
 			this.buttonWipeDataResize = new System.Windows.Forms.Button();
@@ -253,7 +254,6 @@ namespace BlueStacksTweaker2
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.buttonCheckUpd = new System.Windows.Forms.Button();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
-			this.labelHintFactoryReset = new System.Windows.Forms.Label();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBoxHelpers.SuspendLayout();
@@ -1096,7 +1096,6 @@ namespace BlueStacksTweaker2
 			this.button3.TabIndex = 5;
 			this.button3.Text = "Test2";
 			this.button3.UseVisualStyleBackColor = true;
-			this.button3.Visible = false;
 			this.button3.Click += new System.EventHandler(button3_Click);
 			this.buttonStopBS.Image = BlueStacksTweaker2.Properties.Resources.Cancel;
 			this.buttonStopBS.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -1132,7 +1131,6 @@ namespace BlueStacksTweaker2
 			this.button2.TabIndex = 5;
 			this.button2.Text = "Test1";
 			this.button2.UseVisualStyleBackColor = true;
-			this.button2.Visible = false;
 			this.button2.Click += new System.EventHandler(button2_Click);
 			this.groupBoxServices.Controls.Add(this.dataGridViewServices);
 			this.groupBoxServices.Location = new System.Drawing.Point(431, 144);
@@ -1307,6 +1305,12 @@ namespace BlueStacksTweaker2
 			this.checkBoxLockFactoryResetWipe.TabIndex = 17;
 			this.checkBoxLockFactoryResetWipe.Text = "Lock";
 			this.checkBoxLockFactoryResetWipe.UseVisualStyleBackColor = true;
+			this.labelHintFactoryReset.Location = new System.Drawing.Point(190, 16);
+			this.labelHintFactoryReset.Name = "labelHintFactoryReset";
+			this.labelHintFactoryReset.Size = new System.Drawing.Size(204, 30);
+			this.labelHintFactoryReset.TabIndex = 16;
+			this.labelHintFactoryReset.Text = "You must first delete all additional instances!";
+			this.labelHintFactoryReset.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.labelStopBSForUseUtilsFactoryReset.AutoSize = true;
 			this.labelStopBSForUseUtilsFactoryReset.Location = new System.Drawing.Point(6, 90);
 			this.labelStopBSForUseUtilsFactoryReset.Name = "labelStopBSForUseUtilsFactoryReset";
@@ -2302,12 +2306,6 @@ namespace BlueStacksTweaker2
 			this.panelBotttomInstance.Name = "panelBotttomInstance";
 			this.panelBotttomInstance.Size = new System.Drawing.Size(679, 26);
 			this.panelBotttomInstance.TabIndex = 12;
-			this.labelHintFactoryReset.Location = new System.Drawing.Point(190, 16);
-			this.labelHintFactoryReset.Name = "labelHintFactoryReset";
-			this.labelHintFactoryReset.Size = new System.Drawing.Size(204, 30);
-			this.labelHintFactoryReset.TabIndex = 16;
-			this.labelHintFactoryReset.Text = "You must first delete all additional instances!";
-			this.labelHintFactoryReset.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.ClientSize = new System.Drawing.Size(684, 371);

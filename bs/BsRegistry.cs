@@ -75,6 +75,10 @@ namespace bs
 		{
 			get
 			{
+				if (!Environment.Is64BitOperatingSystem)
+				{
+					return Path.Combine("SOFTWARE", BSTweaker.BlueStacksGPReg);
+				}
 				return Path.Combine("SOFTWARE", "WOW6432Node", BSTweaker.BlueStacksGPReg);
 			}
 		}
