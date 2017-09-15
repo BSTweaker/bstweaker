@@ -445,6 +445,32 @@ namespace bs
 			}
 		}
 
+		public static string ManifestUrl
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.ManifestUrl, false);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.ManifestUrl, value, false);
+			}
+		}
+
+		public static int Forced
+		{
+			get
+			{
+				int result = -1;
+				int.TryParse(BsRegistry.Read(BsRegistry.Forced).ToString(), out result);
+				return result;
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.Forced, value, false);
+			}
+		}
+
 		public static int GlRenderMode
 		{
 			get

@@ -78,6 +78,7 @@ namespace BlueStacksTweaker2
 				FillControl(main.labelGuestResolution, ref lng.Labels.GuestResolution, Load);
 				FillControl(main.labelRootForBlueStacks, ref lng.Labels.RootForBlueStacks, Load);
 				FillControl(main.labelDisableWindowOfPurchase, ref lng.Labels.DisableWindowOfPurchase, Load);
+				FillControl(main.labelDisableAutoupdater, ref lng.Labels.DisableUpdater, Load);
 				FillControl(main.labelDPI, ref lng.Labels.DPI, Load);
 				FillControl(main.labelCopyRecommend, ref lng.Labels.CopyRecommend, Load);
 				FillControl(main.labelRemovePreinstalledShortcuts, ref lng.Labels.RemovePreinstalledShortcuts, Load);

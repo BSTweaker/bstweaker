@@ -93,6 +93,7 @@
     <IsFriendsEnabled>Аддон Friends</IsFriendsEnabled>
     <IsWallpaperChangeAllowed>Смена обоев</IsWallpaperChangeAllowed>
     <WallPaperTempHack>Временный хак для смены обоев</WallPaperTempHack>
+	<DisableUpdater>Отключить автообновление</DisableUpdater>
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>

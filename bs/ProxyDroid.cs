@@ -47,7 +47,6 @@ namespace bs
 					new Adb("shell /system/xbin/bstk/su 0 cp /data/data/tmp/" + P.FILE.XML.Org_proxydroid_preferences + " /data/data/org.proxydroid/shared_prefs/" + P.FILE.XML.Org_proxydroid_preferences, Adb.Redirect.RedirectStandardOutput).Run();
 					flag = text2.Contains("bytes");
 					flag = flag && app.Open();
-					new Adb("shell /system/xbin/bstk/su 0 am startservice org.proxydroid/.ProxyDroidService", Adb.Redirect.RedirectStandardOutput).Run();
 				}
 			}
 			catch (Exception e)

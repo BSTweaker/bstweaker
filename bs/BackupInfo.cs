@@ -23,6 +23,8 @@ namespace bs
 
 		public string Comment { get; set; }
 
+		public bool IsBad { get; set; }
+
 		public DateTime SavedDateTime
 		{
 			get

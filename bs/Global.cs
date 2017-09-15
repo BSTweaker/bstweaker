@@ -10,6 +10,10 @@ namespace bs
 {
 	public static class Global
 	{
+		public static int X;
+
+		public static int Y;
+
 		private static Queue<string> queueLog = new Queue<string>(100);
 
 		private static Queue<string> queueMessage = new Queue<string>(100);

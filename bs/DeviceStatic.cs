@@ -310,24 +310,31 @@ namespace bs
 
 		public static bool IsIMEIValid(string source)
 		{
-			int num = 0;
-			int num2 = 0;
-			for (int i = 0; i < source.Length - 1; i++)
+			try
 			{
-				if (i % 2 == 0)
+				int num = 0;
+				int num2 = 0;
+				for (int i = 0; i < source.Length - 1; i++)
 				{
-					num += Convert.ToInt32(source.Substring(i, 1));
-					continue;
+					if (i % 2 == 0)
+					{
+						num += Convert.ToInt32(source.Substring(i, 1));
+						continue;
+					}
+					num2 = Convert.ToInt32(source.Substring(i, 1)) * 2;
+					num += ((num2 < 10) ? num2 : (num2 / 10 + num2 % 10));
 				}
-				num2 = Convert.ToInt32(source.Substring(i, 1)) * 2;
-				num += ((num2 < 10) ? num2 : (num2 / 10 + num2 % 10));
+				num = ((num % 10 != 0) ? (10 - num % 10) : 0);
+				if (num.ToString() != source.Substring(source.Length - 1, 1))
+				{
+					new Log(S.ACTION.Error, string.Format("Invalid IMEI: {0}", source), LogLevel.L_1).Write();
+				}
+				return num.ToString() == source.Substring(source.Length - 1, 1);
 			}
-			num = ((num % 10 != 0) ? (10 - num % 10) : 0);
-			if (num.ToString() != source.Substring(source.Length - 1, 1))
+			catch
 			{
-				new Log(S.ACTION.Error, string.Format("Invalid IMEI: {0}", source), LogLevel.L_1).Write();
+				return false;
 			}
-			return num.ToString() == source.Substring(source.Length - 1, 1);
 		}
 	}
 }

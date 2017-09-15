@@ -123,10 +123,11 @@ namespace bs
 						IsFound = true;
 						Rect = rect;
 					}
+					new Log("Find Result", fileNameSmallBmp + (IsFound ? " is found" : " is not found"), IsFound, LogLevel.L_0).Write();
 				}
 				else
 				{
-					new Log("Find Err", P.FILE.Screenshot + " not found", LogLevel.L_0).Write();
+					new Log("Find Err", P.FILE.Screenshot + " or " + fileNameSmallBmp + " not found", LogLevel.L_0).Write();
 				}
 			}
 			catch (Exception e)

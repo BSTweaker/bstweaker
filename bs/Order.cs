@@ -15,5 +15,9 @@ namespace bs
 		public string ScriptName { get; set; }
 
 		public string ProxyListName { get; set; }
+
+		public int InstallCountDone { get; set; }
+
+		public int SaveCountDone { get; set; }
 	}
 }

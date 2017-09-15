@@ -219,6 +219,8 @@ namespace bs
 
 			public static string CLEAN_APP = "Clean app";
 
+			public static string CLEAN_CACHE = "Clean cache";
+
 			public static string INSTALL_APP = "Install app";
 
 			public static string UNINSTALL_APP = "Uninstall app";
@@ -240,6 +242,8 @@ namespace bs
 			public static string HTTP_GET = "Http:GET";
 
 			public static string STYLE = "Style";
+
+			public static string UPDATER = "Updater";
 
 			internal static readonly object Reboot = "Reboot";
 

@@ -93,6 +93,7 @@
     <IsFriendsEnabled>Addon Friends</IsFriendsEnabled>
     <IsWallpaperChangeAllowed>Wallpaper Change</IsWallpaperChangeAllowed>
     <WallPaperTempHack>Temporary Hack to change Wallpaper</WallPaperTempHack>
+    <DisableUpdater>Disable Autoupdater</DisableUpdater>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>

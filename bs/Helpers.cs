@@ -102,7 +102,27 @@ namespace bs
 						}
 						if (flag)
 						{
-							flag = new Adb("push \"" + Path.Combine(P.DIR.UTILS, P.FILE.SU_X86) + "\" /system/xbin/su", Adb.Redirect.RedirectStandardError).Run().Contains("bytes");
+							string text = new Adb("push \"" + Path.Combine(P.DIR.UTILS, P.FILE.SU_X86) + "\" /system/xbin/su", Adb.Redirect.RedirectStandardError).Run();
+							if (text.Contains("No such file or directory"))
+							{
+								try
+								{
+									File.Copy(Path.Combine(P.DIR.UTILS, P.FILE.SU_X86), Path.Combine(P.DIR.BST_SHARED_FOLDER, P.FILE.SU_X86), true);
+									string text2 = string.Format("{0}/{1}", P.ANDROID_DIR.BST_SHARED_FOLDER, P.FILE.SU_X86);
+									text = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " if=" + text2 + " of=/system/xbin/su\"", Adb.Redirect.RedirectStandardOutput).Run();
+									if (!File.Exists(Path.Combine(P.DIR.BST_SHARED_FOLDER, P.FILE.SU_X86)))
+									{
+										File.Delete(Path.Combine(P.DIR.BST_SHARED_FOLDER, P.FILE.SU_X86));
+									}
+								}
+								catch
+								{
+								}
+							}
+							if (text.Contains("bytes"))
+							{
+								flag = true;
+							}
 						}
 						if (flag)
 						{

@@ -203,8 +203,8 @@ namespace bs
 
 		public bool CleanCache()
 		{
-			bool flag = IsInstalled && string.IsNullOrEmpty(new Adb("shell shell /system/xbin/bstk/su 0 rm -rf /data/data/" + PackageName + "/cache/*", Adb.Redirect.RedirectStandardOutput).Run());
-			new Log(S.ACTION.CLEAN_APP, PackageName, flag, LogLevel.L_0).Write();
+			bool flag = IsInstalled && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/" + PackageName + "/cache/*", Adb.Redirect.RedirectStandardOutput).Run());
+			new Log(S.ACTION.CLEAN_CACHE, PackageName, flag, LogLevel.L_0).Write();
 			return flag;
 		}
 
@@ -575,12 +575,16 @@ namespace bs
 				if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, text)))
 				{
 					flag = new Adb("push \"" + Path.Combine(P.DIR.BS.SharedFolder, text) + "\" /sdcard/windows/BstSharedFolder/" + text, Adb.Redirect.RedirectStandardError).Run().Contains("bytes");
-					if (flag && !new Adb("shell \"/system/xbin/bstk/su 0 busybox tar -zxvf /sdcard/windows/BstSharedFolder/" + text + " data/data/" + app2.PackageName + "\"", Adb.Redirect.RedirectStandardOutput).Run().Contains("invalid tar magic"))
+					if (flag)
 					{
-						string uidGuid = app2.GetUidGuid();
-						if (!string.IsNullOrEmpty(uidGuid))
+						flag = false;
+						if (!new Adb("shell \"/system/xbin/bstk/su 0 busybox tar -zxvf /sdcard/windows/BstSharedFolder/" + text + " data/data/" + app2.PackageName + "\"", Adb.Redirect.RedirectStandardOutput).Run().Contains("invalid tar magic"))
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 busybox chown -h -R " + uidGuid + "." + uidGuid + " /data/data/" + app2.PackageName + "\"", Adb.Redirect.RedirectStandardOutput).Run());
+							string uidGuid = app2.GetUidGuid();
+							if (!string.IsNullOrEmpty(uidGuid))
+							{
+								flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 busybox chown -h -R " + uidGuid + "." + uidGuid + " /data/data/" + app2.PackageName + "\"", Adb.Redirect.RedirectStandardOutput).Run());
+							}
 						}
 					}
 					File.Delete(Path.Combine(P.DIR.BS.SharedFolder, text));

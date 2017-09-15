@@ -71,6 +71,14 @@ namespace bs
 			}
 		}
 
+		public static string PATH_TO_UPDATER
+		{
+			get
+			{
+				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Updater");
+			}
+		}
+
 		public static string PATH_TO_BLUESTACKS_GP
 		{
 			get
@@ -235,6 +243,14 @@ namespace bs
 			}
 		}
 
+		internal static BsRegSummary CLIENT_VERSION
+		{
+			get
+			{
+				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
+			}
+		}
+
 		internal static BsRegSummary INSTALL_DIR
 		{
 			get
@@ -280,14 +296,6 @@ namespace bs
 			get
 			{
 				return new BsRegSummary(PATH_TO_BLUESTACKS, "Version", RegistryValueKind.String);
-			}
-		}
-
-		internal static BsRegSummary CLIENT_VERSION
-		{
-			get
-			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
 			}
 		}
 
@@ -619,6 +627,22 @@ namespace bs
 			}
 		}
 
+		internal static BsRegSummary ManifestUrl
+		{
+			get
+			{
+				return new BsRegSummary(PATH_TO_UPDATER, "ManifestUrl", RegistryValueKind.String);
+			}
+		}
+
+		public static BsRegSummary Forced
+		{
+			get
+			{
+				return new BsRegSummary(PATH_TO_UPDATER, "Forced", RegistryValueKind.DWord);
+			}
+		}
+
 		internal static object Read(BsRegSummary bsRegSummary, bool NeedLog = true)
 		{
 			object obj = string.Empty;
@@ -681,6 +705,31 @@ namespace bs
 				{
 					new Log(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag, LogLevel.L_1).Write();
 				}
+			}
+			return flag;
+		}
+
+		public static bool Delete(BsRegSummary bsRegSummary, bool NeedLog = true)
+		{
+			bool flag = false;
+			try
+			{
+				Console.WriteLine(Path.Combine(Registry.LocalMachine.Name, bsRegSummary.RegParameter));
+				RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, true);
+				if (!string.IsNullOrEmpty(registryKey.GetValue(bsRegSummary.RegParameter, "").ToString()))
+				{
+					registryKey.DeleteValue(bsRegSummary.RegParameter);
+				}
+				registryKey.Close();
+				flag = true;
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.WRITE, bsRegSummary.ToString(), e).Write();
+			}
+			if (NeedLog)
+			{
+				new Log(S.ACTION.DELETE, bsRegSummary.ToString(), flag, LogLevel.L_1).Write();
 			}
 			return flag;
 		}

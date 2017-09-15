@@ -991,11 +991,6 @@ namespace BlueStacksTweaker2
 
 		private void button2_Click(object sender, EventArgs e)
 		{
-			string arguments = "&is_portrait=true&package=com.speedsoftware.rootexplorer";
-			new Http("http://127.0.0.1:2871/changeorientaion", arguments).Post();
-			new Http("http://127.0.0.1:2871/isgmvisible").Get();
-			new Http("http://127.0.0.1:2872/refreshwindow").Get();
-			new Http("http://127.0.0.1:2872/refreshwindow").Post();
 		}
 
 		private void button3_Click(object sender, EventArgs e)
@@ -1094,6 +1089,11 @@ namespace BlueStacksTweaker2
 		private void buttonWipeDataResize_Click(object sender, EventArgs e)
 		{
 			gTabUtils.buttonWipeDataResize_Click(sender, e);
+		}
+
+		private void buttonDisableUpdater_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonDisableUpdater_Click(Convert.ToBoolean((sender as Button).Tag));
 		}
 	}
 }

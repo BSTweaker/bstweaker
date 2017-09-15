@@ -68,5 +68,21 @@ namespace BlueStacksTweaker2
 		{
 			Helpers.FrontendBanner(Convert.ToBoolean(e.Argument));
 		}
+
+		internal void buttonDisableUpdater_Click(bool Patch)
+		{
+			if (Patch)
+			{
+				Info.ManifestUrl = string.Empty;
+				BsRegistry.Delete(BsRegistry.Forced, false);
+				new Log(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, string.IsNullOrEmpty(Info.ManifestUrl), LogLevel.L_5).Write();
+			}
+			else
+			{
+				string text = (Info.ManifestUrl = "http://cdn.bluestacks.com/updates/manifest_2.7.320.8504_gamemanager");
+				Info.Forced = 0;
+				new Log(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, text.Equals(Info.ManifestUrl) && Info.Forced == 0, LogLevel.L_5).Write();
+			}
+		}
 	}
 }
