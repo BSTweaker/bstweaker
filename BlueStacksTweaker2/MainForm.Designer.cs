@@ -63,7 +63,6 @@ namespace BlueStacksTweaker2
 			this.tabPageConfig = new System.Windows.Forms.TabPage();
 			this.groupBoxConfig = new System.Windows.Forms.GroupBox();
 			this.groupBoxProfiles = new System.Windows.Forms.GroupBox();
-			this.labelNotSupport = new System.Windows.Forms.Label();
 			this.dataGridViewProfiles = new System.Windows.Forms.DataGridView();
 			this.buttonProfileDelete = new System.Windows.Forms.Button();
 			this.buttonProfileLoad = new System.Windows.Forms.Button();
@@ -105,7 +104,6 @@ namespace BlueStacksTweaker2
 			this.buttonOpenPhones = new System.Windows.Forms.Button();
 			this.comboBoxPhones = new System.Windows.Forms.ComboBox();
 			this.groupBoxGUID = new System.Windows.Forms.GroupBox();
-			this.labelPatchUUIDBS3 = new System.Windows.Forms.Label();
 			this.buttonGUIDApply = new System.Windows.Forms.Button();
 			this.buttonUnpatchGUID = new System.Windows.Forms.Button();
 			this.buttonPatchFrontend = new System.Windows.Forms.Button();
@@ -258,6 +256,7 @@ namespace BlueStacksTweaker2
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.buttonCheckUpd = new System.Windows.Forms.Button();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
+			this.labelNotSupport = new System.Windows.Forms.Label();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBox8.SuspendLayout();
@@ -595,7 +594,6 @@ namespace BlueStacksTweaker2
 			this.groupBoxConfig.Size = new System.Drawing.Size(660, 275);
 			this.groupBoxConfig.TabIndex = 15;
 			this.groupBoxConfig.TabStop = false;
-			this.groupBoxProfiles.Controls.Add(this.labelNotSupport);
 			this.groupBoxProfiles.Controls.Add(this.dataGridViewProfiles);
 			this.groupBoxProfiles.Location = new System.Drawing.Point(244, 9);
 			this.groupBoxProfiles.Name = "groupBoxProfiles";
@@ -603,13 +601,6 @@ namespace BlueStacksTweaker2
 			this.groupBoxProfiles.TabIndex = 18;
 			this.groupBoxProfiles.TabStop = false;
 			this.groupBoxProfiles.Text = "Profiles";
-			this.labelNotSupport.AutoSize = true;
-			this.labelNotSupport.Location = new System.Drawing.Point(6, 188);
-			this.labelNotSupport.Name = "labelNotSupport";
-			this.labelNotSupport.Size = new System.Drawing.Size(74, 13);
-			this.labelNotSupport.TabIndex = 6;
-			this.labelNotSupport.Text = "Not supported";
-			this.labelNotSupport.Visible = false;
 			this.dataGridViewProfiles.BackgroundColor = System.Drawing.SystemColors.Window;
 			this.dataGridViewProfiles.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.dataGridViewProfiles.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -957,7 +948,6 @@ namespace BlueStacksTweaker2
 			this.comboBoxPhones.Name = "comboBoxPhones";
 			this.comboBoxPhones.Size = new System.Drawing.Size(361, 21);
 			this.comboBoxPhones.TabIndex = 7;
-			this.groupBoxGUID.Controls.Add(this.labelPatchUUIDBS3);
 			this.groupBoxGUID.Controls.Add(this.buttonGUIDApply);
 			this.groupBoxGUID.Controls.Add(this.buttonUnpatchGUID);
 			this.groupBoxGUID.Controls.Add(this.buttonPatchFrontend);
@@ -972,12 +962,6 @@ namespace BlueStacksTweaker2
 			this.groupBoxGUID.TabIndex = 2;
 			this.groupBoxGUID.TabStop = false;
 			this.groupBoxGUID.Text = "GUID";
-			this.labelPatchUUIDBS3.Location = new System.Drawing.Point(0, 66);
-			this.labelPatchUUIDBS3.Name = "labelPatchUUIDBS3";
-			this.labelPatchUUIDBS3.Size = new System.Drawing.Size(263, 13);
-			this.labelPatchUUIDBS3.TabIndex = 7;
-			this.labelPatchUUIDBS3.Text = "BlueStacks 3 supported  (test mode)";
-			this.labelPatchUUIDBS3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			this.buttonGUIDApply.Image = BlueStacksTweaker2.Properties.Resources.Apply;
 			this.buttonGUIDApply.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonGUIDApply.Location = new System.Drawing.Point(182, 200);
@@ -1071,6 +1055,7 @@ namespace BlueStacksTweaker2
 			this.tabPageMain.TabIndex = 0;
 			this.tabPageMain.Text = "Main";
 			this.tabPageMain.UseVisualStyleBackColor = true;
+			this.groupBoxStaticInfo.Controls.Add(this.labelNotSupport);
 			this.groupBoxStaticInfo.Controls.Add(this.groupBoxDiskSize);
 			this.groupBoxStaticInfo.Controls.Add(this.dataGridViewStaticInfo);
 			this.groupBoxStaticInfo.Location = new System.Drawing.Point(6, 6);
@@ -2355,8 +2340,18 @@ namespace BlueStacksTweaker2
 			this.panelBotttomInstance.Name = "panelBotttomInstance";
 			this.panelBotttomInstance.Size = new System.Drawing.Size(679, 26);
 			this.panelBotttomInstance.TabIndex = 12;
+			this.labelNotSupport.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 204);
+			this.labelNotSupport.ForeColor = System.Drawing.Color.Red;
+			this.labelNotSupport.Location = new System.Drawing.Point(6, 119);
+			this.labelNotSupport.Name = "labelNotSupport";
+			this.labelNotSupport.Size = new System.Drawing.Size(404, 32);
+			this.labelNotSupport.TabIndex = 7;
+			this.labelNotSupport.Text = "This version {0} is not supported!!!";
+			this.labelNotSupport.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.labelNotSupport.Visible = false;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.BackColor = System.Drawing.SystemColors.Control;
 			base.ClientSize = new System.Drawing.Size(684, 371);
 			base.Controls.Add(this.panelBotttomInstance);
 			base.Controls.Add(this.panelStatus);
@@ -2383,7 +2378,6 @@ namespace BlueStacksTweaker2
 			this.groupBoxConfig.ResumeLayout(false);
 			this.groupBoxConfig.PerformLayout();
 			this.groupBoxProfiles.ResumeLayout(false);
-			this.groupBoxProfiles.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewProfiles).EndInit();
 			this.groupBoxResolution.ResumeLayout(false);
 			this.groupBoxResolution.PerformLayout();
@@ -2835,8 +2829,6 @@ namespace BlueStacksTweaker2
 
 		private ToolStripStatusLabel toolStripStatusLabelXDA;
 
-		internal Label labelPatchUUIDBS3;
-
 		public Button buttonFindPatchMyAppsOnly;
 
 		internal Label labelRemoveAppCenter;
@@ -2846,8 +2838,6 @@ namespace BlueStacksTweaker2
 		internal ComboBox comboBoxInstance;
 
 		internal CheckBox checkBoxWithChild;
-
-		internal Label labelNotSupport;
 
 		internal Label labelInstance;
 
@@ -2904,5 +2894,7 @@ namespace BlueStacksTweaker2
 		internal Button buttonDisableUpdaterPatch;
 
 		internal Button buttonDisableUpdaterUnPatch;
+
+		internal Label labelNotSupport;
 	}
 }

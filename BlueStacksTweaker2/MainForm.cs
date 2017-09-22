@@ -174,7 +174,9 @@ namespace BlueStacksTweaker2
 				Owner = "0",
 				Attr = "0775"
 			};
-			Global.BlueStacks3 = Info.Version.Contains("2.10");
+			string version = Info.Version;
+			Global.BlueStacks35 = version.Contains("2.50");
+			Global.BlueStacks3 = version.Contains("2.10") | Global.BlueStacks35;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			if (DEBUG)
@@ -192,9 +194,12 @@ namespace BlueStacksTweaker2
 				new Log(S.ACTION.DEBUG, "Stage 10", LogLevel.L_0).Write();
 			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (Global.BlueStacks3)
+			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.")))
 			{
 				labelNotSupport.Visible = true;
+			}
+			if (Global.BlueStacks3)
+			{
 				dataGridViewProfiles.Visible = false;
 				Button button = buttonProfileLoad;
 				Button button2 = buttonProfileSaveUpdate;

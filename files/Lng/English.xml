@@ -86,7 +86,6 @@
     <IsUseFrontendBanner>Frontend Banner (2.6 - 2.7)</IsUseFrontendBanner>
     <RestartBStoApllyChanges>Restart BlueStacks to aplly changes</RestartBStoApllyChanges>
     <CheckForUpdBST>BSTweaker. Check for updates.</CheckForUpdBST>
-    <SignInWithGoogle>BlueStacks 3 supported  (test mode)</SignInWithGoogle>
     <RemoveGoogleSignin>Disable Google sign in (not recommended)</RemoveGoogleSignin>
     <Instance>Instance</Instance>
     <IsGiftPackEnabled>Tab Gift</IsGiftPackEnabled>
@@ -94,6 +93,7 @@
     <IsWallpaperChangeAllowed>Wallpaper Change</IsWallpaperChangeAllowed>
     <WallPaperTempHack>Temporary Hack to change Wallpaper</WallPaperTempHack>
     <DisableUpdater>Disable Autoupdater</DisableUpdater>
+    <NotSupport>This version {0} is not supported!!!</NotSupport>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>

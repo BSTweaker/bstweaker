@@ -94,6 +94,7 @@
     <IsWallpaperChangeAllowed>Смена обоев</IsWallpaperChangeAllowed>
     <WallPaperTempHack>Временный хак для смены обоев</WallPaperTempHack>
 	<DisableUpdater>Отключить автообновление</DisableUpdater>
+	<NotSupport>Эта версия {0} не поддерживается!!!</NotSupport>
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>

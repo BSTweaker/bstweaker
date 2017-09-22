@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Text.RegularExpressions;
@@ -10,6 +11,8 @@ namespace bs
 {
 	public class App : IComparable
 	{
+		private static long progressBytes = 0;
+
 		public string Name { get; set; }
 
 		public string FileName { get; set; }
@@ -430,7 +433,6 @@ namespace bs
 		private bool BackupAppTarGz(string FolderName, string Random_Name)
 		{
 			string text = Random_Name + ".tar.gz";
-			bool flag = false;
 			try
 			{
 				foreach (string file in Utils.GetFiles(P.DIR.BS.SharedFolder, "*.tar.gz"))
@@ -450,18 +452,13 @@ namespace bs
 			{
 				new Adb("shell \"/system/xbin/bstk/su 0 busybox tar -zcvf /sdcard/windows/BstSharedFolder/" + text + " data/data/" + PackageName + " --exclude=*.dex\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 			}
-			new Adb("pull /sdcard/windows/BstSharedFolder/" + text + " \"" + Path.Combine(P.DIR.BS.SharedFolder, text) + "\"", Adb.Redirect.RedirectStandardError).Run();
-			flag = File.Exists(Path.Combine(P.DIR.BS.SharedFolder, text));
-			if (flag)
+			if (File.Exists(Path.Combine(P.DIR.Backup, FolderName, text)))
 			{
-				if (File.Exists(Path.Combine(P.DIR.Backup, FolderName, text)))
-				{
-					File.Delete(Path.Combine(P.DIR.Backup, FolderName, text));
-				}
-				File.Copy(Path.Combine(P.DIR.BS.SharedFolder, text), Path.Combine(P.DIR.Backup, FolderName, text), true);
-				flag = File.Exists(Path.Combine(P.DIR.Backup, FolderName, text));
+				File.Delete(Path.Combine(P.DIR.Backup, FolderName, text));
 			}
-			return flag;
+			string text2 = new Adb("pull /sdcard/windows/BstSharedFolder/" + text + " \"" + Path.Combine(P.DIR.Backup, FolderName, text) + "\"", Adb.Redirect.RedirectStandardError).Run();
+			new Log("Stage", "pull ended. answer: " + text2, LogLevel.L_0).Write();
+			return File.Exists(Path.Combine(P.DIR.Backup, FolderName, text));
 		}
 
 		public static bool RestoreApp(string FolderName, string BackupName)
@@ -557,6 +554,16 @@ namespace bs
 
 		private static bool RestoreAppTarGz(string FolderName, string BackupName)
 		{
+			if (!Global.WorkerFC.IsBusy)
+			{
+				Global.WorkerFC = new BackgroundWorker
+				{
+					WorkerSupportsCancellation = true,
+					WorkerReportsProgress = true
+				};
+				Global.WorkerFC.DoWork += WorkerForProgressCopy_DoWork;
+				Global.WorkerFC.ProgressChanged += WorkerForForProgressCopy_ProgressChanged;
+			}
 			bool flag = false;
 			string text = BackupName + ".tar.gz";
 			try
@@ -574,7 +581,14 @@ namespace bs
 				}
 				if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, text)))
 				{
+					new Log("Stage 1. Path", Path.Combine(P.DIR.BS.SharedFolder, text), LogLevel.L_0).Write();
+					Global.WorkerFC.RunWorkerAsync("/sdcard/windows/BstSharedFolder/" + text);
 					flag = new Adb("push \"" + Path.Combine(P.DIR.BS.SharedFolder, text) + "\" /sdcard/windows/BstSharedFolder/" + text, Adb.Redirect.RedirectStandardError).Run().Contains("bytes");
+					new Log("Stage 2. push", Path.Combine(P.DIR.BS.SharedFolder, text), LogLevel.L_0).Write();
+					if (Global.WorkerFC.IsBusy)
+					{
+						Global.WorkerFC.CancelAsync();
+					}
 					if (flag)
 					{
 						flag = false;
@@ -594,7 +608,46 @@ namespace bs
 			{
 				new LogCatch("RestoreApp", e).Write();
 			}
+			if (Global.WorkerFC.IsBusy)
+			{
+				Global.WorkerFC.CancelAsync();
+			}
 			return flag;
+		}
+
+		private static void WorkerForProgressCopy_DoWork(object sender, DoWorkEventArgs e)
+		{
+			string fileName = (string)e.Argument;
+			while (Global.WorkerCycle.IsBusy && !Global.WorkerFC.CancellationPending)
+			{
+				progressBytes = ProgressCopyWindowsToAndroid(fileName);
+				Global.WorkerFC.ReportProgress(0);
+				Thread.Sleep(500);
+			}
+		}
+
+		private static void WorkerForForProgressCopy_ProgressChanged(object sender, ProgressChangedEventArgs e)
+		{
+			Console.WriteLine(progressBytes);
+			new Log("Progress", progressBytes / 1024 / 1024 + "Mb", true, LogLevel.L_0).Write();
+		}
+
+		private static long ProgressCopyWindowsToAndroid(string FileName)
+		{
+			long result = 0L;
+			try
+			{
+				string text = new Adb("shell \"/system/xbin/bstk/su 0 stat -t " + FileName + " | awk '{print $2}' \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				if (!text.Contains("No such file or directory"))
+				{
+					result = Convert.ToInt64(text);
+				}
+			}
+			catch (Exception e)
+			{
+				new LogCatch(S.ACTION.READ, e).Write();
+			}
+			return result;
 		}
 
 		public static bool OpenBrowserWithParams(string Link, string BrowserName = null, string BrowserVersion = null)

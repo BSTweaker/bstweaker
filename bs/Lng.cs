@@ -184,6 +184,8 @@ namespace bs
 			public string WallPaperTempHack;
 
 			public string DisableUpdater;
+
+			public string NotSupport;
 		}
 
 		public class CheckBox
