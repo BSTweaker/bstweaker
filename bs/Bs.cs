@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading;
 
 namespace bs
 {
@@ -66,8 +67,9 @@ namespace bs
 		public static bool ForceKillAll()
 		{
 			bool flag = true;
-			flag = flag & FullStop() & BsServices.StopService(BsServices.NameOfService.BstkDrv) & BsServices.StopService(BsServices.NameOfService.BstHdDrv) & Cmd.KillProcess("HD-") & Cmd.KillProcess("BlueStacks") & Cmd.KillProcess("BstkSVC");
+			flag = flag & FullStop() & BsServices.StopService(BsServices.NameOfService.BstkDrv) & BsServices.StopService(BsServices.NameOfService.BstHdDrv) & Cmd.KillProcess("HD-") & Cmd.KillProcess("Bluestacks") & Cmd.KillProcess("BlueStacks") & Cmd.KillProcess("BstkSVC");
 			new Log(S.ACTION.FORCE_KILL, flag, LogLevel.L_4).Write();
+			Thread.Sleep(1000);
 			return flag;
 		}
 	}

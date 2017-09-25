@@ -10,10 +10,10 @@ using System.Reflection;
 using System.Security.Principal;
 using System.Text;
 using System.Windows.Forms;
-using BlueStacksTweaker2.Properties;
+using BlueStacksTweaker3.Properties;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	public partial class MainForm : Form
 	{
@@ -113,7 +113,7 @@ namespace BlueStacksTweaker2
 			}
 			if (!DEBUG)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 2", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx-2.10.xx (BS 3)");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 3", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 3.50.xx");
 			}
 			else
 			{
@@ -194,7 +194,7 @@ namespace BlueStacksTweaker2
 				new Log(S.ACTION.DEBUG, "Stage 10", LogLevel.L_0).Write();
 			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.")))
+			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.") | version.Contains("2.50.")))
 			{
 				labelNotSupport.Visible = true;
 			}
@@ -298,6 +298,7 @@ namespace BlueStacksTweaker2
 					stringBuilder.AppendLine("suX86 exist: " + File.Exists(Path.Combine(P.DIR.UTILS, P.FILE.SU_X86)).ToString());
 					stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker);
 					stringBuilder.AppendLine("HdCommonState: " + BsGUID.HdCommonStateChecker);
+					stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked);
 					string guid = Info.Guid;
 					stringBuilder.AppendLine("GUID: " + guid);
 					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
@@ -935,21 +936,44 @@ namespace BlueStacksTweaker2
 			}
 			if (tabControlMain.SelectedTab == tabPageHelpers)
 			{
-				Button button3 = buttonRootOn;
-				Button button4 = buttonRootOff;
-				Button button5 = buttonPreinstalledShortcutsRemove;
-				Button button6 = buttonPreinstalledShortcutsRestore;
-				Button button7 = buttonGoogleSigninRemove;
-				Button button8 = buttonGoogleSigninRestore;
-				Button button9 = buttonDisablePurchaseOn;
-				button3.Enabled = button4.Enabled = button5.Enabled = button6.Enabled = button7.Enabled = button8.Enabled = button9.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				bool flag3;
+				bool enabled;
+				if (Global.BlueStacks35)
+				{
+					Button button3 = buttonRootUnlock;
+					Button button4 = buttonRootOn;
+					flag3 = buttonRootOff.Visible = Info.IsRootUnlocked == RootState.Unlocked;
+					enabled = button4.Visible = flag3;
+					button3.Visible = !enabled;
+					labelStartBSForUseRoot.Visible = !Global.IsAdbConnected && buttonRootOn.Visible;
+					labelStopBSForUseRoot.Visible = Global.IsBlueStacksRunning && buttonRootUnlock.Visible;
+				}
+				else
+				{
+					Button button5 = buttonRootOn;
+					enabled = buttonRootOff.Visible = true;
+					button5.Visible = enabled;
+					labelStartBSForUseRoot.Visible = !Global.IsAdbConnected;
+				}
+				buttonRootUnlock.Enabled = !Global.IsBlueStacksRunning;
+				Button button6 = buttonRootOn;
+				enabled = buttonRootOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				button6.Enabled = enabled;
+				Button button7 = buttonPreinstalledShortcutsRemove;
+				Button button8 = buttonPreinstalledShortcutsRestore;
+				Button button9 = buttonGoogleSigninRemove;
+				Button button10 = buttonGoogleSigninRestore;
+				Button button11 = buttonDisablePurchaseOn;
+				flag3 = button9.Enabled = button10.Enabled = button11.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				enabled = button8.Enabled = flag3;
+				button7.Enabled = enabled;
 				labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
 			}
 			if (tabControlMain.SelectedTab == tabPageUtils)
 			{
 				buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
-				Button button10 = buttonWipeData;
-				button10.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
+				Button button12 = buttonWipeData;
+				button12.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
 				labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
 				labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
 				labelStopBSForUseUtilsFactoryReset.Visible = Global.IsBlueStacksRunning;
@@ -973,18 +997,18 @@ namespace BlueStacksTweaker2
 				buttonShell.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 				buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
 				buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-				Button button11 = buttonFCUpRight;
-				Button button12 = buttonFCUpdateRight;
-				bool flag13 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected);
-				bool enabled = (button12.Enabled = flag13);
-				button11.Enabled = enabled;
+				Button button13 = buttonFCUpRight;
+				Button button14 = buttonFCUpdateRight;
+				bool flag3 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected);
+				bool enabled = (button14.Enabled = flag3);
+				button13.Enabled = enabled;
 				toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
 				toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 				toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
 				ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
 				ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
-				flag13 = toolStripMenuItemFCChmod.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-				enabled = toolStripMenuItem2.Enabled = flag13;
+				flag3 = toolStripMenuItemFCChmod.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+				enabled = toolStripMenuItem2.Enabled = flag3;
 				toolStripMenuItem.Enabled = enabled;
 			}
 			if (tabControlMain.SelectedTab == tabPageBackup)

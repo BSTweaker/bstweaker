@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	public class TabMain
 	{

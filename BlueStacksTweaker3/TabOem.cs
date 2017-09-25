@@ -1,9 +1,9 @@
 using System;
 using System.Windows.Forms;
-using BlueStacksTweaker2.Properties;
+using BlueStacksTweaker3.Properties;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	internal class TabOem
 	{

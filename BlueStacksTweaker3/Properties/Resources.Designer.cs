@@ -6,7 +6,7 @@ using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
 
-namespace BlueStacksTweaker2.Properties
+namespace BlueStacksTweaker3.Properties
 {
 	[DebuggerNonUserCode]
 	[CompilerGenerated]
@@ -24,7 +24,7 @@ namespace BlueStacksTweaker2.Properties
 			{
 				if (resourceMan == null)
 				{
-					resourceMan = new ResourceManager("BlueStacksTweaker2.Properties.Resources", typeof(Resources).Assembly);
+					resourceMan = new ResourceManager("BlueStacksTweaker3.Properties.Resources", typeof(Resources).Assembly);
 				}
 				return resourceMan;
 			}

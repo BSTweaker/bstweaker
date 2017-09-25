@@ -1,4 +1,4 @@
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	public enum ProgressBarDisplayText
 	{

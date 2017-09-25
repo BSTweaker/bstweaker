@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	public partial class FormProgress : Form
 	{

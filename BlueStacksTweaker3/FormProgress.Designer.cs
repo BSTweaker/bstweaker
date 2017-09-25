@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	partial class FormProgress
 	{
@@ -21,11 +21,11 @@ namespace BlueStacksTweaker2
 
 		private void InitializeComponent()
 		{
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BlueStacksTweaker2.FormProgress));
+			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BlueStacksTweaker3.FormProgress));
 			this.labelTranferFile = new System.Windows.Forms.Label();
 			this.panel1 = new System.Windows.Forms.Panel();
 			this.buttonFCCancelCopy = new System.Windows.Forms.Button();
-			this.customProgressBarTransfer = new BlueStacksTweaker2.CustomProgressBar();
+			this.customProgressBarTransfer = new BlueStacksTweaker3.CustomProgressBar();
 			this.panel1.SuspendLayout();
 			base.SuspendLayout();
 			this.labelTranferFile.AutoSize = true;
@@ -46,7 +46,7 @@ namespace BlueStacksTweaker2
 			this.buttonFCCancelCopy.UseVisualStyleBackColor = true;
 			this.buttonFCCancelCopy.Click += new System.EventHandler(buttonFCCancelCopy_Click);
 			this.customProgressBarTransfer.CustomText = null;
-			this.customProgressBarTransfer.DisplayStyle = BlueStacksTweaker2.ProgressBarDisplayText.Percentage;
+			this.customProgressBarTransfer.DisplayStyle = BlueStacksTweaker3.ProgressBarDisplayText.Percentage;
 			this.customProgressBarTransfer.Location = new System.Drawing.Point(12, 52);
 			this.customProgressBarTransfer.Name = "customProgressBarTransfer";
 			this.customProgressBarTransfer.Size = new System.Drawing.Size(365, 23);

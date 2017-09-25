@@ -2,7 +2,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	internal class CustomProgressBar : ProgressBar
 	{

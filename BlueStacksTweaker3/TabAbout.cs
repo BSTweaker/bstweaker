@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Reflection;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	internal class TabAbout
 	{

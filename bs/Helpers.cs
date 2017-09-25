@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
 
@@ -5,6 +7,48 @@ namespace bs
 {
 	public class Helpers
 	{
+		public static void UnlockRoot()
+		{
+			bool flag = false;
+			Bs.ForceKillAll();
+			Global.QueueLog.Clear();
+			List<Instance> list = Instance.GetList();
+			foreach (Instance item in list)
+			{
+				new VirtualBox("unregistervm " + item.Name, VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+			}
+			new VirtualBox(" modifyhd \"" + Path.Combine(P.DIR.ANDROID, P.FILE.ROOT_VDI) + "\" --type Normal", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+			flag = MakeRootNormal();
+			foreach (Instance item2 in list)
+			{
+				new VirtualBox("registervm \"" + Path.Combine(Info.DataDir, item2.Name, item2.Name + ".bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+			}
+			new Log("Unlock", flag, LogLevel.L_4).Write();
+		}
+
+		private static bool MakeRootNormal()
+		{
+			bool result = false;
+			string path = Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk);
+			string empty = string.Empty;
+			if (File.Exists(path))
+			{
+				try
+				{
+					empty = File.ReadAllText(path);
+					empty = empty.Replace("location=\"Root.vdi\" format=\"VDI\" type=\"Readonly\"", "location=\"Root.vdi\" format=\"VDI\" type=\"Normal\"");
+					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk_orig), empty);
+					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk), empty);
+					result = true;
+				}
+				catch (Exception e)
+				{
+					new LogCatch(S.ACTION.CREATE_ANDROID_BSTK, e).Write();
+				}
+			}
+			return result;
+		}
+
 		public static bool PreinstalledShortcuts(bool Patch)
 		{
 			bool flag = Adb.AdbConnected();

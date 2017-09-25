@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	internal class TabHelpers
 	{
@@ -26,7 +26,14 @@ namespace BlueStacksTweaker2
 
 		private void WorkerForButtonRoot_DoWork(object sender, DoWorkEventArgs e)
 		{
-			Helpers.Root(Convert.ToBoolean(e.Argument));
+			if ((string)e.Argument == "Unlock")
+			{
+				Helpers.UnlockRoot();
+			}
+			else
+			{
+				Helpers.Root(Convert.ToBoolean(e.Argument));
+			}
 		}
 
 		internal void ButtonDisablePurchase_Click(object sender, EventArgs e)

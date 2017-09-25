@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
-using BlueStacksTweaker2.Properties;
+using BlueStacksTweaker3.Properties;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	internal class Language
 	{
@@ -66,15 +66,19 @@ namespace BlueStacksTweaker2
 				FillControl(main.groupBoxFactoryReset, ref lng.GroupBoxes.FactoryReset, Load);
 				FillControl(main.groupBoxFactoryResetWipe, ref lng.GroupBoxes.FactoryResetWipe, Load);
 				FillControl(main.labelStartBSForUsePhone, ref lng.Labels.StartBSForUse, Load);
+				Label labelStartBSForUseRoot = main.labelStartBSForUseRoot;
 				Label labelStartBSForUseHelpers = main.labelStartBSForUseHelpers;
 				Label labelStartBSForUseUtilsCompress = main.labelStartBSForUseUtilsCompress;
 				string text = (main.labelStartBSForUseUtilsFactoryReset.Text = main.labelStartBSForUsePhone.Text);
 				string text3 = (labelStartBSForUseUtilsCompress.Text = text);
-				labelStartBSForUseHelpers.Text = text3;
+				string text5 = (labelStartBSForUseHelpers.Text = text3);
+				labelStartBSForUseRoot.Text = text5;
 				FillControl(main.labelStopBSForUseGUID, ref lng.Labels.StopBSForUse, Load);
+				Label labelStopBSForUseRoot = main.labelStopBSForUseRoot;
 				Label labelStopBSForUseResolution = main.labelStopBSForUseResolution;
 				text3 = main.labelStopBSForUseUtilsFactoryReset.Text = main.labelStopBSForUseGUID.Text;
-				labelStopBSForUseResolution.Text = text3;
+				text5 = labelStopBSForUseResolution.Text = text3;
+				labelStopBSForUseRoot.Text = text5;
 				FillControl(main.labelGuestResolution, ref lng.Labels.GuestResolution, Load);
 				FillControl(main.labelRootForBlueStacks, ref lng.Labels.RootForBlueStacks, Load);
 				FillControl(main.labelDisableWindowOfPurchase, ref lng.Labels.DisableWindowOfPurchase, Load);
@@ -120,9 +124,10 @@ namespace BlueStacksTweaker2
 				Button buttonUtilsCompressFull = main.buttonUtilsCompressFull;
 				Button buttonPhoneApply = main.buttonPhoneApply;
 				Button buttonRAMApply = main.buttonRAMApply;
-				text = buttonPhoneApply.Text = buttonRAMApply.Text = main.buttonResolutionApply.Text = main.buttonGUIDApply.Text;
-				text3 = buttonUtilsCompressFull.Text = text;
-				buttonDPIApply.Text = text3;
+				text = buttonRAMApply.Text = main.buttonResolutionApply.Text = main.buttonGUIDApply.Text;
+				text3 = buttonPhoneApply.Text = text;
+				text5 = buttonUtilsCompressFull.Text = text3;
+				buttonDPIApply.Text = text5;
 				FillControl(main.buttonGoogleAdvIDRead, ref lng.Buttons.Read, Load);
 				FillControl(main.buttonGoogleAdvIDChange, ref lng.Buttons.Change, Load);
 				FillControl(main.buttonGUIDRandom, ref lng.Buttons.Random, Load);

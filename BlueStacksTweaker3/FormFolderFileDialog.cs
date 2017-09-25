@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	public partial class FormFolderFileDialog : Form
 	{

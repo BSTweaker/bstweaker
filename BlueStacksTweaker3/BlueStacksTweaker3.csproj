@@ -3,8 +3,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net40</TargetFramework>
     <TargetFrameworkProfile>Client</TargetFrameworkProfile>
-    <AssemblyName>BlueStacksTweaker2</AssemblyName>
-    <RootNamespace>BlueStacksTweaker2</RootNamespace>
+    <AssemblyName>BlueStacksTweaker3</AssemblyName>
+    <RootNamespace>BlueStacksTweaker3</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	partial class FormFolderFileDialog
 	{
@@ -20,7 +20,7 @@ namespace BlueStacksTweaker2
 
 		private void InitializeComponent()
 		{
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BlueStacksTweaker2.FormFolderFileDialog));
+			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BlueStacksTweaker3.FormFolderFileDialog));
 			this.textBoxFolderFileName = new System.Windows.Forms.TextBox();
 			this.labelDialogName = new System.Windows.Forms.Label();
 			this.buttonDialogOk = new System.Windows.Forms.Button();

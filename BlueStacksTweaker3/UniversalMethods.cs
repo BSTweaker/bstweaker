@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	public static class UniversalMethods
 	{

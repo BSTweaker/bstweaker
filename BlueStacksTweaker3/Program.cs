@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	internal static class Program
 	{

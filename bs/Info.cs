@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace bs
 {
@@ -210,6 +211,35 @@ namespace bs
 				{
 					BsRegistry.Write(BsRegistry.IsOneTimeSetupDone, value);
 				}
+			}
+		}
+
+		public static RootState IsRootUnlocked
+		{
+			get
+			{
+				RootState result = RootState.Unknown;
+				string path = Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk);
+				string empty = string.Empty;
+				if (File.Exists(path))
+				{
+					try
+					{
+						empty = File.ReadAllText(path);
+						if (new Regex("HardDisk.*Root.*type=\"Readonly\"").Match(empty).Success)
+						{
+							result = RootState.Locked;
+						}
+						else if (new Regex("HardDisk.*Root.*type=\"Normal\"").Match(empty).Success)
+						{
+							result = RootState.Unlocked;
+						}
+					}
+					catch
+					{
+					}
+				}
+				return result;
 			}
 		}
 

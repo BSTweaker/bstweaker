@@ -3,7 +3,7 @@ using System.Configuration;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
-namespace BlueStacksTweaker2.Properties
+namespace BlueStacksTweaker3.Properties
 {
 	[GeneratedCode("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "14.0.0.0")]
 	[CompilerGenerated]

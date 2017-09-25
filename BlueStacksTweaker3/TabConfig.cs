@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using bs;
 using Microsoft.VisualBasic.FileIO;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	internal class TabConfig
 	{

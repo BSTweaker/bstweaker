@@ -9,7 +9,7 @@ using System.Threading;
 using System.Windows.Forms;
 using bs;
 
-namespace BlueStacksTweaker2
+namespace BlueStacksTweaker3
 {
 	public class TabUtils
 	{
@@ -494,8 +494,12 @@ namespace BlueStacksTweaker2
 						List<FileInfo> list = new List<FileInfo>();
 						List<FileInfo> filesInfo = Utils.GetFilesInfo(Path.Combine(P.DIR.ANDROID, "Snapshots"), "{*}.vdi");
 						List<FileInfo> filesInfo2 = Utils.GetFilesInfo(P.DIR.ANDROID, "*_fd.vdi");
+						List<FileInfo> filesInfo3 = Utils.GetFilesInfo(P.DIR.ANDROID, "*Data_*.vdi");
+						List<FileInfo> filesInfo4 = Utils.GetFilesInfo(P.DIR.ANDROID, "*SDCard_*.vdi");
 						list.AddRange(filesInfo);
 						list.AddRange(filesInfo2);
+						list.AddRange(filesInfo3);
+						list.AddRange(filesInfo4);
 						foreach (FileInfo item in list)
 						{
 							try
