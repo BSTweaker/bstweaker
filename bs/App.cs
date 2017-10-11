@@ -352,28 +352,28 @@ namespace bs
 			return result;
 		}
 
-		public bool BackupApp(string FolderName, string Random_Name)
+		public bool BackupApp(string OrderFolderBackupName, string FolderName, string Random_Name)
 		{
 			bool flag = false;
 			new Log("Need tar.gz archive", flag, LogLevel.L_0).Write();
-			Directory.CreateDirectory(Path.Combine(P.DIR.Backup, FolderName));
+			Directory.CreateDirectory(Path.Combine(OrderFolderBackupName, FolderName));
 			bool flag2 = Adb.AdbConnected() && IsInstalled;
 			if (flag2)
 			{
-				flag2 = (flag ? BackupAppAb(FolderName, Random_Name) : BackupAppTarGz(FolderName, Random_Name));
+				flag2 = (flag ? BackupAppAb(OrderFolderBackupName, FolderName, Random_Name) : BackupAppTarGz(OrderFolderBackupName, FolderName, Random_Name));
 			}
 			new Log("Backup", PackageName, flag2, LogLevel.L_0).Write();
 			return flag2;
 		}
 
-		private bool BackupAppAb(string FolderName, string Random_Name)
+		private bool BackupAppAb(string OrderFolderBackupName, string FolderName, string Random_Name)
 		{
 			string path = Random_Name + ".ab";
 			try
 			{
-				if (File.Exists(Path.Combine(P.DIR.Backup, FolderName, path)))
+				if (File.Exists(Path.Combine(OrderFolderBackupName, FolderName, path)))
 				{
-					File.Delete(Path.Combine(P.DIR.Backup, FolderName, path));
+					File.Delete(Path.Combine(OrderFolderBackupName, FolderName, path));
 				}
 			}
 			catch (Exception e)
@@ -383,9 +383,9 @@ namespace bs
 			new Adb("logcat -c", Adb.Redirect.RedirectStandardOutput).Run();
 			Task task = new Task(LogReaderForBackupAppAb);
 			task.Start();
-			new Adb("backup " + PackageName + " -noapk -f " + Path.Combine(P.DIR.Backup, FolderName, path), Adb.Redirect.RedirectStandardOutput).RunWORead();
+			new Adb("backup " + PackageName + " -noapk -f " + Path.Combine(OrderFolderBackupName, FolderName, path), Adb.Redirect.RedirectStandardOutput).RunWORead();
 			task.Wait();
-			return File.Exists(Path.Combine(P.DIR.Backup, FolderName, path));
+			return File.Exists(Path.Combine(OrderFolderBackupName, FolderName, path));
 		}
 
 		private void LogReaderForBackupAppAb()
@@ -430,7 +430,7 @@ namespace bs
 			}
 		}
 
-		private bool BackupAppTarGz(string FolderName, string Random_Name)
+		private bool BackupAppTarGz(string OrderFolderBackupName, string FolderName, string Random_Name)
 		{
 			string text = Random_Name + ".tar.gz";
 			try
@@ -452,26 +452,26 @@ namespace bs
 			{
 				new Adb("shell \"/system/xbin/bstk/su 0 busybox tar -zcvf /sdcard/windows/BstSharedFolder/" + text + " data/data/" + PackageName + " --exclude=*.dex\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 			}
-			if (File.Exists(Path.Combine(P.DIR.Backup, FolderName, text)))
+			if (File.Exists(Path.Combine(OrderFolderBackupName, FolderName, text)))
 			{
-				File.Delete(Path.Combine(P.DIR.Backup, FolderName, text));
+				File.Delete(Path.Combine(OrderFolderBackupName, FolderName, text));
 			}
-			string text2 = new Adb("pull /sdcard/windows/BstSharedFolder/" + text + " \"" + Path.Combine(P.DIR.Backup, FolderName, text) + "\"", Adb.Redirect.RedirectStandardError).Run();
+			string text2 = new Adb("pull /sdcard/windows/BstSharedFolder/" + text + " \"" + Path.Combine(OrderFolderBackupName, FolderName, text) + "\"", Adb.Redirect.RedirectStandardError).RunWOLog();
 			new Log("Stage", "pull ended. answer: " + text2, LogLevel.L_0).Write();
-			return File.Exists(Path.Combine(P.DIR.Backup, FolderName, text));
+			return File.Exists(Path.Combine(OrderFolderBackupName, FolderName, text));
 		}
 
-		public static bool RestoreApp(string FolderName, string BackupName)
+		public static bool RestoreApp(string OrderFolderBackupName, string FolderName, string BackupName)
 		{
 			bool flag;
-			if (File.Exists(Path.Combine(P.DIR.Backup, FolderName, BackupName + ".ab")))
+			if (File.Exists(Path.Combine(OrderFolderBackupName, FolderName, BackupName + ".ab")))
 			{
 				flag = true;
 				new Log("Found ab", true, LogLevel.L_0).Write();
 			}
 			else
 			{
-				if (!File.Exists(Path.Combine(P.DIR.Backup, FolderName, BackupName + ".tar.gz")))
+				if (!File.Exists(Path.Combine(OrderFolderBackupName, FolderName, BackupName + ".tar.gz")))
 				{
 					new Log(BackupName + ".ab/.tar.gz Not Found", false, LogLevel.L_0).Write();
 					return false;
@@ -493,18 +493,18 @@ namespace bs
 			bool flag2 = Adb.AdbConnected();
 			if (flag2)
 			{
-				flag2 = (flag ? RestoreAppAb(FolderName, BackupName) : RestoreAppTarGz(FolderName, BackupName));
+				flag2 = (flag ? RestoreAppAb(OrderFolderBackupName, FolderName, BackupName) : RestoreAppTarGz(OrderFolderBackupName, FolderName, BackupName));
 			}
 			new Log("Restore", BackupName, flag2, LogLevel.L_0).Write();
 			return flag2;
 		}
 
-		private static bool RestoreAppAb(string FolderName, string BackupName)
+		private static bool RestoreAppAb(string OrderFolderBackupName, string FolderName, string BackupName)
 		{
 			new Adb("logcat -c", Adb.Redirect.RedirectStandardOutput).Run();
 			Task task = new Task(LogReaderForRestoreAppAb);
 			task.Start();
-			new Adb("restore " + Path.Combine(P.DIR.Backup, FolderName, BackupName + ".ab"), Adb.Redirect.RedirectStandardOutput).RunWORead();
+			new Adb("restore " + Path.Combine(OrderFolderBackupName, FolderName, BackupName + ".ab"), Adb.Redirect.RedirectStandardOutput).RunWORead();
 			task.Wait();
 			return true;
 		}
@@ -552,7 +552,7 @@ namespace bs
 			}
 		}
 
-		private static bool RestoreAppTarGz(string FolderName, string BackupName)
+		private static bool RestoreAppTarGz(string OrderFolderBackupName, string FolderName, string BackupName)
 		{
 			if (!Global.WorkerFC.IsBusy)
 			{
@@ -575,9 +575,9 @@ namespace bs
 				{
 					File.Delete(Path.Combine(P.DIR.BS.SharedFolder, text));
 				}
-				if (File.Exists(Path.Combine(P.DIR.Backup, FolderName, text)))
+				if (File.Exists(Path.Combine(OrderFolderBackupName, FolderName, text)))
 				{
-					File.Copy(Path.Combine(P.DIR.Backup, FolderName, text), Path.Combine(P.DIR.BS.SharedFolder, text));
+					File.Copy(Path.Combine(OrderFolderBackupName, FolderName, text), Path.Combine(P.DIR.BS.SharedFolder, text));
 				}
 				if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, text)))
 				{

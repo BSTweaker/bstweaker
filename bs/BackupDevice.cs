@@ -97,7 +97,7 @@ namespace bs
 		public static bool GetAccountDB(string BackupName)
 		{
 			string text = Path.Combine(P.DIR.BACKUP, BackupName, "accounts.db");
-			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run()) && new Adb("pull -p /data/system/users/0/accounts.db \"" + text + "\"", Adb.Redirect.RedirectStandardError).Run().Contains("100%") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run());
+			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("pull -p /data/system/users/0/accounts.db \"" + text + "\"", Adb.Redirect.RedirectStandardError).Run().Contains("100%") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run());
 			new Log(S.ACTION.GET_ACCOUNTS_DB, flag, LogLevel.L_5).Write();
 			return flag;
 		}
@@ -105,8 +105,8 @@ namespace bs
 		public static bool PushAccountDB(string BackupName)
 		{
 			string text = Path.Combine(P.DIR.BACKUP, BackupName, "accounts.db");
-			new Adb("shell /system/xbin/bstk/su 0 touch /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run();
-			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run()) && new Adb("push \"" + text + "\" /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run());
+			new Adb("shell /system/xbin/bstk/su 0 touch /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run();
+			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + text + "\" /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run());
 			new Log(S.ACTION.LOAD_ACCOUNTS_DB, flag, LogLevel.L_5).Write();
 			return flag;
 		}

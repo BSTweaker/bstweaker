@@ -76,7 +76,7 @@ namespace bs
 		protected new string ToString()
 		{
 			StringBuilder stringBuilder = new StringBuilder();
-			stringBuilder.Append(DateTime.Now).Append(":");
+			stringBuilder.Append(DateTime.UtcNow).Append(":");
 			if (!string.IsNullOrEmpty(action))
 			{
 				stringBuilder.Append(action).Append(":");

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 
@@ -83,11 +84,11 @@ namespace bs
 				string text = (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim());
 				if (!string.IsNullOrEmpty(text))
 				{
-					text = text.Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty);
-					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty);
+					text = text.Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", "");
+					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", "");
 					if (text != "device" && (!text.Contains("daemon") || FullLog))
 					{
-						new Log(S.ACTION.ADB, text, LogLevel.L_0).Write();
+						new Log(S.ACTION.ADB + " Run", text.Trim(), LogLevel.L_0).Write();
 					}
 				}
 				return text.Trim();
@@ -120,7 +121,7 @@ namespace bs
 				psi.RedirectStandardOutput = false;
 				psi.RedirectStandardError = false;
 				Process.Start(psi);
-				new Log(S.ACTION.ADB, psi.Arguments, LogLevel.L_0).Write();
+				new Log(S.ACTION.ADB + " NoRead", psi.Arguments, LogLevel.L_0).Write();
 			}
 			catch (Exception e)
 			{
@@ -142,14 +143,60 @@ namespace bs
 
 		public static void KillAdb()
 		{
-			new Adb(S.ADB.KILL_SERVER, Redirect.RedirectStandardError).Run();
+			new Adb(S.ADB.KILL_SERVER, Redirect.RedirectStandardOutput).Run();
 			new Log(S.ACTION.ADB, S.ADB.KILL_SERVER, true, LogLevel.L_00).Write();
 		}
 
 		public static void ConnectTcp()
 		{
-			new Adb("connect " + SpecificDevice, Redirect.RedirectStandardError).Run();
+			new Adb("connect " + SpecificDevice, Redirect.RedirectStandardOutput).Run();
 			new Log(S.ACTION.ADB, SpecificDevice, true, LogLevel.L_0).Write();
+		}
+
+		public static string Process_Count(string ProcessName, int line)
+		{
+			return new Adb("shell \"ps | grep " + ProcessName + " | wc | awk '{print $1}'\"", Redirect.RedirectStandardOutput).Run();
+		}
+
+		public static List<string> ListProcessPID(string ProcessName)
+		{
+			List<string> list = new List<string>();
+			string text = new Adb("shell \"ps | grep " + ProcessName + " | awk '{print $2}'\"", Redirect.RedirectStandardOutput).Run();
+			if (!string.IsNullOrEmpty(text))
+			{
+				string[] array = text.Split('\r', '\n');
+				foreach (string text2 in array)
+				{
+					if (!string.IsNullOrEmpty(text2))
+					{
+						list.Add(text2.Trim());
+					}
+				}
+			}
+			return list;
+		}
+
+		public static void KillProcesses(string ProcessName, List<string> excludeListPID = null)
+		{
+			string text = "";
+			if (excludeListPID != null)
+			{
+				foreach (string item in excludeListPID)
+				{
+					text += PidToGrep(item);
+				}
+			}
+			new Adb("shell \"ps | grep " + ProcessName + " | awk '{print $2}' " + text + " |  xargs  /system/xbin/bstk/su 0 kill\"", Redirect.RedirectStandardOutput).Run();
+		}
+
+		private static string PidToGrep(string PID)
+		{
+			string text = "| grep -v ";
+			for (int i = 0; i < PID.Length; i++)
+			{
+				text = text + "[" + PID[i].ToString() + "]";
+			}
+			return text;
 		}
 	}
 }

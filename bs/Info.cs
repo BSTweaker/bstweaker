@@ -661,7 +661,7 @@ namespace bs
 					{
 						value = Utils.RandomHEX(16);
 					}
-					value2 = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardError).Run();
+					value2 = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
 				}
 				new Log(S.ACTION.ADB, S.ADB.SET_ANDROID_ID, value2, string.IsNullOrEmpty(value2), LogLevel.L_4).Write();
 			}
@@ -671,7 +671,7 @@ namespace bs
 		{
 			set
 			{
-				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run()) && new Adb("push \"" + Path.Combine(P.DIR.PHONES, value) + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardError).Run());
+				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(P.DIR.PHONES, value) + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
 				new Log(S.ACTION.ADB, S.ADB.SET_PHONE, flag, LogLevel.L_4).Write();
 				if (flag)
 				{
@@ -701,7 +701,7 @@ namespace bs
 			}
 			set
 			{
-				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardError).Run());
+				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run());
 				new Log(S.ACTION.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag, LogLevel.L_4).Write();
 			}
 		}

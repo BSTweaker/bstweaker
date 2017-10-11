@@ -77,8 +77,6 @@ namespace bs
 
 			public static class ACCHANGER
 			{
-				private static string device = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Device");
-
 				private static string apps = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Apk");
 
 				private static string utils = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils");
@@ -86,8 +84,6 @@ namespace bs
 				private static string sql = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SQL");
 
 				private static string xposed = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils", "Xposed");
-
-				private static string proxy = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Proxy");
 
 				private static string phones = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones");
 
@@ -100,6 +96,30 @@ namespace bs
 				private static string scripts = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Scripts");
 
 				private static string localData = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AppData");
+
+				public static string Orders
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Orders");
+					}
+				}
+
+				public static string Device
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Device");
+					}
+				}
+
+				public static string Proxy
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Proxy");
+					}
+				}
 
 				public static string Apps
 				{
@@ -134,14 +154,6 @@ namespace bs
 					get
 					{
 						return xposed;
-					}
-				}
-
-				public static string Proxy
-				{
-					get
-					{
-						return proxy;
 					}
 				}
 
@@ -186,18 +198,6 @@ namespace bs
 					set
 					{
 						localData = value;
-					}
-				}
-
-				public static string Device
-				{
-					get
-					{
-						return device;
-					}
-					set
-					{
-						device = value;
 					}
 				}
 

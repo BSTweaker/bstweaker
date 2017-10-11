@@ -20,7 +20,7 @@ namespace bs
 			this.Port = Port;
 		}
 
-		public bool Run()
+		public bool Run(bool NeedCreateSharedPrefs)
 		{
 			bool flag = false;
 			try
@@ -39,14 +39,25 @@ namespace bs
 						Name = "ProxyDroid"
 					};
 					app.Close();
-					new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/tmp", Adb.Redirect.RedirectStandardError).Run();
-					new Adb("shell /system/xbin/bstk/su 0 mkdir /data/data/tmp", Adb.Redirect.RedirectStandardError).Run();
+					new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run();
+					new Adb("shell /system/xbin/bstk/su 0 mkdir /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run();
 					new Adb("shell /system/xbin/bstk/su 0 busybox chmod -R 777  /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run();
 					new Adb("shell /system/xbin/bstk/su 0 busybox chown -R 2000.2000 /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run();
 					string text2 = new Adb("push \"" + text + "\" /data/data/tmp/" + P.FILE.XML.Org_proxydroid_preferences, Adb.Redirect.RedirectStandardError).Run();
-					new Adb("shell /system/xbin/bstk/su 0 cp /data/data/tmp/" + P.FILE.XML.Org_proxydroid_preferences + " /data/data/org.proxydroid/shared_prefs/" + P.FILE.XML.Org_proxydroid_preferences, Adb.Redirect.RedirectStandardOutput).Run();
 					flag = text2.Contains("bytes");
-					flag = flag && app.Open();
+					if (NeedCreateSharedPrefs)
+					{
+						string uidGuid = app.GetUidGuid();
+						text2 = new Adb("shell /system/xbin/bstk/su 0 mkdir -p /data/data/org.proxydroid/shared_prefs", Adb.Redirect.RedirectStandardOutput).Run();
+						text2 = new Adb("shell /system/xbin/bstk/su 0 cp /data/data/tmp/" + P.FILE.XML.Org_proxydroid_preferences + " /data/data/org.proxydroid/shared_prefs/" + P.FILE.XML.Org_proxydroid_preferences, Adb.Redirect.RedirectStandardOutput).Run();
+						text2 = new Adb("shell /system/xbin/bstk/su 0 busybox chown -R " + uidGuid + "." + uidGuid + " /data/data/org.proxydroid/", Adb.Redirect.RedirectStandardOutput).Run();
+					}
+					else
+					{
+						text2 = new Adb("shell /system/xbin/bstk/su 0 cp /data/data/tmp/" + P.FILE.XML.Org_proxydroid_preferences + " /data/data/org.proxydroid/shared_prefs/" + P.FILE.XML.Org_proxydroid_preferences, Adb.Redirect.RedirectStandardOutput).Run();
+					}
+					flag &= string.IsNullOrEmpty(text2);
+					flag &= app.Open();
 				}
 			}
 			catch (Exception e)

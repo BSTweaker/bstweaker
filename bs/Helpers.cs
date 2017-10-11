@@ -54,16 +54,16 @@ namespace bs
 			bool flag = Adb.AdbConnected();
 			if (Patch)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -f /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardError).Run();
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardError).Run());
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 440 /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardError).Run());
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 sqlite3 /data/data/com.bluestacks.gamepophome/databases/launcher.db 'DELETE from favorites;'\"", Adb.Redirect.RedirectStandardError).Run());
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -rf /data/data/com.bluestacks.gamepophome/shared_prefs/com.uncube.launcher3.pref.shortcut.xml \"", Adb.Redirect.RedirectStandardError).Run();
-				new Adb("shell \"/system/xbin/bstk/su 0 killall -KILL com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardError).Run();
+				new Adb("shell \"/system/xbin/bstk/su 0 rm -f /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run();
+				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
+				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 440 /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
+				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 sqlite3 /data/data/com.bluestacks.gamepophome/databases/launcher.db 'DELETE from favorites;'\"", Adb.Redirect.RedirectStandardOutput).Run());
+				new Adb("shell \"/system/xbin/bstk/su 0 rm -rf /data/data/com.bluestacks.gamepophome/shared_prefs/com.uncube.launcher3.pref.shortcut.xml \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"/system/xbin/bstk/su 0 killall -KILL com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			else
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardError).Run();
+				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			new Log(S.ACTION.PREINSTALLED_SHORTCUTS, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag, LogLevel.L_5).Write();
 			return flag;
@@ -74,13 +74,13 @@ namespace bs
 			bool flag = Adb.AdbConnected();
 			if (Patch)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -f /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardError).Run();
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardError).Run());
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 440 /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardError).Run());
+				new Adb("shell \"/system/xbin/bstk/su 0 rm -f /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run();
+				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
+				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 440 /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
 			}
 			else
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.home \"", Adb.Redirect.RedirectStandardError).Run();
+				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.home \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			new Log(S.ACTION.FRONTEND_BANNER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag, LogLevel.L_5).Write();
 			return flag;
@@ -130,19 +130,19 @@ namespace bs
 					{
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /system", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /system", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 touch /system/xbin/su", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 touch /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.2000 /system/xbin/su", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.2000 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
@@ -170,15 +170,15 @@ namespace bs
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/xbin/su", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/xbin/su", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/su -c \"touch /system/Check\"", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/su -c \"touch /system/Check\"", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
@@ -186,30 +186,30 @@ namespace bs
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/su -c 'rm -f /system/Check'\"", Adb.Redirect.RedirectStandardError).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/su -c 'rm -f /system/Check'\"", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 					}
 				}
 				else
 				{
-					new Adb("shell \"/system/xbin/bstk/su 0 rm -f /system/Check'\"", Adb.Redirect.RedirectStandardError).Run();
+					new Adb("shell \"/system/xbin/bstk/su 0 rm -f /system/Check'\"", Adb.Redirect.RedirectStandardOutput).Run();
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -f /system/xbin/su", Adb.Redirect.RedirectStandardError).Run());
+						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -f /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 					}
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -f /system/bin/su", Adb.Redirect.RedirectStandardError).Run());
+						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -f /system/bin/su", Adb.Redirect.RedirectStandardOutput).Run());
 					}
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount ro /system", Adb.Redirect.RedirectStandardError).Run());
+						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount ro /system", Adb.Redirect.RedirectStandardOutput).Run());
 					}
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount ro /", Adb.Redirect.RedirectStandardError).Run());
+						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount ro /", Adb.Redirect.RedirectStandardOutput).Run());
 					}
-					new Adb("shell /system/xbin/su -c \"touch /system/Check\"", Adb.Redirect.RedirectStandardError).Run();
+					new Adb("shell /system/xbin/su -c \"touch /system/Check\"", Adb.Redirect.RedirectStandardOutput).Run();
 					if (flag)
 					{
 						flag = new Adb("shell \"/system/xbin/su -c 'ls -l /system/Check' | awk '{print $7}'\"", Adb.Redirect.RedirectStandardOutput).Run() != "Check";

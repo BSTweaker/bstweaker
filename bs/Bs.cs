@@ -13,6 +13,13 @@ namespace bs
 			return flag;
 		}
 
+		public static bool HardReboot()
+		{
+			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("reboot", Adb.Redirect.RedirectStandardOutput).Run());
+			new Log(S.ACTION.Reboot, flag, LogLevel.L_0).Write();
+			return flag;
+		}
+
 		public static void Start(string args = null)
 		{
 			string workingDirectory = Info.InstallDir;

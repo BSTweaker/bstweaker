@@ -124,7 +124,7 @@ namespace bs
 						list.Insert(0, item);
 					}
 					string pathForVdi = GetPathForVdi(text);
-					if (!string.IsNullOrEmpty(pathForVdi) && pathForVdi.Contains("{"))
+					if (!string.IsNullOrEmpty(pathForVdi) && !pathForVdi.Contains("_fd"))
 					{
 						list.Insert(0, new Child
 						{

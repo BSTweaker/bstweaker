@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using System.Windows.Forms;
 
 namespace bs
 {
@@ -21,10 +22,11 @@ namespace bs
 			}
 		}
 
-		public static List<DeviceInfo> GetListDeviceInfo()
+		public static BindingSource GetListDeviceInfo(Order order)
 		{
-			List<string> files = Utils.GetFiles(P.DIR.ACCHANGER.Device, "*.xml");
-			List<DeviceInfo> list = Serialize.LoadListDevices();
+			BindingSource bindingSource = new BindingSource();
+			List<string> files = Utils.GetFiles(order.FolderDevice, "*.xml");
+			List<DeviceInfo> list = Serialize.LoadListDevices(order);
 			bool flag = false;
 			foreach (string item in files)
 			{
@@ -33,7 +35,7 @@ namespace bs
 					IsUsed = false,
 					FileName = item
 				};
-				foreach (string item2 in Utils.GetTextFromFile(P.DIR.ACCHANGER.Device, item))
+				foreach (string item2 in Utils.GetTextFromFile(order.FolderDevice, item))
 				{
 					Match match = new Regex("<string name=\"release\">(.{1,5})</string>").Match(item2);
 					if (match.Success)
@@ -48,11 +50,15 @@ namespace bs
 				}
 			}
 			list.Sort((DeviceInfo a1, DeviceInfo a2) => a1.CompareTo(a2));
+			foreach (DeviceInfo item3 in list)
+			{
+				bindingSource.Add(item3);
+			}
 			if (flag)
 			{
-				Serialize.SaveListDevices(list);
+				Serialize.SaveListDevices(bindingSource, order);
 			}
-			return list;
+			return bindingSource;
 		}
 
 		public override bool Equals(object obj)

@@ -714,7 +714,6 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				Console.WriteLine(Path.Combine(Registry.LocalMachine.Name, bsRegSummary.RegParameter));
 				RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, true);
 				if (!string.IsNullOrEmpty(registryKey.GetValue(bsRegSummary.RegParameter, "").ToString()))
 				{

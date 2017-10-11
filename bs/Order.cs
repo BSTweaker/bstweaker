@@ -1,3 +1,6 @@
+using System.IO;
+using System.Windows.Forms;
+
 namespace bs
 {
 	public class Order
@@ -10,6 +13,8 @@ namespace bs
 
 		public string PackageName { get; set; }
 
+		public string OrderName { get; set; }
+
 		public string MinAndroidVersion { get; set; }
 
 		public string ScriptName { get; set; }
@@ -19,5 +24,51 @@ namespace bs
 		public int InstallCountDone { get; set; }
 
 		public int SaveCountDone { get; set; }
+
+		public string FolderOrder
+		{
+			get
+			{
+				if (OrderName == null)
+				{
+					return "";
+				}
+				return Path.Combine(P.DIR.ACCHANGER.Orders, OrderName);
+			}
+		}
+
+		public string FolderDevice
+		{
+			get
+			{
+				return Path.Combine(FolderOrder, "Device");
+			}
+		}
+
+		public string FolderBackups
+		{
+			get
+			{
+				return Path.Combine(FolderOrder, "Backups");
+			}
+		}
+
+		public string FolderProxy
+		{
+			get
+			{
+				return Path.Combine(FolderOrder, "Proxy");
+			}
+		}
+
+		public static BindingSource GetListOrders()
+		{
+			BindingSource bindingSource = new BindingSource();
+			foreach (Order item in Serialize.LoadListOrders())
+			{
+				bindingSource.Add(item);
+			}
+			return bindingSource;
+		}
 	}
 }

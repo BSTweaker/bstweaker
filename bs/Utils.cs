@@ -87,6 +87,8 @@ namespace bs
 				Directory.CreateDirectory(P.DIR.NoSync);
 				Directory.CreateDirectory(P.DIR.Backup);
 				Directory.CreateDirectory(P.DIR.ACCHANGER.Device);
+				Directory.CreateDirectory(P.DIR.ACCHANGER.Proxy);
+				Directory.CreateDirectory(P.DIR.ACCHANGER.Orders);
 				Directory.CreateDirectory(P.DIR.Images);
 			}
 			catch

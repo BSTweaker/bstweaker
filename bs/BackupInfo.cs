@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Windows.Forms;
 
 namespace bs
 {
@@ -60,35 +61,56 @@ namespace bs
 			}
 		}
 
-		public static List<BackupInfo> GetListBackupInfo()
+		public string OrderName { get; set; }
+
+		public string FolderBackups
 		{
-			List<string> folders = Utils.GetFolders(P.DIR.Backup);
-			List<BackupInfo> list = Serialize.LoadListBackups();
-			bool flag = false;
-			foreach (string item2 in folders)
+			get
 			{
-				if (Utils.GetFiles(Path.Combine(P.DIR.Backup, item2), "*.tar.gz").Count > 0)
+				return new Order
 				{
-					BackupInfo item = new BackupInfo
+					OrderName = OrderName
+				}.FolderBackups;
+			}
+		}
+
+		public static BindingSource GetListBackupInfo(BindingSource BindingSourceOrderInfo)
+		{
+			BindingSource bindingSource = new BindingSource();
+			bool flag = false;
+			List<BackupInfo> list = Serialize.LoadListBackups();
+			foreach (Order item2 in BindingSourceOrderInfo)
+			{
+				foreach (string folder in Utils.GetFolders(item2.FolderBackups))
+				{
+					if (Utils.GetFiles(Path.Combine(item2.FolderBackups, folder), "*.tar.gz").Count > 0)
 					{
-						Active = true,
-						FolderName = item2,
-						Delete = false,
-						IsUsed = false
-					};
-					if (!list.Contains(item))
-					{
-						list.Add(item);
-						flag = true;
+						BackupInfo item = new BackupInfo
+						{
+							Active = false,
+							FolderName = folder,
+							Delete = false,
+							IsUsed = false,
+							OrderName = item2.OrderName
+						};
+						if (!list.Contains(item))
+						{
+							list.Add(item);
+							flag = true;
+						}
 					}
 				}
+				list.Sort((BackupInfo a1, BackupInfo a2) => a2.CompareTo(a1));
 			}
-			list.Sort((BackupInfo a1, BackupInfo a2) => a2.CompareTo(a1));
+			foreach (BackupInfo item3 in list)
+			{
+				bindingSource.Add(item3);
+			}
 			if (flag)
 			{
-				Serialize.SaveListBackups(list);
+				Serialize.SaveListBackups(bindingSource);
 			}
-			return list;
+			return bindingSource;
 		}
 
 		public override bool Equals(object obj)
@@ -97,12 +119,16 @@ namespace bs
 			{
 				return false;
 			}
-			return FolderName == ((BackupInfo)obj).FolderName;
+			if (FolderName == ((BackupInfo)obj).FolderName)
+			{
+				return OrderName == ((BackupInfo)obj).OrderName;
+			}
+			return false;
 		}
 
 		public override int GetHashCode()
 		{
-			return FolderName.GetHashCode();
+			return OrderName.GetHashCode() + FolderName.GetHashCode();
 		}
 
 		public int CompareTo(object obj)
