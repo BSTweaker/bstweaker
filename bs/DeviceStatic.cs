@@ -97,7 +97,7 @@ namespace bs
 				num += (string.IsNullOrEmpty(Build_fingerprint) ? Math.Pow(2.0, 15.0) : 0.0);
 				if (num != 0.0)
 				{
-					new Log(S.ACTION.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, num), LogLevel.L_1).Write();
+					Logs.L_1(S.ACTION.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, num));
 				}
 				return num == 0.0;
 			}
@@ -176,7 +176,7 @@ namespace bs
 		{
 			get
 			{
-				foreach (string item in Utils.GetTextFromFile(Path.Combine(P.DIR.UTILS, P.FILE.BaseOfCarrierDB)))
+				foreach (string item in Utils.GetTextFromFile(Path.Combine(P.DIR.ACCHANGER.Utils, P.FILE.BaseOfCarrierDB)))
 				{
 					if (item.Contains("|") && item.Split('|').Length >= 3 && SimOperator == item.Split('|')[1])
 					{
@@ -327,7 +327,7 @@ namespace bs
 				num = ((num % 10 != 0) ? (10 - num % 10) : 0);
 				if (num.ToString() != source.Substring(source.Length - 1, 1))
 				{
-					new Log(S.ACTION.Error, string.Format("Invalid IMEI: {0}", source), LogLevel.L_1).Write();
+					Logs.L_1(S.ACTION.Error, string.Format("Invalid IMEI: {0}", source));
 				}
 				return num.ToString() == source.Substring(source.Length - 1, 1);
 			}

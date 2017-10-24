@@ -23,20 +23,20 @@ namespace BlueStacksTweaker3
 			{
 				FileName = "English.xml";
 			}
-			string text = Path.Combine(P.DIR.LNG, FileName);
+			string text = Path.Combine(P.DIR.Tweaker.Lng, FileName);
 			if (File.Exists(text))
 			{
 				new Lng();
 				FillControls(Serialize.LoadClass<Lng>(text), true);
 				main.toolStripDropDownButtonLng.Text = Path.GetFileNameWithoutExtension(FileName);
 				main.pictureBoxSignInWithGoogle.Image = ((main.toolStripDropDownButtonLng.Text == "Russian") ? Resources.GoogleSigninRu : Resources.GoogleSignin);
-				BSTweaker.WriteLanguage(FileName);
+				BSTweakerReg.WriteLanguage(FileName);
 			}
 		}
 
 		public static void Save(string FileName)
 		{
-			string fileName = Path.Combine(P.DIR.LNG, FileName);
+			string fileName = Path.Combine(P.DIR.Tweaker.Lng, FileName);
 			Lng lng = new Lng();
 			FillControls(lng, false);
 			Serialize.SaveClass<Lng>(lng, fileName);
@@ -65,6 +65,7 @@ namespace BlueStacksTweaker3
 				FillControl(main.groupBoxProfiles, ref lng.GroupBoxes.Profiles, Load);
 				FillControl(main.groupBoxFactoryReset, ref lng.GroupBoxes.FactoryReset, Load);
 				FillControl(main.groupBoxFactoryResetWipe, ref lng.GroupBoxes.FactoryResetWipe, Load);
+				FillControl(main.groupBoxRadioAutoCheck, ref lng.GroupBoxes.Autocheck, Load);
 				FillControl(main.labelStartBSForUsePhone, ref lng.Labels.StartBSForUse, Load);
 				Label labelStartBSForUseRoot = main.labelStartBSForUseRoot;
 				Label labelStartBSForUseHelpers = main.labelStartBSForUseHelpers;
@@ -74,11 +75,13 @@ namespace BlueStacksTweaker3
 				string text5 = (labelStartBSForUseHelpers.Text = text3);
 				labelStartBSForUseRoot.Text = text5;
 				FillControl(main.labelStopBSForUseGUID, ref lng.Labels.StopBSForUse, Load);
+				Label labelStopBSPremium = main.labelStopBSPremium;
 				Label labelStopBSForUseRoot = main.labelStopBSForUseRoot;
 				Label labelStopBSForUseResolution = main.labelStopBSForUseResolution;
-				text3 = main.labelStopBSForUseUtilsFactoryReset.Text = main.labelStopBSForUseGUID.Text;
-				text5 = labelStopBSForUseResolution.Text = text3;
-				labelStopBSForUseRoot.Text = text5;
+				text = main.labelStopBSForUseUtilsFactoryReset.Text = main.labelStopBSForUseGUID.Text;
+				text3 = labelStopBSForUseResolution.Text = text;
+				text5 = labelStopBSForUseRoot.Text = text3;
+				labelStopBSPremium.Text = text5;
 				FillControl(main.labelGuestResolution, ref lng.Labels.GuestResolution, Load);
 				FillControl(main.labelRootForBlueStacks, ref lng.Labels.RootForBlueStacks, Load);
 				FillControl(main.labelDisableWindowOfPurchase, ref lng.Labels.DisableWindowOfPurchase, Load);
@@ -91,8 +94,15 @@ namespace BlueStacksTweaker3
 				FillControl(main.labelRemoveSetupWizard, ref lng.Labels.RemoveGoogleSignin, Load);
 				try
 				{
-					string LngText = string.Format(lng.Labels.NotSupport, "(" + Info.Version + ")");
-					FillControl(main.labelNotSupport, ref LngText, Load);
+					if (Load)
+					{
+						string LngText = string.Format(lng.Labels.NotSupport, "(" + Info.Version + ")");
+						FillControl(main.labelNotSupport, ref LngText, Load);
+					}
+					else
+					{
+						FillControl(main.labelNotSupport, ref lng.Labels.NotSupport, Load);
+					}
 				}
 				catch
 				{
@@ -108,6 +118,7 @@ namespace BlueStacksTweaker3
 				FillControl(main.labelIsWallpaperChangeAllowed, ref lng.Labels.IsWallpaperChangeAllowed, Load);
 				FillControl(main.labelWallPaperTempHack, ref lng.Labels.WallPaperTempHack, Load);
 				FillControl(main.labelRestartBStoApllyChanges, ref lng.Labels.RestartBStoApllyChanges, Load);
+				FillControl(main.labelManualCheck, ref lng.Labels.ManualCheck, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogName, ref lng.Labels.DialogName, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogOwner, ref lng.Labels.DialogOwner, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogGroup, ref lng.Labels.DialogGroup, Load);
@@ -139,6 +150,7 @@ namespace BlueStacksTweaker3
 				FillControl(main.buttonProfileDelete, ref lng.Buttons.ProfileDelete, Load);
 				FillControl(main.buttonBackupLoad, ref lng.Buttons.BackupLoad, Load);
 				FillControl(main.buttonBackupNewSave, ref lng.Buttons.BackupSave, Load);
+				FillControl(main.buttonClose, ref lng.Buttons.Close, Load);
 				FillControl(main.buttonFCUpLeft, ref lng.Buttons.UpFC, Load);
 				main.buttonFCUpRight.Text = main.buttonFCUpLeft.Text;
 				FillControl(main.buttonFCUpdateLeft, ref lng.Buttons.RefreshFC, Load);
@@ -149,7 +161,7 @@ namespace BlueStacksTweaker3
 				FillControl(main.gFormFolderFileDialog.buttonDialogCancel, ref lng.Buttons.DialogCancel, Load);
 				FillControl(main.buttonCheckUpd, ref lng.Buttons.CheckUpd, Load);
 				main.buttonFindPatchMyAppsOnly.Text = main.buttonCheckUpd.Text;
-				FillControl(main.labelCheckForUpdateBST, ref lng.Labels.CheckForUpdBST, Load);
+				FillControl(main.groupBoxCheckForUpdateBST, ref lng.GroupBoxes.CheckForUpdBST, Load);
 				FillControl(main.toolStripMenuItemFCMakeFolderLeft, ref lng.MenuItems.CreateFolder, Load);
 				FillControl(main.toolStripMenuItemFCDeleteLeft, ref lng.MenuItems.DeleteFolderFile, Load);
 				FillControl(main.toolStripMenuItemFCRenameRight, ref lng.MenuItems.Rename, Load);
@@ -167,6 +179,10 @@ namespace BlueStacksTweaker3
 				FillControl(main.dataGridViewProfiles.Columns[Profile.HeaderEnums.Name.ToString()], ref lng.Columns.ProfileName, Load);
 				FillControl(main.dataGridViewBackup.Columns[BackupDevice.HeaderEnums.Name.ToString()], ref lng.Columns.ProfileName, Load);
 				FillControl(main.dataGridViewProfiles.Columns[Profile.HeaderEnums.DataDir.ToString()], ref lng.Columns.ProfileDataDir, Load);
+				FillControl(main.radioButton1, ref lng.RadioButtons.Every1Day, Load);
+				FillControl(main.radioButton7, ref lng.RadioButtons.Every7Day, Load);
+				FillControl(main.radioButton30, ref lng.RadioButtons.Every30Day, Load);
+				FillControl(main.radioButton0, ref lng.RadioButtons.EveryDayOff, Load);
 				FillControl(ref S.INFO.BS_RUNNING, ref lng.StaticStrings.BSRunning, Load);
 				FillControl(ref S.INFO.ADB_CONNECTED, ref lng.StaticStrings.ADBConnected, Load);
 				FillControl(ref S.INFO.PROGRAM_DIR, ref lng.StaticStrings.ProgramDir, Load);
@@ -189,7 +205,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, e).Write();
+				Logs.E(S.ACTION.READ, e);
 			}
 		}
 
@@ -270,7 +286,7 @@ namespace BlueStacksTweaker3
 
 		public static ToolStripMenuItem[] GetList()
 		{
-			List<string> files = Utils.GetFiles(P.DIR.LNG, "*.xml");
+			List<string> files = Utils.GetFiles(P.DIR.Tweaker.Lng, "*.xml");
 			ToolStripMenuItem[] array = new ToolStripMenuItem[files.Count];
 			for (int i = 0; i < files.Count; i++)
 			{

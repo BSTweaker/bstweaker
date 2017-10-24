@@ -5,32 +5,93 @@ namespace bs
 {
 	public class P
 	{
-		public class ANDROID_DIR
-		{
-			public static string BST_SHARED_FOLDER = "/sdcard/windows/BstSharedFolder";
-		}
-
 		public class DIR
 		{
+			public static class Tweaker
+			{
+				public static string Lng
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Lng");
+					}
+				}
+
+				public static string Tmp
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Tmp");
+					}
+				}
+
+				public static string Vdi
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Vdi");
+					}
+				}
+
+				public static string Phones
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones");
+					}
+				}
+
+				public static string Apps
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Apps");
+					}
+				}
+
+				public static string Profiles
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Profiles");
+					}
+				}
+
+				public static string Backup
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Backup");
+					}
+				}
+
+				public static string Utils
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils");
+					}
+				}
+			}
+
+			public class ANDROID_DIR
+			{
+				public static string BstSharedFolder
+				{
+					get
+					{
+						return "/sdcard/windows/BstSharedFolder";
+					}
+				}
+			}
+
 			public static class BS
 			{
-				private static string dataDir = Info.DataDir;
-
-				private static string installDir = Info.InstallDir;
-
-				private static string android = Path.Combine(DataDir, BSTweaker.BlueStacksAndroid);
-
-				private static string sharedFolder = Path.Combine(DataDir, "UserData", "SharedFolder");
-
-				private static string userDefinedDir = Info.UserDefinedDir;
-
-				private static string bsProfiles = Path.Combine(UserDefinedDir, "BS_PROFILES");
-
 				public static string DataDir
 				{
 					get
 					{
-						return dataDir;
+						return Info.DataDir;
 					}
 				}
 
@@ -38,15 +99,7 @@ namespace bs
 				{
 					get
 					{
-						return installDir;
-					}
-				}
-
-				public static string SharedFolder
-				{
-					get
-					{
-						return sharedFolder;
+						return Info.InstallDir;
 					}
 				}
 
@@ -54,7 +107,15 @@ namespace bs
 				{
 					get
 					{
-						return android;
+						return Path.Combine(Info.DataDir, BSTweakerReg.BlueStacksAndroid);
+					}
+				}
+
+				public static string SharedFolder
+				{
+					get
+					{
+						return Path.Combine(Info.DataDir, "UserData", "SharedFolder");
 					}
 				}
 
@@ -62,7 +123,7 @@ namespace bs
 				{
 					get
 					{
-						return userDefinedDir;
+						return Info.UserDefinedDir;
 					}
 				}
 
@@ -70,41 +131,13 @@ namespace bs
 				{
 					get
 					{
-						return bsProfiles;
+						return Path.Combine(Info.UserDefinedDir, "BS_PROFILES");
 					}
 				}
 			}
 
 			public static class ACCHANGER
 			{
-				private static string apps = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Apk");
-
-				private static string utils = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils");
-
-				private static string sql = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SQL");
-
-				private static string xposed = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils", "Xposed");
-
-				private static string phones = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones");
-
-				private static string stat = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Statistic");
-
-				private static string save = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Save");
-
-				private static string rand = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Rand");
-
-				private static string scripts = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Scripts");
-
-				private static string localData = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AppData");
-
-				public static string Orders
-				{
-					get
-					{
-						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Orders");
-					}
-				}
-
 				public static string Device
 				{
 					get
@@ -121,11 +154,19 @@ namespace bs
 					}
 				}
 
+				public static string Scripts
+				{
+					get
+					{
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Scripts");
+					}
+				}
+
 				public static string Apps
 				{
 					get
 					{
-						return apps;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Apk");
 					}
 				}
 
@@ -133,11 +174,7 @@ namespace bs
 				{
 					get
 					{
-						return utils;
-					}
-					set
-					{
-						utils = value;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils");
 					}
 				}
 
@@ -145,7 +182,7 @@ namespace bs
 				{
 					get
 					{
-						return sql;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SQL");
 					}
 				}
 
@@ -153,7 +190,7 @@ namespace bs
 				{
 					get
 					{
-						return xposed;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils", "Xposed");
 					}
 				}
 
@@ -161,7 +198,7 @@ namespace bs
 				{
 					get
 					{
-						return phones;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones");
 					}
 				}
 
@@ -169,7 +206,7 @@ namespace bs
 				{
 					get
 					{
-						return stat;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Statistic");
 					}
 				}
 
@@ -177,7 +214,7 @@ namespace bs
 				{
 					get
 					{
-						return save;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Save");
 					}
 				}
 
@@ -185,7 +222,7 @@ namespace bs
 				{
 					get
 					{
-						return rand;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Rand");
 					}
 				}
 
@@ -193,73 +230,31 @@ namespace bs
 				{
 					get
 					{
-						return localData;
-					}
-					set
-					{
-						localData = value;
-					}
-				}
-
-				public static string Scripts
-				{
-					get
-					{
-						return scripts;
-					}
-					set
-					{
-						scripts = value;
+						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AppData");
 					}
 				}
 			}
-
-			public static string CURRENT = AppDomain.CurrentDomain.BaseDirectory;
-
-			public static string LOG = Path.Combine(CURRENT, "Log");
-
-			public static string INSTALL_DIR = Info.InstallDir;
-
-			public static string PHONES = Path.Combine(CURRENT, "Phones");
-
-			public static string UTILS = Path.Combine(CURRENT, "Utils");
-
-			public static string VDI = Path.Combine(CURRENT, "Vdi");
-
-			public static string LNG = Path.Combine(CURRENT, "Lng");
-
-			public static string PROFILES = Path.Combine(CURRENT, "Profiles");
-
-			public static string BACKUP = Path.Combine(CURRENT, "Backup");
-
-			public static string BST_SHARED_FOLDER = Path.Combine(Info.DataDir, "UserData", "SharedFolder");
-
-			public static string APPS = Path.Combine(CURRENT, "Apps");
-
-			public static string TMP = "Tmp";
 
 			public static string Backup { get; set; }
 
 			public static string NoSync { get; set; }
 
+			public static string AcchangerNoSync { get; set; }
+
+			public static string Orders { get; set; }
+
 			public static string Share { get; set; }
 
 			public static string Images { get; set; }
 
-			public static string ANDROID
-			{
-				get
-				{
-					return Path.Combine(Info.DataDir, BSTweaker.BlueStacksAndroid);
-				}
-			}
+			public static string Log { get; set; }
 		}
 
 		public class FILE
 		{
 			public class DLL
 			{
-				public static string HD_PLUS_DEVICES
+				public static string Hd_Plus_Devices
 				{
 					get
 					{
@@ -267,7 +262,7 @@ namespace bs
 					}
 				}
 
-				public static string HD_COMMON
+				public static string Hd_Common
 				{
 					get
 					{
@@ -275,7 +270,7 @@ namespace bs
 					}
 				}
 
-				public static string HD_FRONTEND_USER_CONTROL
+				public static string Hd_Frontend_UserControl
 				{
 					get
 					{
@@ -286,27 +281,17 @@ namespace bs
 
 			public class EXE
 			{
-				private const string acchanger = "ACChanger2.exe";
-
-				private const string acchangerVshost = "ACChanger2.vshost.exe";
-
-				public static string HD_ADB = "HD-Adb.exe";
-
-				public static string BLUESTACKS = "BlueStacks.exe";
-
-				public static string HD_RUN_APP = "HD-RunApp.exe";
-
-				public static string HD_QUIT = "HD-Quit.exe";
-
-				public static string HD_DATA_MANAGER = "HD-DataManager.exe";
-
-				public static string BSTK_VM_MGR = "BstkVMMgr.exe";
-
-				public static string AAPT = "aapt.exe";
-
-				public static string PROXIFIER = "Proxifier.exe";
-
-				public static string CPORTS = "cports.exe";
+				public static string Cports
+				{
+					get
+					{
+						if (!Environment.Is64BitOperatingSystem)
+						{
+							return "cports_x86.exe";
+						}
+						return "cports_x64.exe";
+					}
+				}
 
 				public static string Acchanger
 				{
@@ -323,21 +308,105 @@ namespace bs
 						return "ACChanger2.vshost.exe";
 					}
 				}
+
+				public static string Hd_Adb
+				{
+					get
+					{
+						return "HD-Adb.exe";
+					}
+				}
+
+				public static string BlueStacks
+				{
+					get
+					{
+						return "BlueStacks.exe";
+					}
+				}
+
+				public static string Bluestacks
+				{
+					get
+					{
+						return "Bluestacks.exe";
+					}
+				}
+
+				public static string Hd_RunApp
+				{
+					get
+					{
+						return "HD-RunApp.exe";
+					}
+				}
+
+				public static string Hd_Quit
+				{
+					get
+					{
+						return "HD-Quit.exe";
+					}
+				}
+
+				public static string HD_DataManager
+				{
+					get
+					{
+						return "HD-DataManager.exe";
+					}
+				}
+
+				public static string BstkVMMgr
+				{
+					get
+					{
+						return "BstkVMMgr.exe";
+					}
+				}
+
+				public static string Aapt
+				{
+					get
+					{
+						return "aapt.exe";
+					}
+				}
+
+				public static string Proxifier
+				{
+					get
+					{
+						return "Proxifier.exe";
+					}
+				}
 			}
 
 			public static class XPOSED
 			{
-				private const string tarGz = "targz.txt";
+				public static string TarGz
+				{
+					get
+					{
+						return "targz.txt";
+					}
+				}
 
-				private const string xposedInstaller = "de.robv.android.xposed.installer";
+				public static string XposedInstaller
+				{
+					get
+					{
+						return "de.robv.android.xposed.installer";
+					}
+				}
 
-				private const string acchangerModule = "com.lab.acchanger";
-
-				private const string app_process_xposed_sdk16_x86 = "app_process_xposed_sdk16_x86";
-
-				private const string app_process_xposed_sdk16_arm = "app_process_xposed_sdk16_arm";
-
-				private const string xposedTarGz = "xposed.tar.gz";
+				public static string AcchangerModule
+				{
+					get
+					{
+						return "com.lab.acchanger";
+					}
+				}
 
 				public static string App_process_xposed_sdk16_x86
 				{
@@ -362,67 +431,17 @@ namespace bs
 						return "xposed.tar.gz";
 					}
 				}
-
-				public static string TarGz
-				{
-					get
-					{
-						return "targz.txt";
-					}
-				}
-
-				public static string XposedInstaller
-				{
-					get
-					{
-						return "de.robv.android.xposed.installer";
-					}
-				}
-
-				public static string AcchangerModule
-				{
-					get
-					{
-						return "com.lab.acchanger";
-					}
-				}
 			}
 
 			public class XML
 			{
-				private const string android_bstk = "Android.bstk";
-
-				private const string android_bstk_in = "Android.bstk.in";
-
-				private const string android_bstk_orig = "Android.bstk.orig";
-
-				private const string apps = "apps.xml";
-
-				private const string apps_config = "apps_config.xml";
-
-				private const string oem = "oem.cfg";
-
-				private const string phones = "phones.xml";
-
-				private const string phonesStatic = "phones_static.xml";
-
-				private const string org_proxydroid_preferences = "org.proxydroid_preferences.xml";
-
-				private const string settings = "settings.xml";
-
-				private const string local_settings = "local_settings.xml";
-
-				private const string global_settings = "global_settings.xml";
-
-				private const string xpref_config = "xpref_config.xml";
-
-				private const string backupList = "backup_list.xml";
-
-				private const string deviceList = "device_list.xml";
-
-				private const string orderList = "order_list.xml";
-
-				private const string bst_config = "bst_config";
+				public static string OrderList
+				{
+					get
+					{
+						return "order_list.xml";
+					}
+				}
 
 				public static string Android_bstk
 				{
@@ -472,19 +491,27 @@ namespace bs
 					}
 				}
 
-				public static string Org_proxydroid_preferences
-				{
-					get
-					{
-						return "org.proxydroid_preferences.xml";
-					}
-				}
-
 				public static string Phones
 				{
 					get
 					{
 						return "phones.xml";
+					}
+				}
+
+				public static string PhonesStatic
+				{
+					get
+					{
+						return "phones_static.xml";
+					}
+				}
+
+				public static string Org_proxydroid_preferences
+				{
+					get
+					{
+						return "org.proxydroid_preferences.xml";
 					}
 				}
 
@@ -536,22 +563,6 @@ namespace bs
 					}
 				}
 
-				public static string PhonesStatic
-				{
-					get
-					{
-						return "phones_static.xml";
-					}
-				}
-
-				public static string OrderList
-				{
-					get
-					{
-						return "order_list.xml";
-					}
-				}
-
 				public static string Bst_config
 				{
 					get
@@ -561,41 +572,133 @@ namespace bs
 				}
 			}
 
-			public static string LOGGER = "bst.log.txt";
+			public static string Logger
+			{
+				get
+				{
+					return "bst.log.txt";
+				}
+			}
 
-			public static string LOGGER_CATCH = "bst.log.catch.txt";
+			public static string LoggerCatch
+			{
+				get
+				{
+					return "bst.log.catch.txt";
+				}
+			}
 
-			public static string ROOT_VDI = "Root.vdi";
+			public static string Root_vdi
+			{
+				get
+				{
+					return "Root.vdi";
+				}
+			}
 
-			public static string DATA_VDI = "Data.vdi";
+			public static string Data_vdi
+			{
+				get
+				{
+					return "Data.vdi";
+				}
+			}
 
-			public static string SD_CARD_VDI = "SDCard.vdi";
+			public static string SDCard_vdi
+			{
+				get
+				{
+					return "SDCard.vdi";
+				}
+			}
 
-			public static string SU_X86 = "suX86";
+			public static string SU_X86
+			{
+				get
+				{
+					return "suX86";
+				}
+			}
 
-			public static string BSPROP = "build.prop";
+			public static string Build_prop
+			{
+				get
+				{
+					return "build.prop";
+				}
+			}
 
-			public static string OFFSET = "offset.txt";
+			public static string Offset
+			{
+				get
+				{
+					return "offset.txt";
+				}
+			}
 
-			public static string PROXY_LIST_LOCAL = "ProxyListLocal.txt";
+			public static string ProxyListLocal
+			{
+				get
+				{
+					return "ProxyListLocal.txt";
+				}
+			}
 
-			public static string PROXY_LIST_SERVER = "ProxyListServer.txt";
+			public static string ProxyListServer
+			{
+				get
+				{
+					return "ProxyListServer.txt";
+				}
+			}
 
-			public static string PROXY_ADDRESS_SERVER = "ProxyAddressServer.txt";
+			public static string ProxyAddressServer
+			{
+				get
+				{
+					return "ProxyAddressServer.txt";
+				}
+			}
 
-			public static string PROXY_ORIGINAL_PPX = "proxy_original.ppx";
+			public static string ProxyOriginal_ppx
+			{
+				get
+				{
+					return "proxy_original.ppx";
+				}
+			}
 
-			public static string PROXY_FOR_USE = "proxy_for_use.ppx";
+			public static string ProxyForUse_ppx
+			{
+				get
+				{
+					return "proxy_for_use.ppx";
+				}
+			}
 
-			public static string PROXY_BLACKLIST = "ProxyBlackList.txt";
+			public static string Script
+			{
+				get
+				{
+					return "script.txt";
+				}
+			}
 
-			public static string Script = "script.txt";
+			public static string Screenshot
+			{
+				get
+				{
+					return "screen.png";
+				}
+			}
 
-			public static string Screenshot = "screen.png";
-
-			public static string Screenshot1 = "screen1.png";
-
-			internal static readonly string BaseOfCarrierDB = "carrier.csv";
+			public static string BaseOfCarrierDB
+			{
+				get
+				{
+					return "carrier.csv";
+				}
+			}
 		}
 	}
 }

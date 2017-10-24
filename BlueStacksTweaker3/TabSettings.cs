@@ -58,6 +58,7 @@ namespace BlueStacksTweaker3
 			}
 			main.maskedTextBoxGUID_Data.Text = Info.Guid;
 			main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
+			TabPageSettings_Enter(sender, e);
 		}
 
 		internal void ButtonGoogleAdvIDChange_Click(object sender, EventArgs e)
@@ -98,18 +99,18 @@ namespace BlueStacksTweaker3
 		{
 			main.maskedTextBoxGUID_Data.Text = Info.Guid;
 			main.comboBoxPhones.DataSource = Info.GetPhoneList();
-			main.comboBoxPhones.SelectedValue = BSTweaker.ReadPhone();
+			main.comboBoxPhones.SelectedValue = BSTweakerReg.ReadPhone();
 		}
 
 		internal void ButtonOpenPhones_Click(object sender, EventArgs e)
 		{
-			if (Directory.Exists(P.DIR.PHONES))
+			if (Directory.Exists(P.DIR.Tweaker.Phones))
 			{
-				Process.Start(P.DIR.PHONES);
+				Process.Start(P.DIR.Tweaker.Phones);
 			}
 			else
 			{
-				MessageBox.Show(P.DIR.PHONES + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				MessageBox.Show(P.DIR.Tweaker.Phones + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 			}
 		}
 
@@ -126,10 +127,11 @@ namespace BlueStacksTweaker3
 			Info.Phone = (string)e.Argument;
 		}
 
-		internal void TabPageSettings_Enter(object sender, EventArgs e)
+		public void TabPageSettings_Enter(object sender, EventArgs e)
 		{
 			ButtonRefreshPhones_Click(sender, e);
 			main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
+			Global.hHdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
 		}
 
 		internal void ButtonGUIDApply_Click(object sender, EventArgs e)

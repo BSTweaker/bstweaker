@@ -62,7 +62,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -101,7 +101,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -174,7 +174,7 @@ namespace bs
 					}
 					else if (!(text3.StartsWith("l") | text3.StartsWith("b") | text3.StartsWith("c")))
 					{
-						new Log(S.ACTION.GET, S.ADB.LS, string.Format("not supported mod {0}", text2), LogLevel.L_0).Write();
+						Logs.L_0(S.ACTION.GET, S.ADB.LS, string.Format("not supported mod {0}", text2));
 					}
 				}
 			}

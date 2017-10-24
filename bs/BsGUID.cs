@@ -48,12 +48,12 @@ namespace bs
 			get
 			{
 				HdUUIDState hdUUIDState = HdUUIDState.Error;
-				if (File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES)))
+				if (File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices)))
 				{
 					try
 					{
 						byte[] array;
-						using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES), FileMode.Open, FileAccess.Read))
+						using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
 						{
 							array = new byte[fileStream.Length];
 							fileStream.Read(array, 0, (int)fileStream.Length);
@@ -63,10 +63,10 @@ namespace bs
 					}
 					catch (Exception e)
 					{
-						new LogCatch(S.ACTION.FIND_PATTERN, e).Write();
+						Logs.E(S.ACTION.FIND_PATTERN, e);
 					}
 				}
-				new Log(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched, LogLevel.L_00).Write();
+				Logs.L_00(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched);
 				return hdUUIDState;
 			}
 		}
@@ -76,12 +76,12 @@ namespace bs
 			get
 			{
 				HdUUIDState hdUUIDState = HdUUIDState.Error;
-				if (File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON)))
+				if (File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common)))
 				{
 					try
 					{
 						byte[] array;
-						using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Open, FileAccess.Read))
+						using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 						{
 							array = new byte[fileStream.Length];
 							fileStream.Read(array, 0, (int)fileStream.Length);
@@ -91,10 +91,10 @@ namespace bs
 					}
 					catch (Exception e)
 					{
-						new LogCatch(S.ACTION.FIND_PATTERN, e).Write();
+						Logs.E(S.ACTION.FIND_PATTERN, e);
 					}
 				}
-				new Log(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched, LogLevel.L_00).Write();
+				Logs.L_00(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched);
 				return hdUUIDState;
 			}
 		}
@@ -111,7 +111,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -123,7 +123,7 @@ namespace bs
 				{
 					string replacement = "74797065" + match.Groups[1].Value + "20637370" + match.Groups[2].Value + "726F6475" + match.Groups[3].Value + "63745F67" + match.Groups[4].Value + "65745F55" + match.Groups[5].Value + "554944";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -132,9 +132,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+				Logs.E(S.ACTION.REPLACE_PATTERN, e);
 			}
-			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -144,7 +144,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -155,7 +155,7 @@ namespace bs
 				{
 					string replacement = "530059005300540045004D005F0055005500490044";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -164,9 +164,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+				Logs.E(S.ACTION.REPLACE_PATTERN, e);
 			}
-			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -176,7 +176,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -187,7 +187,7 @@ namespace bs
 				{
 					string replacement = "530059005300540045004D005F0047005500490044";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_COMMON), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -196,9 +196,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+				Logs.E(S.ACTION.REPLACE_PATTERN, e);
 			}
-			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -208,7 +208,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -220,7 +220,7 @@ namespace bs
 				{
 					string replacement = "776D6963" + match.Groups[1].Value + "20637370" + match.Groups[2].Value + "726F6475" + match.Groups[3].Value + "63742067" + match.Groups[4].Value + "65742055" + match.Groups[5].Value + "554944";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -229,9 +229,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+				Logs.E(S.ACTION.REPLACE_PATTERN, e);
 			}
-			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -241,7 +241,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_FRONTEND_USER_CONTROL), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -253,7 +253,7 @@ namespace bs
 				{
 					string replacement = "74284704000A9C110A" + match.Groups[1].Value + "79284704000A9C110A" + match.Groups[2].Value + "70284704000A9C110A" + match.Groups[3].Value + "65284704000A9C110A" + match.Groups[4].Value + "5F284704000A9C110A" + match.Groups[5].Value + "5F284704000A9C110A";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement, 1));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_FRONTEND_USER_CONTROL), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -262,17 +262,17 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+				Logs.E(S.ACTION.REPLACE_PATTERN, e);
 			}
-			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
 		public static bool DataVdiPatchBuildProp(string FullPathToNewBuildProp, long Offset, int Buffer = 100000)
 		{
-			if (!File.Exists(Path.Combine(P.DIR.CURRENT, P.FILE.BSPROP)))
+			if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Build_prop)))
 			{
-				new Log(S.ACTION.READ, "File not found " + Path.Combine(P.DIR.CURRENT, P.FILE.BSPROP), LogLevel.L_5).Write();
+				Logs.L_5(S.ACTION.READ, "File not found " + Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Build_prop));
 				return false;
 			}
 			string text = "235354415254424C5545535441434B5350524F500A";
@@ -280,7 +280,7 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.ANDROID, P.FILE.DATA_VDI), FileMode.Open, FileAccess.ReadWrite))
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.Android, P.FILE.Data_vdi), FileMode.Open, FileAccess.ReadWrite))
 				{
 					fileStream.Position = Offset;
 					byte[] array = new byte[Buffer];
@@ -316,9 +316,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+				Logs.E(S.ACTION.REPLACE_PATTERN, e);
 			}
-			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
 			return flag;
 		}
 

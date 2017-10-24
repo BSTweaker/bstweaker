@@ -16,7 +16,7 @@ namespace BlueStacksTweaker3
 			main = Main;
 			main.tabPageBackup.Enter += TabPageBackup_Enter;
 			DataGridSettings(main.dataGridViewBackup);
-			Global.DtBackups = BackupDevice.GetDataTableBackupDevice(P.DIR.BACKUP);
+			Global.DtBackups = BackupDevice.GetDataTableBackupDevice(P.DIR.Tweaker.Backup);
 			main.dataGridViewBackup.DataSource = Global.DtBackups;
 			main.listBoxBackupApps.DisplayMember = "Name";
 			main.listBoxBackupApps.ValueMember = "";
@@ -42,7 +42,7 @@ namespace BlueStacksTweaker3
 			{
 				num = dataGridViewBackup.CurrentCell.RowIndex;
 			}
-			Global.DtBackups = BackupDevice.GetDataTableBackupDevice(P.DIR.BACKUP);
+			Global.DtBackups = BackupDevice.GetDataTableBackupDevice(P.DIR.Tweaker.Backup);
 			dataGridViewBackup.DataSource = Global.DtBackups;
 			if (dataGridViewBackup.RowCount > 0)
 			{
@@ -57,7 +57,7 @@ namespace BlueStacksTweaker3
 
 		internal void ButtonLoadListApps_Click(object sender, EventArgs e)
 		{
-			Global.BackupAppList = Serialize.LoadUniversal<App>(Path.Combine(P.DIR.APPS, P.FILE.XML.Apps));
+			Global.BackupAppList = Serialize.LoadUniversal<App>(Path.Combine(P.DIR.Tweaker.Apps, P.FILE.XML.Apps));
 			main.listBoxBackupApps.DataSource = Global.BackupAppList;
 		}
 
@@ -85,13 +85,13 @@ namespace BlueStacksTweaker3
 			bool flag = false;
 			BackupDevice backupDevice = new BackupDevice
 			{
-				Name = "Backup-" + DateTime.Now.ToString("yyyyMMdd-hhmmss")
+				Name = "Backup-" + DateTime.UtcNow.ToString("yyyyMMdd-hhmmss")
 			};
 			flag = backupDevice.GetFromRegistry();
 			if (flag)
 			{
 				flag = backupDevice.SaveToFile();
-				Global.DtBackups = BackupDevice.GetDataTableBackupDevice(P.DIR.BACKUP);
+				Global.DtBackups = BackupDevice.GetDataTableBackupDevice(P.DIR.Tweaker.Backup);
 			}
 			e.Result = flag;
 		}
@@ -104,7 +104,7 @@ namespace BlueStacksTweaker3
 			{
 				dataGridViewBackup.CurrentCell = dataGridViewBackup[BackupDevice.HeaderEnums.Name.ToString(), dataGridViewBackup.RowCount - 1];
 			}
-			new Log(S.ACTION.CREATE_BACKUP, e.Result, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.CREATE_BACKUP, e.Result);
 		}
 
 		internal void LoadBackup(object sender, EventArgs e)
@@ -125,7 +125,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.LOAD_BACKUP, e2).Write();
+				Logs.E(S.ACTION.LOAD_BACKUP, e2);
 			}
 			e.Result = flag;
 		}
@@ -140,7 +140,7 @@ namespace BlueStacksTweaker3
 					Info.Phone = (string)main.comboBoxPhones.SelectedValue;
 				}
 			}
-			new Log(S.ACTION.LOAD_BACKUP, e.Result, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.LOAD_BACKUP, e.Result);
 		}
 
 		private void DataGridSettings(DataGridView dgv)
@@ -280,7 +280,7 @@ namespace BlueStacksTweaker3
 		internal void ButtonOffAnimation_Click(object sender, EventArgs e)
 		{
 			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global development_settings_enabled 1", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global window_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global transition_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global animator_duration_scale 0", Adb.Redirect.RedirectStandardError).Run());
-			new Log(S.ACTION.DISABLE_ANIMATION, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.DISABLE_ANIMATION, flag);
 		}
 	}
 }

@@ -84,12 +84,12 @@ namespace bs
 		{
 			try
 			{
+				Directory.CreateDirectory(P.DIR.AcchangerNoSync);
 				Directory.CreateDirectory(P.DIR.NoSync);
-				Directory.CreateDirectory(P.DIR.Backup);
+				Directory.CreateDirectory(P.DIR.Orders);
+				Directory.CreateDirectory(P.DIR.Images);
 				Directory.CreateDirectory(P.DIR.ACCHANGER.Device);
 				Directory.CreateDirectory(P.DIR.ACCHANGER.Proxy);
-				Directory.CreateDirectory(P.DIR.ACCHANGER.Orders);
-				Directory.CreateDirectory(P.DIR.Images);
 			}
 			catch
 			{
@@ -100,17 +100,13 @@ namespace bs
 		{
 			try
 			{
-				if (!IsExample && !Directory.Exists(P.DIR.LNG))
-				{
-					Directory.CreateDirectory(P.DIR.LNG);
-				}
 				if (LogBase.WRITE_LOGGING)
 				{
-					Directory.CreateDirectory(P.DIR.LOG);
+					Directory.CreateDirectory(P.DIR.Log);
 				}
-				else if (Directory.Exists(P.DIR.LOG))
+				else if (Directory.Exists(P.DIR.Log))
 				{
-					Directory.Delete(P.DIR.LOG, true);
+					Directory.Delete(P.DIR.Log, true);
 				}
 			}
 			catch
@@ -148,7 +144,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -169,7 +165,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -193,7 +189,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -214,7 +210,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -244,7 +240,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -272,7 +268,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -296,7 +292,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, Path.Combine(CurrentPath, CurrentFile), e).Write();
+				Logs.E(S.ACTION.GET, Path.Combine(CurrentPath, CurrentFile), e);
 			}
 			return list;
 		}
@@ -320,7 +316,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, FullPath, e).Write();
+				Logs.E(S.ACTION.GET, FullPath, e);
 			}
 			return list;
 		}
@@ -341,7 +337,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, CurrentPath, e).Write();
+				Logs.E(S.ACTION.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -393,7 +389,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.START, e).Write();
+				Logs.E(S.ACTION.START, e);
 			}
 		}
 
@@ -414,7 +410,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.START, e).Write();
+				Logs.E(S.ACTION.START, e);
 			}
 		}
 
@@ -435,7 +431,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.START, e).Write();
+				Logs.E(S.ACTION.START, e);
 				return false;
 			}
 			return true;
@@ -458,7 +454,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.START, e).Write();
+				Logs.E(S.ACTION.START, e);
 				return false;
 			}
 			return true;
@@ -483,7 +479,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.START, e).Write();
+				Logs.E(S.ACTION.START, e);
 			}
 			return result;
 		}
@@ -508,7 +504,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.START, FileName, e).Write();
+				Logs.E(S.ACTION.START, FileName, e);
 			}
 			return result;
 		}
@@ -524,7 +520,7 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					new LogCatch(S.ACTION.KILL, process, e).Write();
+					Logs.E(S.ACTION.KILL, process, e);
 				}
 			}
 		}
@@ -555,7 +551,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.SWITCH, ProcessName, e).Write();
+				Logs.E(S.ACTION.SWITCH, ProcessName, e);
 			}
 			return result;
 		}
@@ -565,11 +561,11 @@ namespace bs
 			try
 			{
 				string text = string.Format("{0} {1} ", Adb.RealPhone ? "-d" : "-e", string.IsNullOrEmpty(Adb.SpecificDevice) ? "" : ("-s " + Adb.SpecificDevice));
-				new Cmd(P.DIR.INSTALL_DIR, P.FILE.EXE.HD_ADB, text + "shell").Run();
+				new Cmd(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb, text + "shell").Run();
 			}
 			catch (Exception e)
 			{
-				new LogCatch("Shell", e).Write();
+				Logs.E("Shell", e);
 			}
 		}
 
@@ -617,7 +613,7 @@ namespace bs
 					break;
 				}
 			}
-			new Log(S.ACTION.SEND_TEXT, Text, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.SEND_TEXT, Text, flag);
 			return flag;
 		}
 
@@ -631,7 +627,7 @@ namespace bs
 				num2 = new Resolution().Read().GuestWidth - X;
 			}
 			string text = new Adb("shell input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run();
-			new Log(S.ACTION.SEND_TEXT, text, string.IsNullOrEmpty(text), LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.SEND_TEXT, text, string.IsNullOrEmpty(text));
 			return string.IsNullOrEmpty(text);
 		}
 

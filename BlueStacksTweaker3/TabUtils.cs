@@ -80,7 +80,7 @@ namespace BlueStacksTweaker3
 		private List<Vdi> GetVdi(VdiEnum vdiEnum)
 		{
 			List<Vdi> list = new List<Vdi>();
-			foreach (string file in Utils.GetFiles(P.DIR.VDI, vdiEnum.ToString() + "*.vdi.gz"))
+			foreach (string file in Utils.GetFiles(P.DIR.Tweaker.Vdi, vdiEnum.ToString() + "*.vdi.gz"))
 			{
 				list.Add(new Vdi
 				{
@@ -115,9 +115,9 @@ namespace BlueStacksTweaker3
 		internal void buttonUtilsCompressFull(object sender, EventArgs e)
 		{
 			main.gFormProgress = new FormProgress();
-			if (!File.Exists(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR)))
+			if (!File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr)))
 			{
-				MessageBox.Show(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				MessageBox.Show(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 				return;
 			}
 			if (Global.BlueStacks3 && !main.checkBoxWithChild.Checked)
@@ -166,7 +166,7 @@ namespace BlueStacksTweaker3
 				Bs.ForceKillAll();
 				Global.QueueLog.Clear();
 			}
-			new Log(S.ACTION.COMPRESS, Global.IsCompressionStageOK, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.COMPRESS, Global.IsCompressionStageOK);
 			main.listBoxCompressInfo.Items.Add(new string('-', 10));
 			main.listBoxCompressInfo.Items.Add(S.INFO.AFTER);
 			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
@@ -193,7 +193,7 @@ namespace BlueStacksTweaker3
 			if (!Global.IsRWMount)
 			{
 				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount rw / & /system/xbin/bstk/su 0 mount -o remount rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
-				new Log(S.ACTION.REMOUNT, Global.IsRWMount, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.REMOUNT, Global.IsRWMount);
 			}
 			long freeSpace = TabFileCommander.GetFreeSpace(false, partition);
 			UniversalMethods.WorkerFC(WorkerFCForButtonUtilsAddZero_DoWork, e.Argument);
@@ -226,7 +226,7 @@ namespace BlueStacksTweaker3
 			string fullPath = (e.Argument as Info.BsDiskInfo).FullPath;
 			string diskName = (e.Argument as Info.BsDiskInfo).DiskName;
 			e.Result = false;
-			string fileName = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR);
+			string fileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr);
 			string arguments = "modifyhd \"" + fullPath + "\" --compact";
 			StringBuilder stringBuilder = new StringBuilder();
 			try
@@ -264,7 +264,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.START, e2).Write();
+				Logs.E(S.ACTION.START, e2);
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
@@ -316,7 +316,7 @@ namespace BlueStacksTweaker3
 		{
 			main.gFormProgress.customProgressBarTransfer.Value = 0;
 			main.gFormProgress.Close();
-			new Log(S.ACTION.COMPRESS, (bool)e.Result, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.COMPRESS, (bool)e.Result);
 			Global.IsCompressionStageOK = (bool)e.Result;
 		}
 
@@ -346,7 +346,7 @@ namespace BlueStacksTweaker3
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_FRONTEND_USER_CONTROL), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -356,7 +356,7 @@ namespace BlueStacksTweaker3
 				if (regex.Match(input).Success)
 				{
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement, 1));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_FRONTEND_USER_CONTROL), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -365,9 +365,9 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.REPLACE_PATTERN, e).Write();
+				Logs.E(S.ACTION.REPLACE_PATTERN, e);
 			}
-			new Log(S.ACTION.REPLACE_PATTERN, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
 		}
 
 		internal void CheckBoxLogRotator_Click(object sender, EventArgs e)
@@ -430,7 +430,7 @@ namespace BlueStacksTweaker3
 			{
 				flag = true;
 			}
-			new Log(OnOff ? S.ACTION.UNPATCH : S.ACTION.PATCH, BsServices.NameOfService.BstHdLogRotatorSvc.ToString(), flag, LogLevel.L_5).Write();
+			Logs.L_5(OnOff ? S.ACTION.UNPATCH : S.ACTION.PATCH, BsServices.NameOfService.BstHdLogRotatorSvc.ToString(), flag);
 			SetStateLogLotator();
 			return flag;
 		}
@@ -438,13 +438,13 @@ namespace BlueStacksTweaker3
 		internal void buttonWipeData_Click(object sender, EventArgs e)
 		{
 			bool flag = new Adb("shell /system/xbin/bstk/su 0 wipe data", Adb.Redirect.RedirectStandardOutput).RunWOLog().Contains("Done");
-			new Log("Wipe Data", flag, LogLevel.L_4).Write();
+			Logs.L_4("Wipe Data", flag);
 		}
 
 		internal void buttonWipeSDCard_Click(object sender, EventArgs e)
 		{
 			bool flag = new Adb("shell /system/xbin/bstk/su 0 newfs_msdos -F 32 -O android -c 8 /dev/block/vold/8:33", Adb.Redirect.RedirectStandardOutput).RunWOLog().Contains("4096");
-			new Log("Wipe SDCard", flag, LogLevel.L_4).Write();
+			Logs.L_4("Wipe SDCard", flag);
 		}
 
 		internal void buttonWipeSDCardResize_Click(object sender, EventArgs e)
@@ -474,28 +474,28 @@ namespace BlueStacksTweaker3
 				{
 					Bs.ForceKillAll();
 					Global.QueueLog.Clear();
-					flag = Zip.Decompress(new FileInfo(Path.Combine(P.DIR.VDI, text)), Path.Combine(P.DIR.VDI, vdiEnum.ToString() + ".vdi"));
+					flag = Zip.Decompress(new FileInfo(Path.Combine(P.DIR.Tweaker.Vdi, text)), Path.Combine(P.DIR.Tweaker.Vdi, vdiEnum.ToString() + ".vdi"));
 					if (flag)
 					{
-						string text2 = Path.Combine(P.DIR.ANDROID, vdiEnum.ToString() + ".vdi");
+						string text2 = Path.Combine(P.DIR.BS.Android, vdiEnum.ToString() + ".vdi");
 						try
 						{
 							if (File.Exists(text2))
 							{
 								File.Delete(text2);
 							}
-							File.Move(Path.Combine(P.DIR.VDI, vdiEnum.ToString() + ".vdi"), text2);
+							File.Move(Path.Combine(P.DIR.Tweaker.Vdi, vdiEnum.ToString() + ".vdi"), text2);
 						}
 						catch (Exception e)
 						{
-							new LogCatch("Move files", e).Write();
+							Logs.E("Move files", e);
 							flag = false;
 						}
 						List<FileInfo> list = new List<FileInfo>();
-						List<FileInfo> filesInfo = Utils.GetFilesInfo(Path.Combine(P.DIR.ANDROID, "Snapshots"), "{*}.vdi");
-						List<FileInfo> filesInfo2 = Utils.GetFilesInfo(P.DIR.ANDROID, "*_fd.vdi");
-						List<FileInfo> filesInfo3 = Utils.GetFilesInfo(P.DIR.ANDROID, "*Data_*.vdi");
-						List<FileInfo> filesInfo4 = Utils.GetFilesInfo(P.DIR.ANDROID, "*SDCard_*.vdi");
+						List<FileInfo> filesInfo = Utils.GetFilesInfo(Path.Combine(P.DIR.BS.Android, "Snapshots"), "{*}.vdi");
+						List<FileInfo> filesInfo2 = Utils.GetFilesInfo(P.DIR.BS.Android, "*_fd.vdi");
+						List<FileInfo> filesInfo3 = Utils.GetFilesInfo(P.DIR.BS.Android, "*Data_*.vdi");
+						List<FileInfo> filesInfo4 = Utils.GetFilesInfo(P.DIR.BS.Android, "*SDCard_*.vdi");
 						list.AddRange(filesInfo);
 						list.AddRange(filesInfo2);
 						list.AddRange(filesInfo3);
@@ -527,32 +527,32 @@ namespace BlueStacksTweaker3
 					}
 				}
 			}
-			new Log("Resize + Wipe " + vdiEnum.ToString(), flag, LogLevel.L_4).Write();
+			Logs.L_4("Resize + Wipe " + vdiEnum.ToString(), flag);
 		}
 
 		private bool CreateAndroidOrig()
 		{
 			bool result = false;
-			string path = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.XML.Android_bstk_in);
+			string path = Path.Combine(P.DIR.BS.InstallDir, P.FILE.XML.Android_bstk_in);
 			string empty = string.Empty;
 			if (File.Exists(path))
 			{
 				try
 				{
 					empty = File.ReadAllText(path);
-					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES));
+					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices));
 					empty = empty.Replace("@@BST_VM_MEMORY_SIZE@@", Info.RAM.ToString());
 					empty = empty.Replace("@@USER_PICTURES_FOLDER@@", string.Format("<SharedFolder name=\"Pictures\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder1));
 					empty = empty.Replace("@@USER_DOCUMENTS_FOLDER@@", string.Format("<SharedFolder name=\"Documents\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder3));
 					empty = empty.Replace("@@INPUT_MAPPER_FOLDER@@", Info.SharedFolder5);
 					empty = empty.Replace("@@BST_SHARED_FOLDER@@", Info.SharedFolder0);
-					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk_orig), empty);
-					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk), empty);
+					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk_orig), empty);
+					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk), empty);
 					result = true;
 				}
 				catch (Exception e)
 				{
-					new LogCatch(S.ACTION.CREATE_ANDROID_BSTK, e).Write();
+					Logs.E(S.ACTION.CREATE_ANDROID_BSTK, e);
 				}
 			}
 			return result;
@@ -571,7 +571,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch("Create child", e).Write();
+				Logs.E("Create child", e);
 			}
 			return result;
 		}

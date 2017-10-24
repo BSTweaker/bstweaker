@@ -6,6 +6,8 @@ namespace bs
 	{
 		public DateTime Date { get; set; }
 
+		public int Pp { get; set; }
+
 		public string OrderName { get; set; }
 
 		public int CountTotal { get; set; }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace bs
@@ -17,19 +18,19 @@ namespace bs
 			{
 				new VirtualBox("unregistervm " + item.Name, VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 			}
-			new VirtualBox(" modifyhd \"" + Path.Combine(P.DIR.ANDROID, P.FILE.ROOT_VDI) + "\" --type Normal", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+			new VirtualBox(" modifyhd \"" + Path.Combine(P.DIR.BS.Android, P.FILE.Root_vdi) + "\" --type Normal", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 			flag = MakeRootNormal();
 			foreach (Instance item2 in list)
 			{
 				new VirtualBox("registervm \"" + Path.Combine(Info.DataDir, item2.Name, item2.Name + ".bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 			}
-			new Log("Unlock", flag, LogLevel.L_4).Write();
+			Logs.L_4("Unlock", flag);
 		}
 
 		private static bool MakeRootNormal()
 		{
 			bool result = false;
-			string path = Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk);
+			string path = Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk);
 			string empty = string.Empty;
 			if (File.Exists(path))
 			{
@@ -37,13 +38,13 @@ namespace bs
 				{
 					empty = File.ReadAllText(path);
 					empty = empty.Replace("location=\"Root.vdi\" format=\"VDI\" type=\"Readonly\"", "location=\"Root.vdi\" format=\"VDI\" type=\"Normal\"");
-					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk_orig), empty);
-					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk), empty);
+					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk_orig), empty);
+					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk), empty);
 					result = true;
 				}
 				catch (Exception e)
 				{
-					new LogCatch(S.ACTION.CREATE_ANDROID_BSTK, e).Write();
+					Logs.E(S.ACTION.CREATE_ANDROID_BSTK, e);
 				}
 			}
 			return result;
@@ -65,7 +66,7 @@ namespace bs
 			{
 				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
-			new Log(S.ACTION.PREINSTALLED_SHORTCUTS, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.PREINSTALLED_SHORTCUTS, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
 			return flag;
 		}
 
@@ -82,7 +83,7 @@ namespace bs
 			{
 				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.home \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
-			new Log(S.ACTION.FRONTEND_BANNER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.FRONTEND_BANNER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
 			return flag;
 		}
 
@@ -102,7 +103,7 @@ namespace bs
 				bool flag3 = new Adb("shell /system/xbin/bstk/su -c pm unblock " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false");
 				flag = num2 || flag3;
 			}
-			new Log(S.ACTION.WINDOW_OF_PURCHASE, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.WINDOW_OF_PURCHASE, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
 			return flag;
 		}
 
@@ -110,7 +111,7 @@ namespace bs
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell am force-stop " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run());
 			flag = ((!Patch) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")));
-			new Log(S.ACTION.GOOGLE_SIGN_IN, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.GOOGLE_SIGN_IN, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
 			return flag;
 		}
 
@@ -121,10 +122,10 @@ namespace bs
 			{
 				if (Patch)
 				{
-					if (!File.Exists(Path.Combine(P.DIR.UTILS, P.FILE.SU_X86)))
+					if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)))
 					{
 						flag = false;
-						MessageBox.Show(Path.Combine(P.DIR.UTILS, P.FILE.SU_X86) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+						MessageBox.Show(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 					}
 					else
 					{
@@ -146,17 +147,17 @@ namespace bs
 						}
 						if (flag)
 						{
-							string text = new Adb("push \"" + Path.Combine(P.DIR.UTILS, P.FILE.SU_X86) + "\" /system/xbin/su", Adb.Redirect.RedirectStandardError).Run();
+							string text = new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + "\" /system/xbin/su", Adb.Redirect.RedirectStandardError).Run();
 							if (text.Contains("No such file or directory"))
 							{
 								try
 								{
-									File.Copy(Path.Combine(P.DIR.UTILS, P.FILE.SU_X86), Path.Combine(P.DIR.BST_SHARED_FOLDER, P.FILE.SU_X86), true);
-									string text2 = string.Format("{0}/{1}", P.ANDROID_DIR.BST_SHARED_FOLDER, P.FILE.SU_X86);
+									File.Copy(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86), Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86), true);
+									string text2 = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, P.FILE.SU_X86);
 									text = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " if=" + text2 + " of=/system/xbin/su\"", Adb.Redirect.RedirectStandardOutput).Run();
-									if (!File.Exists(Path.Combine(P.DIR.BST_SHARED_FOLDER, P.FILE.SU_X86)))
+									if (!File.Exists(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86)))
 									{
-										File.Delete(Path.Combine(P.DIR.BST_SHARED_FOLDER, P.FILE.SU_X86));
+										File.Delete(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86));
 									}
 								}
 								catch
@@ -216,8 +217,94 @@ namespace bs
 					}
 				}
 			}
-			new Log(S.ACTION.ROOT, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.ROOT, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
 			return flag;
+		}
+
+		public static void PremiumPatchOn()
+		{
+			bool flag = false;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
+				Match match = regex.Match(input, 10000, 100000);
+				if (match.Success)
+				{
+					string replacement = match.Groups[1].Value + "17" + match.Groups[3].Value + "17" + match.Groups[5].Value;
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetPremiumState() == PremiumState.Patched;
+			Logs.L_4(S.ActionEnum.Premium, S.ACTION.PATCH, flag);
+		}
+
+		public static void PremiumPatchOff()
+		{
+			bool flag = false;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
+				Match match = regex.Match(input, 10000, 100000);
+				if (match.Success)
+				{
+					string replacement = match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value;
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetPremiumState() == PremiumState.NotPatched;
+			Logs.L_4(S.ActionEnum.Premium, S.ACTION.UNPATCH, flag);
+		}
+
+		public static PremiumState GetPremiumState()
+		{
+			PremiumState premiumState = PremiumState.Error;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, 10000, 100000).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, 10000, 100000).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACTION.FIND_PATTERN, e);
+			}
+			Logs.L_00(S.ACTION.FIND_PATTERN, premiumState, premiumState == PremiumState.Patched || premiumState == PremiumState.NotPatched);
+			return premiumState;
 		}
 	}
 }

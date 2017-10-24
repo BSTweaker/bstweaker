@@ -2,6 +2,8 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
+using System.Threading;
+using System.Windows.Forms;
 using bs;
 
 namespace BlueStacksTweaker3
@@ -21,15 +23,16 @@ namespace BlueStacksTweaker3
 			main.labelResultUpdate.Text = string.Empty;
 		}
 
-		internal void ButtonCheckUpd_Click(object sender, EventArgs e)
+		internal void ButtonCheckUpd_Click(int Pause)
 		{
 			main.labelResultUpdate.Text = "Please wait ...";
-			UniversalMethods.WorkerUniversal(WorkerForButtonCheckUpd_DoWork, WorkerForButtonCheckUpd_RunWorkerCompleted);
+			UniversalMethods.WorkerUpd(WorkerForButtonCheckUpd_DoWork, WorkerForButtonCheckUpd_RunWorkerCompleted, Pause);
 		}
 
 		private void WorkerForButtonCheckUpd_DoWork(object sender, DoWorkEventArgs e)
 		{
-			string result = new Http(S.LINK.CHECK_UPDATE).Get();
+			Thread.Sleep((int)e.Argument);
+			string result = new Http(S.LINK.CHECK_UPDATE).Get(false);
 			e.Result = result;
 		}
 
@@ -40,15 +43,30 @@ namespace BlueStacksTweaker3
 			string text2 = Assembly.GetExecutingAssembly().GetName().Version.ToString();
 			if (!string.IsNullOrEmpty(text) && text.Contains("Latest version:"))
 			{
-				empty = text.Split(':')[1];
-				if (empty != text2)
+				if (text.Split(':')[1] != text2)
 				{
-					main.labelResultUpdate.Text = string.Format("{0}: {1}", S.INFO.NEW_VERSION, empty);
-					Process.Start(S.LINK.GOOGLE);
-					return;
+					FormNewVersion formNewVersion = new FormNewVersion();
+					Label labelResultUpdate = main.labelResultUpdate;
+					labelResultUpdate.Text = formNewVersion.labelNewVersion.Text = S.INFO.NEW_VERSION;
+					formNewVersion.buttonGoTo.Text = main.buttonOpenFolderBS.Text;
+					formNewVersion.buttonClose.Text = main.buttonClose.Text;
+					formNewVersion.Text = "BSTweaker. " + S.INFO.NEW_VERSION;
+					formNewVersion.ShowDialog();
+					if (formNewVersion.DialogResult == DialogResult.OK)
+					{
+						Process.Start(S.LINK.GOOGLE);
+					}
+				}
+				else
+				{
+					main.labelResultUpdate.Text = S.INFO.NO_UPDATES;
 				}
 			}
-			main.labelResultUpdate.Text = S.INFO.NO_UPDATES;
+			else
+			{
+				main.labelResultUpdate.Text = S.INFO.NO_UPDATES;
+			}
+			BSTweakerReg.WriteLastCheckUpdate(DateTime.UtcNow);
 		}
 	}
 }

@@ -23,7 +23,7 @@ namespace bs
 		{
 			psi = new ProcessStartInfo
 			{
-				FileName = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR),
+				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr),
 				Arguments = arguments,
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
@@ -41,13 +41,13 @@ namespace bs
 				string text = (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim());
 				if (!string.IsNullOrEmpty(text))
 				{
-					new Log(S.ACTION.VBOX, text, LogLevel.L_0).Write();
+					Logs.L_0(S.ACTION.VBOX, text);
 				}
 				return text.Trim();
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -66,13 +66,13 @@ namespace bs
 				}
 				if (!string.IsNullOrEmpty(stringBuilder.ToString()))
 				{
-					new Log(S.ACTION.VBOX, stringBuilder, LogLevel.L_0).Write();
+					Logs.L_0(S.ACTION.VBOX, stringBuilder);
 				}
 				return stringBuilder.ToString();
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -86,7 +86,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -101,7 +101,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 			}
 		}
 
@@ -152,7 +152,7 @@ namespace bs
 
 		private static bool Go(string Param)
 		{
-			return new Cmd(P.FILE.EXE.HD_DATA_MANAGER, Param, ProcessWindowStyle.Normal).Run();
+			return new Cmd(P.FILE.EXE.HD_DataManager, Param, ProcessWindowStyle.Normal).Run();
 		}
 
 		public static void SetRam(int Size)
@@ -164,9 +164,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.RUN, e).Write();
+				Logs.E(S.ACTION.RUN, e);
 			}
-			new Log(S.ACTION.RAM, Size, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.RAM, Size, flag);
 		}
 	}
 }

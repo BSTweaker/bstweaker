@@ -219,7 +219,7 @@ namespace bs
 			get
 			{
 				RootState result = RootState.Unknown;
-				string path = Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk);
+				string path = Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk);
 				string empty = string.Empty;
 				if (File.Exists(path))
 				{
@@ -247,7 +247,7 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.INSTALL_DIR);
+				return (string)BsRegistry.Read(BsRegistry.INSTALL_DIR, false);
 			}
 			set
 			{
@@ -568,11 +568,11 @@ namespace bs
 					}
 					catch (Exception e)
 					{
-						new LogCatch(S.CATCH.WRITE_TO_FILE, e);
+						Logs.E(S.CATCH.WRITE_TO_FILE, e);
 						flag = false;
 					}
 				}
-				new Log(S.ACTION.GUID, flag, LogLevel.L_5).Write();
+				Logs.L_5(S.ACTION.GUID, flag);
 			}
 		}
 
@@ -620,7 +620,7 @@ namespace bs
 		{
 			get
 			{
-				return getSize(P.FILE.ROOT_VDI);
+				return getSize(P.FILE.Root_vdi);
 			}
 		}
 
@@ -628,7 +628,7 @@ namespace bs
 		{
 			get
 			{
-				return getSize(P.FILE.DATA_VDI);
+				return getSize(P.FILE.Data_vdi);
 			}
 		}
 
@@ -636,7 +636,7 @@ namespace bs
 		{
 			get
 			{
-				return getSize(P.FILE.SD_CARD_VDI);
+				return getSize(P.FILE.SDCard_vdi);
 			}
 		}
 
@@ -649,21 +649,21 @@ namespace bs
 				{
 					text = new Adb("shell \"echo \"\"\"select value from secure where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
 				}
-				new Log(S.ACTION.ADB, S.ADB.GET_ANDROID_ID, text, !string.IsNullOrEmpty(text), LogLevel.L_4).Write();
+				Logs.L_4(S.ACTION.ADB, S.ADB.GET_ANDROID_ID, text, !string.IsNullOrEmpty(text));
 				return text;
 			}
 			set
 			{
-				string value2 = null;
+				string text = null;
 				if (Adb.AdbConnected())
 				{
 					if (string.IsNullOrEmpty(value))
 					{
 						value = Utils.RandomHEX(16);
 					}
-					value2 = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
+					text = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
 				}
-				new Log(S.ACTION.ADB, S.ADB.SET_ANDROID_ID, value2, string.IsNullOrEmpty(value2), LogLevel.L_4).Write();
+				Logs.L_4(S.ACTION.ADB, S.ADB.SET_ANDROID_ID, text, string.IsNullOrEmpty(text));
 			}
 		}
 
@@ -671,11 +671,11 @@ namespace bs
 		{
 			set
 			{
-				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(P.DIR.PHONES, value) + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
-				new Log(S.ACTION.ADB, S.ADB.SET_PHONE, flag, LogLevel.L_4).Write();
+				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Phones, value) + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
+				Logs.L_4(S.ACTION.ADB, S.ADB.SET_PHONE, flag);
 				if (flag)
 				{
-					BSTweaker.WritePhone(value);
+					BSTweakerReg.WritePhone(value);
 				}
 			}
 		}
@@ -702,7 +702,7 @@ namespace bs
 			set
 			{
 				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run());
-				new Log(S.ACTION.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag, LogLevel.L_4).Write();
+				Logs.L_4(S.ACTION.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag);
 			}
 		}
 
@@ -747,9 +747,9 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					new LogCatch("DPI", e).Write();
+					Logs.E("DPI", e);
 				}
-				new Log(S.ACTION.DPI, value, flag, LogLevel.L_5).Write();
+				Logs.L_5(S.ACTION.DPI, value, flag);
 			}
 		}
 
@@ -794,28 +794,28 @@ namespace bs
 		public static List<BsDiskInfo> GetBsDiskInfoList()
 		{
 			List<BsDiskInfo> list = new List<BsDiskInfo>();
-			list.Add(new BsDiskInfo(P.FILE.ROOT_VDI, RootSize + "Mb", Path.Combine(P.DIR.ANDROID, P.FILE.ROOT_VDI)));
-			list.Add(new BsDiskInfo(P.FILE.DATA_VDI, DataSize + "Mb", Path.Combine(P.DIR.ANDROID, P.FILE.DATA_VDI)));
-			list.Add(new BsDiskInfo(P.FILE.SD_CARD_VDI, SDCardSize + "Mb", Path.Combine(P.DIR.ANDROID, P.FILE.SD_CARD_VDI)));
+			list.Add(new BsDiskInfo(P.FILE.Root_vdi, RootSize + "Mb", Path.Combine(P.DIR.BS.Android, P.FILE.Root_vdi)));
+			list.Add(new BsDiskInfo(P.FILE.Data_vdi, DataSize + "Mb", Path.Combine(P.DIR.BS.Android, P.FILE.Data_vdi)));
+			list.Add(new BsDiskInfo(P.FILE.SDCard_vdi, SDCardSize + "Mb", Path.Combine(P.DIR.BS.Android, P.FILE.SDCard_vdi)));
 			if (Global.ChildsRoot != null)
 			{
 				foreach (Child item in Global.ChildsRoot)
 				{
-					list.Add(new BsDiskInfo(P.FILE.ROOT_VDI + " child: " + Path.GetFileName(item.FullPath), getSizeSnapshot(item.FullPath) + "Mb", item.FullPath));
+					list.Add(new BsDiskInfo(P.FILE.Root_vdi + " child: " + Path.GetFileName(item.FullPath), getSizeSnapshot(item.FullPath) + "Mb", item.FullPath));
 				}
 			}
 			if (Global.ChildsData != null)
 			{
 				foreach (Child childsDatum in Global.ChildsData)
 				{
-					list.Add(new BsDiskInfo(P.FILE.DATA_VDI + " child: " + Path.GetFileName(childsDatum.FullPath), getSizeSnapshot(childsDatum.FullPath) + "Mb", childsDatum.FullPath));
+					list.Add(new BsDiskInfo(P.FILE.Data_vdi + " child: " + Path.GetFileName(childsDatum.FullPath), getSizeSnapshot(childsDatum.FullPath) + "Mb", childsDatum.FullPath));
 				}
 			}
 			if (Global.ChildsSDCard != null)
 			{
 				foreach (Child item2 in Global.ChildsSDCard)
 				{
-					list.Add(new BsDiskInfo(P.FILE.SD_CARD_VDI + " child: " + Path.GetFileName(item2.FullPath), getSizeSnapshot(item2.FullPath) + "Mb", item2.FullPath));
+					list.Add(new BsDiskInfo(P.FILE.SDCard_vdi + " child: " + Path.GetFileName(item2.FullPath), getSizeSnapshot(item2.FullPath) + "Mb", item2.FullPath));
 				}
 			}
 			return list;
@@ -833,7 +833,7 @@ namespace bs
 
 		public static List<Phone> GetPhoneList()
 		{
-			return Utils.GetPhoneList(P.DIR.PHONES);
+			return Utils.GetPhoneList(P.DIR.Tweaker.Phones);
 		}
 
 		public static string GetIMEI(string source)
@@ -857,7 +857,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, "IMEI Source:" + source + " Result:" + stringBuilder.ToString(), e);
+				Logs.E(S.ACTION.GET, "IMEI Source:" + source + " Result:" + stringBuilder.ToString(), e);
 				return string.Empty;
 			}
 		}
@@ -880,7 +880,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, "AndroidID Source:" + source + " Result:" + num, e);
+				Logs.E(S.ACTION.GET, "AndroidID Source:" + source + " Result:" + num, e);
 				return string.Empty;
 			}
 		}
@@ -946,14 +946,14 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, "WiFiMAC Source:" + source + " Result:" + stringBuilder, e);
+				Logs.E(S.ACTION.GET, "WiFiMAC Source:" + source + " Result:" + stringBuilder, e);
 				return string.Empty;
 			}
 		}
 
 		private static string getSize(string fileName)
 		{
-			string text = Path.Combine(P.DIR.ANDROID, fileName);
+			string text = Path.Combine(P.DIR.BS.Android, fileName);
 			if (!File.Exists(text))
 			{
 				return "---";

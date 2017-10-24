@@ -62,9 +62,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("Create proxydroid: ", e).Write();
+				Logs.E("Create proxydroid: ", e);
 			}
-			new Log(S.ACTION.RUN_PROXY, flag, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR, LogLevel.L_3).Write();
+			Logs.L_3(S.ACTION.RUN_PROXY, flag, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR);
 			return flag;
 		}
 
@@ -89,9 +89,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("Close proxydroid: ", e).Write();
+				Logs.E("Close proxydroid: ", e);
 			}
-			new Log(S.ACTION.STOP_PROXY, flag, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.STOP_PROXY, flag, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR);
 			return flag;
 		}
 	}

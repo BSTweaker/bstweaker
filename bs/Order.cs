@@ -19,7 +19,7 @@ namespace bs
 
 		public string ScriptName { get; set; }
 
-		public string ProxyListName { get; set; }
+		public string BlackList { get; set; }
 
 		public int InstallCountDone { get; set; }
 
@@ -33,7 +33,7 @@ namespace bs
 				{
 					return "";
 				}
-				return Path.Combine(P.DIR.ACCHANGER.Orders, OrderName);
+				return Path.Combine(P.DIR.Orders, OrderName);
 			}
 		}
 

@@ -91,9 +91,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.CHANGE, nameOfService, e).Write();
+				Logs.E(S.ACTION.CHANGE, nameOfService, e);
 			}
-			new Log(S.ACTION.CHANGE, nameOfService, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.CHANGE, nameOfService, flag);
 		}
 
 		public static ServiceControllerStatus GetStatus(NameOfService nameOfService)
@@ -120,11 +120,11 @@ namespace bs
 					}
 					flag = serviceController.Status.Equals(ServiceControllerStatus.Running);
 				}
-				new Log(S.ACTION.START, nameOfService, flag, LogLevel.L_4).Write();
+				Logs.L_4(S.ACTION.START, nameOfService, flag);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.START, nameOfService, e).Write();
+				Logs.E(S.ACTION.START, nameOfService, e);
 			}
 			return flag;
 		}
@@ -148,11 +148,11 @@ namespace bs
 				{
 					flag = true;
 				}
-				new Log(S.ACTION.STOP, nameOfService, flag, LogLevel.L_4).Write();
+				Logs.L_4(S.ACTION.STOP, nameOfService, flag);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.STOP, nameOfService, e).Write();
+				Logs.E(S.ACTION.STOP, nameOfService, e);
 			}
 			return flag;
 		}
@@ -192,7 +192,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(nameOfService, e).Write();
+				Logs.E(nameOfService, e);
 			}
 			return false;
 		}
@@ -210,29 +210,29 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, nameOfService, e).Write();
+				Logs.E(S.ACTION.GET, nameOfService, e);
 			}
-			new Log(S.ACTION.GET, nameOfService, text, !string.IsNullOrEmpty(text), LogLevel.L_00).Write();
+			Logs.L_00(S.ACTION.GET, nameOfService, text, !string.IsNullOrEmpty(text));
 			return text;
 		}
 
 		public static bool SdSet(NameOfService nameOfService, string SD)
 		{
-			string value = string.Empty;
+			string text = string.Empty;
 			try
 			{
 				if (IsServiceExists(nameOfService))
 				{
 					string arguments = "sdset " + nameOfService.ToString() + " " + SD;
-					value = Utils.ProcessStartWithRedirectStandardOutput("sc", arguments);
+					text = Utils.ProcessStartWithRedirectStandardOutput("sc", arguments);
 				}
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.SET, nameOfService, e).Write();
+				Logs.E(S.ACTION.SET, nameOfService, e);
 			}
-			new Log(S.ACTION.SET, nameOfService, value, !string.IsNullOrEmpty(value), LogLevel.L_00).Write();
-			return !string.IsNullOrEmpty(value);
+			Logs.L_00(S.ACTION.SET, nameOfService, text, !string.IsNullOrEmpty(text));
+			return !string.IsNullOrEmpty(text);
 		}
 	}
 }

@@ -14,18 +14,6 @@ namespace bs
 
 			private string regParameter;
 
-			public RegistryValueKind RegKind
-			{
-				get
-				{
-					return regKind;
-				}
-				set
-				{
-					regKind = value;
-				}
-			}
-
 			public string RegPath
 			{
 				get
@@ -35,6 +23,18 @@ namespace bs
 				set
 				{
 					regPath = value;
+				}
+			}
+
+			public RegistryValueKind RegKind
+			{
+				get
+				{
+					return regKind;
+				}
+				set
+				{
+					regKind = value;
 				}
 			}
 
@@ -67,7 +67,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg);
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg);
 			}
 		}
 
@@ -75,7 +75,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Updater");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Updater");
 			}
 		}
 
@@ -85,9 +85,9 @@ namespace bs
 			{
 				if (!Environment.Is64BitOperatingSystem)
 				{
-					return Path.Combine("SOFTWARE", BSTweaker.BlueStacksGPReg);
+					return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksGPReg);
 				}
-				return Path.Combine("SOFTWARE", "WOW6432Node", BSTweaker.BlueStacksGPReg);
+				return Path.Combine("SOFTWARE", "WOW6432Node", BSTweakerReg.BlueStacksGPReg);
 			}
 		}
 
@@ -95,7 +95,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid);
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid);
 			}
 		}
 
@@ -103,7 +103,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests");
 			}
 		}
 
@@ -111,7 +111,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "Config");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "Config");
 			}
 		}
 
@@ -119,7 +119,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Config");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Config");
 			}
 		}
 
@@ -127,7 +127,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "FrameBuffer", "0");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "FrameBuffer", "0");
 			}
 		}
 
@@ -135,7 +135,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "BlockDevice", "0");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "BlockDevice", "0");
 			}
 		}
 
@@ -143,7 +143,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "BlockDevice", "1");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "BlockDevice", "1");
 			}
 		}
 
@@ -151,7 +151,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "BlockDevice", "2");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "BlockDevice", "2");
 			}
 		}
 
@@ -159,7 +159,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "BlockDevice", "3");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "BlockDevice", "3");
 			}
 		}
 
@@ -167,7 +167,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "SharedFolder", "0");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "SharedFolder", "0");
 			}
 		}
 
@@ -175,7 +175,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "SharedFolder", "5");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "SharedFolder", "5");
 			}
 		}
 
@@ -183,7 +183,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "SharedFolder", "1");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "SharedFolder", "1");
 			}
 		}
 
@@ -191,7 +191,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "Guests", BSTweaker.BlueStacksAndroid, "SharedFolder", "3");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", BSTweakerReg.BlueStacksAndroid, "SharedFolder", "3");
 			}
 		}
 
@@ -199,7 +199,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "BlueStacksGameManager");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "BlueStacksGameManager");
 			}
 		}
 
@@ -207,7 +207,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "BlueStacksGameManager", "Config");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "BlueStacksGameManager", "Config");
 			}
 		}
 
@@ -215,7 +215,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "BlueStacksGameManager", "User");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "BlueStacksGameManager", "User");
 			}
 		}
 
@@ -223,7 +223,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweaker.BlueStacksReg, "User");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "User");
 			}
 		}
 
@@ -231,7 +231,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(PATH_TO_BLUESTACKS_GP, BSTweaker.BlueStacksAndroid);
+				return Path.Combine(PATH_TO_BLUESTACKS_GP, BSTweakerReg.BlueStacksAndroid);
 			}
 		}
 
@@ -643,25 +643,28 @@ namespace bs
 			}
 		}
 
-		internal static object Read(BsRegSummary bsRegSummary, bool NeedLog = true)
+		public static object Read(BsRegSummary bsRegSummary, bool NeedLog = true)
 		{
 			object obj = string.Empty;
 			try
 			{
 				RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, false);
-				obj = ((registryKey.GetValue(bsRegSummary.RegParameter, null) == null) ? string.Empty : registryKey.GetValue(bsRegSummary.RegParameter));
-				registryKey.Close();
+				if (registryKey != null)
+				{
+					obj = ((registryKey.GetValue(bsRegSummary.RegParameter, null) == null) ? string.Empty : registryKey.GetValue(bsRegSummary.RegParameter));
+					registryKey.Close();
+				}
 			}
 			catch (Exception e)
 			{
 				if (!bsRegSummary.RegPath.Contains("BSTweaker") && NeedLog)
 				{
-					new LogCatch(S.ACTION.READ, bsRegSummary.ToString(), e).Write();
+					Logs.E(S.ACTION.READ, bsRegSummary.ToString(), e);
 				}
 			}
 			if (NeedLog)
 			{
-				new Log(S.ACTION.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()), LogLevel.L_1).Write();
+				Logs.L_1(S.ACTION.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()));
 			}
 			return obj;
 		}
@@ -681,7 +684,7 @@ namespace bs
 			catch
 			{
 			}
-			new Log(S.ACTION.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()), LogLevel.L_1).Write();
+			Logs.L_1(S.ACTION.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
 			return flag;
 		}
 
@@ -699,11 +702,11 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					new LogCatch(S.ACTION.WRITE, bsRegSummary.ToString(), e).Write();
+					Logs.E(S.ACTION.WRITE, bsRegSummary.ToString(), e);
 				}
 				if (NeedLog)
 				{
-					new Log(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag, LogLevel.L_1).Write();
+					Logs.L_1(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag);
 				}
 			}
 			return flag;
@@ -724,11 +727,11 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE, bsRegSummary.ToString(), e).Write();
+				Logs.E(S.ACTION.WRITE, bsRegSummary.ToString(), e);
 			}
 			if (NeedLog)
 			{
-				new Log(S.ACTION.DELETE, bsRegSummary.ToString(), flag, LogLevel.L_1).Write();
+				Logs.L_1(S.ACTION.DELETE, bsRegSummary.ToString(), flag);
 			}
 			return flag;
 		}

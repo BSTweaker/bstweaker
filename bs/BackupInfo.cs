@@ -16,8 +16,6 @@ namespace bs
 
 		public string FolderName { get; set; }
 
-		public bool Delete { get; set; }
-
 		public bool IsUsed { get; set; }
 
 		public string ScriptName { get; set; }
@@ -33,6 +31,14 @@ namespace bs
 				DateTime result = default(DateTime);
 				DateTime.TryParseExact(FolderName.Substring(0, SavedFormatDate.Length), SavedFormatDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out result);
 				return result;
+			}
+		}
+
+		public int Pp
+		{
+			get
+			{
+				return (DateTime.UtcNow - SavedDateTime).Days + 1;
 			}
 		}
 
@@ -55,7 +61,7 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					new LogCatch("PackageName", e).Write();
+					Logs.E("PackageName", e);
 				}
 				return result;
 			}
@@ -89,7 +95,6 @@ namespace bs
 						{
 							Active = false,
 							FolderName = folder,
-							Delete = false,
 							IsUsed = false,
 							OrderName = item2.OrderName
 						};

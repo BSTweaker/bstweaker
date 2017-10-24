@@ -5,6 +5,21 @@ namespace BlueStacksTweaker3
 {
 	public static class UniversalMethods
 	{
+		internal static void WorkerUpd(DoWorkEventHandler MethodDoWork, RunWorkerCompletedEventHandler MethodRunWorkerCompleted, object ArgumentForRunWorker)
+		{
+			if (!Global.WorkerCheckUpdate.IsBusy)
+			{
+				Global.WorkerCheckUpdate = new BackgroundWorker
+				{
+					WorkerSupportsCancellation = true,
+					WorkerReportsProgress = true
+				};
+				Global.WorkerCheckUpdate.DoWork += MethodDoWork;
+				Global.WorkerCheckUpdate.RunWorkerCompleted += MethodRunWorkerCompleted;
+				Global.WorkerCheckUpdate.RunWorkerAsync(ArgumentForRunWorker);
+			}
+		}
+
 		internal static void WorkerUniversal(DoWorkEventHandler MethodDoWork, object ArgumentForRunWorker = null)
 		{
 			if (!Global.Worker.IsBusy)

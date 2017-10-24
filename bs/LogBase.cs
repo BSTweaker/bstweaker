@@ -20,6 +20,12 @@ namespace bs
 
 		protected LogLevel logLevel;
 
+		private static object thisLockQueue = new object();
+
+		private static object thisLockQueueMessage = new object();
+
+		private static object thisLockFile = new object();
+
 		protected LogBase()
 		{
 		}
@@ -40,7 +46,10 @@ namespace bs
 		{
 			if (QUEUE_LOGGING)
 			{
-				Global.QueueLog.Enqueue(ToString());
+				lock (thisLockQueue)
+				{
+					Global.QueueLog.Enqueue(ToString());
+				}
 			}
 		}
 
@@ -48,7 +57,10 @@ namespace bs
 		{
 			if (QUEUE_LOGGING)
 			{
-				Global.QueueMessage.Enqueue(result);
+				lock (thisLockQueueMessage)
+				{
+					Global.QueueMessage.Enqueue(result);
+				}
 			}
 		}
 
@@ -58,18 +70,21 @@ namespace bs
 			{
 				return;
 			}
-			try
+			lock (thisLockFile)
 			{
-				using (StreamWriter streamWriter = new StreamWriter(new FileStream(outputFile, FileMode.Append, FileAccess.Write)))
+				try
 				{
-					if (this != null)
+					using (StreamWriter streamWriter = new StreamWriter(new FileStream(outputFile, FileMode.Append, FileAccess.Write)))
 					{
-						streamWriter.WriteLine(ToString());
+						if (this != null)
+						{
+							streamWriter.WriteLine(ToString());
+						}
 					}
 				}
-			}
-			catch
-			{
+				catch
+				{
+				}
 			}
 		}
 

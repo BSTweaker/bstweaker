@@ -28,7 +28,7 @@ namespace BlueStacksTweaker3
 			main.comboBoxGuestResolution.SelectedValueChanged += ComboBoxResolution_SelectedValueChanged;
 			main.comboBoxDPI.SelectedValueChanged += ComboBoxDPI_SelectedValueChanged;
 			DataGridSettings(main.dataGridViewProfiles);
-			Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.PROFILES);
+			Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
 			main.dataGridViewProfiles.DataSource = Global.DtProfiles;
 			main.dataGridViewProfiles.Click += DataGridViewProfiles_Click;
 			main.dataGridViewProfiles.CellValueChanged += DataGridViewProfiles_CellValueChanged;
@@ -67,7 +67,7 @@ namespace BlueStacksTweaker3
 					return;
 				}
 				Global.QueueLog.Clear();
-				string text = "Clone-" + DateTime.Now.ToString("yyyyMMdd-hhmmss");
+				string text = "Clone-" + DateTime.UtcNow.ToString("yyyyMMdd-hhmmss");
 				main.gFormFolderFileDialog.textBoxFolderFileName.Text = text;
 				FormSettings(main.gFormFolderFileDialog, FormMode.CreateProfile);
 				main.gFormFolderFileDialog.ShowDialog();
@@ -86,21 +86,21 @@ namespace BlueStacksTweaker3
 						Profile profile2 = dataGridViewProfiles[0, i].Value as Profile;
 						if ((profile2.Name.ToLower() == text.ToLower()) | (new DirectoryInfo(profile2.DataDir).Name.ToLower() == new DirectoryInfo(text2).Name.ToLower()))
 						{
-							new Log(S.ACTION.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false, LogLevel.L_4).Write();
+							Logs.L_4(S.ACTION.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false);
 							return;
 						}
 					}
-					string fileName = Path.Combine(P.DIR.PROFILES, profile.Name + ".xml");
+					string fileName = Path.Combine(P.DIR.Tweaker.Profiles, profile.Name + ".xml");
 					if (Directory.Exists(text2))
 					{
-						new Log(S.ACTION.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false, LogLevel.L_4).Write();
+						Logs.L_4(S.ACTION.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false);
 						return;
 					}
 					if (!CopyDataDir_Click(text2))
 					{
 						return;
 					}
-					Directory.CreateDirectory(P.DIR.PROFILES);
+					Directory.CreateDirectory(P.DIR.Tweaker.Profiles);
 					profile.DataDir = Path.Combine(Info.UserDefinedDir, text2);
 					Serialize.SaveClass<Profile>(profile, fileName);
 					TabPageConfig_Enter(sender, e);
@@ -109,9 +109,9 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.CREATE_PROFILE, e2).Write();
+				Logs.E(S.ACTION.CREATE_PROFILE, e2);
 			}
-			new Log(S.ACTION.CREATE_PROFILE, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.CREATE_PROFILE, flag);
 			DataGridViewProfiles_SelectionChanged(sender, e);
 		}
 
@@ -127,13 +127,13 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.COPY, e).Write();
+				Logs.E(S.ACTION.COPY, e);
 				if (Directory.Exists(NewDirectory))
 				{
 					Directory.Delete(NewDirectory, true);
 				}
 			}
-			new Log(S.ACTION.COPY, flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.COPY, flag);
 			return flag;
 		}
 
@@ -158,9 +158,9 @@ namespace BlueStacksTweaker3
 						Profile obj = dataGridViewProfiles[0, num].Value as Profile;
 						obj.GetFromRegistry();
 						string fileName = dataGridViewProfiles[Profile.HeaderEnums.FullPathToProfile.ToString(), num].Value.ToString();
-						Directory.CreateDirectory(P.DIR.PROFILES);
+						Directory.CreateDirectory(P.DIR.Tweaker.Profiles);
 						Serialize.SaveClass<Profile>(obj, fileName);
-						Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.PROFILES);
+						Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
 						dataGridViewProfiles.DataSource = Global.DtProfiles;
 						if (num < dataGridViewProfiles.RowCount)
 						{
@@ -178,10 +178,10 @@ namespace BlueStacksTweaker3
 						Name = "Default"
 					};
 					profile.GetFromRegistry();
-					string fileName2 = Path.Combine(P.DIR.PROFILES, profile.Name + ".xml");
-					Directory.CreateDirectory(P.DIR.PROFILES);
+					string fileName2 = Path.Combine(P.DIR.Tweaker.Profiles, profile.Name + ".xml");
+					Directory.CreateDirectory(P.DIR.Tweaker.Profiles);
 					Serialize.SaveClass<Profile>(profile, fileName2);
-					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.PROFILES);
+					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
 					dataGridViewProfiles.DataSource = Global.DtProfiles;
 					if (num2 < dataGridViewProfiles.RowCount)
 					{
@@ -192,9 +192,9 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.SAVE_PROFILE, e2).Write();
+				Logs.E(S.ACTION.SAVE_PROFILE, e2);
 			}
-			new Log(S.ACTION.SAVE_PROFILE, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.SAVE_PROFILE, flag);
 			DataGridViewProfiles_SelectionChanged(sender, e);
 		}
 
@@ -214,7 +214,7 @@ namespace BlueStacksTweaker3
 						obj.Active = i == dataGridViewProfiles.CurrentRow.Index;
 						Serialize.SaveClass<Profile>(obj, fileName);
 					}
-					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.PROFILES);
+					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
 					dataGridViewProfiles.DataSource = Global.DtProfiles;
 					if (index < dataGridViewProfiles.RowCount)
 					{
@@ -225,7 +225,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.SWITCH_PROFILE, e).Write();
+				Logs.E(S.ACTION.SWITCH_PROFILE, e);
 			}
 			return result;
 		}
@@ -243,35 +243,35 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.LOAD_PROFILE, e2).Write();
+				Logs.E(S.ACTION.LOAD_PROFILE, e2);
 			}
-			new Log(S.ACTION.LOAD_PROFILE, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.LOAD_PROFILE, flag);
 			DataGridViewProfiles_SelectionChanged(sender, e);
 		}
 
 		private bool CreateAndroidOrig()
 		{
 			bool result = false;
-			string path = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.XML.Android_bstk_in);
+			string path = Path.Combine(P.DIR.BS.InstallDir, P.FILE.XML.Android_bstk_in);
 			string empty = string.Empty;
 			if (File.Exists(path))
 			{
 				try
 				{
 					empty = File.ReadAllText(path);
-					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(P.DIR.INSTALL_DIR, P.FILE.DLL.HD_PLUS_DEVICES));
+					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices));
 					empty = empty.Replace("@@BST_VM_MEMORY_SIZE@@", Info.RAM.ToString());
 					empty = empty.Replace("@@USER_PICTURES_FOLDER@@", string.Format("<SharedFolder name=\"Pictures\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder1));
 					empty = empty.Replace("@@USER_DOCUMENTS_FOLDER@@", string.Format("<SharedFolder name=\"Documents\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder3));
 					empty = empty.Replace("@@INPUT_MAPPER_FOLDER@@", Info.SharedFolder5);
 					empty = empty.Replace("@@BST_SHARED_FOLDER@@", Info.SharedFolder0);
-					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk_orig), empty);
-					File.WriteAllText(Path.Combine(P.DIR.ANDROID, P.FILE.XML.Android_bstk), empty);
+					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk_orig), empty);
+					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk), empty);
 					result = true;
 				}
 				catch (Exception e)
 				{
-					new LogCatch(S.ACTION.CREATE_ANDROID_BSTK, e).Write();
+					Logs.E(S.ACTION.CREATE_ANDROID_BSTK, e);
 				}
 			}
 			return result;
@@ -281,7 +281,7 @@ namespace BlueStacksTweaker3
 		{
 			bool flag = false;
 			string text = string.Empty;
-			string text2 = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR);
+			string text2 = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr);
 			if (File.Exists(text2))
 			{
 				string arguments = "list vms";
@@ -299,7 +299,7 @@ namespace BlueStacksTweaker3
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
-			new Log(S.ACTION.UNREGISTERVM, text, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.UNREGISTERVM, text, flag);
 			return flag;
 		}
 
@@ -307,14 +307,14 @@ namespace BlueStacksTweaker3
 		{
 			bool flag = false;
 			string text = string.Empty;
-			string text2 = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.BSTK_VM_MGR);
+			string text2 = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr);
 			if (File.Exists(text2))
 			{
 				string arguments = "list vms";
 				text = Utils.ProcessStartWithRedirectStandardOutput(text2, arguments);
 				if (!text.Contains("Android"))
 				{
-					arguments = "registervm \"" + Path.Combine(P.DIR.ANDROID, "Android.bstk") + "\"";
+					arguments = "registervm \"" + Path.Combine(P.DIR.BS.Android, "Android.bstk") + "\"";
 					text = Utils.ProcessStartWithRedirectStandardError(text2, arguments);
 				}
 				flag = string.IsNullOrEmpty(text);
@@ -325,14 +325,12 @@ namespace BlueStacksTweaker3
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
-			new Log(S.ACTION.REGISTERVM, text, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.REGISTERVM, text, flag);
 			return flag;
 		}
 
 		private bool UpdateAllPaths()
 		{
-			P.DIR.INSTALL_DIR = Info.InstallDir;
-			P.DIR.BST_SHARED_FOLDER = Path.Combine(Info.DataDir, "UserData", "SharedFolder");
 			main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
 			return true;
 		}
@@ -443,7 +441,7 @@ namespace BlueStacksTweaker3
 			{
 				main.numericUpDownRAM.Value = Info.RAM;
 				ComputerInfo rAM = ComputerInfo.GetRAM();
-				main.numericUpDownRAM.Minimum = 1024m;
+				main.numericUpDownRAM.Minimum = 768m;
 				main.numericUpDownRAM.Maximum = ((rAM.iTotalRam / 2 > 4096) ? 4096 : (rAM.iTotalRam / 2));
 				main.labelTotalRAM.Text = string.Format("{0}: {1}", S.INFO.TOTAL_RAM, rAM.sTotalRam);
 			}
@@ -479,14 +477,14 @@ namespace BlueStacksTweaker3
 			main.numericUpDownGuestHeight.Value = resolution.GuestHeight;
 			SetIndexDPI();
 			SetRAMValues();
-			Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.PROFILES);
+			Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
 			main.dataGridViewProfiles.DataSource = Global.DtProfiles;
 		}
 
 		internal void ButtonResolutionApply_Click(object sender, EventArgs e)
 		{
 			bool flag = new Resolution((int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value).Write();
-			new Log(S.ACTION.RESOLUTION, string.Format("{0}x{1}", (int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value), flag, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.RESOLUTION, string.Format("{0}x{1}", (int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value), flag);
 		}
 
 		internal void ButtonProfileDelete_Click(object sender, EventArgs e)
@@ -512,9 +510,9 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.DELETE_PROFILE, e2).Write();
+				Logs.E(S.ACTION.DELETE_PROFILE, e2);
 			}
-			new Log(S.ACTION.DELETE_PROFILE, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.DELETE_PROFILE, flag);
 			if (flag)
 			{
 				TabPageConfig_Enter(sender, e);
@@ -538,7 +536,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.LOAD_PROFILE, e2).Write();
+				Logs.E(S.ACTION.LOAD_PROFILE, e2);
 			}
 			main.buttonProfileDelete.Enabled = enabled;
 		}

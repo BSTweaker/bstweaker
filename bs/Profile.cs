@@ -64,7 +64,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "initrd.img");
+				return Path.Combine(DataDir, BSTweakerReg.BlueStacksAndroid, "initrd.img");
 			}
 		}
 
@@ -72,7 +72,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "kernel.elf");
+				return Path.Combine(DataDir, BSTweakerReg.BlueStacksAndroid, "kernel.elf");
 			}
 		}
 
@@ -80,7 +80,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "Root.vdi");
+				return Path.Combine(DataDir, BSTweakerReg.BlueStacksAndroid, "Root.vdi");
 			}
 		}
 
@@ -88,7 +88,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "Data.vdi");
+				return Path.Combine(DataDir, BSTweakerReg.BlueStacksAndroid, "Data.vdi");
 			}
 		}
 
@@ -96,7 +96,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "SDCard.vdi");
+				return Path.Combine(DataDir, BSTweakerReg.BlueStacksAndroid, "SDCard.vdi");
 			}
 		}
 
@@ -104,7 +104,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine(DataDir, BSTweaker.BlueStacksAndroid, "Prebundled.vdi");
+				return Path.Combine(DataDir, BSTweakerReg.BlueStacksAndroid, "Prebundled.vdi");
 			}
 		}
 
@@ -138,7 +138,7 @@ namespace bs
 			DataDir = Info.DataDir;
 			SharedFolder1 = Info.SharedFolder1;
 			SharedFolder3 = Info.SharedFolder3;
-			string text = BSTweaker.ReadPhone();
+			string text = BSTweakerReg.ReadPhone();
 			if (!string.IsNullOrEmpty(text))
 			{
 				Phone = text;
@@ -181,7 +181,7 @@ namespace bs
 				{
 					Phone = string.Empty;
 				}
-				BSTweaker.WritePhone(Phone);
+				BSTweakerReg.WritePhone(Phone);
 				Info.GM.InstallDir = Gm.InstallDir;
 				Info.GM.AvatarUrl = Gm.AvatarUrl;
 				Info.GM.Nickname = Gm.Nickname;
@@ -195,7 +195,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE_TO_REG, e).Write();
+				Logs.E(S.ACTION.WRITE_TO_REG, e);
 				return false;
 			}
 			return true;

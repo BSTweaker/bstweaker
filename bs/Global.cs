@@ -14,6 +14,10 @@ namespace bs
 
 		public static int Y;
 
+		private static int autoCheck = 2;
+
+		private static string siteAddress;
+
 		private static Queue<string> queueLog = new Queue<string>(100);
 
 		private static Queue<string> queueMessage = new Queue<string>(100);
@@ -23,6 +27,8 @@ namespace bs
 		private static LogLevel logLevelMessage = LogLevel.L_5;
 
 		private static BackgroundWorker worker = new BackgroundWorker();
+
+		private static BackgroundWorker workerCheckUpdate = new BackgroundWorker();
 
 		private static BackgroundWorker workerAdb = new BackgroundWorker();
 
@@ -42,9 +48,45 @@ namespace bs
 
 		private static BindingSource bsDataSizeList = new BindingSource();
 
+		public static int AutoCheck
+		{
+			get
+			{
+				return autoCheck;
+			}
+			set
+			{
+				autoCheck = value;
+			}
+		}
+
 		public static bool BlueStacks3 { get; set; }
 
 		public static bool BlueStacks35 { get; set; }
+
+		public static string SiteAddress
+		{
+			get
+			{
+				if (!string.IsNullOrEmpty(siteAddress) && siteAddress.Length > 0 && siteAddress.Substring(siteAddress.Length - 1) != "/")
+				{
+					siteAddress += "/";
+				}
+				return siteAddress;
+			}
+			set
+			{
+				siteAddress = value;
+			}
+		}
+
+		public static string SiteLogin { get; set; }
+
+		public static string SitePassword { get; set; }
+
+		public static BsGUID.HdUUIDState hHdUUIDState { get; set; }
+
+		public static PremiumState pPremiumState { get; set; }
 
 		public static List<Child> ChildsRoot { get; set; }
 
@@ -123,6 +165,18 @@ namespace bs
 			set
 			{
 				bsDataSizeList = value;
+			}
+		}
+
+		public static BackgroundWorker WorkerCheckUpdate
+		{
+			get
+			{
+				return workerCheckUpdate;
+			}
+			set
+			{
+				workerCheckUpdate = value;
 			}
 		}
 
@@ -216,19 +270,24 @@ namespace bs
 		{
 			get
 			{
-				Process[] processesByName = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BLUESTACKS));
+				Process[] processesByName = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BlueStacks));
+				Process[] processesByName2 = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Bluestacks));
 				List<BsServices.bsService> list = (List<BsServices.bsService>)BsServicesList.DataSource;
 				if (list != null)
 				{
 					foreach (BsServices.bsService item in list)
 					{
-						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running))
+						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstkDrv && item.StatusOfService == ServiceControllerStatus.Running))
 						{
 							return true;
 						}
 					}
 				}
 				if (processesByName.Length != 0)
+				{
+					return true;
+				}
+				if (processesByName2.Length != 0)
 				{
 					return true;
 				}

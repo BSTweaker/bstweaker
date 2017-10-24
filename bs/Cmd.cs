@@ -72,11 +72,11 @@ namespace bs
 			try
 			{
 				Process.Start(psi);
-				new Log(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), true, LogLevel.L_4).Write();
+				Logs.L_4(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), true);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				result = false;
 			}
 			return result;
@@ -93,22 +93,22 @@ namespace bs
 					{
 						if (process.Id == Process.GetCurrentProcess().Id)
 						{
-							new Log(S.ACTION.NO_NEED_KILL, process.ProcessName, true, LogLevel.L_0).Write();
+							Logs.L_0(S.ACTION.NO_NEED_KILL, process.ProcessName, true);
 							continue;
 						}
-						new Log(S.ACTION.TRY_TO_KILL, process.ProcessName, true, LogLevel.L_0).Write();
+						Logs.L_0(S.ACTION.TRY_TO_KILL, process.ProcessName, true);
 						process.Kill();
 						process.WaitForExit(1000);
-						new Log(S.ACTION.KILL, process.ProcessName, true, LogLevel.L_0).Write();
+						Logs.L_0(S.ACTION.KILL, process.ProcessName, true);
 					}
 				}
 				catch (Exception e)
 				{
-					new LogCatch(S.ACTION.KILL, process, e).Write();
+					Logs.E(S.ACTION.KILL, process, e);
 					return false;
 				}
 			}
-			new Log(S.ACTION.KILL, true, LogLevel.L_4).Write();
+			Logs.L_4(S.ACTION.KILL, true);
 			return true;
 		}
 
@@ -131,7 +131,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("Start", e).Write();
+				Logs.E("Start", e);
 			}
 			return result;
 		}

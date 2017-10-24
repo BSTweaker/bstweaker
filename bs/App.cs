@@ -30,7 +30,7 @@ namespace bs
 			get
 			{
 				bool flag = Adb.AdbConnected() && AllInstalledApps().Contains(PackageName);
-				new Log(S.ACTION.CHECK, PackageName, flag, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.CHECK, PackageName, flag);
 				return flag;
 			}
 		}
@@ -40,7 +40,7 @@ namespace bs
 			get
 			{
 				bool flag = Adb.AdbConnected() && AllRunningApps.Contains(PackageName.Substring(0, (PackageName.Length < 50) ? PackageName.Length : 50));
-				new Log(S.ACTION.CHECK, PackageName, flag, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.CHECK, PackageName, flag);
 				return flag;
 			}
 		}
@@ -130,12 +130,12 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.GET, P.DIR.ACCHANGER.Apps, e).Write();
+				Logs.E(S.ACTION.GET, P.DIR.ACCHANGER.Apps, e);
 			}
 			return list;
 		}
 
-		public static List<App> GetAppListBS(bool IsConnected)
+		public static List<App> GetAppListBS(bool IsConnected, string param = "")
 		{
 			List<App> list = new List<App>();
 			if (!IsConnected)
@@ -147,7 +147,7 @@ namespace bs
 				try
 				{
 					List<string> list2 = new List<string> { "de.robv.android.xposed.installer", "com.lab.acchanger", "com.teslacoilsw.launcher" };
-					foreach (string item in AllInstalledAppsWithPath())
+					foreach (string item in AllInstalledAppsWithPath(param))
 					{
 						if (item.Contains("="))
 						{
@@ -170,7 +170,7 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					new LogCatch(S.ACTION.GET, P.DIR.ACCHANGER.Apps, e).Write();
+					Logs.E(S.ACTION.GET, P.DIR.ACCHANGER.Apps, e);
 				}
 			}
 			return list;
@@ -179,49 +179,49 @@ namespace bs
 		public bool Open()
 		{
 			bool flag = Adb.AdbConnected() && !new Adb("shell am start -n " + PackageName + "/" + ActivityName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Error");
-			new Log(S.ACTION.OPEN_APP, PackageName, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.OPEN_APP, PackageName, flag);
 			return flag;
 		}
 
 		public bool Open(string parameter)
 		{
 			bool flag = Adb.AdbConnected() && !new Adb("shell am start -n " + PackageName + "/" + ActivityName + " " + parameter, Adb.Redirect.RedirectStandardOutput).Run().Contains("Error");
-			new Log(S.ACTION.OPEN_APP, PackageName, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.OPEN_APP, PackageName, flag);
 			return flag;
 		}
 
 		public bool Close()
 		{
 			bool flag = Adb.AdbConnected() && !new Adb("shell am force-stop " + PackageName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Error");
-			new Log(S.ACTION.CLOSE_APP, PackageName, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.CLOSE_APP, PackageName, flag);
 			return flag;
 		}
 
 		public bool Clean()
 		{
 			bool flag = IsInstalled && new Adb("shell pm clear " + PackageName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
-			new Log(S.ACTION.CLEAN_APP, PackageName, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.CLEAN_APP, PackageName, flag);
 			return flag;
 		}
 
 		public bool CleanCache()
 		{
 			bool flag = IsInstalled && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/" + PackageName + "/cache/*", Adb.Redirect.RedirectStandardOutput).Run());
-			new Log(S.ACTION.CLEAN_CACHE, PackageName, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.CLEAN_CACHE, PackageName, flag);
 			return flag;
 		}
 
 		public bool Install()
 		{
 			bool flag = Adb.AdbConnected() && new Adb("install -r \"" + FullPath, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
-			new Log(S.ACTION.INSTALL_APP, PackageName, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.INSTALL_APP, PackageName, flag);
 			return flag;
 		}
 
 		public void Uninstall()
 		{
 			bool flag = IsInstalled && new Adb("uninstall " + PackageName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
-			new Log(S.ACTION.UNINSTALL_APP, PackageName, flag, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.UNINSTALL_APP, PackageName, flag);
 		}
 
 		private static string GetPackageName(string FullPath)
@@ -242,7 +242,7 @@ namespace bs
 			int num = -1;
 			int num2 = -1;
 			int num3 = -1;
-			text = Cmd.ProcessStartWithRedirectStandardOutput(Path.Combine(P.DIR.ACCHANGER.Utils, P.FILE.EXE.AAPT), "dump badging \"" + FullPath + "\"");
+			text = Cmd.ProcessStartWithRedirectStandardOutput(Path.Combine(P.DIR.ACCHANGER.Utils, P.FILE.EXE.Aapt), "dump badging \"" + FullPath + "\"");
 			num = text.IndexOf(FindStr);
 			if (num == -1)
 			{
@@ -355,14 +355,14 @@ namespace bs
 		public bool BackupApp(string OrderFolderBackupName, string FolderName, string Random_Name)
 		{
 			bool flag = false;
-			new Log("Need tar.gz archive", flag, LogLevel.L_0).Write();
+			Logs.L_0("Need tar.gz archive", flag);
 			Directory.CreateDirectory(Path.Combine(OrderFolderBackupName, FolderName));
 			bool flag2 = Adb.AdbConnected() && IsInstalled;
 			if (flag2)
 			{
 				flag2 = (flag ? BackupAppAb(OrderFolderBackupName, FolderName, Random_Name) : BackupAppTarGz(OrderFolderBackupName, FolderName, Random_Name));
 			}
-			new Log("Backup", PackageName, flag2, LogLevel.L_0).Write();
+			Logs.L_0("Backup", PackageName, flag2);
 			return flag2;
 		}
 
@@ -378,7 +378,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("BackupAppAb", e).Write();
+				Logs.E("BackupAppAb", e);
 			}
 			new Adb("logcat -c", Adb.Redirect.RedirectStandardOutput).Run();
 			Task task = new Task(LogReaderForBackupAppAb);
@@ -392,7 +392,7 @@ namespace bs
 		{
 			ProcessStartInfo startInfo = new ProcessStartInfo
 			{
-				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.HD_ADB),
+				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb),
 				Arguments = "logcat d | grep BackupManager",
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
@@ -442,7 +442,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("BackupAppTarGz", e).Write();
+				Logs.E("BackupAppTarGz", e);
 			}
 			if (File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "su_c")))
 			{
@@ -457,7 +457,7 @@ namespace bs
 				File.Delete(Path.Combine(OrderFolderBackupName, FolderName, text));
 			}
 			string text2 = new Adb("pull /sdcard/windows/BstSharedFolder/" + text + " \"" + Path.Combine(OrderFolderBackupName, FolderName, text) + "\"", Adb.Redirect.RedirectStandardError).RunWOLog();
-			new Log("Stage", "pull ended. answer: " + text2, LogLevel.L_0).Write();
+			Logs.L_0("Stage", "pull ended. answer: " + text2);
 			return File.Exists(Path.Combine(OrderFolderBackupName, FolderName, text));
 		}
 
@@ -467,17 +467,17 @@ namespace bs
 			if (File.Exists(Path.Combine(OrderFolderBackupName, FolderName, BackupName + ".ab")))
 			{
 				flag = true;
-				new Log("Found ab", true, LogLevel.L_0).Write();
+				Logs.L_0("Found ab", true);
 			}
 			else
 			{
 				if (!File.Exists(Path.Combine(OrderFolderBackupName, FolderName, BackupName + ".tar.gz")))
 				{
-					new Log(BackupName + ".ab/.tar.gz Not Found", false, LogLevel.L_0).Write();
+					Logs.L_0(BackupName + ".ab/.tar.gz Not Found", false);
 					return false;
 				}
 				flag = false;
-				new Log("Found tar.gz", true, LogLevel.L_0).Write();
+				Logs.L_0("Found tar.gz", true);
 			}
 			try
 			{
@@ -488,14 +488,14 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("DeleteGz", e).Write();
+				Logs.E("DeleteGz", e);
 			}
 			bool flag2 = Adb.AdbConnected();
 			if (flag2)
 			{
 				flag2 = (flag ? RestoreAppAb(OrderFolderBackupName, FolderName, BackupName) : RestoreAppTarGz(OrderFolderBackupName, FolderName, BackupName));
 			}
-			new Log("Restore", BackupName, flag2, LogLevel.L_0).Write();
+			Logs.L_0("Restore", BackupName, flag2);
 			return flag2;
 		}
 
@@ -513,7 +513,7 @@ namespace bs
 		{
 			ProcessStartInfo startInfo = new ProcessStartInfo
 			{
-				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.HD_ADB),
+				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb),
 				Arguments = "logcat d | grep BackupManager",
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
@@ -548,7 +548,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("LogReaderRestore", e).Write();
+				Logs.E("LogReaderRestore", e);
 			}
 		}
 
@@ -577,14 +577,10 @@ namespace bs
 				}
 				if (File.Exists(Path.Combine(OrderFolderBackupName, FolderName, text)))
 				{
-					File.Copy(Path.Combine(OrderFolderBackupName, FolderName, text), Path.Combine(P.DIR.BS.SharedFolder, text));
-				}
-				if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, text)))
-				{
-					new Log("Stage 1. Path", Path.Combine(P.DIR.BS.SharedFolder, text), LogLevel.L_0).Write();
+					Logs.L_0("Stage 1. Path", Path.Combine(OrderFolderBackupName, FolderName, text));
 					Global.WorkerFC.RunWorkerAsync("/sdcard/windows/BstSharedFolder/" + text);
-					flag = new Adb("push \"" + Path.Combine(P.DIR.BS.SharedFolder, text) + "\" /sdcard/windows/BstSharedFolder/" + text, Adb.Redirect.RedirectStandardError).Run().Contains("bytes");
-					new Log("Stage 2. push", Path.Combine(P.DIR.BS.SharedFolder, text), LogLevel.L_0).Write();
+					flag = new Adb("push \"" + Path.Combine(OrderFolderBackupName, FolderName, text) + "\" /sdcard/windows/BstSharedFolder/" + text, Adb.Redirect.RedirectStandardError).Run().Contains("bytes");
+					Logs.L_0("Stage 2. push", Path.Combine(OrderFolderBackupName, FolderName, text));
 					if (Global.WorkerFC.IsBusy)
 					{
 						Global.WorkerFC.CancelAsync();
@@ -606,7 +602,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("RestoreApp", e).Write();
+				Logs.E("RestoreApp", e);
 			}
 			if (Global.WorkerFC.IsBusy)
 			{
@@ -628,8 +624,7 @@ namespace bs
 
 		private static void WorkerForForProgressCopy_ProgressChanged(object sender, ProgressChangedEventArgs e)
 		{
-			Console.WriteLine(progressBytes);
-			new Log("Progress", progressBytes / 1024 / 1024 + "Mb", true, LogLevel.L_0).Write();
+			Logs.L_0("Progress", progressBytes / 1024 / 1024 + "Mb", true);
 		}
 
 		private static long ProgressCopyWindowsToAndroid(string FileName)
@@ -645,7 +640,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, e).Write();
+				Logs.E(S.ACTION.READ, e);
 			}
 			return result;
 		}
@@ -661,7 +656,50 @@ namespace bs
 			{
 				new Adb("shell \"am start -a " + text + " -d \"" + (Link + " " + BrowserName + " " + BrowserVersion).Trim() + "\"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
-			new Log("Open link: " + Link, flag, LogLevel.L_0).Write();
+			Logs.L_0("Open link: " + Link, flag);
+			return flag;
+		}
+
+		public static bool GetScripts()
+		{
+			bool flag = Adb.AdbConnected();
+			if (flag)
+			{
+				string text = new Adb("shell \"ls /sdcard/windows/BstSharedFolder/ | grep script'[0-9]'\"", Adb.Redirect.RedirectStandardOutput).Run();
+				if (!string.IsNullOrEmpty(text))
+				{
+					string[] array = text.Split('\r', '\n');
+					foreach (string text2 in array)
+					{
+						if (!string.IsNullOrEmpty(text2))
+						{
+							string text3 = "/sdcard/windows/BstSharedFolder/" + text2;
+							string text4 = "\"" + Path.Combine(P.DIR.ACCHANGER.Scripts, text2) + "\"";
+							flag &= new Adb("pull -p " + text3 + " " + text4, Adb.Redirect.RedirectStandardError).Run().Contains("100%");
+						}
+					}
+				}
+			}
+			Logs.L_0(S.ActionEnum.GetScripts, flag);
+			return flag;
+		}
+
+		public static bool LoadScript(string ScriptName)
+		{
+			bool flag = Adb.AdbConnected();
+			if (flag)
+			{
+				flag = new Adb("push \"" + Path.Combine(P.DIR.ACCHANGER.Scripts, ScriptName) + "\" /sdcard/windows/BstSharedFolder/script", Adb.Redirect.RedirectStandardError).Run().Contains("bytes");
+				if (flag)
+				{
+					flag = new App
+					{
+						PackageName = "xwp.ham.fsw",
+						ActivityName = "net.dinglisch.android.tasker.Kid"
+					}.Open();
+				}
+			}
+			Logs.L_0(S.ActionEnum.LoadScript, ScriptName, flag);
 			return flag;
 		}
 

@@ -24,7 +24,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("Decompress", e);
+				Logs.E("Decompress", e);
 				return false;
 			}
 			return true;

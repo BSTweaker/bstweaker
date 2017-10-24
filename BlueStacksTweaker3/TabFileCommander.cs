@@ -404,7 +404,7 @@ namespace BlueStacksTweaker3
 			if (text.Contains("No such file or directory"))
 			{
 				text = new Adb("shell /system/xbin/bstk/su 0 mkdir \"" + FullFolderName + "\"", Adb.Redirect.RedirectStandardOutput).Run();
-				new Log(S.ACTION.CREATE_FOLDER, text, string.IsNullOrEmpty(text), LogLevel.L_5).Write();
+				Logs.L_5(S.ACTION.CREATE_FOLDER, text, string.IsNullOrEmpty(text));
 			}
 		}
 
@@ -458,7 +458,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.DELETE, e).Write();
+				Logs.E(S.ACTION.DELETE, e);
 			}
 		}
 
@@ -473,7 +473,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.DELETE, e).Write();
+				Logs.E(S.ACTION.DELETE, e);
 			}
 		}
 
@@ -644,9 +644,9 @@ namespace BlueStacksTweaker3
 			e.Result = false;
 			FileInfoExtend fileInfoExtend = (e.Argument as CopyArg).From;
 			FileInfoExtend to = (e.Argument as CopyArg).To;
-			string text = string.Format("{0}/{1}/{2}", P.ANDROID_DIR.BST_SHARED_FOLDER, P.DIR.TMP, fileInfoExtend.Name);
-			string text2 = Path.Combine(P.DIR.BST_SHARED_FOLDER, P.DIR.TMP, fileInfoExtend.Name);
-			string path = Path.Combine(P.DIR.BST_SHARED_FOLDER, P.DIR.TMP);
+			string text = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, fileInfoExtend.Name);
+			string text2 = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, fileInfoExtend.Name);
+			string path = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp);
 			try
 			{
 				if (File.Exists(text2))
@@ -656,7 +656,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.DELETE, e2).Write();
+				Logs.E(S.ACTION.DELETE, e2);
 			}
 			try
 			{
@@ -667,7 +667,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e3)
 			{
-				new LogCatch(S.ACTION.DELETE, e3).Write();
+				Logs.E(S.ACTION.DELETE, e3);
 			}
 			Directory.CreateDirectory(path);
 			UniversalMethods.WorkerFC(WorkerFCForInnerCopyFileAndroid_DoWork, WorkerFCForInnerCopyFileAndroid_RunWorkerCompleted, new string[2] { fileInfoExtend.FullName, text });
@@ -709,14 +709,14 @@ namespace BlueStacksTweaker3
 				catch (Exception e4)
 				{
 					e.Result = false;
-					new LogCatch(S.ACTION.MOVE, e4).Write();
+					Logs.E(S.ACTION.MOVE, e4);
 				}
 			}
 			else if (File.Exists(to.FullName))
 			{
 				Global.Worker.ReportProgress(0);
 			}
-			new Log(S.ACTION.COPY, fileInfoExtend.Name, e.Result, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.COPY, fileInfoExtend.Name, e.Result);
 			e.Result = e.Argument;
 		}
 
@@ -787,9 +787,9 @@ namespace BlueStacksTweaker3
 			e.Result = false;
 			FileInfoExtend fileInfoExtend = (e.Argument as CopyArg).From;
 			FileInfoExtend to = (e.Argument as CopyArg).To;
-			string text = Path.Combine(P.DIR.BST_SHARED_FOLDER, P.DIR.TMP, fileInfoExtend.Name);
-			string text2 = string.Format("{0}/{1}/{2}", P.ANDROID_DIR.BST_SHARED_FOLDER, P.DIR.TMP, fileInfoExtend.Name);
-			string path = Path.Combine(P.DIR.BST_SHARED_FOLDER, P.DIR.TMP);
+			string text = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, fileInfoExtend.Name);
+			string text2 = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, fileInfoExtend.Name);
+			string path = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp);
 			try
 			{
 				if (Directory.Exists(path))
@@ -799,7 +799,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.DELETE, e2).Write();
+				Logs.E(S.ACTION.DELETE, e2);
 			}
 			try
 			{
@@ -810,7 +810,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e3)
 			{
-				new LogCatch(S.ACTION.DELETE, e3).Write();
+				Logs.E(S.ACTION.DELETE, e3);
 			}
 			Directory.CreateDirectory(path);
 			if (Utils.ProcessStartWithRedirectStandardOutput("cmd", string.Format("/C MKLINK /H \"{0}\" \"{1}\"", text, fileInfoExtend.FullName)).Contains("<<===>>") && File.Exists(text))
@@ -852,7 +852,7 @@ namespace BlueStacksTweaker3
 					Global.Worker.ReportProgress(0);
 				}
 			}
-			new Log(S.ACTION.COPY, fileInfoExtend.Name, e.Result, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.COPY, fileInfoExtend.Name, e.Result);
 			e.Result = e.Argument;
 		}
 
@@ -868,7 +868,7 @@ namespace BlueStacksTweaker3
 
 		private void WorkerForButtonFCCopy_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
 		{
-			string path = Path.Combine(P.DIR.BST_SHARED_FOLDER, P.DIR.TMP);
+			string path = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp);
 			try
 			{
 				if (Directory.Exists(path))
@@ -878,7 +878,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e2)
 			{
-				new LogCatch(S.ACTION.DELETE, e2).Write();
+				Logs.E(S.ACTION.DELETE, e2);
 			}
 			int countDown = (e.Result as CopyArg).CountDown;
 			if ((e.Result as CopyArg).CountDown == -1)
@@ -927,7 +927,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, e).Write();
+				Logs.E(S.ACTION.READ, e);
 			}
 			return result;
 		}
@@ -944,7 +944,7 @@ namespace BlueStacksTweaker3
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, e).Write();
+				Logs.E(S.ACTION.READ, e);
 			}
 			return result;
 		}
@@ -1035,7 +1035,7 @@ namespace BlueStacksTweaker3
 			if (!Global.IsRWMount)
 			{
 				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount rw / & /system/xbin/bstk/su 0 mount -o remount rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
-				new Log(S.ACTION.REMOUNT, Global.IsRWMount, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.REMOUNT, Global.IsRWMount);
 			}
 			main.labelFCRight.Text = Global.CurrentPathFCRight.FullName;
 			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", S.INFO.FREE_SPACE, GetFreeSpace(false));

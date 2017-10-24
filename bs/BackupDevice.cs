@@ -27,7 +27,7 @@ namespace bs
 			try
 			{
 				UUID = Info.Guid;
-				string text = BSTweaker.ReadPhone();
+				string text = BSTweakerReg.ReadPhone();
 				if (!string.IsNullOrEmpty(text))
 				{
 					Phone = text;
@@ -41,7 +41,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("GetFromReg", e).Write();
+				Logs.E("GetFromReg", e);
 			}
 			return result;
 		}
@@ -55,12 +55,12 @@ namespace bs
 				{
 					Phone = string.Empty;
 				}
-				BSTweaker.WritePhone(Phone);
+				BSTweakerReg.WritePhone(Phone);
 				CurrentResolution.Write();
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE_TO_REG, e).Write();
+				Logs.E(S.ACTION.WRITE_TO_REG, e);
 				return false;
 			}
 			return true;
@@ -71,15 +71,15 @@ namespace bs
 			bool result = false;
 			try
 			{
-				Directory.CreateDirectory(P.DIR.BACKUP);
-				Directory.CreateDirectory(Path.Combine(P.DIR.BACKUP, Name));
-				string fileName = Path.Combine(P.DIR.BACKUP, Name, "Settings.xml");
+				Directory.CreateDirectory(P.DIR.Tweaker.Backup);
+				Directory.CreateDirectory(Path.Combine(P.DIR.Tweaker.Backup, Name));
+				string fileName = Path.Combine(P.DIR.Tweaker.Backup, Name, "Settings.xml");
 				Serialize.SaveClass<BackupDevice>(this, fileName);
 				result = true;
 			}
 			catch (Exception e)
 			{
-				new LogCatch("SaveToFile", e).Write();
+				Logs.E("SaveToFile", e);
 			}
 			return result;
 		}
@@ -96,18 +96,18 @@ namespace bs
 
 		public static bool GetAccountDB(string BackupName)
 		{
-			string text = Path.Combine(P.DIR.BACKUP, BackupName, "accounts.db");
+			string text = Path.Combine(P.DIR.Tweaker.Backup, BackupName, "accounts.db");
 			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("pull -p /data/system/users/0/accounts.db \"" + text + "\"", Adb.Redirect.RedirectStandardError).Run().Contains("100%") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run());
-			new Log(S.ACTION.GET_ACCOUNTS_DB, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.GET_ACCOUNTS_DB, flag);
 			return flag;
 		}
 
 		public static bool PushAccountDB(string BackupName)
 		{
-			string text = Path.Combine(P.DIR.BACKUP, BackupName, "accounts.db");
+			string text = Path.Combine(P.DIR.Tweaker.Backup, BackupName, "accounts.db");
 			new Adb("shell /system/xbin/bstk/su 0 touch /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run();
 			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + text + "\" /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run());
-			new Log(S.ACTION.LOAD_ACCOUNTS_DB, flag, LogLevel.L_5).Write();
+			Logs.L_5(S.ACTION.LOAD_ACCOUNTS_DB, flag);
 			return flag;
 		}
 	}

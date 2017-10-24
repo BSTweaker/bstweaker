@@ -17,11 +17,11 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, (T)obj);
 				}
-				new Log(S.ACTION.SAVE_CLASS, typeof(T), fileName, true, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.SAVE_CLASS, typeof(T), fileName, true);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE, e).Write();
+				Logs.E(S.ACTION.WRITE, e);
 			}
 		}
 
@@ -37,12 +37,12 @@ namespace bs
 					{
 						result = (T)xmlSerializer.Deserialize(stream);
 					}
-					new Log(S.ACTION.LOAD_CLASS, typeof(T), fileName, true, LogLevel.L_00).Write();
+					Logs.L_00(S.ACTION.LOAD_CLASS, typeof(T), fileName, true);
 				}
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, e).Write();
+				Logs.E(S.ACTION.READ, e);
 			}
 			return result;
 		}
@@ -61,11 +61,11 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, list);
 				}
-				new Log(S.ACTION.SAVE_SERIALIZE_CLASS, typeof(T), true, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.SAVE_SERIALIZE_CLASS, typeof(T), true);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE, e).Write();
+				Logs.E(S.ACTION.WRITE, e);
 			}
 		}
 
@@ -87,11 +87,11 @@ namespace bs
 						bindingSource.Add(item);
 					}
 				}
-				new Log(S.ACTION.LOAD_SERIALIZE_CLASS, typeof(T), true, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.LOAD_SERIALIZE_CLASS, typeof(T), true);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, e).Write();
+				Logs.E(S.ACTION.READ, e);
 			}
 		}
 
@@ -104,11 +104,11 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, listSource);
 				}
-				new Log(S.ACTION.SAVE_SERIALIZE_CLASS, typeof(T), true, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.SAVE_SERIALIZE_CLASS, typeof(T), true);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE, e).Write();
+				Logs.E(S.ACTION.WRITE, e);
 			}
 		}
 
@@ -124,24 +124,24 @@ namespace bs
 					{
 						result = (List<T>)xmlSerializer.Deserialize(stream);
 					}
-					new Log(S.ACTION.LOAD_SERIALIZE_CLASS, typeof(T), true, LogLevel.L_0).Write();
+					Logs.L_0(S.ACTION.LOAD_SERIALIZE_CLASS, typeof(T), true);
 				}
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, e).Write();
+				Logs.E(S.ACTION.READ, e);
 			}
 			return result;
 		}
 
 		public static void SaveListBackups(BindingSource listBackup)
 		{
-			SaveUniversal<BackupInfo>(listBackup, Path.Combine(P.DIR.ACCHANGER.Orders, P.FILE.XML.BackupList));
+			SaveUniversal<BackupInfo>(listBackup, Path.Combine(P.DIR.Orders, P.FILE.XML.BackupList));
 		}
 
 		public static List<BackupInfo> LoadListBackups()
 		{
-			return LoadUniversal<BackupInfo>(Path.Combine(P.DIR.ACCHANGER.Orders, P.FILE.XML.BackupList));
+			return LoadUniversal<BackupInfo>(Path.Combine(P.DIR.Orders, P.FILE.XML.BackupList));
 		}
 
 		public static void SaveListDevices(BindingSource listDevice, Order order)
@@ -156,12 +156,12 @@ namespace bs
 
 		public static void SaveListOrders(BindingSource listOrder)
 		{
-			SaveUniversal<Order>(listOrder, Path.Combine(P.DIR.ACCHANGER.Utils, P.FILE.XML.OrderList));
+			SaveUniversal<Order>(listOrder, Path.Combine(P.DIR.Orders, P.FILE.XML.OrderList));
 		}
 
 		public static List<Order> LoadListOrders()
 		{
-			return LoadUniversal<Order>(Path.Combine(P.DIR.ACCHANGER.Utils, P.FILE.XML.OrderList));
+			return LoadUniversal<Order>(Path.Combine(P.DIR.Orders, P.FILE.XML.OrderList));
 		}
 	}
 }

@@ -169,7 +169,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch("ResolutionRead", e).Write();
+				Logs.E("ResolutionRead", e);
 			}
 			return resolution;
 		}

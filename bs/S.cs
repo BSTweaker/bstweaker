@@ -83,6 +83,29 @@ namespace bs
 			public static string LS = "ls";
 		}
 
+		public enum ACatch
+		{
+			xNet
+		}
+
+		public enum ActionEnum
+		{
+			AddToBlackList,
+			DeleteBlackIp,
+			CheckIpIsNotInBlacklist,
+			ErrorOnServer,
+			AddToUsedList,
+			DeleteUsedIp,
+			CheckIpIsNotInUsedlist,
+			ProxyPrivacy,
+			GetScripts,
+			LoadScript,
+			Stage,
+			CancelTask,
+			CheckPrivacy,
+			Premium
+		}
+
 		public class ACTION
 		{
 			private const string getXposedSettings = "Get current settings Xposed";

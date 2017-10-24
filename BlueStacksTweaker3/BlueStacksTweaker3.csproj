@@ -25,6 +25,8 @@
     <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
     <Compile Update="FormFolderFileDialog.Designer.cs" DependentUpon="FormFolderFileDialog.cs" />
     <EmbeddedResource Update="FormFolderFileDialog.resx" DependentUpon="FormFolderFileDialog.cs" />
+    <Compile Update="FormNewVersion.Designer.cs" DependentUpon="FormNewVersion.cs" />
+    <EmbeddedResource Update="FormNewVersion.resx" DependentUpon="FormNewVersion.cs" />
     <Compile Update="FormProgress.Designer.cs" DependentUpon="FormProgress.cs" />
     <EmbeddedResource Update="FormProgress.resx" DependentUpon="FormProgress.cs" />
     <Compile Update="MainForm.Designer.cs" DependentUpon="MainForm.cs" />

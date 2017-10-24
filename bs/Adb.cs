@@ -66,7 +66,7 @@ namespace bs
 		{
 			psi = new ProcessStartInfo
 			{
-				FileName = Path.Combine(P.DIR.INSTALL_DIR, P.FILE.EXE.HD_ADB),
+				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb),
 				Arguments = string.Format("{0} {1} {2}", RealPhone ? "-d" : "-e", string.IsNullOrEmpty(SpecificDevice) ? "" : ("-s " + SpecificDevice), arguments),
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
@@ -88,14 +88,14 @@ namespace bs
 					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", "");
 					if (text != "device" && (!text.Contains("daemon") || FullLog))
 					{
-						new Log(S.ACTION.ADB + " Run", text.Trim(), LogLevel.L_0).Write();
+						Logs.L_0(S.ACTION.ADB + " Run", text.Trim());
 					}
 				}
 				return text.Trim();
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -109,7 +109,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -121,18 +121,18 @@ namespace bs
 				psi.RedirectStandardOutput = false;
 				psi.RedirectStandardError = false;
 				Process.Start(psi);
-				new Log(S.ACTION.ADB + " NoRead", psi.Arguments, LogLevel.L_0).Write();
+				Logs.L_0(S.ACTION.ADB + " NoRead", psi.Arguments);
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e).Write();
+				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 			}
 		}
 
 		public static State AdbStatus()
 		{
 			State state = ((!new Adb(S.ADB.GET_STATE, Redirect.RedirectStandardOutput).Run().Contains(State.device.ToString())) ? State.NotConnected : State.Connected);
-			new Log(S.ACTION.ADB, S.ADB.GET_STATE, state, true, LogLevel.L_00).Write();
+			Logs.L_00(S.ACTION.ADB, S.ADB.GET_STATE, state, true);
 			return state;
 		}
 
@@ -144,13 +144,13 @@ namespace bs
 		public static void KillAdb()
 		{
 			new Adb(S.ADB.KILL_SERVER, Redirect.RedirectStandardOutput).Run();
-			new Log(S.ACTION.ADB, S.ADB.KILL_SERVER, true, LogLevel.L_00).Write();
+			Logs.L_00(S.ACTION.ADB, S.ADB.KILL_SERVER, true);
 		}
 
 		public static void ConnectTcp()
 		{
 			new Adb("connect " + SpecificDevice, Redirect.RedirectStandardOutput).Run();
-			new Log(S.ACTION.ADB, SpecificDevice, true, LogLevel.L_0).Write();
+			Logs.L_0(S.ACTION.ADB, SpecificDevice, true);
 		}
 
 		public static string Process_Count(string ProcessName, int line)

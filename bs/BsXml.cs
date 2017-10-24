@@ -31,9 +31,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, Name.ToString(), e).Write();
+				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			new Log(S.ACTION.READ, Name.ToString(), flag, flag2, LogLevel.L_1).Write();
+			Logs.L_1(S.ACTION.READ, Name.ToString(), flag, flag2);
 			return flag;
 		}
 
@@ -57,9 +57,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, Name.ToString(), e).Write();
+				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			new Log(S.ACTION.READ, Name.ToString(), flag, flag2, LogLevel.L_1).Write();
+			Logs.L_1(S.ACTION.READ, Name.ToString(), flag, flag2);
 			return flag;
 		}
 
@@ -82,9 +82,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, Name.ToString(), e).Write();
+				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			new Log(S.ACTION.CHECK, Name.ToString(), flag, LogLevel.L_1).Write();
+			Logs.L_1(S.ACTION.CHECK, Name.ToString(), flag);
 			return flag;
 		}
 
@@ -102,9 +102,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.READ, Name.ToString(), e).Write();
+				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			new Log(S.ACTION.CHECK, Name.ToString(), flag, LogLevel.L_1).Write();
+			Logs.L_1(S.ACTION.CHECK, Name.ToString(), flag);
 			return flag;
 		}
 
@@ -134,9 +134,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE, name.ToString(), e).Write();
+				Logs.E(S.ACTION.WRITE, name.ToString(), e);
 			}
-			new Log(S.ACTION.WRITE, name.ToString(), value, flag, LogLevel.L_1).Write();
+			Logs.L_1(S.ACTION.WRITE, name.ToString(), value, flag);
 		}
 
 		public static void WriteBstConfig(string name, bool value)
@@ -165,9 +165,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				new LogCatch(S.ACTION.WRITE, name.ToString(), e).Write();
+				Logs.E(S.ACTION.WRITE, name.ToString(), e);
 			}
-			new Log(S.ACTION.WRITE, name.ToString(), value, flag, LogLevel.L_1).Write();
+			Logs.L_1(S.ACTION.WRITE, name.ToString(), value, flag);
 		}
 	}
 }

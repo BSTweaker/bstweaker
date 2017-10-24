@@ -44,6 +44,10 @@ namespace bs
 			public string FactoryReset;
 
 			public string FactoryResetWipe;
+
+			public string CheckForUpdBST;
+
+			public string Autocheck;
 		}
 
 		public class Column
@@ -117,6 +121,8 @@ namespace bs
 			public string BackupSave;
 
 			public string BackupLoad;
+
+			public string Close;
 		}
 
 		public class Label
@@ -167,8 +173,6 @@ namespace bs
 
 			public string RestartBStoApllyChanges;
 
-			public string CheckForUpdBST;
-
 			public string SignInWithGoogle;
 
 			public string RemoveGoogleSignin;
@@ -186,6 +190,8 @@ namespace bs
 			public string DisableUpdater;
 
 			public string NotSupport;
+
+			public string ManualCheck;
 		}
 
 		public class CheckBox
@@ -240,6 +246,17 @@ namespace bs
 			public string RemoveInstances;
 		}
 
+		public class RadioButton
+		{
+			public string Every1Day;
+
+			public string Every7Day;
+
+			public string Every30Day;
+
+			public string EveryDayOff;
+		}
+
 		public Tab Tabs;
 
 		public GroupBox GroupBoxes;
@@ -256,6 +273,8 @@ namespace bs
 
 		public CheckBox CheckBoxes;
 
+		public RadioButton RadioButtons;
+
 		public Lng()
 		{
 			Tabs = new Tab();
@@ -266,6 +285,7 @@ namespace bs
 			Labels = new Label();
 			CheckBoxes = new CheckBox();
 			StaticStrings = new StaticString();
+			RadioButtons = new RadioButton();
 		}
 	}
 }
