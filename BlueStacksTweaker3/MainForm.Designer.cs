@@ -1293,6 +1293,7 @@ namespace BlueStacksTweaker3
 			this.button2.TabIndex = 5;
 			this.button2.Text = "Test1";
 			this.button2.UseVisualStyleBackColor = true;
+			this.button2.Visible = false;
 			this.button2.Click += new System.EventHandler(button2_Click);
 			this.groupBoxServices.Controls.Add(this.dataGridViewServices);
 			this.groupBoxServices.Location = new System.Drawing.Point(431, 144);
