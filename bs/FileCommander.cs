@@ -174,7 +174,7 @@ namespace bs
 					}
 					else if (!(text3.StartsWith("l") | text3.StartsWith("b") | text3.StartsWith("c")))
 					{
-						Logs.L_0(S.ACTION.GET, S.ADB.LS, string.Format("not supported mod {0}", text2));
+						Logs.L_3(S.ACTION.GET, S.ADB.LS, string.Format("not supported mod {0}", text2));
 					}
 				}
 			}

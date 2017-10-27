@@ -93,22 +93,22 @@ namespace bs
 					{
 						if (process.Id == Process.GetCurrentProcess().Id)
 						{
-							Logs.L_0(S.ACTION.NO_NEED_KILL, process.ProcessName, true);
+							Logs.L_0(S.ActionEnum.NoNeedKill, process.ProcessName, true);
 							continue;
 						}
-						Logs.L_0(S.ACTION.TRY_TO_KILL, process.ProcessName, true);
+						Logs.L_0(S.ActionEnum.TryToKill, process.ProcessName, true);
 						process.Kill();
 						process.WaitForExit(1000);
-						Logs.L_0(S.ACTION.KILL, process.ProcessName, true);
+						Logs.L_1(S.ActionEnum.Kill, process.ProcessName, true);
 					}
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACTION.KILL, process, e);
+					Logs.E(S.ACatch.Kill, process, e);
 					return false;
 				}
 			}
-			Logs.L_4(S.ACTION.KILL, true);
+			Logs.L_4(S.ActionEnum.Kill, true);
 			return true;
 		}
 

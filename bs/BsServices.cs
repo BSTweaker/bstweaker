@@ -93,7 +93,7 @@ namespace bs
 			{
 				Logs.E(S.ACTION.CHANGE, nameOfService, e);
 			}
-			Logs.L_0(S.ACTION.CHANGE, nameOfService, flag);
+			Logs.L_3(S.ACTION.CHANGE, nameOfService, flag);
 		}
 
 		public static ServiceControllerStatus GetStatus(NameOfService nameOfService)

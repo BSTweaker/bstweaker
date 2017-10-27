@@ -75,7 +75,7 @@ namespace bs
 				File.Delete(Path.Combine(path, xpref_config));
 			}
 			flag = Adb.AdbConnected() && new Adb("pull -p /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml \"" + Path.Combine(path, xpref_config) + "\"", Adb.Redirect.RedirectStandardError).Run().Contains("100%");
-			Logs.L_0(S.ACTION.GetXposedSettings, flag);
+			Logs.L_3(S.ACTION.GetXposedSettings, flag);
 			return flag;
 		}
 
@@ -90,7 +90,7 @@ namespace bs
 				}.GetUidGuid();
 				flag = !string.IsNullOrEmpty(uidGuid) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mkdir /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 777 /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.2000 /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(path, xpref_config) + "\" /data/data/tmp/xpref_config.xml", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mv /data/data/tmp/xpref_config.xml /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown " + uidGuid + "." + uidGuid + " /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run());
 			}
-			Logs.L_0(S.ACTION.ChangeXposed, flag);
+			Logs.L_3(S.ACTION.ChangeXposed, flag);
 			return flag;
 		}
 

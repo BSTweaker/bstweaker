@@ -17,7 +17,7 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, (T)obj);
 				}
-				Logs.L_0(S.ACTION.SAVE_CLASS, typeof(T), fileName, true);
+				Logs.L_00(S.ACTION.SAVE_CLASS, typeof(T), fileName, true);
 			}
 			catch (Exception e)
 			{
@@ -61,7 +61,7 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, list);
 				}
-				Logs.L_0(S.ACTION.SAVE_SERIALIZE_CLASS, typeof(T), true);
+				Logs.L_1(S.ActionEnum.SaveSerializeClass, typeof(T), true);
 			}
 			catch (Exception e)
 			{
@@ -87,7 +87,7 @@ namespace bs
 						bindingSource.Add(item);
 					}
 				}
-				Logs.L_0(S.ACTION.LOAD_SERIALIZE_CLASS, typeof(T), true);
+				Logs.L_1(S.ActionEnum.LoadSerializeClass, typeof(T), true);
 			}
 			catch (Exception e)
 			{
@@ -104,7 +104,7 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, listSource);
 				}
-				Logs.L_0(S.ACTION.SAVE_SERIALIZE_CLASS, typeof(T), true);
+				Logs.L_1(S.ActionEnum.SaveSerializeClass, typeof(T), true);
 			}
 			catch (Exception e)
 			{
@@ -124,7 +124,7 @@ namespace bs
 					{
 						result = (List<T>)xmlSerializer.Deserialize(stream);
 					}
-					Logs.L_0(S.ACTION.LOAD_SERIALIZE_CLASS, typeof(T), true);
+					Logs.L_1(S.ActionEnum.LoadSerializeClass, typeof(T), true);
 				}
 			}
 			catch (Exception e)

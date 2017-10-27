@@ -21,7 +21,7 @@ namespace bs
 				{
 					get
 					{
-						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Tmp");
+						return "Tmp";
 					}
 				}
 

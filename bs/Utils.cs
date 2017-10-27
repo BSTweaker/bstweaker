@@ -520,7 +520,7 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACTION.KILL, process, e);
+					Logs.E(S.ACatch.Kill, process, e);
 				}
 			}
 		}

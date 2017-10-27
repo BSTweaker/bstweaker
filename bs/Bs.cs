@@ -9,14 +9,14 @@ namespace bs
 		public static bool SoftReboot()
 		{
 			bool flag = Adb.AdbConnected() && new Adb("shell /system/xbin/bstk/su 0 am restart", Adb.Redirect.RedirectStandardOutput).Run().Contains("Restart the system");
-			Logs.L_0(S.ACTION.Reboot, flag);
+			Logs.L_3(S.ACTION.Reboot, flag);
 			return flag;
 		}
 
 		public static bool HardReboot()
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("reboot", Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_0(S.ACTION.Reboot, flag);
+			Logs.L_3(S.ACTION.Reboot, flag);
 			return flag;
 		}
 

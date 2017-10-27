@@ -85,7 +85,9 @@ namespace bs
 
 		public enum ACatch
 		{
-			xNet
+			xNet,
+			Kill,
+			Task
 		}
 
 		public enum ActionEnum
@@ -103,7 +105,24 @@ namespace bs
 			Stage,
 			CancelTask,
 			CheckPrivacy,
-			Premium
+			Premium,
+			SaveSerializeClass,
+			LoadSerializeClass,
+			CloseConnection,
+			TryToKill,
+			NoNeedKill,
+			Kill,
+			Screenshot,
+			Convert,
+			LoadImage,
+			SearchTime,
+			FindImage,
+			DoubleCheck,
+			TrippleCheck,
+			DoubleCheck2,
+			Error,
+			Test,
+			AdditionalCheck
 		}
 
 		public class ACTION
@@ -115,8 +134,6 @@ namespace bs
 			public static readonly object CHECK_PROXY = "Check Proxy";
 
 			public static readonly object CHECK_CONNECT = "Check Connect";
-
-			public static readonly object CLOSE_CONNECTIONS = "Close Connection";
 
 			public static readonly object RUN_PROXY = "Run Proxy";
 
@@ -136,15 +153,9 @@ namespace bs
 
 			public static string WRITE_TO_REG = "Write to Registry";
 
-			public static string KILL = "Kill";
-
 			public static string COPY = "Copy";
 
 			public static string MOVE = "Move";
-
-			public static string TRY_TO_KILL = "Try to kill";
-
-			public static string NO_NEED_KILL = "No need kill";
 
 			public static string PATCH = "Patch";
 
@@ -189,10 +200,6 @@ namespace bs
 			public static string SAVE_CLASS = "Save Class";
 
 			public static string LOAD_CLASS = "Load Class";
-
-			public static string SAVE_SERIALIZE_CLASS = "Save Serialize Class";
-
-			public static string LOAD_SERIALIZE_CLASS = "Load Serialize Class";
 
 			public static string RAM = "RAM";
 
@@ -272,13 +279,7 @@ namespace bs
 
 			internal static readonly object ChangeXposed = "Change Xposed";
 
-			public static readonly object Screeshot = "Screenshot";
-
-			public static readonly object LoadImage = "Load Image";
-
 			public static readonly object GetApk = "GetApk";
-
-			public static readonly object Convert = "Convert";
 
 			public static readonly object Error = "ERROR";
 

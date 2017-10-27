@@ -63,11 +63,11 @@ namespace bs
 				requestStream.Close();
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
 				Console.WriteLine(text);
-				Logs.L_0(S.ACTION.HTTP_POST, "Answer", text);
+				Logs.L_3(S.ACTION.HTTP_POST, "Answer", text);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.HTTP_POST, e);
+				Logs.E(S.ACTION.HTTP_POST, url, e);
 			}
 			return text.Trim();
 		}
@@ -84,7 +84,7 @@ namespace bs
 				}
 				url += arguments;
 				Console.WriteLine(url);
-				Logs.L_0("Url", url, true);
+				Logs.L_3("Url", url, true);
 				request = (HttpWebRequest)WebRequest.Create(url);
 				request.Timeout = TimeOut * 1000;
 				request.AllowAutoRedirect = false;
@@ -96,12 +96,12 @@ namespace bs
 					request.Proxy = webProxy;
 				}
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
-				Logs.L_0(S.ACTION.HTTP_GET, "Answer", text);
+				Logs.L_3(S.ACTION.HTTP_GET, "Answer", text);
 				Console.WriteLine(text);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.HTTP_GET, e);
+				Logs.E(S.ACTION.HTTP_GET, url, e);
 			}
 			return text.Trim();
 		}

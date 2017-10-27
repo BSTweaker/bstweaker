@@ -299,7 +299,7 @@ namespace BlueStacksTweaker3
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
-			Logs.L_0(S.ACTION.UNREGISTERVM, text, flag);
+			Logs.L_3(S.ACTION.UNREGISTERVM, text, flag);
 			return flag;
 		}
 
@@ -325,7 +325,7 @@ namespace BlueStacksTweaker3
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
-			Logs.L_0(S.ACTION.REGISTERVM, text, flag);
+			Logs.L_3(S.ACTION.REGISTERVM, text, flag);
 			return flag;
 		}
 

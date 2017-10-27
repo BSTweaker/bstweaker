@@ -33,7 +33,7 @@ namespace bs
 			{
 				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			Logs.L_1(S.ACTION.READ, Name.ToString(), flag, flag2);
+			Logs.L_3(S.ACTION.READ, Name.ToString(), flag, flag2);
 			return flag;
 		}
 
@@ -59,7 +59,7 @@ namespace bs
 			{
 				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			Logs.L_1(S.ACTION.READ, Name.ToString(), flag, flag2);
+			Logs.L_3(S.ACTION.READ, Name.ToString(), flag, flag2);
 			return flag;
 		}
 
@@ -84,7 +84,7 @@ namespace bs
 			{
 				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			Logs.L_1(S.ACTION.CHECK, Name.ToString(), flag);
+			Logs.L_3(S.ACTION.CHECK, Name.ToString(), flag);
 			return flag;
 		}
 
@@ -104,7 +104,7 @@ namespace bs
 			{
 				Logs.E(S.ACTION.READ, Name.ToString(), e);
 			}
-			Logs.L_1(S.ACTION.CHECK, Name.ToString(), flag);
+			Logs.L_3(S.ACTION.CHECK, Name.ToString(), flag);
 			return flag;
 		}
 
@@ -136,7 +136,7 @@ namespace bs
 			{
 				Logs.E(S.ACTION.WRITE, name.ToString(), e);
 			}
-			Logs.L_1(S.ACTION.WRITE, name.ToString(), value, flag);
+			Logs.L_3(S.ACTION.WRITE, name.ToString(), value, flag);
 		}
 
 		public static void WriteBstConfig(string name, bool value)
@@ -167,7 +167,7 @@ namespace bs
 			{
 				Logs.E(S.ACTION.WRITE, name.ToString(), e);
 			}
-			Logs.L_1(S.ACTION.WRITE, name.ToString(), value, flag);
+			Logs.L_3(S.ACTION.WRITE, name.ToString(), value, flag);
 		}
 	}
 }

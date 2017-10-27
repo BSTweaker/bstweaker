@@ -664,7 +664,7 @@ namespace bs
 			}
 			if (NeedLog)
 			{
-				Logs.L_1(S.ACTION.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()));
+				Logs.L_3(S.ACTION.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()));
 			}
 			return obj;
 		}
@@ -684,7 +684,7 @@ namespace bs
 			catch
 			{
 			}
-			Logs.L_1(S.ACTION.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
+			Logs.L_3(S.ACTION.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
 			return flag;
 		}
 
@@ -706,7 +706,7 @@ namespace bs
 				}
 				if (NeedLog)
 				{
-					Logs.L_1(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag);
+					Logs.L_3(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag);
 				}
 			}
 			return flag;
@@ -731,7 +731,7 @@ namespace bs
 			}
 			if (NeedLog)
 			{
-				Logs.L_1(S.ACTION.DELETE, bsRegSummary.ToString(), flag);
+				Logs.L_3(S.ACTION.DELETE, bsRegSummary.ToString(), flag);
 			}
 			return flag;
 		}

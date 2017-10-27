@@ -97,7 +97,7 @@ namespace bs
 				num += (string.IsNullOrEmpty(Build_fingerprint) ? Math.Pow(2.0, 15.0) : 0.0);
 				if (num != 0.0)
 				{
-					Logs.L_1(S.ACTION.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, num));
+					Logs.L_3(S.ACTION.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, num));
 				}
 				return num == 0.0;
 			}
@@ -327,7 +327,7 @@ namespace bs
 				num = ((num % 10 != 0) ? (10 - num % 10) : 0);
 				if (num.ToString() != source.Substring(source.Length - 1, 1))
 				{
-					Logs.L_1(S.ACTION.Error, string.Format("Invalid IMEI: {0}", source));
+					Logs.L_3(S.ACTION.Error, string.Format("Invalid IMEI: {0}", source));
 				}
 				return num.ToString() == source.Substring(source.Length - 1, 1);
 			}

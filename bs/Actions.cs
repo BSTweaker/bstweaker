@@ -8,14 +8,14 @@ namespace bs
 		public static bool SendPress()
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell input press", Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_0("Send press", flag);
+			Logs.L_3("Send press", flag);
 			return flag;
 		}
 
 		public static bool SendRoll(int X = 0, int Y = 0)
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell input roll " + X.ToString() + " " + Y.ToString(), Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_0(string.Format("Send roll X:{0} Y:{1}", X, Y), flag);
+			Logs.L_3(string.Format("Send roll X:{0} Y:{1}", X, Y), flag);
 			return flag;
 		}
 
@@ -31,7 +31,7 @@ namespace bs
 				num2 = Global.X - X;
 			}
 			bool flag2 = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_0(string.Format("Send tap X:{0} Y:{1} Inv:{2}", num, num2, flag), flag2);
+			Logs.L_3(string.Format("Send tap X:{0} Y:{1} Inv:{2}", num, num2, flag), flag2);
 			return flag2;
 		}
 
@@ -70,7 +70,7 @@ namespace bs
 					}
 				}
 			}
-			Logs.L_0(string.Format("Send text:{0}", Text), flag);
+			Logs.L_3(string.Format("Send text:{0}", Text), flag);
 			return flag;
 		}
 
@@ -82,7 +82,7 @@ namespace bs
 				flag = string.IsNullOrEmpty(new Adb("shell input keyevent " + Keycode, Adb.Redirect.RedirectStandardOutput).Run());
 				if (Keycode != "SPACE")
 				{
-					Logs.L_0(string.Format("Send key:{0}", Keycode), flag);
+					Logs.L_3(string.Format("Send key:{0}", Keycode), flag);
 				}
 			}
 			return flag;
@@ -127,7 +127,7 @@ namespace bs
 				}
 				flag = string.IsNullOrEmpty(new Adb(string.Format("shell input swipe {0} {1} {2} {3}", num, num2, num3, num4), Adb.Redirect.RedirectStandardOutput).Run());
 			}
-			Logs.L_0(string.Format("Send swipe:{0}", Direction), flag);
+			Logs.L_3(string.Format("Send swipe:{0}", Direction), flag);
 			return flag;
 		}
 	}

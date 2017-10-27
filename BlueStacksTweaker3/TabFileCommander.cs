@@ -1035,7 +1035,7 @@ namespace BlueStacksTweaker3
 			if (!Global.IsRWMount)
 			{
 				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount rw / & /system/xbin/bstk/su 0 mount -o remount rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
-				Logs.L_0(S.ACTION.REMOUNT, Global.IsRWMount);
+				Logs.L_3(S.ACTION.REMOUNT, Global.IsRWMount);
 			}
 			main.labelFCRight.Text = Global.CurrentPathFCRight.FullName;
 			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", S.INFO.FREE_SPACE, GetFreeSpace(false));

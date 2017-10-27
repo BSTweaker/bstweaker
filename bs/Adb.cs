@@ -88,7 +88,7 @@ namespace bs
 					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", "");
 					if (text != "device" && (!text.Contains("daemon") || FullLog))
 					{
-						Logs.L_0(S.ACTION.ADB + " Run", text.Trim());
+						Logs.L_3(S.ACTION.ADB + " Run", text.Trim());
 					}
 				}
 				return text.Trim();
@@ -121,7 +121,7 @@ namespace bs
 				psi.RedirectStandardOutput = false;
 				psi.RedirectStandardError = false;
 				Process.Start(psi);
-				Logs.L_0(S.ACTION.ADB + " NoRead", psi.Arguments);
+				Logs.L_3(S.ACTION.ADB + " NoRead", psi.Arguments);
 			}
 			catch (Exception e)
 			{
@@ -150,7 +150,7 @@ namespace bs
 		public static void ConnectTcp()
 		{
 			new Adb("connect " + SpecificDevice, Redirect.RedirectStandardOutput).Run();
-			Logs.L_0(S.ACTION.ADB, SpecificDevice, true);
+			Logs.L_3(S.ACTION.ADB, SpecificDevice, true);
 		}
 
 		public static string Process_Count(string ProcessName, int line)

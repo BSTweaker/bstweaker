@@ -31,7 +31,8 @@ namespace bs
 			password,
 			SiteAddress,
 			LinkToBlacklist,
-			IpAddress
+			IpAddress,
+			CheckByOctet
 		}
 
 		private class Parameters
@@ -58,7 +59,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_1(S.ActionEnum.AddToBlackList, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.ActionEnum.AddToBlackList, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -77,7 +78,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_1(S.ActionEnum.AddToUsedList, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.ActionEnum.AddToUsedList, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -96,7 +97,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_1(S.ActionEnum.DeleteBlackIp, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.ActionEnum.DeleteBlackIp, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -115,7 +116,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_1(S.ActionEnum.DeleteUsedIp, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.ActionEnum.DeleteUsedIp, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -134,11 +135,11 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_1(S.ActionEnum.CheckIpIsNotInBlacklist, text, text == "0");
+				Logs.L_3(S.ActionEnum.CheckIpIsNotInBlacklist, text, text == "0");
 				return text == "0";
 			}
 
-			public bool CheckIpIsNotInUsedlist(string linkToBlacklist, string ipAddress)
+			public bool CheckIpIsNotInUsedlist(string linkToBlacklist, string ipAddress, bool CheckByOctet = false)
 			{
 				string text = new Sql(Scripts.GetInfo, Functions.CheckIpIsNotInUsedlist, new List<Parameters>
 				{
@@ -151,9 +152,14 @@ namespace bs
 					{
 						Name = ParName.IpAddress.ToString(),
 						Value = ipAddress
+					},
+					new Parameters
+					{
+						Name = ParName.CheckByOctet.ToString(),
+						Value = CheckByOctet.ToString()
 					}
 				}).GetString();
-				Logs.L_1(S.ActionEnum.CheckIpIsNotInUsedlist, text, text == "0");
+				Logs.L_3(S.ActionEnum.CheckIpIsNotInUsedlist, text, text == "0");
 				return text == "0";
 			}
 		}

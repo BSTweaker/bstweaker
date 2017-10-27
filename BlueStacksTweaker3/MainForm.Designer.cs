@@ -13,6 +13,7 @@ using System.Text;
 using System.Windows.Forms;
 using BlueStacksTweaker3.Properties;
 using bs;
+using Microsoft.Win32;
 
 namespace BlueStacksTweaker3
 {
@@ -264,6 +265,7 @@ namespace BlueStacksTweaker3
 			this.buttonBackupCreateNew = new System.Windows.Forms.Button();
 			this.tabPageAbout = new System.Windows.Forms.TabPage();
 			this.groupBox7 = new System.Windows.Forms.GroupBox();
+			this.buttonClose = new System.Windows.Forms.Button();
 			this.groupBoxCheckForUpdateBST = new System.Windows.Forms.GroupBox();
 			this.groupBoxRadioAutoCheck = new System.Windows.Forms.GroupBox();
 			this.radioButton0 = new System.Windows.Forms.RadioButton();
@@ -274,7 +276,6 @@ namespace BlueStacksTweaker3
 			this.labelManualCheck = new System.Windows.Forms.Label();
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
-			this.buttonClose = new System.Windows.Forms.Button();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBox10.SuspendLayout();
@@ -1292,7 +1293,6 @@ namespace BlueStacksTweaker3
 			this.button2.TabIndex = 5;
 			this.button2.Text = "Test1";
 			this.button2.UseVisualStyleBackColor = true;
-			this.button2.Visible = false;
 			this.button2.Click += new System.EventHandler(button2_Click);
 			this.groupBoxServices.Controls.Add(this.dataGridViewServices);
 			this.groupBoxServices.Location = new System.Drawing.Point(431, 144);
@@ -2433,6 +2433,17 @@ namespace BlueStacksTweaker3
 			this.groupBox7.Size = new System.Drawing.Size(661, 277);
 			this.groupBox7.TabIndex = 0;
 			this.groupBox7.TabStop = false;
+			this.buttonClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+			this.buttonClose.Image = BlueStacksTweaker3.Properties.Resources.Cancel;
+			this.buttonClose.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonClose.Location = new System.Drawing.Point(580, 10);
+			this.buttonClose.Name = "buttonClose";
+			this.buttonClose.Size = new System.Drawing.Size(75, 50);
+			this.buttonClose.TabIndex = 7;
+			this.buttonClose.Text = "Close";
+			this.buttonClose.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonClose.UseVisualStyleBackColor = true;
+			this.buttonClose.Visible = false;
 			this.groupBoxCheckForUpdateBST.Controls.Add(this.groupBoxRadioAutoCheck);
 			this.groupBoxCheckForUpdateBST.Controls.Add(this.buttonCheckUpd);
 			this.groupBoxCheckForUpdateBST.Controls.Add(this.labelManualCheck);
@@ -2521,17 +2532,6 @@ namespace BlueStacksTweaker3
 			this.panelBotttomInstance.Name = "panelBotttomInstance";
 			this.panelBotttomInstance.Size = new System.Drawing.Size(679, 26);
 			this.panelBotttomInstance.TabIndex = 12;
-			this.buttonClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-			this.buttonClose.Image = BlueStacksTweaker3.Properties.Resources.Cancel;
-			this.buttonClose.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonClose.Location = new System.Drawing.Point(580, 10);
-			this.buttonClose.Name = "buttonClose";
-			this.buttonClose.Size = new System.Drawing.Size(75, 50);
-			this.buttonClose.TabIndex = 7;
-			this.buttonClose.Text = "Close";
-			this.buttonClose.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonClose.UseVisualStyleBackColor = true;
-			this.buttonClose.Visible = false;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;

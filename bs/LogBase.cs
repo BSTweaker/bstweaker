@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace bs
 {
@@ -92,6 +93,10 @@ namespace bs
 		{
 			StringBuilder stringBuilder = new StringBuilder();
 			stringBuilder.Append(DateTime.UtcNow).Append(":");
+			if (Task.CurrentId.HasValue)
+			{
+				stringBuilder.Append(Task.CurrentId).Append(":");
+			}
 			if (!string.IsNullOrEmpty(action))
 			{
 				stringBuilder.Append(action).Append(":");

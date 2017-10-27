@@ -41,7 +41,7 @@ namespace bs
 				string text = (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim());
 				if (!string.IsNullOrEmpty(text))
 				{
-					Logs.L_0(S.ACTION.VBOX, text);
+					Logs.L_3(S.ACTION.VBOX, text);
 				}
 				return text.Trim();
 			}
@@ -66,7 +66,7 @@ namespace bs
 				}
 				if (!string.IsNullOrEmpty(stringBuilder.ToString()))
 				{
-					Logs.L_0(S.ACTION.VBOX, stringBuilder);
+					Logs.L_3(S.ACTION.VBOX, stringBuilder);
 				}
 				return stringBuilder.ToString();
 			}
