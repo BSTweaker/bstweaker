@@ -80,13 +80,13 @@ namespace bs
 			}
 		}
 
-		public static string SiteLogin { get; set; }
-
-		public static string SitePassword { get; set; }
+		public static string SiteGuid { get; set; }
 
 		public static BsGUID.HdUUIDState hHdUUIDState { get; set; }
 
 		public static PremiumState pPremiumState { get; set; }
+
+		public static PromoState pPromoState { get; set; }
 
 		public static List<Child> ChildsRoot { get; set; }
 

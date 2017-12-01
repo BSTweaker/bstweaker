@@ -7,13 +7,13 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Reflection;
+using System.Security.AccessControl;
 using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
 using System.Windows.Forms;
 using BlueStacksTweaker3.Properties;
 using bs;
-using Microsoft.Win32;
 
 namespace BlueStacksTweaker3
 {
@@ -76,6 +76,10 @@ namespace BlueStacksTweaker3
 			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 			DEBUG = (fileName.ToLower().Contains("debug") ? true : false);
+			if (fileName.ToLower().Contains("china"))
+			{
+				BSTweakerReg.BlueStacksReg = "BlueStacks_china_gmgr";
+			}
 			if (DEBUG)
 			{
 				try
@@ -116,7 +120,7 @@ namespace BlueStacksTweaker3
 			}
 			if (!DEBUG)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 3", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 3.50.xx");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 3", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 3.52.xx");
 			}
 			else
 			{
@@ -178,7 +182,7 @@ namespace BlueStacksTweaker3
 				Attr = "0775"
 			};
 			string version = Info.Version;
-			Global.BlueStacks35 = version.Contains("2.50");
+			Global.BlueStacks35 = version.Contains("2.52") | version.Contains("2.50") | (BSTweakerReg.BlueStacksReg == "BlueStacks_china_gmgr");
 			Global.BlueStacks3 = version.Contains("2.10") | Global.BlueStacks35;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
@@ -197,7 +201,7 @@ namespace BlueStacksTweaker3
 				Logs.L_3(S.ACTION.DEBUG, "Stage 10");
 			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.") | version.Contains("2.50.")))
+			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.") | version.Contains("2.50.") | version.Contains("2.52")))
 			{
 				labelNotSupport.Visible = true;
 			}
@@ -316,6 +320,7 @@ namespace BlueStacksTweaker3
 					stringBuilder.AppendLine("HdCommonState: " + BsGUID.HdCommonStateChecker);
 					stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked);
 					stringBuilder.AppendLine("PremiumState: " + Helpers.GetPremiumState());
+					stringBuilder.AppendLine("PromoState: " + Helpers.GetPromoState());
 					string guid = Info.Guid;
 					stringBuilder.AppendLine("GUID: " + guid);
 					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
@@ -993,6 +998,8 @@ namespace BlueStacksTweaker3
 					button3.Visible = !enabled;
 					labelStartBSForUseRoot.Visible = !Global.IsAdbConnected && buttonRootOn.Visible;
 					labelStopBSForUseRoot.Visible = Global.IsBlueStacksRunning && buttonRootUnlock.Visible;
+					buttonPromoDisable.Enabled = !Global.IsBlueStacksRunning && Global.pPromoState == PromoState.NotPatched;
+					buttonPromoEnable.Enabled = !Global.IsBlueStacksRunning && Global.pPromoState == PromoState.Patched;
 				}
 				else
 				{
@@ -1117,34 +1124,63 @@ namespace BlueStacksTweaker3
 			}
 		}
 
+		public bool PromoEnableAccess()
+		{
+			bool result = false;
+			try
+			{
+				string text = Path.Combine(Info.ClientInstallDir, "Promo");
+				if (Directory.Exists(text))
+				{
+					string account = string.Format("{0}\\{1}", Environment.UserDomainName, Environment.UserName);
+					Acl.RemoveDirectorySecurity(text, account, FileSystemRights.WriteData, AccessControlType.Deny);
+				}
+				result = true;
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACatch.Access, e);
+			}
+			return result;
+		}
+
+		public bool PromoDisableAccess()
+		{
+			bool result = false;
+			try
+			{
+				string text = Path.Combine(Info.ClientInstallDir, "Promo");
+				if (!Directory.Exists(text))
+				{
+					Directory.CreateDirectory(text);
+				}
+				if (Directory.Exists(text))
+				{
+					FileInfo[] files = new DirectoryInfo(text).GetFiles("*.*", SearchOption.TopDirectoryOnly);
+					for (int i = 0; i < files.Length; i++)
+					{
+						files[i].Delete();
+					}
+					string account = string.Format("{0}\\{1}", Environment.UserDomainName, Environment.UserName);
+					Acl.AddDirectorySecurity(text, account, FileSystemRights.WriteData, AccessControlType.Deny);
+					result = true;
+				}
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACatch.Access, e);
+			}
+			return result;
+		}
+
 		private void button2_Click(object sender, EventArgs e)
 		{
-			string text = DecryptString(BsRegistry.Read(new BsRegistry.BsRegSummary(BsRegistry.PATH_TO_BLUESTACKS_GP, "AInfo", RegistryValueKind.String)).ToString());
-			Dictionary<string, string> obj = new Dictionary<string, string> { { "usage", text } };
-			Logs.L_3("Usage", text);
-			string text2 = "{";
-			foreach (KeyValuePair<string, string> item in obj)
-			{
-				if (text2.Length != 1)
-				{
-					text2 += ",";
-				}
-				string text3 = text2;
-				text2 = text3 + "\"" + item.Key + "\":\"" + item.Value + "\"";
-			}
-			text2 += "}";
-			new Http(GetUrlWithParams("https://bluestacks-cloud.appspot.com/bs3/stats/usage"), text2).Post();
-			new Stopwatch();
+			Console.WriteLine(PromoDisableAccess());
 		}
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			string arguments = "&is_landscape=true&package=com.speedsoftware.rootexplorer";
-			new Http("http://127.0.0.1:2871/changeorientaion", arguments).Post();
-			new Http("http://127.0.0.1:2872/refreshwindow").Get(false);
-			new Http("http://127.0.0.1:2871/isgmvisible").Get(false);
-			new Http("http://127.0.0.1:2872/refreshwindow").Get(false);
-			new Http("http://127.0.0.1:2872/refreshwindow").Post();
+			Console.WriteLine(PromoEnableAccess());
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)
@@ -1260,6 +1296,19 @@ namespace BlueStacksTweaker3
 			{
 				BSTweakerReg.WriteCheckUpdateTimer(Global.AutoCheck.ToString());
 			}
+		}
+
+		private void buttonPromo_Click(object sender, EventArgs e)
+		{
+			if (Convert.ToBoolean((sender as Button).Tag))
+			{
+				gTabHelpers.buttonPromoDisable();
+			}
+			else
+			{
+				gTabHelpers.buttonPromoEnable();
+			}
+			gTabHelpers.TabPageHelpers_Enter(sender, e);
 		}
 	}
 }

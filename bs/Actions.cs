@@ -107,7 +107,7 @@ namespace bs
 				case "LEFT":
 					num = (int)((double)point.X * 0.8);
 					num3 = 0;
-					num2 = num4 = point.Y / 8;
+					num2 = num4 = point.Y / 3;
 					break;
 				case "RIGHT":
 					num = 0;

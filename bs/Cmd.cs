@@ -99,7 +99,7 @@ namespace bs
 						Logs.L_0(S.ActionEnum.TryToKill, process.ProcessName, true);
 						process.Kill();
 						process.WaitForExit(1000);
-						Logs.L_1(S.ActionEnum.Kill, process.ProcessName, true);
+						Logs.L_4(S.ActionEnum.Kill, process.ProcessName, true);
 					}
 				}
 				catch (Exception e)

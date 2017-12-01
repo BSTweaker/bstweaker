@@ -79,11 +79,9 @@ namespace bs
 			{
 				if (UsePass)
 				{
-					arguments += string.Format("&{0}={1}", Sql.ParName.login, Global.SiteLogin);
-					arguments += string.Format("&{0}={1}", Sql.ParName.password, Global.SitePassword);
+					arguments += string.Format("&{0}={1}", Sql.ParName.Guid, Global.SiteGuid);
 				}
 				url += arguments;
-				Console.WriteLine(url);
 				Logs.L_3("Url", url, true);
 				request = (HttpWebRequest)WebRequest.Create(url);
 				request.Timeout = TimeOut * 1000;
@@ -96,8 +94,6 @@ namespace bs
 					request.Proxy = webProxy;
 				}
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
-				Logs.L_3(S.ACTION.HTTP_GET, "Answer", text);
-				Console.WriteLine(text);
 			}
 			catch (Exception e)
 			{

@@ -84,11 +84,21 @@ namespace bs
 			bool flag = Adb.AdbConnected();
 			if (flag)
 			{
-				string uidGuid = new App
+				App app = new App
 				{
-					PackageName = "com.lab.acchanger"
-				}.GetUidGuid();
-				flag = !string.IsNullOrEmpty(uidGuid) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mkdir /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 777 /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.2000 /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(path, xpref_config) + "\" /data/data/tmp/xpref_config.xml", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mv /data/data/tmp/xpref_config.xml /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown " + uidGuid + "." + uidGuid + " /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run());
+					PackageName = "com.lab.acchanger",
+					ActivityName = ".MainActivity"
+				};
+				string uidGuid = app.GetUidGuid();
+				if (!string.IsNullOrEmpty(uidGuid))
+				{
+					app.Close();
+					flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mkdir /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 777 /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.2000 /data/data/tmp", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(path, xpref_config) + "\" /data/data/tmp/xpref_config.xml", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mv /data/data/tmp/xpref_config.xml /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown " + uidGuid + "." + uidGuid + " /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml", Adb.Redirect.RedirectStandardOutput).Run()) && app.Open("--ez auto true");
+				}
+				else
+				{
+					flag = false;
+				}
 			}
 			Logs.L_3(S.ACTION.ChangeXposed, flag);
 			return flag;
@@ -128,7 +138,7 @@ namespace bs
 				streamWriter2.WriteLine(csharp_to_android("country_iso", Country));
 				streamWriter2.WriteLine(csharp_to_android("region", Country));
 				streamWriter2.WriteLine(csharp_to_android("locale", Country));
-				streamWriter2.WriteLine(csharp_to_android("googlead_id", ""));
+				streamWriter2.WriteLine(csharp_to_android("googlead_id", device.GAID));
 				streamWriter2.WriteLine("</map>");
 			}
 		}

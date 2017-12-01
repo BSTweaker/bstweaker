@@ -87,7 +87,9 @@ namespace bs
 		{
 			xNet,
 			Kill,
-			Task
+			Task,
+			GetPrivacy,
+			Access
 		}
 
 		public enum ActionEnum
@@ -122,7 +124,15 @@ namespace bs
 			DoubleCheck2,
 			Error,
 			Test,
-			AdditionalCheck
+			AdditionalCheck,
+			InitMaker,
+			GetHash,
+			CheckProxyFull,
+			CheckProxyIpCountry,
+			IsConnectionClosed,
+			NeedSave,
+			Pause,
+			Promo
 		}
 
 		public class ACTION

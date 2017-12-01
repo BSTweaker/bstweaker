@@ -18,6 +18,7 @@ namespace BlueStacksTweaker3
 		public void TabPageHelpers_Enter(object sender, EventArgs e)
 		{
 			Global.pPremiumState = Helpers.GetPremiumState();
+			Global.pPromoState = Helpers.GetPromoState();
 		}
 
 		internal void ButtonShell_Click(object sender, EventArgs e)
@@ -106,6 +107,16 @@ namespace BlueStacksTweaker3
 		internal void buttonPremiumPatchOff()
 		{
 			Helpers.PremiumPatchOff();
+		}
+
+		internal void buttonPromoDisable()
+		{
+			Helpers.PromoPatchOn();
+		}
+
+		internal void buttonPromoEnable()
+		{
+			Helpers.PromoPatchOff();
 		}
 	}
 }

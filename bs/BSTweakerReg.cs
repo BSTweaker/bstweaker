@@ -12,6 +12,14 @@ namespace bs
 
 		public static string BlueStacksAndroid = "Android";
 
+		public static string BlueStacksAndroidNum
+		{
+			get
+			{
+				return BlueStacksAndroid.Substring("Android".Length);
+			}
+		}
+
 		private static string PathToBSTweaker
 		{
 			get

@@ -7,6 +7,32 @@ namespace bs
 {
 	public class DeviceStatic
 	{
+		private enum StaticErrorEnum
+		{
+			IMEI,
+			AndroidID,
+			WiFIMAC,
+			SerialNumber,
+			Build_Id,
+			Build_Version_Incremental,
+			Build_Date_Utc,
+			Build_Version_Release,
+			Product_Model,
+			Product_Brand,
+			Product_Name,
+			Product_Device,
+			Product_Board,
+			Product_Manufacturer,
+			Build_description,
+			Build_fingerprint,
+			GAID,
+			Emulator
+		}
+
+		public string Emulator { get; set; }
+
+		public string GAID { get; set; }
+
 		public string AndroidID { get; set; }
 
 		public string WiFIMAC { get; set; }
@@ -87,7 +113,7 @@ namespace bs
 				num += (string.IsNullOrEmpty(Build_Id) ? Math.Pow(2.0, 4.0) : 0.0);
 				num += (string.IsNullOrEmpty(Build_Version_Incremental) ? Math.Pow(2.0, 5.0) : 0.0);
 				num += (string.IsNullOrEmpty(Build_Date_Utc) ? Math.Pow(2.0, 6.0) : 0.0);
-				num += (string.IsNullOrEmpty(Build_Version_Incremental) ? Math.Pow(2.0, 7.0) : 0.0);
+				num += (string.IsNullOrEmpty(Build_Version_Release) ? Math.Pow(2.0, 7.0) : 0.0);
 				num += (string.IsNullOrEmpty(Product_Model) ? Math.Pow(2.0, 8.0) : 0.0);
 				num += (string.IsNullOrEmpty(Product_Brand) ? Math.Pow(2.0, 9.0) : 0.0);
 				num += (string.IsNullOrEmpty(Product_Name) ? Math.Pow(2.0, 10.0) : 0.0);
@@ -95,9 +121,11 @@ namespace bs
 				num += (string.IsNullOrEmpty(Product_Manufacturer) ? Math.Pow(2.0, 13.0) : 0.0);
 				num += (string.IsNullOrEmpty(Build_description) ? Math.Pow(2.0, 14.0) : 0.0);
 				num += (string.IsNullOrEmpty(Build_fingerprint) ? Math.Pow(2.0, 15.0) : 0.0);
+				num += (string.IsNullOrEmpty(GAID) ? Math.Pow(2.0, 16.0) : 0.0);
+				num += ((!string.IsNullOrEmpty(Emulator)) ? Math.Pow(2.0, 17.0) : 0.0);
 				if (num != 0.0)
 				{
-					Logs.L_3(S.ACTION.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, num));
+					IsAllFiledConvertLog(num);
 				}
 				return num == 0.0;
 			}
@@ -253,7 +281,7 @@ namespace bs
 				if (item.Contains("ro.custom.myid=") && !item.Contains("null"))
 				{
 					string text2 = item.Replace("ro.custom.myid=", "");
-					if ((text2.Length == 16) | (text2.Length == 15))
+					if (text2.Length <= 16 && text2.Length >= 14)
 					{
 						deviceStatic.AndroidID = text2;
 					}
@@ -275,12 +303,42 @@ namespace bs
 						deviceStatic.SerialNumber = text4;
 					}
 				}
+				if (item.Contains("ro.custom.gaid="))
+				{
+					string text5 = item.Replace("ro.custom.gaid=", "");
+					if (text5.Length == 36)
+					{
+						deviceStatic.GAID = text5;
+					}
+				}
+				if (item.Contains("bstserial"))
+				{
+					deviceStatic.Emulator = "BlueStacks";
+				}
 			}
 			if (!deviceStatic.IsAllFilled)
 			{
 				return null;
 			}
 			return deviceStatic;
+		}
+
+		private void IsAllFiledConvertLog(double result)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			string text = Convert.ToString((int)result, 2);
+			if (!string.IsNullOrEmpty(Emulator))
+			{
+				stringBuilder.Append(Emulator + " ");
+			}
+			for (int num = text.Length - 1; num >= 0; num--)
+			{
+				if (text[num] == '1')
+				{
+					stringBuilder.Append(((StaticErrorEnum)(text.Length - 1 - num)/*cast due to .constrained prefix*/).ToString() + " ");
+				}
+			}
+			Logs.L_3(S.ACTION.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, stringBuilder.ToString().Trim()));
 		}
 
 		public override bool Equals(object obj)

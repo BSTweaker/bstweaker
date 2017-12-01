@@ -13,6 +13,8 @@ namespace bs
 			public static string SyncInfo = "sync_info.php";
 
 			public static string DeleteInfo = "delete_info.php";
+
+			public static string CheckGuid = "check_guid.php";
 		}
 
 		public enum Functions
@@ -29,6 +31,7 @@ namespace bs
 		{
 			login,
 			password,
+			Guid,
 			SiteAddress,
 			LinkToBlacklist,
 			IpAddress,
@@ -209,6 +212,11 @@ namespace bs
 		{
 			Url = Global.SiteAddress;
 			Arguments = string.Format("{0}", Script);
+		}
+
+		public static string GetMd5Hash()
+		{
+			return new Sql(Scripts.CheckGuid, null, new Parameters()).GetString();
 		}
 
 		private string GetString()

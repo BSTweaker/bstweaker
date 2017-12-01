@@ -375,7 +375,7 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.DEVICE_0);
+				return (string)BsRegistry.Read(BsRegistry.DEVICE_0, false);
 			}
 			set
 			{
@@ -387,7 +387,12 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.DEVICE_1);
+				string text = (string)BsRegistry.Read(BsRegistry.DEVICE_1, false);
+				if (Global.BlueStacks35)
+				{
+					text = text.Replace(".vdi", "") + BSTweakerReg.BlueStacksAndroidNum + ".vdi";
+				}
+				return text;
 			}
 			set
 			{
@@ -399,7 +404,12 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.DEVICE_2);
+				string text = (string)BsRegistry.Read(BsRegistry.DEVICE_2, false);
+				if (Global.BlueStacks35)
+				{
+					text = text.Replace(".vdi", "") + BSTweakerReg.BlueStacksAndroidNum + ".vdi";
+				}
+				return text;
 			}
 			set
 			{
@@ -411,7 +421,7 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.DEVICE_3);
+				return (string)BsRegistry.Read(BsRegistry.DEVICE_3, false);
 			}
 			set
 			{
@@ -620,7 +630,7 @@ namespace bs
 		{
 			get
 			{
-				return getSize(P.FILE.Root_vdi);
+				return getSize(RootVdi);
 			}
 		}
 
@@ -628,7 +638,7 @@ namespace bs
 		{
 			get
 			{
-				return getSize(P.FILE.Data_vdi);
+				return getSize(DataVdi);
 			}
 		}
 
@@ -636,7 +646,7 @@ namespace bs
 		{
 			get
 			{
-				return getSize(P.FILE.SDCard_vdi);
+				return getSize(SDCardVdi);
 			}
 		}
 
@@ -794,9 +804,9 @@ namespace bs
 		public static List<BsDiskInfo> GetBsDiskInfoList()
 		{
 			List<BsDiskInfo> list = new List<BsDiskInfo>();
-			list.Add(new BsDiskInfo(P.FILE.Root_vdi, RootSize + "Mb", Path.Combine(P.DIR.BS.Android, P.FILE.Root_vdi)));
-			list.Add(new BsDiskInfo(P.FILE.Data_vdi, DataSize + "Mb", Path.Combine(P.DIR.BS.Android, P.FILE.Data_vdi)));
-			list.Add(new BsDiskInfo(P.FILE.SDCard_vdi, SDCardSize + "Mb", Path.Combine(P.DIR.BS.Android, P.FILE.SDCard_vdi)));
+			list.Add(new BsDiskInfo(P.FILE.Root_vdi, RootSize + "Mb", RootVdi));
+			list.Add(new BsDiskInfo(P.FILE.Data_vdi, DataSize + "Mb", DataVdi));
+			list.Add(new BsDiskInfo(P.FILE.SDCard_vdi, SDCardSize + "Mb", SDCardVdi));
 			if (Global.ChildsRoot != null)
 			{
 				foreach (Child item in Global.ChildsRoot)

@@ -158,7 +158,7 @@ namespace bs
 			return new Adb("shell \"ps | grep " + ProcessName + " | wc | awk '{print $1}'\"", Redirect.RedirectStandardOutput).Run();
 		}
 
-		public static List<string> ListProcessPID(string ProcessName)
+		public static List<string> ListProcessPIDOld(string ProcessName)
 		{
 			List<string> list = new List<string>();
 			string text = new Adb("shell \"ps | grep " + ProcessName + " | awk '{print $2}'\"", Redirect.RedirectStandardOutput).Run();
@@ -176,8 +176,44 @@ namespace bs
 			return list;
 		}
 
+		public static List<string> ListProcessPID(string ProcessName)
+		{
+			List<string> list = new List<string>();
+			string text = new Adb("shell cat /sdcard/" + ProcessName + ".txt", Redirect.RedirectStandardOutput).Run();
+			if (!string.IsNullOrEmpty(text))
+			{
+				string[] array = text.Split('\r', '\n');
+				foreach (string text2 in array)
+				{
+					if (!string.IsNullOrEmpty(text2) && !text2.Contains("Process"))
+					{
+						list.Add(text2.Trim());
+					}
+				}
+			}
+			return list;
+		}
+
+		public static bool InitShMaker(string ProcessName)
+		{
+			bool flag = false;
+			if (AdbConnected())
+			{
+				new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /system", Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 touch /system/etc/init.sh", Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 chmod 777 /system/etc/init.sh", Redirect.RedirectStandardOutput).Run();
+				flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 echo -e \\'#!/system/bin/sh\\\\n# $(date). Process:" + ProcessName + " count\\\\n/system/xbin/bstk/su 0 ps \\| grep " + ProcessName + " \\| awk \\\\047{print \\$2}\\\\047 \\> /data/" + ProcessName + ".txt\\' > /system/etc/init.sh\"", Redirect.RedirectStandardOutput).Run());
+			}
+			Logs.L_3(S.ActionEnum.InitMaker, flag);
+			return flag;
+		}
+
 		public static void KillProcesses(string ProcessName, List<string> excludeListPID = null)
 		{
+			if (File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "no_app_process")))
+			{
+				return;
+			}
 			string text = "";
 			if (excludeListPID != null)
 			{
@@ -186,7 +222,10 @@ namespace bs
 					text += PidToGrep(item);
 				}
 			}
-			new Adb("shell \"ps | grep " + ProcessName + " | awk '{print $2}' " + text + " |  xargs  /system/xbin/bstk/su 0 kill\"", Redirect.RedirectStandardOutput).Run();
+			if (!string.IsNullOrEmpty(text))
+			{
+				new Adb("shell \"ps | grep " + ProcessName + " | awk '{print $2}' " + text + " |  xargs  /system/xbin/bstk/su 0 kill\"", Redirect.RedirectStandardOutput).Run();
+			}
 		}
 
 		private static string PidToGrep(string PID)

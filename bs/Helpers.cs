@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -18,7 +19,7 @@ namespace bs
 			{
 				new VirtualBox("unregistervm " + item.Name, VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 			}
-			new VirtualBox(" modifyhd \"" + Path.Combine(P.DIR.BS.Android, P.FILE.Root_vdi) + "\" --type Normal", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+			new VirtualBox(" modifyhd \"" + Path.Combine(Info.RootVdi) + "\" --type Normal", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 			flag = MakeRootNormal();
 			foreach (Instance item2 in list)
 			{
@@ -226,6 +227,25 @@ namespace bs
 			bool flag = false;
 			try
 			{
+				try
+				{
+					string clientInstallDir = Info.ClientInstallDir;
+					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
+					}
+					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						File.Delete(Path.Combine(clientInstallDir, "Promo"));
+					}
+					using (StreamWriter streamWriter = new StreamWriter(Path.Combine(clientInstallDir, "Promo")))
+					{
+						streamWriter.Write("Done!");
+					}
+				}
+				catch
+				{
+				}
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
@@ -258,6 +278,21 @@ namespace bs
 			bool flag = false;
 			try
 			{
+				try
+				{
+					string clientInstallDir = Info.ClientInstallDir;
+					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
+					}
+					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						File.Delete(Path.Combine(clientInstallDir, "Promo"));
+					}
+				}
+				catch
+				{
+				}
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
@@ -283,6 +318,127 @@ namespace bs
 			}
 			flag = GetPremiumState() == PremiumState.NotPatched;
 			Logs.L_4(S.ActionEnum.Premium, S.ACTION.UNPATCH, flag);
+		}
+
+		public static void PromoPatchOn()
+		{
+			bool flag = false;
+			try
+			{
+				try
+				{
+					string clientInstallDir = Info.ClientInstallDir;
+					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
+					}
+					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						File.Delete(Path.Combine(clientInstallDir, "Promo"));
+					}
+					using (StreamWriter streamWriter = new StreamWriter(Path.Combine(clientInstallDir, "Promo")))
+					{
+						streamWriter.Write("Done!");
+					}
+				}
+				catch
+				{
+				}
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00");
+				Match match = regex.Match(input);
+				if (match.Success)
+				{
+					string replacement = "7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetPromoState() == PromoState.Patched;
+			Logs.L_4(S.ActionEnum.Promo, S.ACTION.PATCH, flag);
+		}
+
+		public static void PromoPatchOff()
+		{
+			bool flag = false;
+			try
+			{
+				try
+				{
+					string clientInstallDir = Info.ClientInstallDir;
+					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
+					}
+					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
+					{
+						File.Delete(Path.Combine(clientInstallDir, "Promo"));
+					}
+				}
+				catch
+				{
+				}
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00");
+				Match match = regex.Match(input);
+				if (match.Success)
+				{
+					string replacement = "61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetPromoState() == PromoState.NotPatched;
+			Logs.L_4(S.ActionEnum.Promo, S.ACTION.UNPATCH, flag);
+		}
+
+		public static PromoState GetPromoState()
+		{
+			PromoState promoState = PromoState.Error;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				new Stopwatch().Start();
+				promoState = (new Regex("7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input).Success ? PromoState.Patched : ((!new Regex("61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input).Success) ? PromoState.PatternNotFound : PromoState.NotPatched));
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACTION.FIND_PATTERN, e);
+			}
+			Logs.L_00(S.ACTION.FIND_PATTERN, promoState, promoState == PromoState.Patched || promoState == PromoState.NotPatched);
+			return promoState;
 		}
 
 		public static PremiumState GetPremiumState()

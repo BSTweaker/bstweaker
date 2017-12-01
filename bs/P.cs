@@ -301,6 +301,14 @@ namespace bs
 					}
 				}
 
+				public static string tcpvcon
+				{
+					get
+					{
+						return "tcpvcon.exe";
+					}
+				}
+
 				public static string AcchangerVshost
 				{
 					get
