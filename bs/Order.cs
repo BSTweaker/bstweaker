@@ -5,6 +5,8 @@ namespace bs
 {
 	public class Order
 	{
+		private string orderName = "NoName";
+
 		public string LinkForInstall { get; set; }
 
 		public int InstallCount { get; set; }
@@ -12,8 +14,6 @@ namespace bs
 		public int SaveCount { get; set; }
 
 		public string PackageName { get; set; }
-
-		public string OrderName { get; set; }
 
 		public string MinAndroidVersion { get; set; }
 
@@ -58,6 +58,18 @@ namespace bs
 			get
 			{
 				return Path.Combine(FolderOrder, "Proxy");
+			}
+		}
+
+		public string OrderName
+		{
+			get
+			{
+				return orderName;
+			}
+			set
+			{
+				orderName = value;
 			}
 		}
 

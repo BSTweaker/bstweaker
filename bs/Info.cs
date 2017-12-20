@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace bs
 {
@@ -218,28 +217,15 @@ namespace bs
 		{
 			get
 			{
-				RootState result = RootState.Unknown;
-				string path = Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk);
+				RootState rootState = RootState.Unknown;
+				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
+				Path.Combine(P.DIR.BS.Android, BSTweakerReg.BlueStacksAndroid + ".bstk");
 				string empty = string.Empty;
-				if (File.Exists(path))
+				if (File.Exists(Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi")))
 				{
-					try
-					{
-						empty = File.ReadAllText(path);
-						if (new Regex("HardDisk.*Root.*type=\"Readonly\"").Match(empty).Success)
-						{
-							result = RootState.Locked;
-						}
-						else if (new Regex("HardDisk.*Root.*type=\"Normal\"").Match(empty).Success)
-						{
-							result = RootState.Unlocked;
-						}
-					}
-					catch
-					{
-					}
+					return RootState.Unlocked;
 				}
-				return result;
+				return RootState.Locked;
 			}
 		}
 

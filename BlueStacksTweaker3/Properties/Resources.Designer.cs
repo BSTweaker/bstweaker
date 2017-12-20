@@ -195,6 +195,14 @@ namespace BlueStacksTweaker3.Properties
 			}
 		}
 
+		internal static Bitmap Refresh22
+		{
+			get
+			{
+				return (Bitmap)ResourceManager.GetObject("Refresh22", resourceCulture);
+			}
+		}
+
 		internal static Bitmap Right
 		{
 			get

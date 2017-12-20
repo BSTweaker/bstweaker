@@ -131,8 +131,12 @@ namespace bs
 			CheckProxyIpCountry,
 			IsConnectionClosed,
 			NeedSave,
-			Pause,
-			Promo
+			PauseCycleWithoutScript,
+			Promo,
+			GoodProxy,
+			ProxyCheckTimer,
+			PauseCycleWithScript,
+			Copy
 		}
 
 		public class ACTION

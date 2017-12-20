@@ -21,7 +21,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE, e);
+				Logs.E(S.ACTION.WRITE, typeof(T), e);
 			}
 		}
 
@@ -42,7 +42,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, e);
+				Logs.E(S.ACTION.READ, typeof(T), e);
 			}
 			return result;
 		}
@@ -65,7 +65,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE, e);
+				Logs.E(S.ACTION.WRITE, typeof(T), e);
 			}
 		}
 
@@ -91,7 +91,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, e);
+				Logs.E(S.ACTION.READ, typeof(T), e);
 			}
 		}
 
@@ -108,7 +108,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE, e);
+				Logs.E(S.ACTION.WRITE, typeof(T), e);
 			}
 		}
 
@@ -129,7 +129,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, e);
+				Logs.E(S.ACTION.READ, typeof(T), e);
 			}
 			return result;
 		}

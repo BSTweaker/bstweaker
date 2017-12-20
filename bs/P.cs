@@ -226,7 +226,7 @@ namespace bs
 					}
 				}
 
-				public static string LocalData
+				public static string GlobalData
 				{
 					get
 					{
@@ -248,6 +248,8 @@ namespace bs
 			public static string Images { get; set; }
 
 			public static string Log { get; set; }
+
+			public static string LocalData { get; set; }
 		}
 
 		public class FILE
@@ -472,6 +474,14 @@ namespace bs
 					get
 					{
 						return "Android.bstk.orig";
+					}
+				}
+
+				public static string Android_bstk_prev
+				{
+					get
+					{
+						return "Android.bstk-prev";
 					}
 				}
 

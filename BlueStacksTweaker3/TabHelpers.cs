@@ -28,18 +28,24 @@ namespace BlueStacksTweaker3
 
 		internal void ButtonRoot_Click(object sender, EventArgs e)
 		{
-			UniversalMethods.WorkerUniversal(WorkerForButtonRoot_DoWork, (sender as Button).Tag);
+			Instance instance = main.comboBoxInstance.SelectedValue as Instance;
+			UniversalMethods.WorkerUniversal(WorkerForButtonRoot_DoWork, new object[2]
+			{
+				(sender as Button).Tag,
+				instance
+			});
 		}
 
 		private void WorkerForButtonRoot_DoWork(object sender, DoWorkEventArgs e)
 		{
-			if ((string)e.Argument == "Unlock")
+			object[] array = (object[])e.Argument;
+			if (array[0].ToString() == "Unlock")
 			{
-				Helpers.UnlockRoot();
+				Helpers.UnlockRoot((Instance)array[1]);
 			}
 			else
 			{
-				Helpers.Root(Convert.ToBoolean(e.Argument));
+				Helpers.Root(Convert.ToBoolean(array[0].ToString()));
 			}
 		}
 

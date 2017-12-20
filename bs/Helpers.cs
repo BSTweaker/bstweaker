@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text.RegularExpressions;
@@ -9,21 +8,23 @@ namespace bs
 {
 	public class Helpers
 	{
-		public static void UnlockRoot()
+		public static void UnlockRoot(Instance instance)
 		{
 			bool flag = false;
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
-			List<Instance> list = Instance.GetList();
-			foreach (Instance item in list)
+			try
 			{
-				new VirtualBox("unregistervm " + item.Name, VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
+				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+				Logs.L_4(S.ActionEnum.Copy, "Please wait ...", true);
+				File.Copy(Path.Combine(Info.DataDir, "Android", "Root.vdi"), Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi"), true);
+				new VirtualBox(" internalcommands sethduuid \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+				flag = true;
 			}
-			new VirtualBox(" modifyhd \"" + Path.Combine(Info.RootVdi) + "\" --type Normal", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
-			flag = MakeRootNormal();
-			foreach (Instance item2 in list)
+			catch
 			{
-				new VirtualBox("registervm \"" + Path.Combine(Info.DataDir, item2.Name, item2.Name + ".bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 			}
 			Logs.L_4("Unlock", flag);
 		}
@@ -31,7 +32,7 @@ namespace bs
 		private static bool MakeRootNormal()
 		{
 			bool result = false;
-			string path = Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk);
+			string path = Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk_orig);
 			string empty = string.Empty;
 			if (File.Exists(path))
 			{
@@ -39,7 +40,7 @@ namespace bs
 				{
 					empty = File.ReadAllText(path);
 					empty = empty.Replace("location=\"Root.vdi\" format=\"VDI\" type=\"Readonly\"", "location=\"Root.vdi\" format=\"VDI\" type=\"Normal\"");
-					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk_orig), empty);
+					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk_prev), empty);
 					File.WriteAllText(Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk), empty);
 					result = true;
 				}

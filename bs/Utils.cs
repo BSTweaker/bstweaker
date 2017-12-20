@@ -86,6 +86,8 @@ namespace bs
 			{
 				Directory.CreateDirectory(P.DIR.AcchangerNoSync);
 				Directory.CreateDirectory(P.DIR.NoSync);
+				Directory.CreateDirectory(P.DIR.LocalData);
+				Directory.CreateDirectory(P.DIR.ACCHANGER.GlobalData);
 				Directory.CreateDirectory(P.DIR.Orders);
 				Directory.CreateDirectory(P.DIR.Images);
 				Directory.CreateDirectory(P.DIR.ACCHANGER.Device);
