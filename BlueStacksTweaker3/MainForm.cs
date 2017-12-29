@@ -1183,15 +1183,21 @@ namespace BlueStacksTweaker3
 			string text2 = "{";
 			foreach (KeyValuePair<string, string> item in obj)
 			{
+				string key = item.Key;
+				string value = item.Value;
+				key = key.Replace("38", "10038");
+				value = value.Replace("17", "10017");
 				if (text2.Length != 1)
 				{
 					text2 += ",";
 				}
 				string text3 = text2;
-				text2 = text3 + "\"" + item.Key + "\":\"" + item.Value + "\"";
+				text2 = text3 + "\"" + key + "\":\"" + value + "\"";
 			}
 			text2 += "}";
+			text2 = "{\"usage\":\"{\"Android\": {\"TotalUsage\": 10038, \"Home\": 21, \"com.phikod.deviceportinfo\": 10017}}\"}";
 			Console.WriteLine(text2);
+			new Http(GetUrlWithParams("https://bluestacks-cloud.appspot.com/bs3/stats/usage"), text2).Post();
 			new Stopwatch();
 		}
 
