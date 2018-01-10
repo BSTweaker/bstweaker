@@ -253,6 +253,18 @@ namespace bs
 			}
 		}
 
+		public static string DownloadedUpdateFile
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.DownloadedUpdateFile, false);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.DownloadedUpdateFile, value);
+			}
+		}
+
 		public static string PartnerExePath
 		{
 			get

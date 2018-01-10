@@ -136,7 +136,8 @@ namespace bs
 			GoodProxy,
 			ProxyCheckTimer,
 			PauseCycleWithScript,
-			Copy
+			Copy,
+			Updater
 		}
 
 		public class ACTION

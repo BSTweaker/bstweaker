@@ -44,7 +44,6 @@ namespace BlueStacksTweaker3
 			this.toolStripStatusLabel4PDA = new System.Windows.Forms.ToolStripStatusLabel();
 			this.toolStripDropDownButtonLng = new System.Windows.Forms.ToolStripDropDownButton();
 			this.tabPageHelpers = new System.Windows.Forms.TabPage();
-			this.groupBox8 = new System.Windows.Forms.GroupBox();
 			this.labelDisableAutoupdater = new System.Windows.Forms.Label();
 			this.buttonDisableUpdaterPatch = new System.Windows.Forms.Button();
 			this.buttonDisableUpdaterUnPatch = new System.Windows.Forms.Button();
@@ -283,7 +282,6 @@ namespace BlueStacksTweaker3
 			this.buttonUpdateInstance = new System.Windows.Forms.Button();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
-			this.groupBox8.SuspendLayout();
 			this.groupBox10.SuspendLayout();
 			this.groupBox9.SuspendLayout();
 			this.panelRoot.SuspendLayout();
@@ -390,7 +388,6 @@ namespace BlueStacksTweaker3
 			this.toolStripDropDownButtonLng.Name = "toolStripDropDownButtonLng";
 			this.toolStripDropDownButtonLng.Size = new System.Drawing.Size(58, 20);
 			this.toolStripDropDownButtonLng.Text = "English";
-			this.tabPageHelpers.Controls.Add(this.groupBox8);
 			this.tabPageHelpers.Controls.Add(this.groupBox10);
 			this.tabPageHelpers.Controls.Add(this.groupBox9);
 			this.tabPageHelpers.Controls.Add(this.groupBoxHelpers);
@@ -401,25 +398,18 @@ namespace BlueStacksTweaker3
 			this.tabPageHelpers.TabIndex = 2;
 			this.tabPageHelpers.Text = "Helpers";
 			this.tabPageHelpers.UseVisualStyleBackColor = true;
-			this.groupBox8.Controls.Add(this.labelDisableAutoupdater);
-			this.groupBox8.Controls.Add(this.buttonDisableUpdaterPatch);
-			this.groupBox8.Controls.Add(this.buttonDisableUpdaterUnPatch);
-			this.groupBox8.Location = new System.Drawing.Point(333, 6);
-			this.groupBox8.Name = "groupBox8";
-			this.groupBox8.Size = new System.Drawing.Size(335, 100);
-			this.groupBox8.TabIndex = 7;
-			this.groupBox8.TabStop = false;
 			this.labelDisableAutoupdater.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelDisableAutoupdater.Location = new System.Drawing.Point(6, 19);
+			this.labelDisableAutoupdater.Location = new System.Drawing.Point(6, 16);
 			this.labelDisableAutoupdater.Name = "labelDisableAutoupdater";
 			this.labelDisableAutoupdater.Size = new System.Drawing.Size(138, 41);
 			this.labelDisableAutoupdater.TabIndex = 3;
 			this.labelDisableAutoupdater.Text = "Disable Autoupdater";
 			this.labelDisableAutoupdater.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.buttonDisableUpdaterPatch.AutoSize = true;
+			this.buttonDisableUpdaterPatch.Enabled = false;
 			this.buttonDisableUpdaterPatch.Image = BlueStacksTweaker3.Properties.Resources.Apply;
 			this.buttonDisableUpdaterPatch.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonDisableUpdaterPatch.Location = new System.Drawing.Point(150, 19);
+			this.buttonDisableUpdaterPatch.Location = new System.Drawing.Point(150, 16);
 			this.buttonDisableUpdaterPatch.Name = "buttonDisableUpdaterPatch";
 			this.buttonDisableUpdaterPatch.Size = new System.Drawing.Size(77, 41);
 			this.buttonDisableUpdaterPatch.TabIndex = 2;
@@ -430,9 +420,10 @@ namespace BlueStacksTweaker3
 			this.buttonDisableUpdaterPatch.UseVisualStyleBackColor = true;
 			this.buttonDisableUpdaterPatch.Click += new System.EventHandler(buttonDisableUpdater_Click);
 			this.buttonDisableUpdaterUnPatch.AutoSize = true;
+			this.buttonDisableUpdaterUnPatch.Enabled = false;
 			this.buttonDisableUpdaterUnPatch.Image = BlueStacksTweaker3.Properties.Resources.Cancel;
 			this.buttonDisableUpdaterUnPatch.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonDisableUpdaterUnPatch.Location = new System.Drawing.Point(231, 19);
+			this.buttonDisableUpdaterUnPatch.Location = new System.Drawing.Point(231, 16);
 			this.buttonDisableUpdaterUnPatch.Name = "buttonDisableUpdaterUnPatch";
 			this.buttonDisableUpdaterUnPatch.Size = new System.Drawing.Size(91, 41);
 			this.buttonDisableUpdaterUnPatch.TabIndex = 2;
@@ -442,22 +433,25 @@ namespace BlueStacksTweaker3
 			this.buttonDisableUpdaterUnPatch.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonDisableUpdaterUnPatch.UseVisualStyleBackColor = true;
 			this.buttonDisableUpdaterUnPatch.Click += new System.EventHandler(buttonDisableUpdater_Click);
+			this.groupBox10.Controls.Add(this.labelDisableAutoupdater);
 			this.groupBox10.Controls.Add(this.buttonHowToHelpers);
+			this.groupBox10.Controls.Add(this.buttonDisableUpdaterPatch);
 			this.groupBox10.Controls.Add(this.labelStopBSPremium);
+			this.groupBox10.Controls.Add(this.buttonDisableUpdaterUnPatch);
 			this.groupBox10.Controls.Add(this.labelDisablePromo);
 			this.groupBox10.Controls.Add(this.labelPremium);
 			this.groupBox10.Controls.Add(this.buttonPromoDisable);
 			this.groupBox10.Controls.Add(this.buttonPremiumPatchOn);
 			this.groupBox10.Controls.Add(this.buttonPromoEnable);
 			this.groupBox10.Controls.Add(this.buttonPremiumPatchOff);
-			this.groupBox10.Location = new System.Drawing.Point(333, 103);
+			this.groupBox10.Location = new System.Drawing.Point(333, 6);
 			this.groupBox10.Name = "groupBox10";
-			this.groupBox10.Size = new System.Drawing.Size(335, 178);
+			this.groupBox10.Size = new System.Drawing.Size(335, 275);
 			this.groupBox10.TabIndex = 8;
 			this.groupBox10.TabStop = false;
 			this.buttonHowToHelpers.Image = BlueStacksTweaker3.Properties.Resources.Youtube;
 			this.buttonHowToHelpers.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonHowToHelpers.Location = new System.Drawing.Point(255, 121);
+			this.buttonHowToHelpers.Location = new System.Drawing.Point(257, 218);
 			this.buttonHowToHelpers.Name = "buttonHowToHelpers";
 			this.buttonHowToHelpers.Size = new System.Drawing.Size(67, 50);
 			this.buttonHowToHelpers.TabIndex = 13;
@@ -466,21 +460,21 @@ namespace BlueStacksTweaker3
 			this.buttonHowToHelpers.UseVisualStyleBackColor = true;
 			this.buttonHowToHelpers.Click += new System.EventHandler(buttonHowTo_Click);
 			this.labelStopBSPremium.AutoSize = true;
-			this.labelStopBSPremium.Location = new System.Drawing.Point(6, 158);
+			this.labelStopBSPremium.Location = new System.Drawing.Point(8, 255);
 			this.labelStopBSPremium.Name = "labelStopBSPremium";
 			this.labelStopBSPremium.Size = new System.Drawing.Size(124, 13);
 			this.labelStopBSPremium.TabIndex = 6;
 			this.labelStopBSPremium.Text = "Stop BlueStacks for use!";
 			this.labelStopBSPremium.Visible = false;
 			this.labelDisablePromo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelDisablePromo.Location = new System.Drawing.Point(6, 66);
+			this.labelDisablePromo.Location = new System.Drawing.Point(6, 153);
 			this.labelDisablePromo.Name = "labelDisablePromo";
 			this.labelDisablePromo.Size = new System.Drawing.Size(138, 41);
 			this.labelDisablePromo.TabIndex = 3;
 			this.labelDisablePromo.Text = "Promo";
 			this.labelDisablePromo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.labelPremium.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelPremium.Location = new System.Drawing.Point(6, 19);
+			this.labelPremium.Location = new System.Drawing.Point(6, 106);
 			this.labelPremium.Name = "labelPremium";
 			this.labelPremium.Size = new System.Drawing.Size(138, 41);
 			this.labelPremium.TabIndex = 3;
@@ -490,7 +484,7 @@ namespace BlueStacksTweaker3
 			this.buttonPromoDisable.Enabled = false;
 			this.buttonPromoDisable.Image = BlueStacksTweaker3.Properties.Resources.Apply;
 			this.buttonPromoDisable.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPromoDisable.Location = new System.Drawing.Point(150, 66);
+			this.buttonPromoDisable.Location = new System.Drawing.Point(150, 153);
 			this.buttonPromoDisable.Name = "buttonPromoDisable";
 			this.buttonPromoDisable.Size = new System.Drawing.Size(77, 41);
 			this.buttonPromoDisable.TabIndex = 2;
@@ -504,7 +498,7 @@ namespace BlueStacksTweaker3
 			this.buttonPremiumPatchOn.Enabled = false;
 			this.buttonPremiumPatchOn.Image = BlueStacksTweaker3.Properties.Resources.Apply;
 			this.buttonPremiumPatchOn.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPremiumPatchOn.Location = new System.Drawing.Point(150, 19);
+			this.buttonPremiumPatchOn.Location = new System.Drawing.Point(150, 106);
 			this.buttonPremiumPatchOn.Name = "buttonPremiumPatchOn";
 			this.buttonPremiumPatchOn.Size = new System.Drawing.Size(77, 41);
 			this.buttonPremiumPatchOn.TabIndex = 2;
@@ -518,7 +512,7 @@ namespace BlueStacksTweaker3
 			this.buttonPromoEnable.Enabled = false;
 			this.buttonPromoEnable.Image = BlueStacksTweaker3.Properties.Resources.Cancel;
 			this.buttonPromoEnable.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPromoEnable.Location = new System.Drawing.Point(231, 66);
+			this.buttonPromoEnable.Location = new System.Drawing.Point(231, 153);
 			this.buttonPromoEnable.Name = "buttonPromoEnable";
 			this.buttonPromoEnable.Size = new System.Drawing.Size(91, 41);
 			this.buttonPromoEnable.TabIndex = 2;
@@ -532,7 +526,7 @@ namespace BlueStacksTweaker3
 			this.buttonPremiumPatchOff.Enabled = false;
 			this.buttonPremiumPatchOff.Image = BlueStacksTweaker3.Properties.Resources.Cancel;
 			this.buttonPremiumPatchOff.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPremiumPatchOff.Location = new System.Drawing.Point(231, 19);
+			this.buttonPremiumPatchOff.Location = new System.Drawing.Point(231, 106);
 			this.buttonPremiumPatchOff.Name = "buttonPremiumPatchOff";
 			this.buttonPremiumPatchOff.Size = new System.Drawing.Size(91, 41);
 			this.buttonPremiumPatchOff.TabIndex = 2;
@@ -2606,8 +2600,6 @@ namespace BlueStacksTweaker3
 			this.statusStrip.ResumeLayout(false);
 			this.statusStrip.PerformLayout();
 			this.tabPageHelpers.ResumeLayout(false);
-			this.groupBox8.ResumeLayout(false);
-			this.groupBox8.PerformLayout();
 			this.groupBox10.ResumeLayout(false);
 			this.groupBox10.PerformLayout();
 			this.groupBox9.ResumeLayout(false);
@@ -3129,8 +3121,6 @@ namespace BlueStacksTweaker3
 		internal ComboBox comboBoxDataSizes;
 
 		internal Label labelHintFactoryReset;
-
-		private GroupBox groupBox8;
 
 		internal Label labelDisableAutoupdater;
 

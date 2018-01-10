@@ -19,6 +19,7 @@ namespace BlueStacksTweaker3
 		{
 			Global.pPremiumState = Helpers.GetPremiumState();
 			Global.pPromoState = Helpers.GetPromoState();
+			Global.pUpdaterState = Helpers.GetUpdaterState();
 		}
 
 		internal void ButtonShell_Click(object sender, EventArgs e)
@@ -91,17 +92,21 @@ namespace BlueStacksTweaker3
 
 		internal void buttonDisableUpdater_Click(bool Patch)
 		{
-			if (Patch)
+			if (Global.BlueStacks35)
 			{
-				Info.ManifestUrl = string.Empty;
-				BsRegistry.Delete(BsRegistry.Forced, false);
-				Logs.L_5(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, string.IsNullOrEmpty(Info.ManifestUrl));
+				Helpers.UpdaterDisable_2(Patch);
+				if (Patch)
+				{
+					Helpers.UpdaterPatchOn();
+				}
+				else
+				{
+					Helpers.UpdaterPatchOff();
+				}
 			}
 			else
 			{
-				string text = (Info.ManifestUrl = "http://cdn.bluestacks.com/updates/manifest_2.7.320.8504_gamemanager");
-				Info.Forced = 0;
-				Logs.L_5(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, text.Equals(Info.ManifestUrl) && Info.Forced == 0);
+				Helpers.UpdaterDisable_2(Patch);
 			}
 		}
 

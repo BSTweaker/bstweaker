@@ -8,6 +8,14 @@ namespace bs
 {
 	public class Helpers
 	{
+		public static bool IsUpdaterDisabled_2
+		{
+			get
+			{
+				return Info.ManifestUrl == string.Empty;
+			}
+		}
+
 		public static void UnlockRoot(Instance instance)
 		{
 			bool flag = false;
@@ -255,7 +263,7 @@ namespace bs
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)");
-				Match match = regex.Match(input);
+				Match match = regex.Match(input, 10000);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "17" + match.Groups[3].Value + "17" + match.Groups[5].Value;
@@ -302,7 +310,7 @@ namespace bs
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)");
-				Match match = regex.Match(input);
+				Match match = regex.Match(input, 10000);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value;
@@ -454,7 +462,7 @@ namespace bs
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
-				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
+				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input, 10000).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input, 10000).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
 			}
 			catch (Exception e)
 			{
@@ -462,6 +470,110 @@ namespace bs
 			}
 			Logs.L_00(S.ACTION.FIND_PATTERN, premiumState, premiumState == PremiumState.Patched || premiumState == PremiumState.NotPatched);
 			return premiumState;
+		}
+
+		public static void UpdaterPatchOn()
+		{
+			bool flag = false;
+			try
+			{
+				Info.DownloadedUpdateFile = string.Empty;
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("63006800650063006B005F007500700067007200610064006500");
+				Match match = regex.Match(input);
+				if (match.Success)
+				{
+					string replacement = "63006800650063006B002D007500700067007200610064006500";
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetUpdaterState() == UpdaterState.Patched;
+			Logs.L_4(S.ActionEnum.Updater, S.ACTION.PATCH, flag);
+		}
+
+		public static void UpdaterPatchOff()
+		{
+			bool flag = false;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("63006800650063006B002D007500700067007200610064006500");
+				Match match = regex.Match(input);
+				if (match.Success)
+				{
+					string replacement = "63006800650063006B005F007500700067007200610064006500";
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetUpdaterState() == UpdaterState.NotPatched;
+			Logs.L_4(S.ActionEnum.Updater, S.ACTION.UNPATCH, flag);
+		}
+
+		public static UpdaterState GetUpdaterState()
+		{
+			UpdaterState updaterState = UpdaterState.Error;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				new Stopwatch().Start();
+				updaterState = (new Regex("63006800650063006B002D007500700067007200610064006500").Match(input).Success ? UpdaterState.Patched : ((!new Regex("63006800650063006B005F007500700067007200610064006500").Match(input).Success) ? UpdaterState.PatternNotFound : UpdaterState.NotPatched));
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACTION.FIND_PATTERN, e);
+			}
+			Logs.L_00(S.ACTION.FIND_PATTERN, updaterState, updaterState == UpdaterState.Patched || updaterState == UpdaterState.NotPatched);
+			return updaterState;
+		}
+
+		public static void UpdaterDisable_2(bool Patch)
+		{
+			if (Patch)
+			{
+				Info.ManifestUrl = string.Empty;
+				BsRegistry.Delete(BsRegistry.Forced, false);
+				Logs.L_5(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, IsUpdaterDisabled_2);
+			}
+			else
+			{
+				string text = (Info.ManifestUrl = "http://cdn.bluestacks.com/updates/manifest_2.7.320.8504_gamemanager");
+				Info.Forced = 0;
+				Logs.L_5(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, text.Equals(Info.ManifestUrl) && Info.Forced == 0);
+			}
 		}
 	}
 }

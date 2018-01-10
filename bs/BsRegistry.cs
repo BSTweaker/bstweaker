@@ -235,6 +235,14 @@ namespace bs
 			}
 		}
 
+		internal static BsRegSummary DownloadedUpdateFile
+		{
+			get
+			{
+				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, "DownloadedUpdateFile", RegistryValueKind.String);
+			}
+		}
+
 		internal static BsRegSummary CLIENT_INSTALL_DIR
 		{
 			get

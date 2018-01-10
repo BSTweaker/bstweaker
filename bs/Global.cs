@@ -88,6 +88,8 @@ namespace bs
 
 		public static PromoState pPromoState { get; set; }
 
+		public static UpdaterState pUpdaterState { get; set; }
+
 		public static List<Child> ChildsRoot { get; set; }
 
 		public static List<Child> ChildsData { get; set; }

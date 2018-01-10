@@ -322,6 +322,7 @@ namespace BlueStacksTweaker3
 					stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked);
 					stringBuilder.AppendLine("PremiumState: " + Helpers.GetPremiumState());
 					stringBuilder.AppendLine("PromoState: " + Helpers.GetPromoState());
+					stringBuilder.AppendLine("UpdaterState: " + Helpers.GetUpdaterState());
 					string guid = Info.Guid;
 					stringBuilder.AppendLine("GUID: " + guid);
 					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
@@ -1002,6 +1003,8 @@ namespace BlueStacksTweaker3
 					labelStopBSForUseRoot.Visible = Global.IsBlueStacksRunning && buttonRootUnlock.Visible;
 					buttonPromoDisable.Enabled = !Global.IsBlueStacksRunning && Global.pPromoState == PromoState.NotPatched;
 					buttonPromoEnable.Enabled = !Global.IsBlueStacksRunning && Global.pPromoState == PromoState.Patched;
+					buttonDisableUpdaterPatch.Enabled = !Global.IsBlueStacksRunning && Global.pUpdaterState == UpdaterState.NotPatched;
+					buttonDisableUpdaterUnPatch.Enabled = !Global.IsBlueStacksRunning && Global.pUpdaterState == UpdaterState.Patched;
 				}
 				else
 				{
@@ -1009,26 +1012,29 @@ namespace BlueStacksTweaker3
 					enabled = buttonRootOff.Visible = true;
 					button4.Visible = enabled;
 					labelStartBSForUseRoot.Visible = !Global.IsAdbConnected;
+					Button button5 = buttonDisableUpdaterUnPatch;
+					enabled = buttonDisableUpdaterPatch.Enabled = !Helpers.IsUpdaterDisabled_2;
+					button5.Enabled = !enabled;
 				}
 				buttonRootUnlock.Enabled = !Global.IsBlueStacksRunning;
-				Button button5 = buttonRootOn;
+				Button button6 = buttonRootOn;
 				enabled = buttonRootOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-				button5.Enabled = enabled;
-				Button button6 = buttonPreinstalledShortcutsRemove;
-				Button button7 = buttonPreinstalledShortcutsRestore;
-				Button button8 = buttonGoogleSigninRemove;
-				Button button9 = buttonGoogleSigninRestore;
-				Button button10 = buttonDisablePurchaseOn;
-				flag3 = button8.Enabled = button9.Enabled = button10.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-				enabled = button7.Enabled = flag3;
 				button6.Enabled = enabled;
+				Button button7 = buttonPreinstalledShortcutsRemove;
+				Button button8 = buttonPreinstalledShortcutsRestore;
+				Button button9 = buttonGoogleSigninRemove;
+				Button button10 = buttonGoogleSigninRestore;
+				Button button11 = buttonDisablePurchaseOn;
+				flag3 = button9.Enabled = button10.Enabled = button11.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				enabled = button8.Enabled = flag3;
+				button7.Enabled = enabled;
 				labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
 			}
 			if (tabControlMain.SelectedTab == tabPageUtils)
 			{
 				buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
-				Button button11 = buttonWipeData;
-				button11.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
+				Button button12 = buttonWipeData;
+				button12.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
 				labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
 				labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
 				labelStopBSForUseUtilsFactoryReset.Visible = Global.IsBlueStacksRunning;
@@ -1052,11 +1058,11 @@ namespace BlueStacksTweaker3
 				buttonShell.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 				buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
 				buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-				Button button12 = buttonFCUpRight;
-				Button button13 = buttonFCUpdateRight;
+				Button button13 = buttonFCUpRight;
+				Button button14 = buttonFCUpdateRight;
 				bool flag3 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected);
-				bool enabled = (button13.Enabled = flag3);
-				button12.Enabled = enabled;
+				bool enabled = (button14.Enabled = flag3);
+				button13.Enabled = enabled;
 				toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
 				toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 				toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
@@ -1297,6 +1303,7 @@ namespace BlueStacksTweaker3
 		private void buttonDisableUpdater_Click(object sender, EventArgs e)
 		{
 			gTabHelpers.buttonDisableUpdater_Click(Convert.ToBoolean((sender as Button).Tag));
+			gTabHelpers.TabPageHelpers_Enter(sender, e);
 		}
 
 		private void buttonPremiumPatch_Click(object sender, EventArgs e)
