@@ -502,7 +502,7 @@ namespace bs
 			{
 			}
 			flag = GetUpdaterState() == UpdaterState.Patched;
-			Logs.L_4(S.ActionEnum.Updater, S.ACTION.PATCH, flag);
+			Logs.L_4(S.ActionEnum.Theme, S.ACTION.PATCH, flag);
 		}
 
 		public static void UpdaterPatchOff()
@@ -534,7 +534,7 @@ namespace bs
 			{
 			}
 			flag = GetUpdaterState() == UpdaterState.NotPatched;
-			Logs.L_4(S.ActionEnum.Updater, S.ACTION.UNPATCH, flag);
+			Logs.L_4(S.ActionEnum.Theme, S.ACTION.UNPATCH, flag);
 		}
 
 		public static UpdaterState GetUpdaterState()
@@ -574,6 +574,92 @@ namespace bs
 				Info.Forced = 0;
 				Logs.L_5(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, text.Equals(Info.ManifestUrl) && Info.Forced == 0);
 			}
+		}
+
+		public static void ThemePatchOn()
+		{
+			bool flag = false;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8})2C.{2}17");
+				Match match = regex.Match(input);
+				if (match.Success)
+				{
+					string replacement = match.Groups[1].Value + "000017";
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetThemeState() == ThemeState.Patched;
+			Logs.L_4(S.ActionEnum.Theme, S.ACTION.PATCH, flag);
+		}
+
+		public static void ThenePatchOff()
+		{
+			bool flag = false;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8})000017");
+				Match match = regex.Match(input);
+				if (match.Success)
+				{
+					string replacement = match.Groups[1].Value + "2C0417";
+					input = regex.Replace(input, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(input);
+					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream2.Write(array2, 0, array2.Length);
+					}
+				}
+			}
+			catch
+			{
+			}
+			flag = GetThemeState() == ThemeState.NotPatched;
+			Logs.L_4(S.ActionEnum.Theme, S.ACTION.UNPATCH, flag);
+		}
+
+		public static ThemeState GetThemeState()
+		{
+			ThemeState themeState = ThemeState.Error;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				themeState = (new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}000017").Match(input).Success ? ThemeState.Patched : ((!new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}2C.{2}17").Match(input).Success) ? ThemeState.PatternNotFound : ThemeState.NotPatched));
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACTION.FIND_PATTERN, e);
+			}
+			Logs.L_00(S.ACTION.FIND_PATTERN, themeState, themeState == ThemeState.Patched || themeState == ThemeState.NotPatched);
+			return themeState;
 		}
 	}
 }

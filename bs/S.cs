@@ -137,7 +137,7 @@ namespace bs
 			ProxyCheckTimer,
 			PauseCycleWithScript,
 			Copy,
-			Updater
+			Theme
 		}
 
 		public class ACTION

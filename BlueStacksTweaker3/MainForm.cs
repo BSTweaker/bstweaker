@@ -14,7 +14,6 @@ using System.Text;
 using System.Windows.Forms;
 using BlueStacksTweaker3.Properties;
 using bs;
-using Microsoft.Win32;
 
 namespace BlueStacksTweaker3
 {
@@ -121,7 +120,7 @@ namespace BlueStacksTweaker3
 			}
 			if (!DEBUG)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 3", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 3.54.xx");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 3", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 3.55.xx");
 			}
 			else
 			{
@@ -183,7 +182,7 @@ namespace BlueStacksTweaker3
 				Attr = "0775"
 			};
 			string version = Info.Version;
-			Global.BlueStacks35 = version.Contains("2.54") | version.Contains("2.52") | version.Contains("2.50") | (BSTweakerReg.BlueStacksReg == "BlueStacks_china_gmgr");
+			Global.BlueStacks35 = version.Contains("2.55") | version.Contains("2.54") | version.Contains("2.52") | version.Contains("2.50") | (BSTweakerReg.BlueStacksReg == "BlueStacks_china_gmgr");
 			Global.BlueStacks3 = version.Contains("2.10") | Global.BlueStacks35;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
@@ -202,7 +201,7 @@ namespace BlueStacksTweaker3
 				Logs.L_3(S.ACTION.DEBUG, "Stage 10");
 			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.") | version.Contains("2.50.") | version.Contains("2.52") | version.Contains("2.54")))
+			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.") | version.Contains("2.50.") | version.Contains("2.52") | version.Contains("2.54") | version.Contains("2.55")))
 			{
 				labelNotSupport.Visible = true;
 			}
@@ -322,6 +321,7 @@ namespace BlueStacksTweaker3
 					stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked);
 					stringBuilder.AppendLine("PremiumState: " + Helpers.GetPremiumState());
 					stringBuilder.AppendLine("PromoState: " + Helpers.GetPromoState());
+					stringBuilder.AppendLine("ThemeState: " + Helpers.GetThemeState());
 					stringBuilder.AppendLine("UpdaterState: " + Helpers.GetUpdaterState());
 					string guid = Info.Guid;
 					stringBuilder.AppendLine("GUID: " + guid);
@@ -1005,6 +1005,8 @@ namespace BlueStacksTweaker3
 					buttonPromoEnable.Enabled = !Global.IsBlueStacksRunning && Global.pPromoState == PromoState.Patched;
 					buttonDisableUpdaterPatch.Enabled = !Global.IsBlueStacksRunning && Global.pUpdaterState == UpdaterState.NotPatched;
 					buttonDisableUpdaterUnPatch.Enabled = !Global.IsBlueStacksRunning && Global.pUpdaterState == UpdaterState.Patched;
+					buttonThemePatchOn.Enabled = !Global.IsBlueStacksRunning && Global.pThemeState == ThemeState.NotPatched;
+					buttonThemePatchOff.Enabled = !Global.IsBlueStacksRunning && Global.pThemeState == ThemeState.Patched;
 				}
 				else
 				{
@@ -1183,28 +1185,7 @@ namespace BlueStacksTweaker3
 
 		private void button2_Click(object sender, EventArgs e)
 		{
-			string text = DecryptString(BsRegistry.Read(new BsRegistry.BsRegSummary(BsRegistry.PATH_TO_BLUESTACKS_GP, "AInfo", RegistryValueKind.String)).ToString());
-			Dictionary<string, string> obj = new Dictionary<string, string> { { "usage", text } };
-			Logs.L_3("Usage", text);
-			string text2 = "{";
-			foreach (KeyValuePair<string, string> item in obj)
-			{
-				string key = item.Key;
-				string value = item.Value;
-				key = key.Replace("38", "10038");
-				value = value.Replace("17", "10017");
-				if (text2.Length != 1)
-				{
-					text2 += ",";
-				}
-				string text3 = text2;
-				text2 = text3 + "\"" + key + "\":\"" + value + "\"";
-			}
-			text2 += "}";
-			text2 = "{\"usage\":\"{\"Android\": {\"TotalUsage\": 10038, \"Home\": 21, \"com.phikod.deviceportinfo\": 10017}}\"}";
-			Console.WriteLine(text2);
-			new Http(GetUrlWithParams("https://bluestacks-cloud.appspot.com/bs3/stats/usage"), text2).Post();
-			new Stopwatch();
+			Helpers.GetThemeState();
 		}
 
 		private void button3_Click(object sender, EventArgs e)
@@ -1349,6 +1330,19 @@ namespace BlueStacksTweaker3
 			{
 				comboBoxInstance.SelectedIndex = selectedIndex;
 			}
+		}
+
+		private void buttonThemePatch_Click(object sender, EventArgs e)
+		{
+			if (Convert.ToBoolean((sender as Button).Tag))
+			{
+				gTabHelpers.buttonThemePatchOn();
+			}
+			else
+			{
+				gTabHelpers.buttonThemePatchOff();
+			}
+			gTabHelpers.TabPageHelpers_Enter(sender, e);
 		}
 	}
 }

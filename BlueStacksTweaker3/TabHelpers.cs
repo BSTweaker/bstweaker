@@ -20,6 +20,7 @@ namespace BlueStacksTweaker3
 			Global.pPremiumState = Helpers.GetPremiumState();
 			Global.pPromoState = Helpers.GetPromoState();
 			Global.pUpdaterState = Helpers.GetUpdaterState();
+			Global.pThemeState = Helpers.GetThemeState();
 		}
 
 		internal void ButtonShell_Click(object sender, EventArgs e)
@@ -128,6 +129,16 @@ namespace BlueStacksTweaker3
 		internal void buttonPromoEnable()
 		{
 			Helpers.PromoPatchOff();
+		}
+
+		internal void buttonThemePatchOn()
+		{
+			Helpers.ThemePatchOn();
+		}
+
+		internal void buttonThemePatchOff()
+		{
+			Helpers.ThenePatchOff();
 		}
 	}
 }

@@ -19,12 +19,18 @@ namespace BlueStacksTweaker3
 		{
 			Rectangle clientRectangle = base.ClientRectangle;
 			Graphics graphics = e.Graphics;
-			ProgressBarRenderer.DrawHorizontalBar(graphics, clientRectangle);
-			clientRectangle.Inflate(-3, -3);
-			if (base.Value > 0)
+			try
 			{
-				Rectangle bounds = new Rectangle(clientRectangle.X, clientRectangle.Y, (int)Math.Round((float)base.Value / (float)base.Maximum * (float)clientRectangle.Width), clientRectangle.Height);
-				ProgressBarRenderer.DrawHorizontalChunks(graphics, bounds);
+				ProgressBarRenderer.DrawHorizontalBar(graphics, clientRectangle);
+				clientRectangle.Inflate(-3, -3);
+				if (base.Value > 0)
+				{
+					Rectangle bounds = new Rectangle(clientRectangle.X, clientRectangle.Y, (int)Math.Round((float)base.Value / (float)base.Maximum * (float)clientRectangle.Width), clientRectangle.Height);
+					ProgressBarRenderer.DrawHorizontalChunks(graphics, bounds);
+				}
+			}
+			catch
+			{
 			}
 			string s = ((DisplayStyle == ProgressBarDisplayText.Percentage) ? (base.Value.ToString() + "%") : CustomText);
 			using (Font font = new Font(FontFamily.GenericSerif, 10f))
