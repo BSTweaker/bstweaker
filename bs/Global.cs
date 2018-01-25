@@ -64,6 +64,8 @@ namespace bs
 
 		public static bool BlueStacks35 { get; set; }
 
+		public static bool BlueStacks4 { get; set; }
+
 		public static string SiteAddress
 		{
 			get

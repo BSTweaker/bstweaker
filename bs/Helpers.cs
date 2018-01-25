@@ -141,11 +141,11 @@ namespace bs
 					{
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /system", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
@@ -158,7 +158,7 @@ namespace bs
 						if (flag)
 						{
 							string text = new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + "\" /system/xbin/su", Adb.Redirect.RedirectStandardError).Run();
-							if (text.Contains("No such file or directory"))
+							if (text.Contains("No such file or directory") | text.Contains("Operation not permitted"))
 							{
 								try
 								{
@@ -189,20 +189,20 @@ namespace bs
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/su -c \"touch /system/Check\"", Adb.Redirect.RedirectStandardOutput).Run());
-						}
-						if (flag)
-						{
-							flag = new Adb("shell \"/system/xbin/su -c 'ls -l /system/Check' | awk '{print $7}'\"", Adb.Redirect.RedirectStandardOutput).Run() == "Check";
-						}
-						if (flag)
-						{
-							flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/su -c 'rm -f /system/Check'\"", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = new Adb("shell ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("root");
 						}
 					}
 				}
 				else
 				{
+					if (flag)
+					{
+						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run());
+					}
+					if (flag)
+					{
+						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run());
+					}
 					new Adb("shell \"/system/xbin/bstk/su 0 rm -f /system/Check'\"", Adb.Redirect.RedirectStandardOutput).Run();
 					if (flag)
 					{
@@ -214,16 +214,7 @@ namespace bs
 					}
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount ro /system", Adb.Redirect.RedirectStandardOutput).Run());
-					}
-					if (flag)
-					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount ro /", Adb.Redirect.RedirectStandardOutput).Run());
-					}
-					new Adb("shell /system/xbin/su -c \"touch /system/Check\"", Adb.Redirect.RedirectStandardOutput).Run();
-					if (flag)
-					{
-						flag = new Adb("shell \"/system/xbin/su -c 'ls -l /system/Check' | awk '{print $7}'\"", Adb.Redirect.RedirectStandardOutput).Run() != "Check";
+						flag = new Adb("shell ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("such file");
 					}
 				}
 			}
@@ -608,7 +599,7 @@ namespace bs
 			Logs.L_4(S.ActionEnum.Theme, S.ACTION.PATCH, flag);
 		}
 
-		public static void ThenePatchOff()
+		public static void ThemePatchOff()
 		{
 			bool flag = false;
 			try

@@ -68,6 +68,8 @@ namespace bs
 
 		public class ADB
 		{
+			public static string DEVICES = "devices";
+
 			public static string GET_STATE = "get-state";
 
 			public static string KILL_SERVER = "kill-server";

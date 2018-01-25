@@ -33,13 +33,7 @@ namespace bs
 					}
 				}
 
-				public static string Phones
-				{
-					get
-					{
-						return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones");
-					}
-				}
+				public static string Phones { get; set; }
 
 				public static string Apps
 				{

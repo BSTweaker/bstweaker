@@ -386,7 +386,7 @@ namespace bs
 			get
 			{
 				string text = (string)BsRegistry.Read(BsRegistry.DEVICE_1, false);
-				if (Global.BlueStacks35)
+				if (Global.BlueStacks35 | Global.BlueStacks4)
 				{
 					text = text.Replace(".vdi", "") + BSTweakerReg.BlueStacksAndroidNum + ".vdi";
 				}
@@ -804,7 +804,10 @@ namespace bs
 			List<BsDiskInfo> list = new List<BsDiskInfo>();
 			list.Add(new BsDiskInfo(P.FILE.Root_vdi, RootSize + "Mb", RootVdi));
 			list.Add(new BsDiskInfo(P.FILE.Data_vdi, DataSize + "Mb", DataVdi));
-			list.Add(new BsDiskInfo(P.FILE.SDCard_vdi, SDCardSize + "Mb", SDCardVdi));
+			if (!Global.BlueStacks4)
+			{
+				list.Add(new BsDiskInfo(P.FILE.SDCard_vdi, SDCardSize + "Mb", SDCardVdi));
+			}
 			if (Global.ChildsRoot != null)
 			{
 				foreach (Child item in Global.ChildsRoot)
@@ -819,7 +822,7 @@ namespace bs
 					list.Add(new BsDiskInfo(P.FILE.Data_vdi + " child: " + Path.GetFileName(childsDatum.FullPath), getSizeSnapshot(childsDatum.FullPath) + "Mb", childsDatum.FullPath));
 				}
 			}
-			if (Global.ChildsSDCard != null)
+			if (!Global.BlueStacks4 && Global.ChildsSDCard != null)
 			{
 				foreach (Child item2 in Global.ChildsSDCard)
 				{

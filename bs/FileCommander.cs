@@ -115,12 +115,27 @@ namespace bs
 			string[] array = text.Split('\r', '\n');
 			foreach (string text2 in array)
 			{
-				if (!string.IsNullOrEmpty(text2) && text2.Contains("|"))
+				if (string.IsNullOrEmpty(text2) || !text2.Contains("|"))
 				{
-					string text3 = text2.Split('|')[0];
-					if (text3.StartsWith("d"))
+					continue;
+				}
+				string text3 = text2.Split('|')[0];
+				if (text3.StartsWith("d"))
+				{
+					string[] array2 = text2.Split('|');
+					if (Global.BlueStacks4)
 					{
-						string[] array2 = text2.Split('|');
+						for (int j = 1; j < array2.Length - 1; j++)
+						{
+							array2[j] = array2[j + 1];
+						}
+						if (array2.Length >= 8)
+						{
+							array2[5] = array2[7];
+						}
+					}
+					if (!(("." == array2[5]) | (".." == array2[5])))
+					{
 						FileInfoExtend fileInfoExtend = new FileInfoExtend
 						{
 							Name = array2[5],
@@ -145,37 +160,46 @@ namespace bs
 							SummaryInfo = fileInfoExtend
 						});
 					}
-					else if (text3.StartsWith("-"))
+				}
+				else if (text3.StartsWith("-"))
+				{
+					string[] array3 = text2.Split('|');
+					if (Global.BlueStacks4)
 					{
-						string[] array3 = text2.Split('|');
-						FileInfoExtend fileInfoExtend2 = new FileInfoExtend
+						for (int k = 1; k < array3.Length - 1; k++)
 						{
-							Name = array3[6],
-							FullName = ((Folder == "/") ? string.Format("{0}{1}", Folder, array3[6]) : string.Format("{0}/{1}", Folder, array3[6])),
-							Parent = parentInfo,
-							Length = Convert.ToInt64(array3[3]),
-							SLength = Convert.ToDouble(array3[3]).ToString("#,0"),
-							Attr = array3[0],
-							Owner = array3[1],
-							Group = array3[2],
-							LeftRigth = FileInfoExtend.LeftRightEnums.Android,
-							Type = FileInfoExtend.TypeEnums.File
-						};
-						list.Add(new FileInfoExtend
-						{
-							Name = fileInfoExtend2.Name,
-							Length = -fileInfoExtend2.Length,
-							SLength = fileInfoExtend2.SLength,
-							Attr = fileInfoExtend2.Attr,
-							Owner = fileInfoExtend2.Owner,
-							Group = fileInfoExtend2.Group,
-							SummaryInfo = fileInfoExtend2
-						});
+							array3[k] = array3[k + 1];
+						}
 					}
-					else if (!(text3.StartsWith("l") | text3.StartsWith("b") | text3.StartsWith("c")))
+					long result = 0L;
+					long.TryParse(array3[3], out result);
+					FileInfoExtend fileInfoExtend2 = new FileInfoExtend
 					{
-						Logs.L_3(S.ACTION.GET, S.ADB.LS, string.Format("not supported mod {0}", text2));
-					}
+						Name = array3[6],
+						FullName = ((Folder == "/") ? string.Format("{0}{1}", Folder, array3[6]) : string.Format("{0}/{1}", Folder, array3[6])),
+						Parent = parentInfo,
+						Length = result,
+						SLength = result.ToString("#,0"),
+						Attr = array3[0],
+						Owner = array3[1],
+						Group = array3[2],
+						LeftRigth = FileInfoExtend.LeftRightEnums.Android,
+						Type = FileInfoExtend.TypeEnums.File
+					};
+					list.Add(new FileInfoExtend
+					{
+						Name = fileInfoExtend2.Name,
+						Length = -fileInfoExtend2.Length,
+						SLength = fileInfoExtend2.SLength,
+						Attr = fileInfoExtend2.Attr,
+						Owner = fileInfoExtend2.Owner,
+						Group = fileInfoExtend2.Group,
+						SummaryInfo = fileInfoExtend2
+					});
+				}
+				else if (!(text3.StartsWith("l") | text3.StartsWith("b") | text3.StartsWith("c")))
+				{
+					Logs.L_3(S.ACTION.GET, S.ADB.LS, string.Format("not supported mod {0}", text2));
 				}
 			}
 			return Utils.ConvertToDataTable(list);

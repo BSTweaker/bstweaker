@@ -22,6 +22,8 @@
     <Profiles>Profiles</Profiles>
     <FactoryReset>Factory reset</FactoryReset>
     <FactoryResetWipe>Total Reset &amp;&amp; Resize Data + SDCard</FactoryResetWipe>
+    <CheckForUpdBST>BSTweaker. Check for updates.</CheckForUpdBST>
+    <Autocheck>Сheck for updates</Autocheck>
   </GroupBoxes>
   <Columns>
     <Name>Name</Name>
@@ -60,6 +62,7 @@
     <CheckUpd>Check</CheckUpd>
     <BackupSave>Save</BackupSave>
     <BackupLoad>Load</BackupLoad>
+    <Close>Close</Close>
   </Buttons>
   <Labels>
     <StopBSForUse>Stop BlueStacks for use!</StopBSForUse>
@@ -85,7 +88,6 @@
     <IsGamePadEnabled>GamePad</IsGamePadEnabled>
     <IsUseFrontendBanner>Frontend Banner (2.6 - 2.7)</IsUseFrontendBanner>
     <RestartBStoApllyChanges>Restart BlueStacks to aplly changes</RestartBStoApllyChanges>
-    <CheckForUpdBST>BSTweaker. Check for updates.</CheckForUpdBST>
     <RemoveGoogleSignin>Disable Google sign in (not recommended)</RemoveGoogleSignin>
     <Instance>Instance</Instance>
     <IsGiftPackEnabled>Tab Gift</IsGiftPackEnabled>
@@ -94,6 +96,7 @@
     <WallPaperTempHack>Temporary Hack to change Wallpaper</WallPaperTempHack>
     <DisableUpdater>Disable Autoupdater</DisableUpdater>
     <NotSupport>This version {0} is not supported!!!</NotSupport>
+    <ManualCheck>Manual check</ManualCheck>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>
@@ -112,7 +115,7 @@
     <UpdateProfile>Update</UpdateProfile>
     <NewVersion>New version found</NewVersion>
     <NoUpdate>No updates were found</NoUpdate>
-    <RemoveInstances>You must first delete all additional instances!</RemoveInstances>
+    <RemoveInstances>Remove all additional instances!</RemoveInstances>
   </StaticStrings>
   <CheckBoxes>
     <EnableLog>Enable log</EnableLog>
@@ -120,4 +123,10 @@
     <DontSetExecuteChild>Don`t set execute on child files</DontSetExecuteChild>
     <InstanceChild>With childs</InstanceChild>
   </CheckBoxes>
+  <RadioButtons>
+    <Every1Day>1 time per day</Every1Day>
+    <Every7Day>1 time per week</Every7Day>
+    <Every30Day>1 time per month</Every30Day>
+    <EveryDayOff>Disable autocheck</EveryDayOff>
+  </RadioButtons>
 </Lng>

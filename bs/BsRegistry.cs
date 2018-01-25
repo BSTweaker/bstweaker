@@ -135,7 +135,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", Global.BlueStacks35 ? "Android" : BSTweakerReg.BlueStacksAndroid, "BlockDevice", "0");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", (Global.BlueStacks35 | Global.BlueStacks4) ? "Android" : BSTweakerReg.BlueStacksAndroid, "BlockDevice", "0");
 			}
 		}
 

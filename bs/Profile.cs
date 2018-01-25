@@ -171,7 +171,10 @@ namespace bs
 				Info.Kernel = Kernel;
 				Info.RootVdi = RootVdi;
 				Info.DataVdi = DataVdi;
-				Info.SDCardVdi = SDCardVdi;
+				if (!Global.BlueStacks4)
+				{
+					Info.SDCardVdi = SDCardVdi;
+				}
 				Info.PrebundledVdi = PrebundledVdi;
 				Info.SharedFolder0 = SharedFolder0;
 				Info.SharedFolder1 = SharedFolder1;

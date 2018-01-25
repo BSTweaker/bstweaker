@@ -131,7 +131,8 @@ namespace bs
 
 		public static State AdbStatus()
 		{
-			State state = ((!new Adb(S.ADB.GET_STATE, Redirect.RedirectStandardOutput).Run().Contains(State.device.ToString())) ? State.NotConnected : State.Connected);
+			string text = new Adb(S.ADB.DEVICES, Redirect.RedirectStandardOutput).Run().Replace("devices", "");
+			State state = ((!text.Contains("localhost") || !text.Contains(State.device.ToString())) ? State.NotConnected : State.Connected);
 			Logs.L_00(S.ACTION.ADB, S.ADB.GET_STATE, state, true);
 			return state;
 		}
@@ -199,7 +200,7 @@ namespace bs
 			bool flag = false;
 			if (AdbConnected())
 			{
-				new Adb("shell /system/xbin/bstk/su 0 mount -o remount rw /system", Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /system", Redirect.RedirectStandardOutput).Run();
 				new Adb("shell /system/xbin/bstk/su 0 touch /system/etc/init.sh", Redirect.RedirectStandardOutput).Run();
 				new Adb("shell /system/xbin/bstk/su 0 chmod 777 /system/etc/init.sh", Redirect.RedirectStandardOutput).Run();
 				flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 echo -e \\'#!/system/bin/sh\\\\n# $(date). Process:" + ProcessName + " count\\\\n/system/xbin/bstk/su 0 ps \\| grep " + ProcessName + " \\| awk \\\\047{print \\$2}\\\\047 \\> /data/" + ProcessName + ".txt\\' > /system/etc/init.sh\"", Redirect.RedirectStandardOutput).Run());

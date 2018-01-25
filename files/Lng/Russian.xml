@@ -22,6 +22,8 @@
 	<Profiles>Профили</Profiles>
 	<FactoryReset>Полный сброс</FactoryReset>
 	<FactoryResetWipe>Общий сброс &amp;&amp; Изменение размера Data + SDCard</FactoryResetWipe>
+	<CheckForUpdBST>BSTweaker. Проверить обновления.</CheckForUpdBST>
+	<Autocheck>Проверка обновлений</Autocheck>
   </GroupBoxes>
   <Columns>
     <Name>Имя</Name>
@@ -60,6 +62,7 @@
 	<CheckUpd>Проверить</CheckUpd>
 	<BackupSave>Сохранить</BackupSave>
     <BackupLoad>Загрузить</BackupLoad>
+	<Close>Закрыть</Close>
   </Buttons>
   <Labels>	
     <StopBSForUse>Остановите BlueStacks!</StopBSForUse>
@@ -84,9 +87,7 @@
     <IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>В меню в трее только Выход</IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>
     <IsGamePadEnabled>Геймпад</IsGamePadEnabled>    
 	<IsUseFrontendBanner>Показывать баннер (2.6 - 2.7)</IsUseFrontendBanner>
-	<RestartBStoApllyChanges>Перезагрузите BlueStacks для применения настроек</RestartBStoApllyChanges>
-	<CheckForUpdBST>BSTweaker. Проверить обновления.</CheckForUpdBST>
-	 <SignInWithGoogle>BlueStacks 3 поддерживается в тестовом режиме</SignInWithGoogle>
+	<RestartBStoApllyChanges>Перезагрузите BlueStacks для применения настроек</RestartBStoApllyChanges>		
 	<RemoveGoogleSignin>Отключить вход в аккаунт Google (не рекомендуется)</RemoveGoogleSignin>
 	<Instance>Экземпляр</Instance>
 	<IsGiftPackEnabled>Вкладка Подарки</IsGiftPackEnabled>
@@ -95,6 +96,7 @@
     <WallPaperTempHack>Временный хак для смены обоев</WallPaperTempHack>
 	<DisableUpdater>Отключить автообновление</DisableUpdater>
 	<NotSupport>Эта версия {0} не поддерживается!!!</NotSupport>
+	<ManualCheck>Проверить вручную</ManualCheck>
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>
@@ -121,4 +123,10 @@
 	<DontSetExecuteChild>Не устанавливать аттрибут выполнение для дочерних файлов</DontSetExecuteChild>
 	<InstanceChild>С потомками</InstanceChild>
   </CheckBoxes>
+    <RadioButtons>
+    <Every1Day>1 раз в день</Every1Day>
+    <Every7Day>1 раз в неделю</Every7Day>
+    <Every30Day>1 раз в месяц</Every30Day>
+    <EveryDayOff>Отключить проверку</EveryDayOff>
+  </RadioButtons>
 </Lng>

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlueStacksTweaker3", "BlueStacksTweaker3\BlueStacksTweaker3.csproj", "{25C52CE2-990C-4BEF-EC5D-AD57CE122851}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlueStacksTweaker4", "BlueStacksTweaker4\BlueStacksTweaker4.csproj", "{8AF240C4-DD39-F907-DCF8-830DAFD5A7D0}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "bs", "bs\bs.csproj", "{01F89D7C-8A23-28BE-CAE2-675FD3166A1A}"
 EndProject
@@ -10,8 +10,8 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{25C52CE2-990C-4BEF-EC5D-AD57CE122851}.Release|x86.ActiveCfg = Release|x86
-		{25C52CE2-990C-4BEF-EC5D-AD57CE122851}.Release|x86.Build.0 = Release|x86
+		{8AF240C4-DD39-F907-DCF8-830DAFD5A7D0}.Release|x86.ActiveCfg = Release|x86
+		{8AF240C4-DD39-F907-DCF8-830DAFD5A7D0}.Release|x86.Build.0 = Release|x86
 		{01F89D7C-8A23-28BE-CAE2-675FD3166A1A}.Release|x86.ActiveCfg = Release|x86
 		{01F89D7C-8A23-28BE-CAE2-675FD3166A1A}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
