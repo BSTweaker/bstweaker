@@ -333,7 +333,11 @@ namespace bs
 				{
 					get
 					{
-						return "Bluestacks.exe";
+						if (!Global.BlueStacks_China)
+						{
+							return "Bluestacks.exe";
+						}
+						return "BluestacksGP.exe";
 					}
 				}
 

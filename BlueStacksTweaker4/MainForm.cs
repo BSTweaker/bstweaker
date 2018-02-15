@@ -78,7 +78,12 @@ namespace BlueStacksTweaker4
 			DEBUG = (fileName.ToLower().Contains("debug") ? true : false);
 			if (fileName.ToLower().Contains("china"))
 			{
+				Global.BlueStacks_China = true;
 				BSTweakerReg.BlueStacksReg = "BlueStacks_china_gmgr";
+			}
+			else
+			{
+				Global.BlueStacks_China = false;
 			}
 			if (DEBUG)
 			{
@@ -182,9 +187,9 @@ namespace BlueStacksTweaker4
 				Attr = "0775"
 			};
 			string version = Info.Version;
-			Global.BlueStacks4 = version.Contains("4.");
-			Global.BlueStacks35 = version.Contains("2.55") | version.Contains("2.54") | version.Contains("2.52") | version.Contains("2.50") | (BSTweakerReg.BlueStacksReg == "BlueStacks_china_gmgr");
-			Global.BlueStacks3 = version.Contains("2.10") | Global.BlueStacks35 | Global.BlueStacks4;
+			Global.BlueStacks4 = version.StartsWith("4.");
+			Global.BlueStacks35 = version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | (BSTweakerReg.BlueStacksReg == "BlueStacks_china_gmgr");
+			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks4;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			if (DEBUG)
@@ -202,11 +207,11 @@ namespace BlueStacksTweaker4
 				Logs.L_3(S.ACTION.DEBUG, "Stage 10");
 			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.Contains("2.5.") | version.Contains("2.6.") | version.Contains("2.7.") | version.Contains("2.10.") | version.Contains("2.50.") | version.Contains("2.52") | version.Contains("2.54") | version.Contains("2.55") | version.Contains("4.2.")))
+			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.")))
 			{
 				labelNotSupport.Visible = true;
 			}
-			P.DIR.Tweaker.Phones = (version.Contains("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
+			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
 			if (Global.BlueStacks4)
 			{
 				checkedListBoxCompress.Items.Remove("SDCard");
