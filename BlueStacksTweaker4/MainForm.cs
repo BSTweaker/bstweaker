@@ -7,7 +7,6 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Reflection;
-using System.Security.AccessControl;
 using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
@@ -188,7 +187,7 @@ namespace BlueStacksTweaker4
 			};
 			string version = Info.Version;
 			Global.BlueStacks4 = version.StartsWith("4.");
-			Global.BlueStacks35 = version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | (BSTweakerReg.BlueStacksReg == "BlueStacks_china_gmgr");
+			Global.BlueStacks35 = version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks_China;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks4;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
@@ -1148,62 +1147,14 @@ namespace BlueStacksTweaker4
 			}
 		}
 
-		public bool PromoEnableAccess()
-		{
-			bool result = false;
-			try
-			{
-				string text = Path.Combine(Info.ClientInstallDir, "Promo");
-				if (Directory.Exists(text))
-				{
-					string account = string.Format("{0}\\{1}", Environment.UserDomainName, Environment.UserName);
-					Acl.RemoveDirectorySecurity(text, account, FileSystemRights.WriteData, AccessControlType.Deny);
-				}
-				result = true;
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.ACatch.Access, e);
-			}
-			return result;
-		}
-
-		public bool PromoDisableAccess()
-		{
-			bool result = false;
-			try
-			{
-				string text = Path.Combine(Info.ClientInstallDir, "Promo");
-				if (!Directory.Exists(text))
-				{
-					Directory.CreateDirectory(text);
-				}
-				if (Directory.Exists(text))
-				{
-					FileInfo[] files = new DirectoryInfo(text).GetFiles("*.*", SearchOption.TopDirectoryOnly);
-					for (int i = 0; i < files.Length; i++)
-					{
-						files[i].Delete();
-					}
-					string account = string.Format("{0}\\{1}", Environment.UserDomainName, Environment.UserName);
-					Acl.AddDirectorySecurity(text, account, FileSystemRights.WriteData, AccessControlType.Deny);
-					result = true;
-				}
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.ACatch.Access, e);
-			}
-			return result;
-		}
-
 		private void button2_Click(object sender, EventArgs e)
 		{
+			Console.WriteLine(Helpers.PromoEnableAccessACL());
 		}
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			Console.WriteLine(PromoEnableAccess());
+			Console.WriteLine(Helpers.PromoDisableAccessACL());
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)

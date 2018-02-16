@@ -85,9 +85,17 @@ namespace bs
 			{
 				if (!Environment.Is64BitOperatingSystem)
 				{
-					return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksGPReg);
+					if (!Global.BlueStacks_China)
+					{
+						return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksGPReg);
+					}
+					return Path.Combine("SOFTWARE", "BlueStacksCN");
 				}
-				return Path.Combine("SOFTWARE", "WOW6432Node", BSTweakerReg.BlueStacksGPReg);
+				if (!Global.BlueStacks_China)
+				{
+					return Path.Combine("SOFTWARE", "WOW6432Node", BSTweakerReg.BlueStacksGPReg);
+				}
+				return Path.Combine("SOFTWARE", "WOW6432Node", "BlueStacksCN");
 			}
 		}
 
@@ -255,7 +263,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
+				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, Global.BlueStacks_China ? "Version" : "ClientVersion", RegistryValueKind.String);
 			}
 		}
 

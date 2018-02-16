@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Security.AccessControl;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
@@ -227,25 +228,6 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				try
-				{
-					string clientInstallDir = Info.ClientInstallDir;
-					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
-					}
-					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						File.Delete(Path.Combine(clientInstallDir, "Promo"));
-					}
-					using (StreamWriter streamWriter = new StreamWriter(Path.Combine(clientInstallDir, "Promo")))
-					{
-						streamWriter.Write("Done!");
-					}
-				}
-				catch
-				{
-				}
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
@@ -278,21 +260,6 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				try
-				{
-					string clientInstallDir = Info.ClientInstallDir;
-					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
-					}
-					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						File.Delete(Path.Combine(clientInstallDir, "Promo"));
-					}
-				}
-				catch
-				{
-				}
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
@@ -325,25 +292,7 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				try
-				{
-					string clientInstallDir = Info.ClientInstallDir;
-					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
-					}
-					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						File.Delete(Path.Combine(clientInstallDir, "Promo"));
-					}
-					using (StreamWriter streamWriter = new StreamWriter(Path.Combine(clientInstallDir, "Promo")))
-					{
-						streamWriter.Write("Done!");
-					}
-				}
-				catch
-				{
-				}
+				PromoDisableAccessACL();
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
@@ -376,21 +325,7 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				try
-				{
-					string clientInstallDir = Info.ClientInstallDir;
-					if (Directory.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						Directory.Delete(Path.Combine(clientInstallDir, "Promo"), true);
-					}
-					if (File.Exists(Path.Combine(clientInstallDir, "Promo")))
-					{
-						File.Delete(Path.Combine(clientInstallDir, "Promo"));
-					}
-				}
-				catch
-				{
-				}
+				PromoEnableAccessACL();
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
@@ -651,6 +586,63 @@ namespace bs
 			}
 			Logs.L_00(S.ACTION.FIND_PATTERN, themeState, themeState == ThemeState.Patched || themeState == ThemeState.NotPatched);
 			return themeState;
+		}
+
+		public static bool PromoEnableAccessACL()
+		{
+			bool result = false;
+			try
+			{
+				string text = Path.Combine(Info.ClientInstallDir, "Promo");
+				if (File.Exists(text))
+				{
+					File.Delete(text);
+				}
+				if (Directory.Exists(text))
+				{
+					string account = string.Format("{0}\\{1}", Environment.UserDomainName, Environment.UserName);
+					Acl.RemoveDirectorySecurity(text, account, FileSystemRights.WriteData, AccessControlType.Deny);
+				}
+				result = true;
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACatch.Access, e);
+			}
+			return result;
+		}
+
+		public static bool PromoDisableAccessACL()
+		{
+			bool result = false;
+			try
+			{
+				string text = Path.Combine(Info.ClientInstallDir, "Promo");
+				if (File.Exists(text))
+				{
+					File.Delete(text);
+				}
+				if (!Directory.Exists(text))
+				{
+					Directory.CreateDirectory(text);
+				}
+				if (Directory.Exists(text))
+				{
+					FileInfo[] files = new DirectoryInfo(text).GetFiles("*.*", SearchOption.TopDirectoryOnly);
+					for (int i = 0; i < files.Length; i++)
+					{
+						files[i].Delete();
+					}
+					string account = string.Format("{0}\\{1}", Environment.UserDomainName, Environment.UserName);
+					Acl.AddDirectorySecurity(text, account, FileSystemRights.WriteData, AccessControlType.Deny);
+					result = true;
+				}
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.ACatch.Access, e);
+			}
+			return result;
 		}
 	}
 }
