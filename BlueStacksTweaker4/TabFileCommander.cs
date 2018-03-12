@@ -404,7 +404,7 @@ namespace BlueStacksTweaker4
 			if (text.Contains("No such file or directory"))
 			{
 				text = new Adb("shell /system/xbin/bstk/su 0 mkdir \"" + FullFolderName + "\"", Adb.Redirect.RedirectStandardOutput).Run();
-				Logs.L_5(S.ACTION.CREATE_FOLDER, text, string.IsNullOrEmpty(text));
+				Logs.L_5(S.Action.CREATE_FOLDER, text, string.IsNullOrEmpty(text));
 			}
 		}
 
@@ -415,7 +415,7 @@ namespace BlueStacksTweaker4
 			FormSettings(main.gFormFolderFileDialog, FormMode.Delete);
 			FileInfoExtend fileInfoExtend = (FileInfoExtend)dataGridView.CurrentRow.Cells[0].Value;
 			main.gFormFolderFileDialog.textBoxFolderFileName.Text = fileInfoExtend.Name;
-			main.gFormFolderFileDialog.labelDialogAccept.Text = ((fileInfoExtend.Type == FileInfoExtend.TypeEnums.Folder) ? S.INFO.ACCEPT_DELETE_FOLDER : S.INFO.ACCEPT_DELETE_FILE);
+			main.gFormFolderFileDialog.labelDialogAccept.Text = ((fileInfoExtend.Type == FileInfoExtend.TypeEnums.Folder) ? Lng.ACCEPT_DELETE_FOLDER : Lng.ACCEPT_DELETE_FILE);
 			main.gFormFolderFileDialog.ShowDialog();
 			if (main.gFormFolderFileDialog.DialogResult == DialogResult.OK)
 			{
@@ -458,7 +458,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.DELETE, e);
+				Logs.E(S.Action.DELETE, e);
 			}
 		}
 
@@ -473,7 +473,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.DELETE, e);
+				Logs.E(S.Action.DELETE, e);
 			}
 		}
 
@@ -656,7 +656,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.DELETE, e2);
+				Logs.E(S.Action.DELETE, e2);
 			}
 			try
 			{
@@ -667,7 +667,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e3)
 			{
-				Logs.E(S.ACTION.DELETE, e3);
+				Logs.E(S.Action.DELETE, e3);
 			}
 			Directory.CreateDirectory(path);
 			UniversalMethods.WorkerFC(WorkerFCForInnerCopyFileAndroid_DoWork, WorkerFCForInnerCopyFileAndroid_RunWorkerCompleted, new string[2] { fileInfoExtend.FullName, text });
@@ -709,14 +709,14 @@ namespace BlueStacksTweaker4
 				catch (Exception e4)
 				{
 					e.Result = false;
-					Logs.E(S.ACTION.MOVE, e4);
+					Logs.E(S.Action.MOVE, e4);
 				}
 			}
 			else if (File.Exists(to.FullName))
 			{
 				Global.Worker.ReportProgress(0);
 			}
-			Logs.L_5(S.ACTION.COPY, fileInfoExtend.Name, e.Result);
+			Logs.L_5(S.Action.COPY, fileInfoExtend.Name, e.Result);
 			e.Result = e.Argument;
 		}
 
@@ -799,7 +799,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.DELETE, e2);
+				Logs.E(S.Action.DELETE, e2);
 			}
 			try
 			{
@@ -810,7 +810,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e3)
 			{
-				Logs.E(S.ACTION.DELETE, e3);
+				Logs.E(S.Action.DELETE, e3);
 			}
 			Directory.CreateDirectory(path);
 			if (Utils.ProcessStartWithRedirectStandardOutput("cmd", string.Format("/C MKLINK /H \"{0}\" \"{1}\"", text, fileInfoExtend.FullName)).Contains("<<===>>") && File.Exists(text))
@@ -852,7 +852,7 @@ namespace BlueStacksTweaker4
 					Global.Worker.ReportProgress(0);
 				}
 			}
-			Logs.L_5(S.ACTION.COPY, fileInfoExtend.Name, e.Result);
+			Logs.L_5(S.Action.COPY, fileInfoExtend.Name, e.Result);
 			e.Result = e.Argument;
 		}
 
@@ -878,7 +878,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.DELETE, e2);
+				Logs.E(S.Action.DELETE, e2);
 			}
 			int countDown = (e.Result as CopyArg).CountDown;
 			if ((e.Result as CopyArg).CountDown == -1)
@@ -927,7 +927,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, e);
+				Logs.E(S.Action.READ, e);
 			}
 			return result;
 		}
@@ -944,7 +944,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, e);
+				Logs.E(S.Action.READ, e);
 			}
 			return result;
 		}
@@ -1035,10 +1035,10 @@ namespace BlueStacksTweaker4
 			if (Info.IsRootUnlocked == RootState.Unlocked && !Global.IsRWMount)
 			{
 				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / & /system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
-				Logs.L_3(S.ACTION.REMOUNT, Global.IsRWMount);
+				Logs.L_3(S.Action.REMOUNT, Global.IsRWMount);
 			}
 			main.labelFCRight.Text = Global.CurrentPathFCRight.FullName;
-			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", S.INFO.FREE_SPACE, GetFreeSpace(false));
+			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, GetFreeSpace(false));
 			Global.DtDirectoryAndFileRight = FileCommander.GetDataTableDirectoryAndFileAndroid(Global.CurrentPathFCRight.FullName);
 			main.dataGridViewFCRight.DataSource = Global.DtDirectoryAndFileRight;
 			if (dataGridViewColumn != null && sortOrder != SortOrder.None)
@@ -1059,7 +1059,7 @@ namespace BlueStacksTweaker4
 				sortOrder = dataGridViewFCLeft.SortOrder;
 			}
 			main.labelFCLeft.Text = Global.CurrentPathFCLeft.FullName;
-			main.labelFCFreeSpaceLeft.Text = string.Format("{0}:{1:#,0}", S.INFO.FREE_SPACE, GetFreeSpace(true));
+			main.labelFCFreeSpaceLeft.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, GetFreeSpace(true));
 			Global.DtDirectoryAndFileLeft = FileCommander.GetDataTableDirectoryAndFileWin(Global.CurrentPathFCLeft.FullName);
 			main.dataGridViewFCLeft.DataSource = Global.DtDirectoryAndFileLeft;
 			if (dataGridViewColumn != null && sortOrder != SortOrder.None)

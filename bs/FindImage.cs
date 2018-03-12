@@ -98,7 +98,7 @@ namespace bs
 			bigBmp.UnlockBits(bitmapData2);
 			smallBmp.UnlockBits(bitmapData);
 			stopwatch.Stop();
-			Logs.L_0(S.ActionEnum.SearchTime, stopwatch.ElapsedMilliseconds + "ms");
+			Logs.L_0(S.Action.SearchTime, stopwatch.ElapsedMilliseconds + "ms");
 			return empty;
 		}
 
@@ -123,11 +123,11 @@ namespace bs
 						IsFound = true;
 						Rect = rect;
 					}
-					Logs.L_1(S.ActionEnum.FindImage, fileNameSmallBmp + (IsFound ? " is found" : " is not found"), IsFound);
+					Logs.L_1(S.Action.FindImage, fileNameSmallBmp + (IsFound ? " is found" : " is not found"), IsFound);
 				}
 				else
 				{
-					Logs.L_1(S.ActionEnum.FindImage, P.FILE.Screenshot + " or " + fileNameSmallBmp + " not found");
+					Logs.L_1(S.Action.FindImage, P.FILE.Screenshot + " or " + fileNameSmallBmp + " not found");
 				}
 			}
 			catch (Exception e)

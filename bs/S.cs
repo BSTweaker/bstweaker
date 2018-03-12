@@ -1,69 +1,115 @@
 namespace bs
 {
-	public class S
+	public static class S
 	{
-		public class LINK
+		public static class Link
 		{
-			public static string CHANNEL = "http://bit.ly/2hEeu5R";
+			public static string ChannelYoutube
+			{
+				get
+				{
+					return "http://bit.ly/2hEeu5R";
+				}
+			}
 
-			public static string PDA = "http://bit.ly/2mOPewg";
+			public static string Pda
+			{
+				get
+				{
+					return "http://bit.ly/2mOPewg";
+				}
+			}
 
-			public static string XDA = "http://bit.ly/2rBzbbW";
+			public static string Xda
+			{
+				get
+				{
+					return "http://bit.ly/2rBzbbW";
+				}
+			}
 
-			public static string CHECK_UPDATE = "http://ajacobs-com.1gb.ru/BSTVersion.php";
+			public static string CheckUpdate
+			{
+				get
+				{
+					return "http://ajacobs-com.1gb.ru/BSTVersion.php";
+				}
+			}
 
-			public static string GOOGLE = "http://bit.ly/2mmetHl";
+			public static string GoogleDrive
+			{
+				get
+				{
+					return "http://bit.ly/2mmetHl";
+				}
+			}
 
-			public static string TAB_MY_APPS = "http://bit.ly/2ucJYe4";
+			public static string OnlyMyAppsTab
+			{
+				get
+				{
+					return "http://bit.ly/2ucJYe4";
+				}
+			}
 		}
 
-		public class INFO
+		public static class Catch
 		{
-			public static string BS_RUNNING = "BlueStacks";
+			public static string WriteToFile
+			{
+				get
+				{
+					return "Write to file";
+				}
+			}
 
-			public static string TOTAL_RAM = "Total RAM";
+			public static string CopyFile
+			{
+				get
+				{
+					return "Copy file";
+				}
+			}
 
-			public static string ADB_CONNECTED = "ADB";
+			public static string xNet
+			{
+				get
+				{
+					return "xNet";
+				}
+			}
 
-			public static string PROGRAM_DIR = "Program Dir";
+			public static string Kill
+			{
+				get
+				{
+					return "Kill";
+				}
+			}
 
-			public static string USERDATA_DIR = "User Data Dir";
+			public static string Task
+			{
+				get
+				{
+					return "Task";
+				}
+			}
 
-			public static string VERSION = "Version";
+			public static string GetPrivacy
+			{
+				get
+				{
+					return "GetPrivacy";
+				}
+			}
 
-			public static string CLIENT_VERSION = "Client Version";
-
-			public static string IMEI = "IMEI";
-
-			public static string ANDROID_ID = "AndroidID";
-
-			public static string WIFI_MAC = "WifiMAC";
-
-			public static string SIM_SERIAL_NUMBER = "SimSerialNumber";
-
-			public static string FREE_SPACE = "Free";
-
-			public static string ACCEPT_DELETE_FOLDER = "Are you sure you want to delete this folder?";
-
-			public static string ACCEPT_DELETE_FILE = "Are you sure you want to delete this file?";
-
-			public static string BEFORE = "Before";
-
-			public static string AFTER = "After";
-
-			public static string PREPARE = "Prepare";
-
-			public static string COMPLETIONS = "Completions";
-
-			public static string ENABLE_PROFILE = "Enable";
-
-			public static string UPDATE_PROFILE = "Update";
-
-			public static string NEW_VERSION = "New version found";
-
-			public static string NO_UPDATES = "No updates were found";
-
-			public static string REMOVE_INSTANCES = "Remove all additional instances!";
+			public static string Access
+			{
+				get
+				{
+					return "Access";
+				}
+			}
 		}
 
 		public class ADB
@@ -82,67 +128,10 @@ namespace bs
 
 			public static string SET_GOOGLE_ADV_ID = "set Google Adv ID";
 
-			public static string LS = "ls";
+			public static string LS = "LS";
 		}
 
-		public enum ACatch
-		{
-			xNet,
-			Kill,
-			Task,
-			GetPrivacy,
-			Access
-		}
-
-		public enum ActionEnum
-		{
-			AddToBlackList,
-			DeleteBlackIp,
-			CheckIpIsNotInBlacklist,
-			ErrorOnServer,
-			AddToUsedList,
-			DeleteUsedIp,
-			CheckIpIsNotInUsedlist,
-			ProxyPrivacy,
-			GetScripts,
-			LoadScript,
-			Stage,
-			CancelTask,
-			CheckPrivacy,
-			Premium,
-			SaveSerializeClass,
-			LoadSerializeClass,
-			CloseConnection,
-			TryToKill,
-			NoNeedKill,
-			Kill,
-			Screenshot,
-			Convert,
-			LoadImage,
-			SearchTime,
-			FindImage,
-			DoubleCheck,
-			TrippleCheck,
-			DoubleCheck2,
-			Error,
-			Test,
-			AdditionalCheck,
-			InitMaker,
-			GetHash,
-			CheckProxyFull,
-			CheckProxyIpCountry,
-			IsConnectionClosed,
-			NeedSave,
-			PauseCycleWithoutScript,
-			Promo,
-			GoodProxy,
-			ProxyCheckTimer,
-			PauseCycleWithScript,
-			Copy,
-			Theme
-		}
-
-		public class ACTION
+		public class Action
 		{
 			private const string getXposedSettings = "Get current settings Xposed";
 
@@ -298,7 +287,357 @@ namespace bs
 
 			public static readonly object GetApk = "GetApk";
 
-			public static readonly object Error = "ERROR";
+			public static string AddToBlackList
+			{
+				get
+				{
+					return "AddToBlackList";
+				}
+			}
+
+			public static string DeleteBlackIp
+			{
+				get
+				{
+					return "DeleteBlackIp";
+				}
+			}
+
+			public static string CheckIpIsNotInBlacklist
+			{
+				get
+				{
+					return "CheckIpIsNotInBlacklist";
+				}
+			}
+
+			public static string ErrorOnServer
+			{
+				get
+				{
+					return "ErrorOnServer";
+				}
+			}
+
+			public static string AddToUsedList
+			{
+				get
+				{
+					return "AddToUsedList";
+				}
+			}
+
+			public static string DeleteUsedIp
+			{
+				get
+				{
+					return "DeleteUsedIp";
+				}
+			}
+
+			public static string CheckIpIsNotInUsedlist
+			{
+				get
+				{
+					return "CheckIpIsNotInUsedlist";
+				}
+			}
+
+			public static string ProxyPrivacy
+			{
+				get
+				{
+					return "ProxyPrivacy";
+				}
+			}
+
+			public static string GetScripts
+			{
+				get
+				{
+					return "GetScripts";
+				}
+			}
+
+			public static string LoadScript
+			{
+				get
+				{
+					return "LoadScript";
+				}
+			}
+
+			public static string Stage
+			{
+				get
+				{
+					return "Stage";
+				}
+			}
+
+			public static string CancelTask
+			{
+				get
+				{
+					return "CancelTask";
+				}
+			}
+
+			public static string CheckPrivacy
+			{
+				get
+				{
+					return "CheckPrivacy";
+				}
+			}
+
+			public static string Premium
+			{
+				get
+				{
+					return "Premium";
+				}
+			}
+
+			public static string SaveSerializeClass
+			{
+				get
+				{
+					return "SaveSerializeClass";
+				}
+			}
+
+			public static string LoadSerializeClass
+			{
+				get
+				{
+					return "LoadSerializeClass";
+				}
+			}
+
+			public static string CloseConnection
+			{
+				get
+				{
+					return "CloseConnection";
+				}
+			}
+
+			public static string TryToKill
+			{
+				get
+				{
+					return "TryToKill";
+				}
+			}
+
+			public static string NoNeedKill
+			{
+				get
+				{
+					return "NoNeedKill";
+				}
+			}
+
+			public static string Kill
+			{
+				get
+				{
+					return "Kill";
+				}
+			}
+
+			public static string Screenshot
+			{
+				get
+				{
+					return "Screenshot";
+				}
+			}
+
+			public static string Convert
+			{
+				get
+				{
+					return "Convert";
+				}
+			}
+
+			public static string LoadImage
+			{
+				get
+				{
+					return "LoadImage";
+				}
+			}
+
+			public static string SearchTime
+			{
+				get
+				{
+					return "SearchTime";
+				}
+			}
+
+			public static string FindImage
+			{
+				get
+				{
+					return "FindImage";
+				}
+			}
+
+			public static string DoubleCheck
+			{
+				get
+				{
+					return "DoubleCheck";
+				}
+			}
+
+			public static string TrippleCheck
+			{
+				get
+				{
+					return "TrippleCheck";
+				}
+			}
+
+			public static string DoubleCheck2
+			{
+				get
+				{
+					return "DoubleCheck2";
+				}
+			}
+
+			public static string Error
+			{
+				get
+				{
+					return "Error";
+				}
+			}
+
+			public static string Test
+			{
+				get
+				{
+					return "Test";
+				}
+			}
+
+			public static string AdditionalCheck
+			{
+				get
+				{
+					return "AdditionalCheck";
+				}
+			}
+
+			public static string InitMaker
+			{
+				get
+				{
+					return "InitMaker";
+				}
+			}
+
+			public static string GetHash
+			{
+				get
+				{
+					return "GetHash";
+				}
+			}
+
+			public static string CheckProxyFull
+			{
+				get
+				{
+					return "CheckProxyFull";
+				}
+			}
+
+			public static string CheckProxyIpCountry
+			{
+				get
+				{
+					return "CheckProxyIpCountry";
+				}
+			}
+
+			public static string IsConnectionClosed
+			{
+				get
+				{
+					return "IsConnectionClosed";
+				}
+			}
+
+			public static string NeedSave
+			{
+				get
+				{
+					return "NeedSave";
+				}
+			}
+
+			public static string PauseCycleWithoutScript
+			{
+				get
+				{
+					return "PauseCycleWithoutScript";
+				}
+			}
+
+			public static string Promo
+			{
+				get
+				{
+					return "Promo";
+				}
+			}
+
+			public static string GoodProxy
+			{
+				get
+				{
+					return "GoodProxy";
+				}
+			}
+
+			public static string ProxyCheckTimer
+			{
+				get
+				{
+					return "ProxyCheckTimer";
+				}
+			}
+
+			public static string PauseCycleWithScript
+			{
+				get
+				{
+					return "PauseCycleWithScript";
+				}
+			}
+
+			public static string Copy
+			{
+				get
+				{
+					return "Copy";
+				}
+			}
+
+			public static string Theme
+			{
+				get
+				{
+					return "Theme";
+				}
+			}
 
 			public static string GetXposedSettings
 			{
@@ -311,51 +650,37 @@ namespace bs
 
 		public class RESULT
 		{
-			public static string YES = "Yes";
+			public static string YES
+			{
+				get
+				{
+					return "Yes";
+				}
+			}
 
-			public static string NO = "No";
+			public static string NO
+			{
+				get
+				{
+					return "No";
+				}
+			}
 
-			public static string ALREADY_EXIST = "Already exist";
+			public static string ALREADY_EXIST
+			{
+				get
+				{
+					return "Already exist";
+				}
+			}
 
-			private const string pROXY_END = "ProxyEND";
-
-			private const string cAN_USE_IP_ERR = "CanUseErr";
-
-			private const string cAN_USE_IP_OK = "CanUseOK";
-
-			private const string cLEAN_FF_ERR = "CleanErr";
-
-			private const string cLEAN_FF_OK = "CleanOK";
-
-			private const string dONE_ERROR = "DoneErr";
-
-			private const string dONE_OK = "DoneOK";
-
-			private const string eND_MAIL = "EndMail";
-
-			private const string fINISH_ERR = "FinErr";
-
-			private const string fINISH_OK = "FinOK";
-
-			private const string jET_ERR = "JetErr";
-
-			private const string jET_OK = "JetOk";
-
-			private const string nEW_ERROR = "NewErr";
-
-			private const string nEW_OK = "NewOK";
-
-			private const string pROXY_ERR = "ProxyErr";
-
-			private const string pROXY_OK = "ProxyOK";
-
-			private const string backupOK = "BackupOK";
-
-			private const string backupErr = "BackupErr";
-
-			private const string loadOK = "LoadOK";
-
-			private const string loadErr = "LoadErr";
+			public static string PROXY_END
+			{
+				get
+				{
+					return "ProxyEND";
+				}
+			}
 
 			public static string CAN_USE_IP_ERR
 			{
@@ -477,14 +802,6 @@ namespace bs
 				}
 			}
 
-			public static string PROXY_END
-			{
-				get
-				{
-					return "ProxyEND";
-				}
-			}
-
 			public static string BackupOK
 			{
 				get
@@ -501,14 +818,6 @@ namespace bs
 				}
 			}
 
-			public static string LoadErr
-			{
-				get
-				{
-					return "LoadErr";
-				}
-			}
-
 			public static string LoadOK
 			{
 				get
@@ -516,39 +825,18 @@ namespace bs
 					return "LoadOK";
 				}
 			}
-		}
 
-		public class CATCH
-		{
-			public static string WRITE_TO_FILE = "Write to file";
-
-			public static string COPY_FILE = "Copy file";
+			public static string LoadErr
+			{
+				get
+				{
+					return "LoadErr";
+				}
+			}
 		}
 
 		public class APP
 		{
-			private const string sUPERUSER_APK = "superuser_X_PRO_vX-48.apk";
-
-			private const string hOME = "com.bluestacks.home";
-
-			private const string s2P = "com.bluestacks.s2p";
-
-			private const string uncubeAccount = "com.uncube.account";
-
-			private const string sETUPWIZARD = "com.google.android.setupwizard";
-
-			private const string sUPERUSER_ACTIVITY = "com.bitcubate.superuser.pro.UI";
-
-			private const string sUPERUSER_PACKAGE = "com.bitcubate.superuser.pro";
-
-			public static string HOME
-			{
-				get
-				{
-					return "com.bluestacks.home";
-				}
-			}
-
 			public static string S2P
 			{
 				get
@@ -557,43 +845,19 @@ namespace bs
 				}
 			}
 
-			public static string SETUPWIZARD
-			{
-				get
-				{
-					return "com.google.android.setupwizard";
-				}
-			}
-
-			public static string SUPERUSER_ACTIVITY
-			{
-				get
-				{
-					return "com.bitcubate.superuser.pro.UI";
-				}
-			}
-
-			public static string SUPERUSER_PACKAGE
-			{
-				get
-				{
-					return "com.bitcubate.superuser.pro";
-				}
-			}
-
-			public static string SUPERUSER_APK
-			{
-				get
-				{
-					return "superuser_X_PRO_vX-48.apk";
-				}
-			}
-
 			public static string UncubeAccount
 			{
 				get
 				{
 					return "com.uncube.account";
+				}
+			}
+
+			public static string SETUPWIZARD
+			{
+				get
+				{
+					return "com.google.android.setupwizard";
 				}
 			}
 		}

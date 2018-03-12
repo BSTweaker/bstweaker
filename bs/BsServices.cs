@@ -60,7 +60,7 @@ namespace bs
 			Device
 		}
 
-		private static int TIMEOUT = 5;
+		private static int TIMEOUT = 10;
 
 		public static string UNKNOWN = "Unknown";
 
@@ -91,9 +91,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.CHANGE, nameOfService, e);
+				Logs.E(S.Action.CHANGE, nameOfService, e);
 			}
-			Logs.L_3(S.ACTION.CHANGE, nameOfService, flag);
+			Logs.L_3(S.Action.CHANGE, nameOfService, flag);
 		}
 
 		public static ServiceControllerStatus GetStatus(NameOfService nameOfService)
@@ -120,11 +120,11 @@ namespace bs
 					}
 					flag = serviceController.Status.Equals(ServiceControllerStatus.Running);
 				}
-				Logs.L_4(S.ACTION.START, nameOfService, flag);
+				Logs.L_4(S.Action.START, nameOfService, flag);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.START, nameOfService, e);
+				Logs.E(S.Action.START, nameOfService, e);
 			}
 			return flag;
 		}
@@ -148,11 +148,11 @@ namespace bs
 				{
 					flag = true;
 				}
-				Logs.L_4(S.ACTION.STOP, nameOfService, flag);
+				Logs.L_4(S.Action.STOP, nameOfService, flag);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.STOP, nameOfService, e);
+				Logs.E(S.Action.STOP, nameOfService, e);
 			}
 			return flag;
 		}
@@ -210,9 +210,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, nameOfService, e);
+				Logs.E(S.Action.GET, nameOfService, e);
 			}
-			Logs.L_00(S.ACTION.GET, nameOfService, text, !string.IsNullOrEmpty(text));
+			Logs.L_00(S.Action.GET, nameOfService, text, !string.IsNullOrEmpty(text));
 			return text;
 		}
 
@@ -229,9 +229,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.SET, nameOfService, e);
+				Logs.E(S.Action.SET, nameOfService, e);
 			}
-			Logs.L_00(S.ACTION.SET, nameOfService, text, !string.IsNullOrEmpty(text));
+			Logs.L_00(S.Action.SET, nameOfService, text, !string.IsNullOrEmpty(text));
 			return !string.IsNullOrEmpty(text);
 		}
 	}

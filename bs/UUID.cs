@@ -62,7 +62,7 @@ namespace bs
 		{
 			get
 			{
-				return new string[2] { "d62f0d2c-0591-383c-8365-67d967641965", "1bec1dc9-b277-7ba7-dade-6fae9286f193" };
+				return new string[3] { "b54f6bc4-272f-699a-d408-c8d263ddaced", "d62f0d2c-0591-383c-8365-67d967641965", "1bec1dc9-b277-7ba7-dade-6fae9286f193" };
 			}
 		}
 

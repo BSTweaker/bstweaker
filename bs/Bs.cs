@@ -9,14 +9,14 @@ namespace bs
 		public static bool SoftReboot()
 		{
 			bool flag = Adb.AdbConnected() && new Adb("shell /system/xbin/bstk/su 0 am restart", Adb.Redirect.RedirectStandardOutput).Run().Contains("Restart the system");
-			Logs.L_3(S.ACTION.Reboot, flag);
+			Logs.L_3(S.Action.Reboot, flag);
 			return flag;
 		}
 
 		public static bool HardReboot()
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("reboot", Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_3(S.ACTION.Reboot, flag);
+			Logs.L_3(S.Action.Reboot, flag);
 			return flag;
 		}
 
@@ -67,7 +67,7 @@ namespace bs
 					flag &= BsServices.StopService(value);
 				}
 			}
-			Logs.L_4(S.ACTION.FULL_STOP, flag);
+			Logs.L_4(S.Action.FULL_STOP, flag);
 			return flag;
 		}
 
@@ -77,7 +77,7 @@ namespace bs
 			flag = flag & FullStop() & BsServices.StopService(BsServices.NameOfService.BstkDrv) & BsServices.StopService(BsServices.NameOfService.BstHdDrv) & Cmd.KillProcess("HD-") & Cmd.KillProcess(P.FILE.EXE.BlueStacks) & Cmd.KillProcess(P.FILE.EXE.Bluestacks) & Cmd.KillProcess("BstkSVC");
 			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"HD-*\" /F");
 			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bluestacks.exe\" /F");
-			Logs.L_4(S.ACTION.FORCE_KILL, flag);
+			Logs.L_4(S.Action.FORCE_KILL, flag);
 			Thread.Sleep(1000);
 			return flag;
 		}

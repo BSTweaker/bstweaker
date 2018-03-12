@@ -146,7 +146,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, CurrentPath, e);
+				Logs.E(S.Action.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -167,7 +167,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, CurrentPath, e);
+				Logs.E(S.Action.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -191,7 +191,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, CurrentPath, e);
+				Logs.E(S.Action.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -212,7 +212,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, CurrentPath, e);
+				Logs.E(S.Action.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -242,7 +242,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, CurrentPath, e);
+				Logs.E(S.Action.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -270,7 +270,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, CurrentPath, e);
+				Logs.E(S.Action.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -294,7 +294,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, Path.Combine(CurrentPath, CurrentFile), e);
+				Logs.E(S.Action.GET, Path.Combine(CurrentPath, CurrentFile), e);
 			}
 			return list;
 		}
@@ -318,7 +318,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, FullPath, e);
+				Logs.E(S.Action.GET, FullPath, e);
 			}
 			return list;
 		}
@@ -339,7 +339,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, CurrentPath, e);
+				Logs.E(S.Action.GET, CurrentPath, e);
 			}
 			return list;
 		}
@@ -391,7 +391,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.START, e);
+				Logs.E(S.Action.START, e);
 			}
 		}
 
@@ -412,7 +412,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.START, e);
+				Logs.E(S.Action.START, e);
 			}
 		}
 
@@ -433,7 +433,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.START, e);
+				Logs.E(S.Action.START, e);
 				return false;
 			}
 			return true;
@@ -456,7 +456,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.START, e);
+				Logs.E(S.Action.START, e);
 				return false;
 			}
 			return true;
@@ -481,7 +481,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.START, e);
+				Logs.E(S.Action.START, e);
 			}
 			return result;
 		}
@@ -506,7 +506,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.START, FileName, e);
+				Logs.E(S.Action.START, FileName, e);
 			}
 			return result;
 		}
@@ -522,7 +522,7 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACatch.Kill, process, e);
+					Logs.E(S.Catch.Kill, process, e);
 				}
 			}
 		}
@@ -553,7 +553,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.SWITCH, ProcessName, e);
+				Logs.E(S.Action.SWITCH, ProcessName, e);
 			}
 			return result;
 		}
@@ -615,7 +615,7 @@ namespace bs
 					break;
 				}
 			}
-			Logs.L_5(S.ACTION.SEND_TEXT, Text, flag);
+			Logs.L_5(S.Action.SEND_TEXT, Text, flag);
 			return flag;
 		}
 
@@ -629,7 +629,7 @@ namespace bs
 				num2 = new Resolution().Read().GuestWidth - X;
 			}
 			string text = new Adb("shell input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run();
-			Logs.L_5(S.ACTION.SEND_TEXT, text, string.IsNullOrEmpty(text));
+			Logs.L_5(S.Action.SEND_TEXT, text, string.IsNullOrEmpty(text));
 			return string.IsNullOrEmpty(text);
 		}
 

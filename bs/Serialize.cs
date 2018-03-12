@@ -17,11 +17,11 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, (T)obj);
 				}
-				Logs.L_00(S.ACTION.SAVE_CLASS, typeof(T), fileName, true);
+				Logs.L_00(S.Action.SAVE_CLASS, typeof(T), fileName, true);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE, typeof(T), e);
+				Logs.E(S.Action.WRITE, typeof(T), e);
 			}
 		}
 
@@ -37,12 +37,12 @@ namespace bs
 					{
 						result = (T)xmlSerializer.Deserialize(stream);
 					}
-					Logs.L_00(S.ACTION.LOAD_CLASS, typeof(T), fileName, true);
+					Logs.L_00(S.Action.LOAD_CLASS, typeof(T), fileName, true);
 				}
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, typeof(T), e);
+				Logs.E(S.Action.READ, typeof(T), e);
 			}
 			return result;
 		}
@@ -61,11 +61,11 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, list);
 				}
-				Logs.L_1(S.ActionEnum.SaveSerializeClass, typeof(T), true);
+				Logs.L_1(S.Action.SaveSerializeClass, typeof(T), true);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE, typeof(T), e);
+				Logs.E(S.Action.WRITE, typeof(T), e);
 			}
 		}
 
@@ -87,11 +87,11 @@ namespace bs
 						bindingSource.Add(item);
 					}
 				}
-				Logs.L_1(S.ActionEnum.LoadSerializeClass, typeof(T), true);
+				Logs.L_1(S.Action.LoadSerializeClass, typeof(T), true);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, typeof(T), e);
+				Logs.E(S.Action.READ, typeof(T), e);
 			}
 		}
 
@@ -104,11 +104,11 @@ namespace bs
 				{
 					xmlSerializer.Serialize(stream, listSource);
 				}
-				Logs.L_1(S.ActionEnum.SaveSerializeClass, typeof(T), true);
+				Logs.L_1(S.Action.SaveSerializeClass, typeof(T), true);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE, typeof(T), e);
+				Logs.E(S.Action.WRITE, typeof(T), e);
 			}
 		}
 
@@ -124,12 +124,12 @@ namespace bs
 					{
 						result = (List<T>)xmlSerializer.Deserialize(stream);
 					}
-					Logs.L_1(S.ActionEnum.LoadSerializeClass, typeof(T), true);
+					Logs.L_1(S.Action.LoadSerializeClass, typeof(T), true);
 				}
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, typeof(T), e);
+				Logs.E(S.Action.READ, typeof(T), e);
 			}
 			return result;
 		}

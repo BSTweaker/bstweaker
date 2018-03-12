@@ -576,11 +576,11 @@ namespace bs
 					}
 					catch (Exception e)
 					{
-						Logs.E(S.CATCH.WRITE_TO_FILE, e);
+						Logs.E(S.Catch.WriteToFile, e);
 						flag = false;
 					}
 				}
-				Logs.L_5(S.ACTION.GUID, flag);
+				Logs.L_5(S.Action.GUID, flag);
 			}
 		}
 
@@ -657,7 +657,7 @@ namespace bs
 				{
 					text = new Adb("shell \"echo \"\"\"select value from secure where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
 				}
-				Logs.L_4(S.ACTION.ADB, S.ADB.GET_ANDROID_ID, text, !string.IsNullOrEmpty(text));
+				Logs.L_4(S.Action.ADB, S.ADB.GET_ANDROID_ID, text, !string.IsNullOrEmpty(text));
 				return text;
 			}
 			set
@@ -671,7 +671,7 @@ namespace bs
 					}
 					text = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
 				}
-				Logs.L_4(S.ACTION.ADB, S.ADB.SET_ANDROID_ID, text, string.IsNullOrEmpty(text));
+				Logs.L_4(S.Action.ADB, S.ADB.SET_ANDROID_ID, text, string.IsNullOrEmpty(text));
 			}
 		}
 
@@ -680,7 +680,7 @@ namespace bs
 			set
 			{
 				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Phones, value) + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
-				Logs.L_4(S.ACTION.ADB, S.ADB.SET_PHONE, flag);
+				Logs.L_4(S.Action.ADB, S.ADB.SET_PHONE, flag);
 				if (flag)
 				{
 					BSTweakerReg.WritePhone(value);
@@ -710,7 +710,7 @@ namespace bs
 			set
 			{
 				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run());
-				Logs.L_4(S.ACTION.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag);
+				Logs.L_4(S.Action.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag);
 			}
 		}
 
@@ -757,7 +757,7 @@ namespace bs
 				{
 					Logs.E("DPI", e);
 				}
-				Logs.L_5(S.ACTION.DPI, value, flag);
+				Logs.L_5(S.Action.DPI, value, flag);
 			}
 		}
 
@@ -788,13 +788,13 @@ namespace bs
 		public static List<BsStaticInfo> GetBsStaticInfoList()
 		{
 			List<BsStaticInfo> list = new List<BsStaticInfo>();
-			list.Add(new BsStaticInfo(S.INFO.PROGRAM_DIR, InstallDir));
-			list.Add(new BsStaticInfo(S.INFO.USERDATA_DIR, DataDir));
-			list.Add(new BsStaticInfo(S.INFO.VERSION, Version));
+			list.Add(new BsStaticInfo(Lng.PROGRAM_DIR, InstallDir));
+			list.Add(new BsStaticInfo(Lng.USERDATA_DIR, DataDir));
+			list.Add(new BsStaticInfo(Lng.VERSION, Version));
 			string clientVersion;
 			if (Global.BlueStacks3 && !string.IsNullOrEmpty(clientVersion = ClientVersion))
 			{
-				list.Add(new BsStaticInfo(S.INFO.CLIENT_VERSION, clientVersion));
+				list.Add(new BsStaticInfo(Lng.CLIENT_VERSION, clientVersion));
 			}
 			return list;
 		}
@@ -836,9 +836,9 @@ namespace bs
 		{
 			return new List<BsGUID>
 			{
-				new BsGUID(S.INFO.IMEI, GetIMEI(Guid)),
-				new BsGUID(S.INFO.ANDROID_ID, GetAndroidID(Guid)),
-				new BsGUID(S.INFO.WIFI_MAC, GetWiFiMAC(Guid))
+				new BsGUID(Lng.IMEI, GetIMEI(Guid)),
+				new BsGUID(Lng.ANDROID_ID, GetAndroidID(Guid)),
+				new BsGUID(Lng.WIFI_MAC, GetWiFiMAC(Guid))
 			};
 		}
 
@@ -868,7 +868,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, "IMEI Source:" + source + " Result:" + stringBuilder.ToString(), e);
+				Logs.E(S.Action.GET, "IMEI Source:" + source + " Result:" + stringBuilder.ToString(), e);
 				return string.Empty;
 			}
 		}
@@ -891,7 +891,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, "AndroidID Source:" + source + " Result:" + num, e);
+				Logs.E(S.Action.GET, "AndroidID Source:" + source + " Result:" + num, e);
 				return string.Empty;
 			}
 		}
@@ -957,7 +957,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, "WiFiMAC Source:" + source + " Result:" + stringBuilder, e);
+				Logs.E(S.Action.GET, "WiFiMAC Source:" + source + " Result:" + stringBuilder, e);
 				return string.Empty;
 			}
 		}

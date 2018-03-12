@@ -75,22 +75,6 @@ namespace BlueStacksTweaker4.Properties
 			}
 		}
 
-		internal static Bitmap GoogleSignin
-		{
-			get
-			{
-				return (Bitmap)ResourceManager.GetObject("GoogleSignin", resourceCulture);
-			}
-		}
-
-		internal static Bitmap GoogleSigninRu
-		{
-			get
-			{
-				return (Bitmap)ResourceManager.GetObject("GoogleSigninRu", resourceCulture);
-			}
-		}
-
 		internal static Bitmap GreenSphere
 		{
 			get

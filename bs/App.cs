@@ -30,7 +30,7 @@ namespace bs
 			get
 			{
 				bool flag = Adb.AdbConnected() && AllInstalledApps().Contains(PackageName);
-				Logs.L_1(S.ACTION.CHECK, PackageName, flag);
+				Logs.L_1(S.Action.CHECK, PackageName, flag);
 				return flag;
 			}
 		}
@@ -40,7 +40,7 @@ namespace bs
 			get
 			{
 				bool flag = Adb.AdbConnected() && AllRunningApps.Contains(PackageName.Substring(0, (PackageName.Length < 50) ? PackageName.Length : 50));
-				Logs.L_1(S.ACTION.CHECK, PackageName, flag);
+				Logs.L_1(S.Action.CHECK, PackageName, flag);
 				return flag;
 			}
 		}
@@ -130,7 +130,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.GET, P.DIR.ACCHANGER.Apps, e);
+				Logs.E(S.Action.GET, P.DIR.ACCHANGER.Apps, e);
 			}
 			return list;
 		}
@@ -170,7 +170,7 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACTION.GET, P.DIR.ACCHANGER.Apps, e);
+					Logs.E(S.Action.GET, P.DIR.ACCHANGER.Apps, e);
 				}
 			}
 			return list;
@@ -179,49 +179,49 @@ namespace bs
 		public bool Open()
 		{
 			bool flag = Adb.AdbConnected() && !new Adb("shell am start -n " + PackageName + "/" + ActivityName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Error");
-			Logs.L_3(S.ACTION.OPEN_APP, PackageName, flag);
+			Logs.L_3(S.Action.OPEN_APP, PackageName, flag);
 			return flag;
 		}
 
 		public bool Open(string parameter)
 		{
 			bool flag = Adb.AdbConnected() && !new Adb("shell am start -n " + PackageName + "/" + ActivityName + " " + parameter, Adb.Redirect.RedirectStandardOutput).Run().Contains("Error");
-			Logs.L_3(S.ACTION.OPEN_APP, PackageName + "/" + ActivityName + " " + parameter, flag);
+			Logs.L_3(S.Action.OPEN_APP, PackageName + "/" + ActivityName + " " + parameter, flag);
 			return flag;
 		}
 
 		public bool Close()
 		{
 			bool flag = Adb.AdbConnected() && !new Adb("shell am force-stop " + PackageName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Error");
-			Logs.L_2(S.ACTION.CLOSE_APP, PackageName, flag);
+			Logs.L_2(S.Action.CLOSE_APP, PackageName, flag);
 			return flag;
 		}
 
 		public bool Clean()
 		{
 			bool flag = IsInstalled && new Adb("shell pm clear " + PackageName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
-			Logs.L_3(S.ACTION.CLEAN_APP, PackageName, flag);
+			Logs.L_3(S.Action.CLEAN_APP, PackageName, flag);
 			return flag;
 		}
 
 		public bool CleanCache()
 		{
 			bool flag = IsInstalled && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/" + PackageName + "/cache/*", Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_2(S.ACTION.CLEAN_CACHE, PackageName, flag);
+			Logs.L_2(S.Action.CLEAN_CACHE, PackageName, flag);
 			return flag;
 		}
 
 		public bool Install()
 		{
 			bool flag = Adb.AdbConnected() && new Adb("install -r \"" + FullPath, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
-			Logs.L_3(S.ACTION.INSTALL_APP, PackageName, flag);
+			Logs.L_3(S.Action.INSTALL_APP, PackageName, flag);
 			return flag;
 		}
 
 		public void Uninstall()
 		{
 			bool flag = IsInstalled && new Adb("uninstall " + PackageName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
-			Logs.L_3(S.ACTION.UNINSTALL_APP, PackageName, flag);
+			Logs.L_3(S.Action.UNINSTALL_APP, PackageName, flag);
 		}
 
 		private static string GetPackageName(string FullPath)
@@ -640,7 +640,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, e);
+				Logs.E(S.Action.READ, e);
 			}
 			return result;
 		}
@@ -680,7 +680,7 @@ namespace bs
 					}
 				}
 			}
-			Logs.L_3(S.ActionEnum.GetScripts, flag);
+			Logs.L_3(S.Action.GetScripts, flag);
 			return flag;
 		}
 
@@ -699,7 +699,7 @@ namespace bs
 					}.Open();
 				}
 			}
-			Logs.L_3(S.ActionEnum.LoadScript, ScriptName, flag);
+			Logs.L_3(S.Action.LoadScript, ScriptName, flag);
 			return flag;
 		}
 

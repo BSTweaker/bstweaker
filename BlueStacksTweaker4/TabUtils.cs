@@ -57,7 +57,7 @@ namespace BlueStacksTweaker4
 		{
 			main.listBoxCompressInfo.Items.Clear();
 			main.listBoxCompressInfo.Visible = true;
-			main.listBoxCompressInfo.Items.Add(S.INFO.BEFORE);
+			main.listBoxCompressInfo.Items.Add(Lng.BEFORE);
 			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
 			{
 				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
@@ -126,7 +126,7 @@ namespace BlueStacksTweaker4
 				main.gFormProgress.ShowDialog();
 			}
 			main.listBoxCompressInfo.Items.Clear();
-			main.listBoxCompressInfo.Items.Add(S.INFO.BEFORE);
+			main.listBoxCompressInfo.Items.Add(Lng.BEFORE);
 			List<Info.BsDiskInfo> bsDiskInfoList = Info.GetBsDiskInfoList();
 			foreach (Info.BsDiskInfo item in bsDiskInfoList)
 			{
@@ -166,9 +166,9 @@ namespace BlueStacksTweaker4
 				Bs.ForceKillAll();
 				Global.QueueLog.Clear();
 			}
-			Logs.L_5(S.ACTION.COMPRESS, Global.IsCompressionStageOK);
+			Logs.L_5(S.Action.COMPRESS, Global.IsCompressionStageOK);
 			main.listBoxCompressInfo.Items.Add(new string('-', 10));
-			main.listBoxCompressInfo.Items.Add(S.INFO.AFTER);
+			main.listBoxCompressInfo.Items.Add(Lng.AFTER);
 			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
 			{
 				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
@@ -190,10 +190,10 @@ namespace BlueStacksTweaker4
 			string partition = (e.Argument as CopyArg).Partition;
 			string name = (e.Argument as CopyArg).Name;
 			e.Result = false;
-			if (!Global.IsRWMount)
+			if (name == "System" && !Global.IsRWMount)
 			{
 				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / & /system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
-				Logs.L_3(S.ACTION.REMOUNT, Global.IsRWMount);
+				Logs.L_3(S.Action.REMOUNT, Global.IsRWMount);
 			}
 			long freeSpace = TabFileCommander.GetFreeSpace(false, partition);
 			UniversalMethods.WorkerFC(WorkerFCForButtonUtilsAddZero_DoWork, e.Argument);
@@ -203,7 +203,7 @@ namespace BlueStacksTweaker4
 				Global.Worker.ReportProgress((int)((freeSpace > 0) ? ((freeSpace - freeSpace2) * 100 / freeSpace) : 0), new string[2]
 				{
 					name,
-					S.INFO.PREPARE
+					Lng.PREPARE
 				});
 				if (freeSpace2 <= Global.DDBlockSize)
 				{
@@ -253,7 +253,7 @@ namespace BlueStacksTweaker4
 							Global.Worker.ReportProgress(percentFromStringVB, new string[2]
 							{
 								diskName,
-								S.INFO.COMPLETIONS
+								Lng.COMPLETIONS
 							});
 							num = percentFromStringVB;
 							Thread.Sleep(100);
@@ -264,7 +264,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.START, e2);
+				Logs.E(S.Action.START, e2);
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
@@ -316,7 +316,7 @@ namespace BlueStacksTweaker4
 		{
 			main.gFormProgress.customProgressBarTransfer.Value = 0;
 			main.gFormProgress.Close();
-			Logs.L_5(S.ACTION.COMPRESS, (bool)e.Result);
+			Logs.L_5(S.Action.COMPRESS, (bool)e.Result);
 			Global.IsCompressionStageOK = (bool)e.Result;
 		}
 
@@ -365,9 +365,9 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.REPLACE_PATTERN, e);
+				Logs.E(S.Action.REPLACE_PATTERN, e);
 			}
-			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
+			Logs.L_4(S.Action.REPLACE_PATTERN, flag);
 		}
 
 		internal void CheckBoxLogRotator_Click(object sender, EventArgs e)
@@ -430,7 +430,7 @@ namespace BlueStacksTweaker4
 			{
 				flag = true;
 			}
-			Logs.L_5(OnOff ? S.ACTION.UNPATCH : S.ACTION.PATCH, BsServices.NameOfService.BstHdLogRotatorSvc.ToString(), flag);
+			Logs.L_5(OnOff ? S.Action.UNPATCH : S.Action.PATCH, BsServices.NameOfService.BstHdLogRotatorSvc.ToString(), flag);
 			SetStateLogLotator();
 			return flag;
 		}
@@ -461,7 +461,7 @@ namespace BlueStacksTweaker4
 		{
 			if (Instance.GetList().Count > 1)
 			{
-				MessageBox.Show(S.INFO.REMOVE_INSTANCES, "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				MessageBox.Show(Lng.REMOVE_INSTANCES, "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 				return;
 			}
 			bool flag = false;
@@ -552,7 +552,7 @@ namespace BlueStacksTweaker4
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACTION.CREATE_ANDROID_BSTK, e);
+					Logs.E(S.Action.CREATE_ANDROID_BSTK, e);
 				}
 			}
 			return result;

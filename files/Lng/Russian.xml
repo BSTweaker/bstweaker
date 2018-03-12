@@ -7,6 +7,8 @@
     <Helpers>Полезное</Helpers>
 	<Utils>Утилиты</Utils>
 	<Backup>Бэкап</Backup>
+	<FileManager>FM</FileManager>
+    <Oem>Oem</Oem>
   </Tabs>
   <GroupBoxes>
     <Info>Информация</Info>
@@ -42,6 +44,9 @@
     <ChangeOwner>Сменить владельца</ChangeOwner>
 	<ChangePermissions>Изменить разрешения</ChangePermissions>
 	<GoToFolder>Перейти к папке</GoToFolder>
+	<System>System</System>
+    <Data>Data</Data>
+    <SDCard>SDCard</SDCard>
   </MenuItems>
   <Buttons>
     <Apply>Применить</Apply>
@@ -63,6 +68,17 @@
 	<BackupSave>Сохранить</BackupSave>
     <BackupLoad>Загрузить</BackupLoad>
 	<Close>Закрыть</Close>
+	<Unlock>Разблокировать</Unlock>
+	<Shell>Шелл</Shell>
+	<StartBS>Start BS</StartBS>
+    <StopBS>Stop BS</StopBS>
+    <FullStopBS>Full Stop BS</FullStopBS>
+    <ForceKillBS>Force Kill BS</ForceKillBS>
+    <WipeData>Wipe data</WipeData>
+    <WipeSDCard>Wipe sdcard</WipeSDCard>
+    <WipeDataResize>Resize data</WipeDataResize>
+    <WipeSDCardResize>Resize sdcard</WipeSDCardResize>
+    <HowTo>How To</HowTo>
   </Buttons>
   <Labels>	
     <StopBSForUse>Остановите BlueStacks!</StopBSForUse>
@@ -97,6 +113,10 @@
 	<DisableUpdater>Отключить автообновление</DisableUpdater>
 	<NotSupport>Эта версия {0} не поддерживается!!!</NotSupport>
 	<ManualCheck>Проверить вручную</ManualCheck>
+	<Premium>Премиум</Premium>
+    <Promo>Промо</Promo>
+    <Theme>Темы оформления</Theme>
+	<LoginWithGoogle>Login with Google</LoginWithGoogle>
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>
@@ -122,6 +142,7 @@
 	<DialogIncudeSubfolders>Применить к вложенным папкам и файлам</DialogIncudeSubfolders>
 	<DontSetExecuteChild>Не устанавливать аттрибут выполнение для дочерних файлов</DontSetExecuteChild>
 	<InstanceChild>С потомками</InstanceChild>
+	<LockFactoryReset>Заблокировано</LockFactoryReset>
   </CheckBoxes>
     <RadioButtons>
     <Every1Day>1 раз в день</Every1Day>

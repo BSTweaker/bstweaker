@@ -41,13 +41,13 @@ namespace bs
 				string text = (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim());
 				if (!string.IsNullOrEmpty(text))
 				{
-					Logs.L_3(S.ACTION.VBOX, text);
+					Logs.L_3(S.Action.VBOX, text);
 				}
 				return text.Trim();
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -66,13 +66,13 @@ namespace bs
 				}
 				if (!string.IsNullOrEmpty(stringBuilder.ToString()))
 				{
-					Logs.L_3(S.ACTION.VBOX, stringBuilder);
+					Logs.L_3(S.Action.VBOX, stringBuilder);
 				}
 				return stringBuilder.ToString();
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -86,7 +86,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -101,7 +101,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.VBOX, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 			}
 		}
 
@@ -164,9 +164,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.RUN, e);
+				Logs.E(S.Action.RUN, e);
 			}
-			Logs.L_5(S.ACTION.RAM, Size, flag);
+			Logs.L_5(S.Action.RAM, Size, flag);
 		}
 	}
 }

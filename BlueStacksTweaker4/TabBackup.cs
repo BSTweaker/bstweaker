@@ -104,7 +104,7 @@ namespace BlueStacksTweaker4
 			{
 				dataGridViewBackup.CurrentCell = dataGridViewBackup[BackupDevice.HeaderEnums.Name.ToString(), dataGridViewBackup.RowCount - 1];
 			}
-			Logs.L_5(S.ACTION.CREATE_BACKUP, e.Result);
+			Logs.L_5(S.Action.CREATE_BACKUP, e.Result);
 		}
 
 		internal void LoadBackup(object sender, EventArgs e)
@@ -125,7 +125,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.LOAD_BACKUP, e2);
+				Logs.E(S.Action.LOAD_BACKUP, e2);
 			}
 			e.Result = flag;
 		}
@@ -140,7 +140,7 @@ namespace BlueStacksTweaker4
 					Info.Phone = (string)main.comboBoxPhones.SelectedValue;
 				}
 			}
-			Logs.L_5(S.ACTION.LOAD_BACKUP, e.Result);
+			Logs.L_5(S.Action.LOAD_BACKUP, e.Result);
 		}
 
 		private void DataGridSettings(DataGridView dgv)
@@ -280,7 +280,7 @@ namespace BlueStacksTweaker4
 		internal void ButtonOffAnimation_Click(object sender, EventArgs e)
 		{
 			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global development_settings_enabled 1", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global window_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global transition_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global animator_duration_scale 0", Adb.Redirect.RedirectStandardError).Run());
-			Logs.L_5(S.ACTION.DISABLE_ANIMATION, flag);
+			Logs.L_5(S.Action.DISABLE_ANIMATION, flag);
 		}
 	}
 }

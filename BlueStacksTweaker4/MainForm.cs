@@ -110,17 +110,17 @@ namespace BlueStacksTweaker4
 			Utils.FirstTimeInitialize(false);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 01");
+				Logs.L_3(S.Action.DEBUG, "Stage 01");
 			}
 			InitializeComponent();
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 02");
+				Logs.L_3(S.Action.DEBUG, "Stage 02");
 			}
 			VisualStyle.Buttons(tabPageBackup);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 03");
+				Logs.L_3(S.Action.DEBUG, "Stage 03");
 			}
 			if (!DEBUG)
 			{
@@ -138,7 +138,7 @@ namespace BlueStacksTweaker4
 			}
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 04");
+				Logs.L_3(S.Action.DEBUG, "Stage 04");
 			}
 			MinimumSize = new Size(defSize.Width, defSize.Height);
 			Timer timer = new Timer();
@@ -147,7 +147,7 @@ namespace BlueStacksTweaker4
 			timer.Tick += TimerLog_Tick;
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 05");
+				Logs.L_3(S.Action.DEBUG, "Stage 05");
 			}
 			Timer timer2 = new Timer();
 			timer2.Enabled = true;
@@ -161,7 +161,7 @@ namespace BlueStacksTweaker4
 			timerAdb.Tick += TimerAdb_Tick;
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 06");
+				Logs.L_3(S.Action.DEBUG, "Stage 06");
 			}
 			Global.CurrentPathFCLeft = new FileInfoExtend
 			{
@@ -169,7 +169,7 @@ namespace BlueStacksTweaker4
 			};
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 07");
+				Logs.L_3(S.Action.DEBUG, "Stage 07");
 			}
 			Global.CurrentPathFCRight = new FileInfoExtend
 			{
@@ -193,17 +193,17 @@ namespace BlueStacksTweaker4
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08");
+				Logs.L_3(S.Action.DEBUG, "Stage 08");
 			}
 			OnLoadInitialize(this, new EventArgs());
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 09");
+				Logs.L_3(S.Action.DEBUG, "Stage 09");
 			}
 			Language.Load(BSTweakerReg.ReadLanguage());
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 10");
+				Logs.L_3(S.Action.DEBUG, "Stage 10");
 			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
 			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.")))
@@ -213,7 +213,7 @@ namespace BlueStacksTweaker4
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
 			if (Global.BlueStacks4)
 			{
-				checkedListBoxCompress.Items.Remove("SDCard");
+				checkedListBoxCompress.Items.RemoveAt(2);
 				buttonWipeSDCard.Visible = false;
 				comboBoxSDCardSizes.Visible = false;
 				buttonWipeSDCardResize.Visible = false;
@@ -230,7 +230,7 @@ namespace BlueStacksTweaker4
 			SetRadioIndex(radioIndex);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage END");
+				Logs.L_3(S.Action.DEBUG, "Stage END");
 			}
 		}
 
@@ -249,52 +249,52 @@ namespace BlueStacksTweaker4
 		{
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/01");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/01");
 			}
 			gTabMain = new TabMain(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/02");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/02");
 			}
 			gTabSettings = new TabSettings(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/03");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/03");
 			}
 			gTabGonfig = new TabConfig(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/04");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/04");
 			}
 			gTabHelpers = new TabHelpers(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/05");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/05");
 			}
 			gTabFileCommander = new TabFileCommander(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/06");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/06");
 			}
 			gTabUtils = new TabUtils(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/07");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/07");
 			}
 			gTabOem = new TabOem(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/08");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/08");
 			}
 			gTabAbout = new TabAbout(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/09");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/09");
 			}
 			gTabBackup = new TabBackup(this);
 			if (DEBUG)
 			{
-				Logs.L_3(S.ACTION.DEBUG, "Stage 08/10");
+				Logs.L_3(S.Action.DEBUG, "Stage 08/10");
 			}
 			gFormFolderFileDialog = new FormFolderFileDialog();
 			gFormProgress = new FormProgress();
@@ -345,17 +345,17 @@ namespace BlueStacksTweaker4
 					{
 						stringBuilder.AppendLine(bsStaticInfo.Name + " " + bsStaticInfo.Path);
 					}
-					Logs.L_3(S.ACTION.INFO + "\r\n", stringBuilder.ToString());
+					Logs.L_3(S.Action.INFO + "\r\n", stringBuilder.ToString());
 					gTabSettings.TabPageSettings_Enter(sender, e);
 					gTabGonfig.TabPageConfig_Enter(sender, e);
 					gTabUtils.TabPageUtils_Enter(sender, e);
 					gTabFileCommander.TabPageFileCommander_Enter(sender, e);
-					Logs.L_3(S.ACTION.INFO, "Get Info", true);
+					Logs.L_3(S.Action.INFO, "Get Info", true);
 					return;
 				}
 				catch (Exception e2)
 				{
-					Logs.E(S.ACTION.INFO, e2);
+					Logs.E(S.Action.INFO, e2);
 					return;
 				}
 			}
@@ -366,7 +366,7 @@ namespace BlueStacksTweaker4
 
 		private void TimerAdb_Tick(object sender, EventArgs e)
 		{
-			labelBlueStacksRunning.Text = S.INFO.BS_RUNNING;
+			labelBlueStacksRunning.Text = Lng.BS_RUNNING;
 			pictureBoxBlueStacksRunning.Image = (Global.IsBlueStacksRunning ? Resources.GreenSphere : Resources.RedSphere);
 			if (Global.IsBlueStacksRunning)
 			{
@@ -387,7 +387,7 @@ namespace BlueStacksTweaker4
 				Global.IsAdbConnected = false;
 				Global.IsRWMount = false;
 			}
-			labelAdbStatus.Text = S.INFO.ADB_CONNECTED;
+			labelAdbStatus.Text = Lng.ADB_CONNECTED;
 			pictureBoxAdbStatus.Image = (Global.IsAdbConnected ? Resources.GreenSphere : Resources.RedSphere);
 		}
 
@@ -477,7 +477,7 @@ namespace BlueStacksTweaker4
 
 		private void buttonHowTo_Click(object sender, EventArgs e)
 		{
-			Process.Start(S.LINK.CHANNEL);
+			Process.Start(S.Link.ChannelYoutube);
 		}
 
 		private void toolStripMenuItemFCMakeFolderLeft_TextChanged(object sender, EventArgs e)
@@ -928,7 +928,7 @@ namespace BlueStacksTweaker4
 
 		private void toolStripStatusLabel4PDA_Click(object sender, EventArgs e)
 		{
-			Process.Start(S.LINK.PDA);
+			Process.Start(S.Link.Pda);
 		}
 
 		private void buttonOffAnimation_Click(object sender, EventArgs e)
@@ -990,7 +990,7 @@ namespace BlueStacksTweaker4
 					dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
 					buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
 					buttonProfileCreate.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.IsBlueStacksRunning;
-					buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? S.INFO.UPDATE_PROFILE : S.INFO.ENABLE_PROFILE);
+					buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? Lng.UPDATE_PROFILE : Lng.ENABLE_PROFILE);
 				}
 				labelStopBSForUseResolution.Visible = Global.IsBlueStacksRunning;
 			}
@@ -1164,12 +1164,12 @@ namespace BlueStacksTweaker4
 
 		private void toolStripStatusLabelXDA_Click(object sender, EventArgs e)
 		{
-			Process.Start(S.LINK.XDA);
+			Process.Start(S.Link.Xda);
 		}
 
 		private void buttonFindPatchMyAppsOnly_Click(object sender, EventArgs e)
 		{
-			Process.Start(S.LINK.TAB_MY_APPS);
+			Process.Start(S.Link.OnlyMyAppsTab);
 		}
 
 		private void comboBoxInstance_SelectedIndexChanged(object sender, EventArgs e)

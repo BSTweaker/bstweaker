@@ -63,10 +63,10 @@ namespace bs
 					}
 					catch (Exception e)
 					{
-						Logs.E(S.ACTION.FIND_PATTERN, e);
+						Logs.E(S.Action.FIND_PATTERN, e);
 					}
 				}
-				Logs.L_00(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched);
+				Logs.L_00(S.Action.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched);
 				return hdUUIDState;
 			}
 		}
@@ -91,10 +91,10 @@ namespace bs
 					}
 					catch (Exception e)
 					{
-						Logs.E(S.ACTION.FIND_PATTERN, e);
+						Logs.E(S.Action.FIND_PATTERN, e);
 					}
 				}
-				Logs.L_00(S.ACTION.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched);
+				Logs.L_00(S.Action.FIND_PATTERN, hdUUIDState, hdUUIDState == HdUUIDState.Patched || hdUUIDState == HdUUIDState.NotPatched);
 				return hdUUIDState;
 			}
 		}
@@ -132,9 +132,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.REPLACE_PATTERN, e);
+				Logs.E(S.Action.REPLACE_PATTERN, e);
 			}
-			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
+			Logs.L_4(S.Action.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -164,9 +164,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.REPLACE_PATTERN, e);
+				Logs.E(S.Action.REPLACE_PATTERN, e);
 			}
-			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
+			Logs.L_4(S.Action.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -196,9 +196,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.REPLACE_PATTERN, e);
+				Logs.E(S.Action.REPLACE_PATTERN, e);
 			}
-			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
+			Logs.L_4(S.Action.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -229,9 +229,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.REPLACE_PATTERN, e);
+				Logs.E(S.Action.REPLACE_PATTERN, e);
 			}
-			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
+			Logs.L_4(S.Action.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -262,9 +262,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.REPLACE_PATTERN, e);
+				Logs.E(S.Action.REPLACE_PATTERN, e);
 			}
-			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
+			Logs.L_4(S.Action.REPLACE_PATTERN, flag);
 			return flag;
 		}
 
@@ -272,7 +272,7 @@ namespace bs
 		{
 			if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Build_prop)))
 			{
-				Logs.L_5(S.ACTION.READ, "File not found " + Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Build_prop));
+				Logs.L_5(S.Action.READ, "File not found " + Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Build_prop));
 				return false;
 			}
 			string text = "235354415254424C5545535441434B5350524F500A";
@@ -316,9 +316,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.REPLACE_PATTERN, e);
+				Logs.E(S.Action.REPLACE_PATTERN, e);
 			}
-			Logs.L_4(S.ACTION.REPLACE_PATTERN, flag);
+			Logs.L_4(S.Action.REPLACE_PATTERN, flag);
 			return flag;
 		}
 

@@ -15,6 +15,10 @@ namespace bs
 			public string Utils;
 
 			public string Backup;
+
+			public string FileManager;
+
+			public string Oem;
 		}
 
 		public class GroupBox
@@ -82,6 +86,12 @@ namespace bs
 			public string ChangePermissions;
 
 			public string GoToFolder;
+
+			public string System;
+
+			public string Data;
+
+			public string SDCard;
 		}
 
 		public class Button
@@ -123,6 +133,28 @@ namespace bs
 			public string BackupLoad;
 
 			public string Close;
+
+			public string Unlock;
+
+			public string Shell;
+
+			public string StartBS;
+
+			public string StopBS;
+
+			public string FullStopBS;
+
+			public string ForceKillBS;
+
+			public string WipeData;
+
+			public string WipeSDCard;
+
+			public string WipeDataResize;
+
+			public string WipeSDCardResize;
+
+			public string HowTo;
 		}
 
 		public class Label
@@ -192,6 +224,19 @@ namespace bs
 			public string NotSupport;
 
 			public string ManualCheck;
+
+			public string Premium;
+
+			public string Promo;
+
+			public string Theme;
+
+			public string LoginWithGoogle;
+
+			public Label()
+			{
+				NotSupport = "This version {0} is not supported!!!";
+			}
 		}
 
 		public class CheckBox
@@ -203,6 +248,8 @@ namespace bs
 			public string DontSetExecuteChild;
 
 			public string InstanceChild;
+
+			public string LockFactoryReset;
 		}
 
 		public class StaticString
@@ -256,6 +303,52 @@ namespace bs
 
 			public string EveryDayOff;
 		}
+
+		public static string BS_RUNNING = "BlueStacks";
+
+		public static string TOTAL_RAM = "Total RAM";
+
+		public static string ADB_CONNECTED = "ADB";
+
+		public static string PROGRAM_DIR = "Program Dir";
+
+		public static string USERDATA_DIR = "User Data Dir";
+
+		public static string VERSION = "Version";
+
+		public static string CLIENT_VERSION = "Client Version";
+
+		public static string IMEI = "IMEI";
+
+		public static string ANDROID_ID = "AndroidID";
+
+		public static string WIFI_MAC = "WifiMAC";
+
+		public static string SIM_SERIAL_NUMBER = "SimSerialNumber";
+
+		public static string FREE_SPACE = "Free";
+
+		public static string ACCEPT_DELETE_FOLDER = "Are you sure you want to delete this folder?";
+
+		public static string ACCEPT_DELETE_FILE = "Are you sure you want to delete this file?";
+
+		public static string BEFORE = "Before";
+
+		public static string AFTER = "After";
+
+		public static string PREPARE = "Prepare";
+
+		public static string COMPLETIONS = "Completions";
+
+		public static string ENABLE_PROFILE = "Enable";
+
+		public static string UPDATE_PROFILE = "Update";
+
+		public static string NEW_VERSION = "New version found";
+
+		public static string NO_UPDATES = "No updates were found";
+
+		public static string REMOVE_INSTANCES = "Remove all additional instances!";
 
 		public Tab Tabs;
 

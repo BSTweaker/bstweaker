@@ -26,7 +26,7 @@ namespace bs
 			{
 				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
 				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
-				Logs.L_4(S.ActionEnum.Copy, "Please wait ...", true);
+				Logs.L_4(S.Action.Copy, "Please wait ...", true);
 				File.Copy(Path.Combine(Info.DataDir, "Android", "Root.vdi"), Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi"), true);
 				new VirtualBox(" internalcommands sethduuid \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
@@ -55,7 +55,7 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACTION.CREATE_ANDROID_BSTK, e);
+					Logs.E(S.Action.CREATE_ANDROID_BSTK, e);
 				}
 			}
 			return result;
@@ -77,7 +77,7 @@ namespace bs
 			{
 				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
-			Logs.L_5(S.ACTION.PREINSTALLED_SHORTCUTS, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
+			Logs.L_5(S.Action.PREINSTALLED_SHORTCUTS, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
 
@@ -94,7 +94,7 @@ namespace bs
 			{
 				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.home \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
-			Logs.L_5(S.ACTION.FRONTEND_BANNER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
+			Logs.L_5(S.Action.FRONTEND_BANNER, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
 
@@ -114,7 +114,7 @@ namespace bs
 				bool flag3 = new Adb("shell /system/xbin/bstk/su -c pm unblock " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false");
 				flag = num2 || flag3;
 			}
-			Logs.L_5(S.ACTION.WINDOW_OF_PURCHASE, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
+			Logs.L_5(S.Action.WINDOW_OF_PURCHASE, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
 
@@ -122,7 +122,7 @@ namespace bs
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell am force-stop " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run());
 			flag = ((!Patch) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")));
-			Logs.L_5(S.ACTION.GOOGLE_SIGN_IN, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
+			Logs.L_5(S.Action.GOOGLE_SIGN_IN, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
 
@@ -219,7 +219,7 @@ namespace bs
 					}
 				}
 			}
-			Logs.L_5(S.ACTION.ROOT, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, flag);
+			Logs.L_5(S.Action.ROOT, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
 
@@ -252,7 +252,7 @@ namespace bs
 			{
 			}
 			flag = GetPremiumState() == PremiumState.Patched;
-			Logs.L_4(S.ActionEnum.Premium, S.ACTION.PATCH, flag);
+			Logs.L_4(S.Action.Premium, S.Action.PATCH, flag);
 		}
 
 		public static void PremiumPatchOff()
@@ -284,7 +284,7 @@ namespace bs
 			{
 			}
 			flag = GetPremiumState() == PremiumState.NotPatched;
-			Logs.L_4(S.ActionEnum.Premium, S.ACTION.UNPATCH, flag);
+			Logs.L_4(S.Action.Premium, S.Action.UNPATCH, flag);
 		}
 
 		public static void PromoPatchOn()
@@ -317,7 +317,7 @@ namespace bs
 			{
 			}
 			flag = GetPromoState() == PromoState.Patched;
-			Logs.L_4(S.ActionEnum.Promo, S.ACTION.PATCH, flag);
+			Logs.L_4(S.Action.Promo, S.Action.PATCH, flag);
 		}
 
 		public static void PromoPatchOff()
@@ -350,7 +350,7 @@ namespace bs
 			{
 			}
 			flag = GetPromoState() == PromoState.NotPatched;
-			Logs.L_4(S.ActionEnum.Promo, S.ACTION.UNPATCH, flag);
+			Logs.L_4(S.Action.Promo, S.Action.UNPATCH, flag);
 		}
 
 		public static PromoState GetPromoState()
@@ -370,9 +370,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.FIND_PATTERN, e);
+				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.ACTION.FIND_PATTERN, promoState, promoState == PromoState.Patched || promoState == PromoState.NotPatched);
+			Logs.L_00(S.Action.FIND_PATTERN, promoState, promoState == PromoState.Patched || promoState == PromoState.NotPatched);
 			return promoState;
 		}
 
@@ -392,9 +392,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.FIND_PATTERN, e);
+				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.ACTION.FIND_PATTERN, premiumState, premiumState == PremiumState.Patched || premiumState == PremiumState.NotPatched);
+			Logs.L_00(S.Action.FIND_PATTERN, premiumState, premiumState == PremiumState.Patched || premiumState == PremiumState.NotPatched);
 			return premiumState;
 		}
 
@@ -428,7 +428,7 @@ namespace bs
 			{
 			}
 			flag = GetUpdaterState() == UpdaterState.Patched;
-			Logs.L_4(S.ActionEnum.Theme, S.ACTION.PATCH, flag);
+			Logs.L_4(S.Action.Theme, S.Action.PATCH, flag);
 		}
 
 		public static void UpdaterPatchOff()
@@ -460,7 +460,7 @@ namespace bs
 			{
 			}
 			flag = GetUpdaterState() == UpdaterState.NotPatched;
-			Logs.L_4(S.ActionEnum.Theme, S.ACTION.UNPATCH, flag);
+			Logs.L_4(S.Action.Theme, S.Action.UNPATCH, flag);
 		}
 
 		public static UpdaterState GetUpdaterState()
@@ -480,9 +480,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.FIND_PATTERN, e);
+				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.ACTION.FIND_PATTERN, updaterState, updaterState == UpdaterState.Patched || updaterState == UpdaterState.NotPatched);
+			Logs.L_00(S.Action.FIND_PATTERN, updaterState, updaterState == UpdaterState.Patched || updaterState == UpdaterState.NotPatched);
 			return updaterState;
 		}
 
@@ -492,13 +492,13 @@ namespace bs
 			{
 				Info.ManifestUrl = string.Empty;
 				BsRegistry.Delete(BsRegistry.Forced, false);
-				Logs.L_5(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, IsUpdaterDisabled_2);
+				Logs.L_5(S.Action.UPDATER, Patch ? S.Action.PATCH : S.Action.UNPATCH, IsUpdaterDisabled_2);
 			}
 			else
 			{
 				string text = (Info.ManifestUrl = "http://cdn.bluestacks.com/updates/manifest_2.7.320.8504_gamemanager");
 				Info.Forced = 0;
-				Logs.L_5(S.ACTION.UPDATER, Patch ? S.ACTION.PATCH : S.ACTION.UNPATCH, text.Equals(Info.ManifestUrl) && Info.Forced == 0);
+				Logs.L_5(S.Action.UPDATER, Patch ? S.Action.PATCH : S.Action.UNPATCH, text.Equals(Info.ManifestUrl) && Info.Forced == 0);
 			}
 		}
 
@@ -531,7 +531,7 @@ namespace bs
 			{
 			}
 			flag = GetThemeState() == ThemeState.Patched;
-			Logs.L_4(S.ActionEnum.Theme, S.ACTION.PATCH, flag);
+			Logs.L_4(S.Action.Theme, S.Action.PATCH, flag);
 		}
 
 		public static void ThemePatchOff()
@@ -563,7 +563,7 @@ namespace bs
 			{
 			}
 			flag = GetThemeState() == ThemeState.NotPatched;
-			Logs.L_4(S.ActionEnum.Theme, S.ACTION.UNPATCH, flag);
+			Logs.L_4(S.Action.Theme, S.Action.UNPATCH, flag);
 		}
 
 		public static ThemeState GetThemeState()
@@ -582,9 +582,9 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.FIND_PATTERN, e);
+				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.ACTION.FIND_PATTERN, themeState, themeState == ThemeState.Patched || themeState == ThemeState.NotPatched);
+			Logs.L_00(S.Action.FIND_PATTERN, themeState, themeState == ThemeState.Patched || themeState == ThemeState.NotPatched);
 			return themeState;
 		}
 
@@ -607,7 +607,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACatch.Access, e);
+				Logs.E(S.Catch.Access, e);
 			}
 			return result;
 		}
@@ -640,7 +640,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACatch.Access, e);
+				Logs.E(S.Catch.Access, e);
 			}
 			return result;
 		}

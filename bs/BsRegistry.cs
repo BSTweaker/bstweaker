@@ -675,12 +675,12 @@ namespace bs
 			{
 				if (!bsRegSummary.RegPath.Contains("BSTweaker") && NeedLog)
 				{
-					Logs.E(S.ACTION.READ, bsRegSummary.ToString(), e);
+					Logs.E(S.Action.READ, bsRegSummary.ToString(), e);
 				}
 			}
 			if (NeedLog)
 			{
-				Logs.L_3(S.ACTION.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()));
+				Logs.L_3(S.Action.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()));
 			}
 			return obj;
 		}
@@ -700,7 +700,7 @@ namespace bs
 			catch
 			{
 			}
-			Logs.L_3(S.ACTION.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
+			Logs.L_3(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
 			return flag;
 		}
 
@@ -718,11 +718,11 @@ namespace bs
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACTION.WRITE, bsRegSummary.ToString(), e);
+					Logs.E(S.Action.WRITE, bsRegSummary.ToString(), e);
 				}
 				if (NeedLog)
 				{
-					Logs.L_3(S.ACTION.WRITE, bsRegSummary.ToString(), value, flag);
+					Logs.L_3(S.Action.WRITE, bsRegSummary.ToString(), value, flag);
 				}
 			}
 			return flag;
@@ -743,11 +743,11 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE, bsRegSummary.ToString(), e);
+				Logs.E(S.Action.WRITE, bsRegSummary.ToString(), e);
 			}
 			if (NeedLog)
 			{
-				Logs.L_3(S.ACTION.DELETE, bsRegSummary.ToString(), flag);
+				Logs.L_3(S.Action.DELETE, bsRegSummary.ToString(), flag);
 			}
 			return flag;
 		}

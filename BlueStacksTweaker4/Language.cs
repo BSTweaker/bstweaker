@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
-using BlueStacksTweaker4.Properties;
 using bs;
 
 namespace BlueStacksTweaker4
@@ -29,7 +28,6 @@ namespace BlueStacksTweaker4
 				new Lng();
 				FillControls(Serialize.LoadClass<Lng>(text), true);
 				main.toolStripDropDownButtonLng.Text = Path.GetFileNameWithoutExtension(FileName);
-				main.pictureBoxSignInWithGoogle.Image = ((main.toolStripDropDownButtonLng.Text == "Russian") ? Resources.GoogleSigninRu : Resources.GoogleSignin);
 				BSTweakerReg.WriteLanguage(FileName);
 			}
 		}
@@ -51,6 +49,8 @@ namespace BlueStacksTweaker4
 				FillControl(main.tabPageConfig, ref lng.Tabs.Config, Load);
 				FillControl(main.tabPageHelpers, ref lng.Tabs.Helpers, Load);
 				FillControl(main.tabPageUtils, ref lng.Tabs.Utils, Load);
+				FillControl(main.tabPageOem, ref lng.Tabs.Oem, Load);
+				FillControl(main.tabPageFileCommander, ref lng.Tabs.FileManager, Load);
 				FillControl(main.tabPageBackup, ref lng.Tabs.Backup, Load);
 				FillControl(main.groupBoxActions, ref lng.GroupBoxes.Actions, Load);
 				FillControl(main.groupBoxStaticInfo, ref lng.GroupBoxes.Info, Load);
@@ -99,10 +99,6 @@ namespace BlueStacksTweaker4
 						string LngText = string.Format(lng.Labels.NotSupport, "(" + Info.Version + ")");
 						FillControl(main.labelNotSupport, ref LngText, Load);
 					}
-					else
-					{
-						FillControl(main.labelNotSupport, ref lng.Labels.NotSupport, Load);
-					}
 				}
 				catch
 				{
@@ -117,8 +113,12 @@ namespace BlueStacksTweaker4
 				FillControl(main.labelIsFriendsEnabled, ref lng.Labels.IsFriendsEnabled, Load);
 				FillControl(main.labelIsWallpaperChangeAllowed, ref lng.Labels.IsWallpaperChangeAllowed, Load);
 				FillControl(main.labelWallPaperTempHack, ref lng.Labels.WallPaperTempHack, Load);
+				FillControl(main.labelLoginWithGoogle, ref lng.Labels.LoginWithGoogle, Load);
 				FillControl(main.labelRestartBStoApllyChanges, ref lng.Labels.RestartBStoApllyChanges, Load);
 				FillControl(main.labelManualCheck, ref lng.Labels.ManualCheck, Load);
+				FillControl(main.labelPremium, ref lng.Labels.Premium, Load);
+				FillControl(main.labelDisablePromo, ref lng.Labels.Promo, Load);
+				FillControl(main.labelTheme, ref lng.Labels.Theme, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogName, ref lng.Labels.DialogName, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogOwner, ref lng.Labels.DialogOwner, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogGroup, ref lng.Labels.DialogGroup, Load);
@@ -126,8 +126,10 @@ namespace BlueStacksTweaker4
 				FillControl(main.gFormFolderFileDialog.labelDialogRead, ref lng.Labels.DialogRead, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogWrite, ref lng.Labels.DialogWrite, Load);
 				FillControl(main.gFormFolderFileDialog.labelDialogExecute, ref lng.Labels.DialogExecute, Load);
-				FillControl(main.checkBoxWithChild, ref lng.CheckBoxes.InstanceChild, Load);
 				FillControl(main.checkBoxWriteToFile, ref lng.CheckBoxes.EnableLog, Load);
+				FillControl(main.checkBoxWithChild, ref lng.CheckBoxes.InstanceChild, Load);
+				FillControl(main.checkBoxLockFactoryReset, ref lng.CheckBoxes.LockFactoryReset, Load);
+				main.checkBoxLockFactoryResetWipe.Text = main.checkBoxLockFactoryReset.Text;
 				FillControl(main.gFormFolderFileDialog.checkBoxDialogIncludeSubfolderOwner, ref lng.CheckBoxes.DialogIncudeSubfolders, Load);
 				FillControl(main.gFormFolderFileDialog.checkBoxDontSetExecuteChild, ref lng.CheckBoxes.DontSetExecuteChild, Load);
 				FillControl(main.buttonGUIDApply, ref lng.Buttons.Apply, Load);
@@ -139,6 +141,24 @@ namespace BlueStacksTweaker4
 				text3 = buttonPhoneApply.Text = text;
 				text5 = buttonUtilsCompressFull.Text = text3;
 				buttonDPIApply.Text = text5;
+				FillControl(main.buttonRootUnlock, ref lng.Buttons.Unlock, Load);
+				FillControl(main.buttonShell, ref lng.Buttons.Shell, Load);
+				FillControl(main.buttonStartBS, ref lng.Buttons.StartBS, Load);
+				FillControl(main.buttonStopBS, ref lng.Buttons.StopBS, Load);
+				FillControl(main.buttonFullStopBS, ref lng.Buttons.FullStopBS, Load);
+				FillControl(main.buttonForceKillBS, ref lng.Buttons.ForceKillBS, Load);
+				FillControl(main.buttonWipeData, ref lng.Buttons.WipeData, Load);
+				FillControl(main.buttonWipeSDCard, ref lng.Buttons.WipeSDCard, Load);
+				FillControl(main.buttonWipeDataResize, ref lng.Buttons.WipeDataResize, Load);
+				FillControl(main.buttonWipeSDCardResize, ref lng.Buttons.WipeSDCardResize, Load);
+				FillControl(main.buttonHowToSettings, ref lng.Buttons.HowTo, Load);
+				Button buttonHowToConfig = main.buttonHowToConfig;
+				Button buttonHowToHelpers = main.buttonHowToHelpers;
+				Button buttonHowToUtils = main.buttonHowToUtils;
+				text = main.buttonHowToOem.Text = main.buttonHowToSettings.Text;
+				text3 = buttonHowToUtils.Text = text;
+				text5 = buttonHowToHelpers.Text = text3;
+				buttonHowToConfig.Text = text5;
 				FillControl(main.buttonGoogleAdvIDRead, ref lng.Buttons.Read, Load);
 				FillControl(main.buttonGoogleAdvIDChange, ref lng.Buttons.Change, Load);
 				FillControl(main.buttonGUIDRandom, ref lng.Buttons.Random, Load);
@@ -183,29 +203,32 @@ namespace BlueStacksTweaker4
 				FillControl(main.radioButton7, ref lng.RadioButtons.Every7Day, Load);
 				FillControl(main.radioButton30, ref lng.RadioButtons.Every30Day, Load);
 				FillControl(main.radioButton0, ref lng.RadioButtons.EveryDayOff, Load);
-				FillControl(ref S.INFO.BS_RUNNING, ref lng.StaticStrings.BSRunning, Load);
-				FillControl(ref S.INFO.ADB_CONNECTED, ref lng.StaticStrings.ADBConnected, Load);
-				FillControl(ref S.INFO.PROGRAM_DIR, ref lng.StaticStrings.ProgramDir, Load);
-				FillControl(ref S.INFO.USERDATA_DIR, ref lng.StaticStrings.UserDataDir, Load);
-				FillControl(ref S.INFO.VERSION, ref lng.StaticStrings.Version, Load);
-				FillControl(ref S.INFO.CLIENT_VERSION, ref lng.StaticStrings.ClientVersion, Load);
-				FillControl(ref S.INFO.TOTAL_RAM, ref lng.StaticStrings.TotalRam, Load);
-				FillControl(ref S.INFO.FREE_SPACE, ref lng.StaticStrings.FreeSpace, Load);
-				FillControl(ref S.INFO.ACCEPT_DELETE_FOLDER, ref lng.StaticStrings.AcceptDeleteFolder, Load);
-				FillControl(ref S.INFO.ACCEPT_DELETE_FILE, ref lng.StaticStrings.AcceptDeleteFile, Load);
-				FillControl(ref S.INFO.BEFORE, ref lng.StaticStrings.Before, Load);
-				FillControl(ref S.INFO.AFTER, ref lng.StaticStrings.After, Load);
-				FillControl(ref S.INFO.UPDATE_PROFILE, ref lng.StaticStrings.UpdateProfile, Load);
-				FillControl(ref S.INFO.ENABLE_PROFILE, ref lng.StaticStrings.EnableProfile, Load);
-				FillControl(ref S.INFO.NEW_VERSION, ref lng.StaticStrings.NewVersion, Load);
-				FillControl(ref S.INFO.NO_UPDATES, ref lng.StaticStrings.NoUpdate, Load);
-				FillControl(ref S.INFO.REMOVE_INSTANCES, ref lng.StaticStrings.RemoveInstances, Load);
-				main.labelHintFactoryReset.Text = S.INFO.REMOVE_INSTANCES;
+				FillControl(main.checkedListBoxCompress, 0, ref lng.MenuItems.System, Load);
+				FillControl(main.checkedListBoxCompress, 1, ref lng.MenuItems.Data, Load);
+				FillControl(main.checkedListBoxCompress, 2, ref lng.MenuItems.SDCard, Load);
+				FillControl(ref Lng.BS_RUNNING, ref lng.StaticStrings.BSRunning, Load);
+				FillControl(ref Lng.ADB_CONNECTED, ref lng.StaticStrings.ADBConnected, Load);
+				FillControl(ref Lng.PROGRAM_DIR, ref lng.StaticStrings.ProgramDir, Load);
+				FillControl(ref Lng.USERDATA_DIR, ref lng.StaticStrings.UserDataDir, Load);
+				FillControl(ref Lng.VERSION, ref lng.StaticStrings.Version, Load);
+				FillControl(ref Lng.CLIENT_VERSION, ref lng.StaticStrings.ClientVersion, Load);
+				FillControl(ref Lng.TOTAL_RAM, ref lng.StaticStrings.TotalRam, Load);
+				FillControl(ref Lng.FREE_SPACE, ref lng.StaticStrings.FreeSpace, Load);
+				FillControl(ref Lng.ACCEPT_DELETE_FOLDER, ref lng.StaticStrings.AcceptDeleteFolder, Load);
+				FillControl(ref Lng.ACCEPT_DELETE_FILE, ref lng.StaticStrings.AcceptDeleteFile, Load);
+				FillControl(ref Lng.BEFORE, ref lng.StaticStrings.Before, Load);
+				FillControl(ref Lng.AFTER, ref lng.StaticStrings.After, Load);
+				FillControl(ref Lng.UPDATE_PROFILE, ref lng.StaticStrings.UpdateProfile, Load);
+				FillControl(ref Lng.ENABLE_PROFILE, ref lng.StaticStrings.EnableProfile, Load);
+				FillControl(ref Lng.NEW_VERSION, ref lng.StaticStrings.NewVersion, Load);
+				FillControl(ref Lng.NO_UPDATES, ref lng.StaticStrings.NoUpdate, Load);
+				FillControl(ref Lng.REMOVE_INSTANCES, ref lng.StaticStrings.RemoveInstances, Load);
+				main.labelHintFactoryReset.Text = Lng.REMOVE_INSTANCES;
 				main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.READ, e);
+				Logs.E(S.Action.READ, e);
 			}
 		}
 
@@ -221,6 +244,21 @@ namespace BlueStacksTweaker4
 			else
 			{
 				LngText = control.Text;
+			}
+		}
+
+		private static void FillControl(CheckedListBox checkedListBox, int index, ref string LngText, bool Load)
+		{
+			if (Load)
+			{
+				if (checkedListBox.Items.Count > index && !string.IsNullOrEmpty(LngText))
+				{
+					checkedListBox.Items[index] = LngText;
+				}
+			}
+			else if (checkedListBox.Items.Count > index)
+			{
+				LngText = checkedListBox.Items[index].ToString();
 			}
 		}
 

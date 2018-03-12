@@ -88,14 +88,14 @@ namespace bs
 					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", "");
 					if (text != "device" && (!text.Contains("daemon") || FullLog))
 					{
-						Logs.L_3(S.ACTION.ADB + " Run", text.Trim());
+						Logs.L_3(S.Action.ADB + " Run", text.Trim());
 					}
 				}
 				return text.Trim();
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -109,7 +109,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				return string.Empty;
 			}
 		}
@@ -121,19 +121,19 @@ namespace bs
 				psi.RedirectStandardOutput = false;
 				psi.RedirectStandardError = false;
 				Process.Start(psi);
-				Logs.L_3(S.ACTION.ADB + " NoRead", psi.Arguments);
+				Logs.L_3(S.Action.ADB + " NoRead", psi.Arguments);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 			}
 		}
 
 		public static State AdbStatus()
 		{
-			string text = new Adb(S.ADB.DEVICES, Redirect.RedirectStandardOutput).Run().Replace("devices", "");
+			string text = new Adb("devices", Redirect.RedirectStandardOutput).Run().Replace("devices", "");
 			State state = ((!text.Contains("localhost") || !text.Contains(State.device.ToString())) ? State.NotConnected : State.Connected);
-			Logs.L_00(S.ACTION.ADB, S.ADB.GET_STATE, state, true);
+			Logs.L_00(S.Action.ADB, S.ADB.GET_STATE, state, true);
 			return state;
 		}
 
@@ -144,14 +144,14 @@ namespace bs
 
 		public static void KillAdb()
 		{
-			new Adb(S.ADB.KILL_SERVER, Redirect.RedirectStandardOutput).Run();
-			Logs.L_00(S.ACTION.ADB, S.ADB.KILL_SERVER, true);
+			new Adb("kill-server", Redirect.RedirectStandardOutput).Run();
+			Logs.L_00(S.Action.ADB, S.ADB.KILL_SERVER, true);
 		}
 
 		public static void ConnectTcp()
 		{
 			new Adb("connect " + SpecificDevice, Redirect.RedirectStandardOutput).Run();
-			Logs.L_3(S.ACTION.ADB, SpecificDevice, true);
+			Logs.L_3(S.Action.ADB, SpecificDevice, true);
 		}
 
 		public static string Process_Count(string ProcessName, int line)
@@ -205,7 +205,7 @@ namespace bs
 				new Adb("shell /system/xbin/bstk/su 0 chmod 777 /system/etc/init.sh", Redirect.RedirectStandardOutput).Run();
 				flag = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 echo -e \\'#!/system/bin/sh\\\\n# $(date). Process:" + ProcessName + " count\\\\n/system/xbin/bstk/su 0 ps \\| grep " + ProcessName + " \\| awk \\\\047{print \\$2}\\\\047 \\> /data/" + ProcessName + ".txt\\' > /system/etc/init.sh\"", Redirect.RedirectStandardOutput).Run());
 			}
-			Logs.L_3(S.ActionEnum.InitMaker, flag);
+			Logs.L_3(S.Action.InitMaker, flag);
 			return flag;
 		}
 

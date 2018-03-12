@@ -60,7 +60,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE_TO_REG, e);
+				Logs.E(S.Action.WRITE_TO_REG, e);
 				return false;
 			}
 			return true;
@@ -98,7 +98,7 @@ namespace bs
 		{
 			string text = Path.Combine(P.DIR.Tweaker.Backup, BackupName, "accounts.db");
 			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("pull -p /data/system/users/0/accounts.db \"" + text + "\"", Adb.Redirect.RedirectStandardError).Run().Contains("100%") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_5(S.ACTION.GET_ACCOUNTS_DB, flag);
+			Logs.L_5(S.Action.GET_ACCOUNTS_DB, flag);
 			return flag;
 		}
 
@@ -107,7 +107,7 @@ namespace bs
 			string text = Path.Combine(P.DIR.Tweaker.Backup, BackupName, "accounts.db");
 			new Adb("shell /system/xbin/bstk/su 0 touch /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run();
 			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 666 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + text + "\" /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 1000 /data/system/users/0/accounts.db", Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_5(S.ACTION.LOAD_ACCOUNTS_DB, flag);
+			Logs.L_5(S.Action.LOAD_ACCOUNTS_DB, flag);
 			return flag;
 		}
 	}

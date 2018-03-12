@@ -186,7 +186,6 @@ namespace BlueStacksTweaker4
 			this.tabPageOem = new System.Windows.Forms.TabPage();
 			this.groupBox6 = new System.Windows.Forms.GroupBox();
 			this.buttonHowToOem = new System.Windows.Forms.Button();
-			this.pictureBoxSignInWithGoogle = new System.Windows.Forms.PictureBox();
 			this.labelRestartBStoApllyChanges = new System.Windows.Forms.Label();
 			this.labelIsUseFrontendBanner = new System.Windows.Forms.Label();
 			this.labelIsGamePadEnabled = new System.Windows.Forms.Label();
@@ -281,6 +280,7 @@ namespace BlueStacksTweaker4
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
 			this.buttonUpdateInstance = new System.Windows.Forms.Button();
+			this.labelLoginWithGoogle = new System.Windows.Forms.Label();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBox10.SuspendLayout();
@@ -327,7 +327,6 @@ namespace BlueStacksTweaker4
 			this.groupBoxCompress.SuspendLayout();
 			this.tabPageOem.SuspendLayout();
 			this.groupBox6.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)this.pictureBoxSignInWithGoogle).BeginInit();
 			this.tabPageFileCommander.SuspendLayout();
 			this.panelFCRight.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewFCRight).BeginInit();
@@ -594,12 +593,12 @@ namespace BlueStacksTweaker4
 			this.buttonRootUnlock.AutoSize = true;
 			this.buttonRootUnlock.Image = BlueStacksTweaker4.Properties.Resources.Apply;
 			this.buttonRootUnlock.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonRootUnlock.Location = new System.Drawing.Point(35, 0);
+			this.buttonRootUnlock.Location = new System.Drawing.Point(4, 0);
 			this.buttonRootUnlock.Name = "buttonRootUnlock";
-			this.buttonRootUnlock.Size = new System.Drawing.Size(113, 41);
+			this.buttonRootUnlock.Size = new System.Drawing.Size(172, 41);
 			this.buttonRootUnlock.TabIndex = 2;
 			this.buttonRootUnlock.Tag = "Unlock";
-			this.buttonRootUnlock.Text = "Unlock (multi)";
+			this.buttonRootUnlock.Text = "Unlock";
 			this.buttonRootUnlock.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.buttonRootUnlock.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonRootUnlock.UseVisualStyleBackColor = true;
@@ -1591,7 +1590,7 @@ namespace BlueStacksTweaker4
 			this.checkBoxLockFactoryReset.AutoSize = true;
 			this.checkBoxLockFactoryReset.Checked = true;
 			this.checkBoxLockFactoryReset.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.checkBoxLockFactoryReset.Location = new System.Drawing.Point(150, 9);
+			this.checkBoxLockFactoryReset.Location = new System.Drawing.Point(98, 8);
 			this.checkBoxLockFactoryReset.Name = "checkBoxLockFactoryReset";
 			this.checkBoxLockFactoryReset.Size = new System.Drawing.Size(50, 17);
 			this.checkBoxLockFactoryReset.TabIndex = 17;
@@ -1709,7 +1708,7 @@ namespace BlueStacksTweaker4
 			this.checkedListBoxCompress.Items.AddRange(new object[3] { "System", "Data", "SDCard" });
 			this.checkedListBoxCompress.Location = new System.Drawing.Point(9, 20);
 			this.checkedListBoxCompress.Name = "checkedListBoxCompress";
-			this.checkedListBoxCompress.Size = new System.Drawing.Size(100, 49);
+			this.checkedListBoxCompress.Size = new System.Drawing.Size(132, 49);
 			this.checkedListBoxCompress.TabIndex = 7;
 			this.buttonUtilsCompressFull.Image = BlueStacksTweaker4.Properties.Resources.Apply;
 			this.buttonUtilsCompressFull.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -1737,7 +1736,6 @@ namespace BlueStacksTweaker4
 			this.tabPageOem.Text = "Oem";
 			this.tabPageOem.UseVisualStyleBackColor = true;
 			this.groupBox6.Controls.Add(this.buttonHowToOem);
-			this.groupBox6.Controls.Add(this.pictureBoxSignInWithGoogle);
 			this.groupBox6.Controls.Add(this.labelRestartBStoApllyChanges);
 			this.groupBox6.Controls.Add(this.labelIsUseFrontendBanner);
 			this.groupBox6.Controls.Add(this.labelIsGamePadEnabled);
@@ -1749,6 +1747,7 @@ namespace BlueStacksTweaker4
 			this.groupBox6.Controls.Add(this.labelWallPaperTempHack);
 			this.groupBox6.Controls.Add(this.labelIsWallpaperChangeAllowed);
 			this.groupBox6.Controls.Add(this.labelIsFriendsEnabled);
+			this.groupBox6.Controls.Add(this.labelLoginWithGoogle);
 			this.groupBox6.Controls.Add(this.labelIsGiftPackEnabled);
 			this.groupBox6.Controls.Add(this.labelIsAddGoLiveButton);
 			this.groupBox6.Controls.Add(this.checkBoxIsAddChatButton);
@@ -1773,13 +1772,6 @@ namespace BlueStacksTweaker4
 			this.buttonHowToOem.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonHowToOem.UseVisualStyleBackColor = true;
 			this.buttonHowToOem.Click += new System.EventHandler(buttonHowTo_Click);
-			this.pictureBoxSignInWithGoogle.Image = BlueStacksTweaker4.Properties.Resources.GoogleSignin;
-			this.pictureBoxSignInWithGoogle.Location = new System.Drawing.Point(318, 13);
-			this.pictureBoxSignInWithGoogle.Name = "pictureBoxSignInWithGoogle";
-			this.pictureBoxSignInWithGoogle.Size = new System.Drawing.Size(217, 47);
-			this.pictureBoxSignInWithGoogle.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-			this.pictureBoxSignInWithGoogle.TabIndex = 4;
-			this.pictureBoxSignInWithGoogle.TabStop = false;
 			this.labelRestartBStoApllyChanges.AutoSize = true;
 			this.labelRestartBStoApllyChanges.Location = new System.Drawing.Point(6, 261);
 			this.labelRestartBStoApllyChanges.Name = "labelRestartBStoApllyChanges";
@@ -2043,7 +2035,7 @@ namespace BlueStacksTweaker4
 			this.buttonShell.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonShell.Location = new System.Drawing.Point(165, 3);
 			this.buttonShell.Name = "buttonShell";
-			this.buttonShell.Size = new System.Drawing.Size(43, 50);
+			this.buttonShell.Size = new System.Drawing.Size(57, 50);
 			this.buttonShell.TabIndex = 11;
 			this.buttonShell.Tag = "True";
 			this.buttonShell.Text = "Shell";
@@ -2535,9 +2527,9 @@ namespace BlueStacksTweaker4
 			this.groupBoxRadioAutoCheck.Controls.Add(this.radioButton30);
 			this.groupBoxRadioAutoCheck.Controls.Add(this.radioButton7);
 			this.groupBoxRadioAutoCheck.Controls.Add(this.radioButton1);
-			this.groupBoxRadioAutoCheck.Location = new System.Drawing.Point(0, 133);
+			this.groupBoxRadioAutoCheck.Location = new System.Drawing.Point(6, 133);
 			this.groupBoxRadioAutoCheck.Name = "groupBoxRadioAutoCheck";
-			this.groupBoxRadioAutoCheck.Size = new System.Drawing.Size(238, 122);
+			this.groupBoxRadioAutoCheck.Size = new System.Drawing.Size(232, 122);
 			this.groupBoxRadioAutoCheck.TabIndex = 5;
 			this.groupBoxRadioAutoCheck.TabStop = false;
 			this.groupBoxRadioAutoCheck.Text = "Check for updates";
@@ -2618,6 +2610,12 @@ namespace BlueStacksTweaker4
 			this.buttonUpdateInstance.TabIndex = 12;
 			this.buttonUpdateInstance.UseVisualStyleBackColor = true;
 			this.buttonUpdateInstance.Click += new System.EventHandler(buttonUpdateInstance_Click);
+			this.labelLoginWithGoogle.AutoSize = true;
+			this.labelLoginWithGoogle.Location = new System.Drawing.Point(318, 30);
+			this.labelLoginWithGoogle.Name = "labelLoginWithGoogle";
+			this.labelLoginWithGoogle.Size = new System.Drawing.Size(92, 13);
+			this.labelLoginWithGoogle.TabIndex = 1;
+			this.labelLoginWithGoogle.Text = "Login with Google";
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
@@ -2699,7 +2697,6 @@ namespace BlueStacksTweaker4
 			this.tabPageOem.ResumeLayout(false);
 			this.groupBox6.ResumeLayout(false);
 			this.groupBox6.PerformLayout();
-			((System.ComponentModel.ISupportInitialize)this.pictureBoxSignInWithGoogle).EndInit();
 			this.tabPageFileCommander.ResumeLayout(false);
 			this.panelFCRight.ResumeLayout(false);
 			this.panelFCRight.PerformLayout();
@@ -3099,8 +3096,6 @@ namespace BlueStacksTweaker4
 
 		internal Button buttonBackupLoad;
 
-		internal PictureBox pictureBoxSignInWithGoogle;
-
 		private ToolStripStatusLabel toolStripStatusLabelXDA;
 
 		public Button buttonFindPatchMyAppsOnly;
@@ -3218,5 +3213,7 @@ namespace BlueStacksTweaker4
 		internal Button buttonThemePatchOn;
 
 		internal Button buttonThemePatchOff;
+
+		internal Label labelLoginWithGoogle;
 	}
 }

@@ -198,7 +198,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.WRITE_TO_REG, e);
+				Logs.E(S.Action.WRITE_TO_REG, e);
 				return false;
 			}
 			return true;

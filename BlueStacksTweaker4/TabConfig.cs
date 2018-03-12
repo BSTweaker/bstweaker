@@ -86,14 +86,14 @@ namespace BlueStacksTweaker4
 						Profile profile2 = dataGridViewProfiles[0, i].Value as Profile;
 						if ((profile2.Name.ToLower() == text.ToLower()) | (new DirectoryInfo(profile2.DataDir).Name.ToLower() == new DirectoryInfo(text2).Name.ToLower()))
 						{
-							Logs.L_4(S.ACTION.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false);
+							Logs.L_4(S.Action.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false);
 							return;
 						}
 					}
 					string fileName = Path.Combine(P.DIR.Tweaker.Profiles, profile.Name + ".xml");
 					if (Directory.Exists(text2))
 					{
-						Logs.L_4(S.ACTION.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false);
+						Logs.L_4(S.Action.CREATE_PROFILE, S.RESULT.ALREADY_EXIST, false);
 						return;
 					}
 					if (!CopyDataDir_Click(text2))
@@ -109,9 +109,9 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.CREATE_PROFILE, e2);
+				Logs.E(S.Action.CREATE_PROFILE, e2);
 			}
-			Logs.L_4(S.ACTION.CREATE_PROFILE, flag);
+			Logs.L_4(S.Action.CREATE_PROFILE, flag);
 			DataGridViewProfiles_SelectionChanged(sender, e);
 		}
 
@@ -127,13 +127,13 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.COPY, e);
+				Logs.E(S.Action.COPY, e);
 				if (Directory.Exists(NewDirectory))
 				{
 					Directory.Delete(NewDirectory, true);
 				}
 			}
-			Logs.L_4(S.ACTION.COPY, flag);
+			Logs.L_4(S.Action.COPY, flag);
 			return flag;
 		}
 
@@ -192,9 +192,9 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.SAVE_PROFILE, e2);
+				Logs.E(S.Action.SAVE_PROFILE, e2);
 			}
-			Logs.L_5(S.ACTION.SAVE_PROFILE, flag);
+			Logs.L_5(S.Action.SAVE_PROFILE, flag);
 			DataGridViewProfiles_SelectionChanged(sender, e);
 		}
 
@@ -225,7 +225,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.SWITCH_PROFILE, e);
+				Logs.E(S.Action.SWITCH_PROFILE, e);
 			}
 			return result;
 		}
@@ -243,9 +243,9 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.LOAD_PROFILE, e2);
+				Logs.E(S.Action.LOAD_PROFILE, e2);
 			}
-			Logs.L_5(S.ACTION.LOAD_PROFILE, flag);
+			Logs.L_5(S.Action.LOAD_PROFILE, flag);
 			DataGridViewProfiles_SelectionChanged(sender, e);
 		}
 
@@ -271,7 +271,7 @@ namespace BlueStacksTweaker4
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACTION.CREATE_ANDROID_BSTK, e);
+					Logs.E(S.Action.CREATE_ANDROID_BSTK, e);
 				}
 			}
 			return result;
@@ -299,7 +299,7 @@ namespace BlueStacksTweaker4
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
-			Logs.L_3(S.ACTION.UNREGISTERVM, text, flag);
+			Logs.L_3(S.Action.UNREGISTERVM, text, flag);
 			return flag;
 		}
 
@@ -325,7 +325,7 @@ namespace BlueStacksTweaker4
 			}
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
-			Logs.L_3(S.ACTION.REGISTERVM, text, flag);
+			Logs.L_3(S.Action.REGISTERVM, text, flag);
 			return flag;
 		}
 
@@ -443,7 +443,7 @@ namespace BlueStacksTweaker4
 				ComputerInfo rAM = ComputerInfo.GetRAM();
 				main.numericUpDownRAM.Minimum = 768m;
 				main.numericUpDownRAM.Maximum = ((rAM.iTotalRam / 2 > 4096) ? 4096 : (rAM.iTotalRam / 2));
-				main.labelTotalRAM.Text = string.Format("{0}: {1}", S.INFO.TOTAL_RAM, rAM.sTotalRam);
+				main.labelTotalRAM.Text = string.Format("{0}: {1}", Lng.TOTAL_RAM, rAM.sTotalRam);
 			}
 			catch
 			{
@@ -484,7 +484,7 @@ namespace BlueStacksTweaker4
 		internal void ButtonResolutionApply_Click(object sender, EventArgs e)
 		{
 			bool flag = new Resolution((int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value).Write();
-			Logs.L_4(S.ACTION.RESOLUTION, string.Format("{0}x{1}", (int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value), flag);
+			Logs.L_4(S.Action.RESOLUTION, string.Format("{0}x{1}", (int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value), flag);
 		}
 
 		internal void ButtonProfileDelete_Click(object sender, EventArgs e)
@@ -510,9 +510,9 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.DELETE_PROFILE, e2);
+				Logs.E(S.Action.DELETE_PROFILE, e2);
 			}
-			Logs.L_5(S.ACTION.DELETE_PROFILE, flag);
+			Logs.L_5(S.Action.DELETE_PROFILE, flag);
 			if (flag)
 			{
 				TabPageConfig_Enter(sender, e);
@@ -536,7 +536,7 @@ namespace BlueStacksTweaker4
 			}
 			catch (Exception e2)
 			{
-				Logs.E(S.ACTION.LOAD_PROFILE, e2);
+				Logs.E(S.Action.LOAD_PROFILE, e2);
 			}
 			main.buttonProfileDelete.Enabled = enabled;
 		}

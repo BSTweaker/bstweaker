@@ -72,11 +72,11 @@ namespace bs
 			try
 			{
 				Process.Start(psi);
-				Logs.L_4(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), true);
+				Logs.L_4(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), true);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
+				Logs.E(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 				result = false;
 			}
 			return result;
@@ -93,22 +93,22 @@ namespace bs
 					{
 						if (process.Id == Process.GetCurrentProcess().Id)
 						{
-							Logs.L_0(S.ActionEnum.NoNeedKill, process.ProcessName, true);
+							Logs.L_0(S.Action.NoNeedKill, process.ProcessName, true);
 							continue;
 						}
-						Logs.L_0(S.ActionEnum.TryToKill, process.ProcessName, true);
+						Logs.L_0(S.Action.TryToKill, process.ProcessName, true);
 						process.Kill();
 						process.WaitForExit(1000);
-						Logs.L_4(S.ActionEnum.Kill, process.ProcessName, true);
+						Logs.L_4(S.Action.Kill, process.ProcessName, true);
 					}
 				}
 				catch (Exception e)
 				{
-					Logs.E(S.ACatch.Kill, process, e);
+					Logs.E(S.Catch.Kill, process, e);
 					return false;
 				}
 			}
-			Logs.L_4(S.ActionEnum.Kill, true);
+			Logs.L_4(S.Action.Kill, true);
 			return true;
 		}
 

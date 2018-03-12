@@ -338,7 +338,7 @@ namespace bs
 					stringBuilder.Append(((StaticErrorEnum)(text.Length - 1 - num)/*cast due to .constrained prefix*/).ToString() + " ");
 				}
 			}
-			Logs.L_3(S.ACTION.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, stringBuilder.ToString().Trim()));
+			Logs.L_3(S.Action.Error, string.Format("IsNotAllFilled: {0} Code: {1}", IMEI, stringBuilder.ToString().Trim()));
 		}
 
 		public override bool Equals(object obj)
@@ -385,7 +385,7 @@ namespace bs
 				num = ((num % 10 != 0) ? (10 - num % 10) : 0);
 				if (num.ToString() != source.Substring(source.Length - 1, 1))
 				{
-					Logs.L_3(S.ACTION.Error, string.Format("Invalid IMEI: {0}", source));
+					Logs.L_3(S.Action.Error, string.Format("Invalid IMEI: {0}", source));
 				}
 				return num.ToString() == source.Substring(source.Length - 1, 1);
 			}

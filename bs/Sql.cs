@@ -62,7 +62,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_3(S.ActionEnum.AddToBlackList, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.Action.AddToBlackList, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -81,7 +81,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_3(S.ActionEnum.AddToUsedList, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.Action.AddToUsedList, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -100,7 +100,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_3(S.ActionEnum.DeleteBlackIp, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.Action.DeleteBlackIp, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -119,7 +119,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_3(S.ActionEnum.DeleteUsedIp, text, text == CORRECT_ANSWER);
+				Logs.L_3(S.Action.DeleteUsedIp, text, text == CORRECT_ANSWER);
 				return text == CORRECT_ANSWER;
 			}
 
@@ -138,7 +138,7 @@ namespace bs
 						Value = ipAddress
 					}
 				}).GetString();
-				Logs.L_3(S.ActionEnum.CheckIpIsNotInBlacklist, text, text == "0");
+				Logs.L_3(S.Action.CheckIpIsNotInBlacklist, text, text == "0");
 				return text == "0";
 			}
 
@@ -162,7 +162,7 @@ namespace bs
 						Value = CheckByOctet.ToString()
 					}
 				}).GetString();
-				Logs.L_3(S.ActionEnum.CheckIpIsNotInUsedlist, text, text == "0");
+				Logs.L_3(S.Action.CheckIpIsNotInUsedlist, text, text == "0");
 				return text == "0";
 			}
 		}

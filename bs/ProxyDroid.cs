@@ -64,7 +64,7 @@ namespace bs
 			{
 				Logs.E("Create proxydroid: ", e);
 			}
-			Logs.L_3(S.ACTION.RUN_PROXY, IP + ":" + Port, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR);
+			Logs.L_3(S.Action.RUN_PROXY, IP + ":" + Port, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR);
 			return flag;
 		}
 
@@ -91,7 +91,7 @@ namespace bs
 			{
 				Logs.E("Close proxydroid: ", e);
 			}
-			Logs.L_5(S.ACTION.STOP_PROXY, flag, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR);
+			Logs.L_5(S.Action.STOP_PROXY, flag, flag ? S.RESULT.PROXY_OK : S.RESULT.PROXY_ERR);
 			return flag;
 		}
 	}

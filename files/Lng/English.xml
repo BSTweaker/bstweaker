@@ -7,6 +7,8 @@
     <Helpers>Helpers</Helpers>
     <Utils>Utils</Utils>
     <Backup>Backup</Backup>
+    <FileManager>FM</FileManager>
+    <Oem>Oem</Oem>
   </Tabs>
   <GroupBoxes>
     <Info>Info</Info>
@@ -42,6 +44,8 @@
     <ChangeOwner>Change Owner</ChangeOwner>
     <ChangePermissions>Change Permissions</ChangePermissions>
     <GoToFolder>Go to Folder</GoToFolder>
+    <System>System</System>
+    <Data>Data</Data>
   </MenuItems>
   <Buttons>
     <Apply>Apply</Apply>
@@ -63,6 +67,17 @@
     <BackupSave>Save</BackupSave>
     <BackupLoad>Load</BackupLoad>
     <Close>Close</Close>
+    <Unlock>Unlock</Unlock>
+    <Shell>Shell</Shell>
+    <StartBS>Start BS</StartBS>
+    <StopBS>Stop BS</StopBS>
+    <FullStopBS>Full Stop BS</FullStopBS>
+    <ForceKillBS>Force Kill BS</ForceKillBS>
+    <WipeData>Wipe data</WipeData>
+    <WipeSDCard>Wipe sdcard</WipeSDCard>
+    <WipeDataResize>Resize data</WipeDataResize>
+    <WipeSDCardResize>Resize sdcard</WipeSDCardResize>
+    <HowTo>How-To</HowTo>
   </Buttons>
   <Labels>
     <StopBSForUse>Stop BlueStacks for use!</StopBSForUse>
@@ -97,6 +112,10 @@
     <DisableUpdater>Disable Autoupdater</DisableUpdater>
     <NotSupport>This version {0} is not supported!!!</NotSupport>
     <ManualCheck>Manual check</ManualCheck>
+    <Premium>Premium</Premium>
+    <Promo>Promo</Promo>
+    <Theme>Theme</Theme>
+    <LoginWithGoogle>Login with Google</LoginWithGoogle>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>
@@ -118,10 +137,11 @@
     <RemoveInstances>Remove all additional instances!</RemoveInstances>
   </StaticStrings>
   <CheckBoxes>
-    <EnableLog>Enable log</EnableLog>
+    <EnableLog>EnableLog</EnableLog>
     <DialogIncudeSubfolders>Set on all subfolders and files</DialogIncudeSubfolders>
     <DontSetExecuteChild>Don`t set execute on child files</DontSetExecuteChild>
     <InstanceChild>With childs</InstanceChild>
+    <LockFactoryReset>Lock</LockFactoryReset>
   </CheckBoxes>
   <RadioButtons>
     <Every1Day>1 time per day</Every1Day>

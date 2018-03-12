@@ -32,7 +32,7 @@ namespace BlueStacksTweaker4
 		private void WorkerForButtonCheckUpd_DoWork(object sender, DoWorkEventArgs e)
 		{
 			Thread.Sleep((int)e.Argument);
-			string result = new Http(S.LINK.CHECK_UPDATE).Get(false);
+			string result = new Http(S.Link.CheckUpdate).Get(false);
 			e.Result = result;
 		}
 
@@ -47,24 +47,24 @@ namespace BlueStacksTweaker4
 				{
 					FormNewVersion formNewVersion = new FormNewVersion();
 					Label labelResultUpdate = main.labelResultUpdate;
-					labelResultUpdate.Text = formNewVersion.labelNewVersion.Text = S.INFO.NEW_VERSION;
+					labelResultUpdate.Text = formNewVersion.labelNewVersion.Text = Lng.NEW_VERSION;
 					formNewVersion.buttonGoTo.Text = main.buttonOpenFolderBS.Text;
 					formNewVersion.buttonClose.Text = main.buttonClose.Text;
-					formNewVersion.Text = "BSTweaker. " + S.INFO.NEW_VERSION;
+					formNewVersion.Text = "BSTweaker. " + Lng.NEW_VERSION;
 					formNewVersion.ShowDialog();
 					if (formNewVersion.DialogResult == DialogResult.OK)
 					{
-						Process.Start(S.LINK.GOOGLE);
+						Process.Start(S.Link.GoogleDrive);
 					}
 				}
 				else
 				{
-					main.labelResultUpdate.Text = S.INFO.NO_UPDATES;
+					main.labelResultUpdate.Text = Lng.NO_UPDATES;
 				}
 			}
 			else
 			{
-				main.labelResultUpdate.Text = S.INFO.NO_UPDATES;
+				main.labelResultUpdate.Text = Lng.NO_UPDATES;
 			}
 			BSTweakerReg.WriteLastCheckUpdate(DateTime.UtcNow);
 		}

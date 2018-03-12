@@ -75,7 +75,7 @@ namespace bs
 				File.Delete(Path.Combine(path, xpref_config));
 			}
 			flag = Adb.AdbConnected() && new Adb("pull -p /data/data/com.lab.acchanger/shared_prefs/xpref_config.xml \"" + Path.Combine(path, xpref_config) + "\"", Adb.Redirect.RedirectStandardError).Run().Contains("100%");
-			Logs.L_3(S.ACTION.GetXposedSettings, flag);
+			Logs.L_3(S.Action.GetXposedSettings, flag);
 			return flag;
 		}
 
@@ -100,7 +100,7 @@ namespace bs
 					flag = false;
 				}
 			}
-			Logs.L_3(S.ACTION.ChangeXposed, flag);
+			Logs.L_3(S.Action.ChangeXposed, flag);
 			return flag;
 		}
 

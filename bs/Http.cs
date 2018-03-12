@@ -63,11 +63,11 @@ namespace bs
 				requestStream.Close();
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
 				Console.WriteLine(text);
-				Logs.L_3(S.ACTION.HTTP_POST, "Answer", text);
+				Logs.L_3(S.Action.HTTP_POST, "Answer", text);
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.HTTP_POST, url, e);
+				Logs.E(S.Action.HTTP_POST, url, e);
 			}
 			return text.Trim();
 		}
@@ -97,7 +97,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.ACTION.HTTP_GET, url, e);
+				Logs.E(S.Action.HTTP_GET, url, e);
 			}
 			return text.Trim();
 		}

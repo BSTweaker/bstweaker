@@ -52,7 +52,7 @@ namespace bs
 					}
 					catch (Exception e)
 					{
-						Logs.E(S.ACTION.OEM_CHANGE, e);
+						Logs.E(S.Action.OEM_CHANGE, e);
 					}
 				}
 				else
@@ -75,7 +75,7 @@ namespace bs
 					}
 					catch (Exception e2)
 					{
-						Logs.E(S.ACTION.OEM_CHANGE, e2);
+						Logs.E(S.Action.OEM_CHANGE, e2);
 					}
 				}
 			}
