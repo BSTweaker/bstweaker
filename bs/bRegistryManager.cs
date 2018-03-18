@@ -1,0 +1,209 @@
+using System;
+using Microsoft.Win32;
+
+namespace bs
+{
+	public class bRegistryManager
+	{
+		private RegistryKey mAgentKey;
+
+		private RegistryKey mBaseKey;
+
+		private string mBaseKeyPath = "";
+
+		private RegistryKey mCloudKey;
+
+		private string mCloudKeyPath = "";
+
+		private RegistryKey mGMBaseKey;
+
+		private string mGMBaseKeyPath = "";
+
+		private RegistryKey mGMConfigKey;
+
+		private string mGMConfigKeyPath = "";
+
+		private RegistryKey mGMFilterKey;
+
+		private RegistryKey mGMPreferencesKey;
+
+		private string mGMPreferencesKeyPath = "";
+
+		private RegistryKey mGMStatsKey;
+
+		private RegistryKey mGuestsKey;
+
+		private RegistryKey mHostConfigKey;
+
+		private string mHostConfigKeyPath = "";
+
+		private RegistryKey mLogRotatorKey;
+
+		private RegistryKey mLogRotatorServiceKey;
+
+		private RegistryKey mMonitorsKey;
+
+		private RegistryKey mUpdaterKey;
+
+		private RegistryKey mUpdaterManifestKey;
+
+		private RegistryKey mUserKey;
+
+		private static volatile bRegistryManager sInstance;
+
+		private static object syncRoot;
+
+		public static bRegistryManager Instance
+		{
+			get
+			{
+				if (sInstance == null)
+				{
+					lock (syncRoot)
+					{
+						if (sInstance == null)
+						{
+							bRegistryManager obj = new bRegistryManager();
+							obj.Init();
+							sInstance = obj;
+						}
+					}
+				}
+				return sInstance;
+			}
+			set
+			{
+				sInstance = value;
+			}
+		}
+
+		public string DataDir
+		{
+			get
+			{
+				return Read(ref mBaseKey, "DataDir", "");
+			}
+			set
+			{
+				Write(ref mBaseKey, "DataDir", value);
+			}
+		}
+
+		public string InstallDir
+		{
+			get
+			{
+				return Read(ref mBaseKey, "InstallDir", "");
+			}
+			set
+			{
+				Write(ref mBaseKey, "InstallDir", value);
+			}
+		}
+
+		public int PartnerServerPort
+		{
+			get
+			{
+				return Read(ref mHostConfigKey, "PartnerServerPort", 2871);
+			}
+			set
+			{
+				Write(ref mHostConfigKey, "PartnerServerPort", value);
+			}
+		}
+
+		public string Version
+		{
+			get
+			{
+				return Read(ref mBaseKey, "Version", "");
+			}
+			set
+			{
+				Write(ref mBaseKey, "Version", value);
+			}
+		}
+
+		private bRegistryManager()
+		{
+		}
+
+		static bRegistryManager()
+		{
+			sInstance = null;
+			syncRoot = new object();
+			sInstance = null;
+		}
+
+		private void Init()
+		{
+			mBaseKeyPath = "Software\\BlueStacks";
+			mGMBaseKeyPath = mBaseKeyPath + "\\BlueStacksGameManager";
+			mHostConfigKeyPath = mBaseKeyPath + "\\Config";
+			mCloudKeyPath = mBaseKeyPath + "Agent\\Cloud";
+			mGMConfigKeyPath = mBaseKeyPath + "\\BlueStacksGameManager\\Config";
+			mGMPreferencesKeyPath = mBaseKeyPath + "\\BlueStacksGameManager\\Preferences";
+			mBaseKey = InitKey(mBaseKeyPath);
+			mAgentKey = InitKey(mBaseKeyPath + "\\Agent");
+			mCloudKey = InitKey(mBaseKeyPath + "\\Agent\\Cloud");
+			mGMBaseKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager");
+			mGMConfigKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Config");
+			mGMFilterKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Filter");
+			mGMPreferencesKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Preferences");
+			mUserKey = InitKey(mBaseKeyPath + "\\User");
+			mGMStatsKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Stats");
+			mHostConfigKey = InitKey(mBaseKeyPath + "\\Config");
+			mGuestsKey = InitKey(mBaseKeyPath + "\\Guests");
+			mLogRotatorKey = InitKey(mBaseKeyPath + "\\LogRotator");
+			mLogRotatorServiceKey = InitKey(mBaseKeyPath + "\\LogRotatorService");
+			mMonitorsKey = InitKey(mBaseKeyPath + "\\Monitors");
+			mUpdaterKey = InitKey(mBaseKeyPath + "\\Updater");
+			mUpdaterManifestKey = InitKey(mBaseKeyPath + "\\Updater\\Manifest");
+		}
+
+		private static RegistryKey InitKey(string keyName)
+		{
+			return Registry.LocalMachine.OpenSubKey(keyName, true);
+		}
+
+		private T Read<T>(ref RegistryKey regKey, string Parameter, T DefaultValue, bool NeedLog = true)
+		{
+			bool flag = false;
+			T val = DefaultValue;
+			try
+			{
+				val = (T)regKey.GetValue(Parameter, DefaultValue);
+				flag = true;
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.ReadRegistry, regKey.Name + "/" + Parameter, e);
+			}
+			if (NeedLog)
+			{
+				Logs.L_3(S.Action.ReadRegistry, regKey.Name + "/" + Parameter, val, flag);
+			}
+			return val;
+		}
+
+		private void Write<T>(ref RegistryKey regKey, string Parameter, T value, bool NeedLog = true)
+		{
+			bool flag = false;
+			try
+			{
+				regKey.SetValue(Parameter, value);
+				regKey.Flush();
+				flag = true;
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.WriteToRegistry, regKey.Name + "/" + Parameter, e);
+			}
+			if (NeedLog)
+			{
+				Logs.L_3(S.Action.WriteToRegistry, regKey.Name + "/" + Parameter, value, flag);
+			}
+		}
+	}
+}

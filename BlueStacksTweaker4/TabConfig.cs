@@ -331,7 +331,7 @@ namespace BlueStacksTweaker4
 
 		private bool UpdateAllPaths()
 		{
-			main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
+			main.dataGridViewStaticInfo.DataSource = bBsStaticInfo.GetBsStaticInfoList();
 			return true;
 		}
 

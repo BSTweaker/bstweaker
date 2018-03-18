@@ -114,178 +114,88 @@ namespace bs
 
 		public class ADB
 		{
-			public static string DEVICES = "devices";
+			public static string DEVICES
+			{
+				get
+				{
+					return "devices";
+				}
+			}
 
-			public static string GET_STATE = "get-state";
+			public static string GET_STATE
+			{
+				get
+				{
+					return "get-state";
+				}
+			}
 
-			public static string KILL_SERVER = "kill-server";
+			public static string KILL_SERVER
+			{
+				get
+				{
+					return "kill-server";
+				}
+			}
 
-			public static string GET_ANDROID_ID = "get Android ID";
+			public static string GET_ANDROID_ID
+			{
+				get
+				{
+					return "get Android ID";
+				}
+			}
 
-			public static string SET_ANDROID_ID = "set Android ID";
+			public static string SET_ANDROID_ID
+			{
+				get
+				{
+					return "set Android ID";
+				}
+			}
 
-			public static string SET_PHONE = "set Phone";
+			public static string SET_PHONE
+			{
+				get
+				{
+					return "set Phone";
+				}
+			}
 
-			public static string SET_GOOGLE_ADV_ID = "set Google Adv ID";
+			public static string SET_GOOGLE_ADV_ID
+			{
+				get
+				{
+					return "set Google Adv ID";
+				}
+			}
 
-			public static string LS = "LS";
+			public static string LS
+			{
+				get
+				{
+					return "LS";
+				}
+			}
 		}
 
 		public class Action
 		{
-			private const string getXposedSettings = "Get current settings Xposed";
-
-			public static readonly object CAN_USE_IP = "Can use IP";
-
-			public static readonly object CHECK_PROXY = "Check Proxy";
-
-			public static readonly object CHECK_CONNECT = "Check Connect";
-
-			public static readonly object RUN_PROXY = "Run Proxy";
-
-			public static readonly object STOP_PROXY = "Stop Proxy";
-
-			public static string DEBUG = "Debug";
-
-			public static string START = "Start";
-
-			public static string STOP = "Stop";
-
-			public static string CHANGE = "Change";
-
-			public static string READ = "Read";
-
-			public static string WRITE = "Write";
-
-			public static string WRITE_TO_REG = "Write to Registry";
-
-			public static string COPY = "Copy";
-
-			public static string MOVE = "Move";
-
-			public static string PATCH = "Patch";
-
-			public static string UNPATCH = "UnPatch";
-
-			public static string RUN = "Run";
-
-			public static string ADB = "Adb";
-
-			public static string VBOX = "VBOX";
-
-			public static string GET = "Get";
-
-			public static string SET = "Set";
-
-			public static string SHOW = "Show";
-
-			public static string SWITCH = "Switch";
-
-			public static string FULL_STOP = "Full Stop";
-
-			public static string FORCE_KILL = "Force Kill";
-
-			public static string FIND_PATTERN = "Finding pattern";
-
-			public static string REPLACE_PATTERN = "Replace Pattern";
-
-			public static string WINDOW_OF_PURCHASE = "Window of Purchase";
-
-			public static string GOOGLE_SIGN_IN = "Google sign in";
-
-			public static string PREINSTALLED_SHORTCUTS = "Preinstalled Shortcuts";
-
-			public static string FRONTEND_BANNER = "Frontend banner";
-
-			public static string ROOT = "Root";
-
-			public static string GUID = "GUID Apply";
-
-			public static string RESOLUTION = "Resolution";
-
-			public static string SAVE_CLASS = "Save Class";
-
-			public static string LOAD_CLASS = "Load Class";
-
-			public static string RAM = "RAM";
-
-			public static string DPI = "DPI";
-
-			public static string PROGRESS = "Progress";
-
-			public static string DELETE = "Delete";
-
-			public static string CREATE_FOLDER = "Create Folder";
-
-			public static string REMOUNT = "Remount";
-
-			public static string INFO = "Info";
-
-			public static string COMPRESS = "Compression";
-
-			public static string LOAD_PROFILE = "Load profile";
-
-			public static string DELETE_PROFILE = "Delete profile";
-
-			public static string SAVE_PROFILE = "Save/update profile";
-
-			public static string SWITCH_PROFILE = "Switch profile";
-
-			public static string UNREGISTERVM = "Unregister VM";
-
-			public static string REGISTERVM = "Register VM";
-
-			public static string CREATE_PROFILE = "Create Profile";
-
-			public static string CREATE_ANDROID_BSTK = "Create Android.bstk";
-
-			public static string CREATE_BACKUP = "Create Backup";
-
-			public static string UPDATE_BACKUP = "Update Backup";
-
-			public static string LOAD_BACKUP = "Load Backup";
-
-			public static string GET_ACCOUNTS_DB = "Get accounts.db";
-
-			public static string LOAD_ACCOUNTS_DB = "Load accounts.db";
-
-			public static string SAVE_DATA = "Save data";
-
-			public static string LOAD_DATA = "Load data";
-
-			public static string CLEAN_APP = "Clean app";
-
-			public static string CLEAN_CACHE = "Clean cache";
-
-			public static string INSTALL_APP = "Install app";
-
-			public static string UNINSTALL_APP = "Uninstall app";
-
-			public static string OPEN_APP = "Open app";
-
-			public static string CLOSE_APP = "Close app";
-
-			public static string SEND_TEXT = "Send text";
-
-			public static string CHECK = "Check";
-
-			public static string DISABLE_ANIMATION = "Disable animation";
-
-			public static string OEM_CHANGE = "Oem change";
-
-			public static string HTTP_POST = "Http:POST";
-
-			public static string HTTP_GET = "Http:GET";
-
-			public static string STYLE = "Style";
-
-			public static string UPDATER = "Updater";
-
-			internal static readonly object Reboot = "Reboot";
-
-			internal static readonly object ChangeXposed = "Change Xposed";
-
-			public static readonly object GetApk = "GetApk";
+			public static string ReadRegistry
+			{
+				get
+				{
+					return "Read Registry";
+				}
+			}
+
+			public static string WriteToRegistry
+			{
+				get
+				{
+					return "Write to Registry";
+				}
+			}
 
 			public static string AddToBlackList
 			{
@@ -644,6 +554,614 @@ namespace bs
 				get
 				{
 					return "Get current settings Xposed";
+				}
+			}
+
+			public static string CAN_USE_IP
+			{
+				get
+				{
+					return "Can use IP";
+				}
+			}
+
+			public static string CHECK_PROXY
+			{
+				get
+				{
+					return "Check Proxy";
+				}
+			}
+
+			public static string CHECK_CONNECT
+			{
+				get
+				{
+					return "Check Connect";
+				}
+			}
+
+			public static string RUN_PROXY
+			{
+				get
+				{
+					return "Run Proxy";
+				}
+			}
+
+			public static string STOP_PROXY
+			{
+				get
+				{
+					return "Stop Proxy";
+				}
+			}
+
+			public static string Reboot
+			{
+				get
+				{
+					return "Reboot";
+				}
+			}
+
+			public static string ChangeXposed
+			{
+				get
+				{
+					return "Change Xposed";
+				}
+			}
+
+			public static string GetApk
+			{
+				get
+				{
+					return "GetApk";
+				}
+			}
+
+			public static string DEBUG
+			{
+				get
+				{
+					return "Debug";
+				}
+			}
+
+			public static string START
+			{
+				get
+				{
+					return "Start";
+				}
+			}
+
+			public static string STOP
+			{
+				get
+				{
+					return "Stop";
+				}
+			}
+
+			public static string CHANGE
+			{
+				get
+				{
+					return "Change";
+				}
+			}
+
+			public static string READ
+			{
+				get
+				{
+					return "Read";
+				}
+			}
+
+			public static string WRITE
+			{
+				get
+				{
+					return "Write";
+				}
+			}
+
+			public static string WRITE_TO_REG
+			{
+				get
+				{
+					return "Write to Registry";
+				}
+			}
+
+			public static string COPY
+			{
+				get
+				{
+					return "Copy";
+				}
+			}
+
+			public static string MOVE
+			{
+				get
+				{
+					return "Move";
+				}
+			}
+
+			public static string PATCH
+			{
+				get
+				{
+					return "Patch";
+				}
+			}
+
+			public static string UNPATCH
+			{
+				get
+				{
+					return "UnPatch";
+				}
+			}
+
+			public static string RUN
+			{
+				get
+				{
+					return "Run";
+				}
+			}
+
+			public static string ADB
+			{
+				get
+				{
+					return "Adb";
+				}
+			}
+
+			public static string VBOX
+			{
+				get
+				{
+					return "VBOX";
+				}
+			}
+
+			public static string GET
+			{
+				get
+				{
+					return "Get";
+				}
+			}
+
+			public static string SET
+			{
+				get
+				{
+					return "Set";
+				}
+			}
+
+			public static string SHOW
+			{
+				get
+				{
+					return "Show";
+				}
+			}
+
+			public static string SWITCH
+			{
+				get
+				{
+					return "Switch";
+				}
+			}
+
+			public static string FULL_STOP
+			{
+				get
+				{
+					return "Full Stop";
+				}
+			}
+
+			public static string FORCE_KILL
+			{
+				get
+				{
+					return "Force Kill";
+				}
+			}
+
+			public static string FIND_PATTERN
+			{
+				get
+				{
+					return "Finding pattern";
+				}
+			}
+
+			public static string REPLACE_PATTERN
+			{
+				get
+				{
+					return "Replace Pattern";
+				}
+			}
+
+			public static string WINDOW_OF_PURCHASE
+			{
+				get
+				{
+					return "Window of Purchase";
+				}
+			}
+
+			public static string GOOGLE_SIGN_IN
+			{
+				get
+				{
+					return "Google sign in";
+				}
+			}
+
+			public static string PREINSTALLED_SHORTCUTS
+			{
+				get
+				{
+					return "Preinstalled Shortcuts";
+				}
+			}
+
+			public static string FRONTEND_BANNER
+			{
+				get
+				{
+					return "Frontend banner";
+				}
+			}
+
+			public static string ROOT
+			{
+				get
+				{
+					return "Root";
+				}
+			}
+
+			public static string GUID
+			{
+				get
+				{
+					return "GUID Apply";
+				}
+			}
+
+			public static string RESOLUTION
+			{
+				get
+				{
+					return "Resolution";
+				}
+			}
+
+			public static string SAVE_CLASS
+			{
+				get
+				{
+					return "Save Class";
+				}
+			}
+
+			public static string LOAD_CLASS
+			{
+				get
+				{
+					return "Load Class";
+				}
+			}
+
+			public static string RAM
+			{
+				get
+				{
+					return "RAM";
+				}
+			}
+
+			public static string DPI
+			{
+				get
+				{
+					return "DPI";
+				}
+			}
+
+			public static string PROGRESS
+			{
+				get
+				{
+					return "Progress";
+				}
+			}
+
+			public static string DELETE
+			{
+				get
+				{
+					return "Delete";
+				}
+			}
+
+			public static string CREATE_FOLDER
+			{
+				get
+				{
+					return "Create Folder";
+				}
+			}
+
+			public static string REMOUNT
+			{
+				get
+				{
+					return "Remount";
+				}
+			}
+
+			public static string INFO
+			{
+				get
+				{
+					return "Info";
+				}
+			}
+
+			public static string COMPRESS
+			{
+				get
+				{
+					return "Compression";
+				}
+			}
+
+			public static string LOAD_PROFILE
+			{
+				get
+				{
+					return "Load profile";
+				}
+			}
+
+			public static string DELETE_PROFILE
+			{
+				get
+				{
+					return "Delete profile";
+				}
+			}
+
+			public static string SAVE_PROFILE
+			{
+				get
+				{
+					return "Save/update profile";
+				}
+			}
+
+			public static string SWITCH_PROFILE
+			{
+				get
+				{
+					return "Switch profile";
+				}
+			}
+
+			public static string UNREGISTERVM
+			{
+				get
+				{
+					return "Unregister VM";
+				}
+			}
+
+			public static string REGISTERVM
+			{
+				get
+				{
+					return "Register VM";
+				}
+			}
+
+			public static string CREATE_PROFILE
+			{
+				get
+				{
+					return "Create Profile";
+				}
+			}
+
+			public static string CREATE_ANDROID_BSTK
+			{
+				get
+				{
+					return "Create Android.bstk";
+				}
+			}
+
+			public static string CREATE_BACKUP
+			{
+				get
+				{
+					return "Create Backup";
+				}
+			}
+
+			public static string UPDATE_BACKUP
+			{
+				get
+				{
+					return "Update Backup";
+				}
+			}
+
+			public static string LOAD_BACKUP
+			{
+				get
+				{
+					return "Load Backup";
+				}
+			}
+
+			public static string GET_ACCOUNTS_DB
+			{
+				get
+				{
+					return "Get accounts.db";
+				}
+			}
+
+			public static string LOAD_ACCOUNTS_DB
+			{
+				get
+				{
+					return "Load accounts.db";
+				}
+			}
+
+			public static string SAVE_DATA
+			{
+				get
+				{
+					return "Save data";
+				}
+			}
+
+			public static string LOAD_DATA
+			{
+				get
+				{
+					return "Load data";
+				}
+			}
+
+			public static string CLEAN_APP
+			{
+				get
+				{
+					return "Clean app";
+				}
+			}
+
+			public static string CLEAN_CACHE
+			{
+				get
+				{
+					return "Clean cache";
+				}
+			}
+
+			public static string INSTALL_APP
+			{
+				get
+				{
+					return "Install app";
+				}
+			}
+
+			public static string UNINSTALL_APP
+			{
+				get
+				{
+					return "Uninstall app";
+				}
+			}
+
+			public static string OPEN_APP
+			{
+				get
+				{
+					return "Open app";
+				}
+			}
+
+			public static string CLOSE_APP
+			{
+				get
+				{
+					return "Close app";
+				}
+			}
+
+			public static string SEND_TEXT
+			{
+				get
+				{
+					return "Send text";
+				}
+			}
+
+			public static string CHECK
+			{
+				get
+				{
+					return "Check";
+				}
+			}
+
+			public static string DISABLE_ANIMATION
+			{
+				get
+				{
+					return "Disable animation";
+				}
+			}
+
+			public static string OEM_CHANGE
+			{
+				get
+				{
+					return "Oem change";
+				}
+			}
+
+			public static string HTTP_POST
+			{
+				get
+				{
+					return "Http:POST";
+				}
+			}
+
+			public static string HTTP_GET
+			{
+				get
+				{
+					return "Http:GET";
+				}
+			}
+
+			public static string STYLE
+			{
+				get
+				{
+					return "Style";
+				}
+			}
+
+			public static string UPDATER
+			{
+				get
+				{
+					return "Updater";
 				}
 			}
 		}

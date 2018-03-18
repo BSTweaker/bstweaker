@@ -44,7 +44,7 @@ namespace BlueStacksTweaker4
 			main.dataGridViewDiskSize.Columns["Size"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 			main.dataGridViewDiskSize.SelectionChanged += main.DataGridView_SelectionChanged;
 			main.DataGridViewSettings(main.dataGridViewStaticInfo);
-			main.dataGridViewStaticInfo.DataSource = Info.GetBsStaticInfoList();
+			main.dataGridViewStaticInfo.DataSource = bBsStaticInfo.GetBsStaticInfoList();
 			main.dataGridViewStaticInfo.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				Name = "Name",

@@ -300,6 +300,7 @@ namespace BlueStacksTweaker4
 					break;
 				}
 				e.Result = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " count=20 if=/dev/zero of=" + partition + "/Tmp/zero" + i + "_" + Utils.RandomHEX(4) + "\"", Adb.Redirect.RedirectStandardOutput).Run();
+				Console.WriteLine("dd:{0}", e.Result);
 			}
 		}
 

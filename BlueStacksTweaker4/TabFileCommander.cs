@@ -585,38 +585,48 @@ namespace BlueStacksTweaker4
 					string text2 = Path.Combine(Global.CurrentPathFCLeft.FullName, item);
 					string text3 = string.Format("{0}/{1}", Global.CurrentPathFCRight.FullName, item.Replace("\\", "/")).Replace("\\\\", "/").Replace("//", "/");
 					Directory.CreateDirectory(text2);
-					array2 = new Adb("shell \" /system/xbin/bstk/su 0 ls -la " + text3 + "  | grep ^- | awk '{OFS=\"\"|\"\"\"\"; print $4,$7}' \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
+					array2 = new Adb("shell \" /system/xbin/bstk/su 0 ls -la " + text3 + "  | grep ^- | awk '{OFS=\"\"|\"\"\"\";  $1=$1} {print}' \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
 					foreach (string text4 in array2)
 					{
-						if (!string.IsNullOrEmpty(text4) && text4.Contains("|"))
+						if (string.IsNullOrEmpty(text4) || !text4.Contains("|"))
 						{
-							string[] array3 = text4.Split('|');
-							FileInfoExtend fileInfoExtend2 = new FileInfoExtend
-							{
-								Name = array3[1],
-								FullName = string.Format("{0}/{1}", text3, array3[1]),
-								Length = Convert.ToInt64(array3[0])
-							};
-							FileInfoExtend to = new FileInfoExtend
-							{
-								Name = array3[1],
-								FullName = Path.Combine(text2, array3[1]),
-								Length = Convert.ToInt64(array3[0])
-							};
-							if (fileInfoExtend2.Length >= GetFreeSpace(true))
-							{
-								MessageBox.Show("Not enough free space", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
-								goto IL_00d1;
-							}
-							(e.Argument as CopyArg).From = fileInfoExtend2;
-							(e.Argument as CopyArg).To = to;
-							(e.Argument as CopyArg).CountDown = countDown;
-							if (Global.Worker.CancellationPending)
-							{
-								break;
-							}
-							_subWorkerForButtonFCCopyRight_DoWork(sender, e);
+							continue;
 						}
+						string[] array3 = text4.Split('|');
+						if (Global.BlueStacks4)
+						{
+							for (int j = 1; j < array3.Length - 1; j++)
+							{
+								array3[j] = array3[j + 1];
+							}
+						}
+						long result = 0L;
+						long.TryParse(array3[3], out result);
+						FileInfoExtend fileInfoExtend2 = new FileInfoExtend
+						{
+							Name = array3[6],
+							FullName = string.Format("{0}/{1}", text3, array3[6]),
+							Length = result
+						};
+						FileInfoExtend to = new FileInfoExtend
+						{
+							Name = array3[6],
+							FullName = Path.Combine(text2, array3[6]),
+							Length = result
+						};
+						if (fileInfoExtend2.Length >= GetFreeSpace(true))
+						{
+							MessageBox.Show("Not enough free space", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+							goto IL_00d1;
+						}
+						(e.Argument as CopyArg).From = fileInfoExtend2;
+						(e.Argument as CopyArg).To = to;
+						(e.Argument as CopyArg).CountDown = countDown;
+						if (Global.Worker.CancellationPending)
+						{
+							break;
+						}
+						_subWorkerForButtonFCCopyRight_DoWork(sender, e);
 					}
 				}
 				break;
@@ -689,7 +699,7 @@ namespace BlueStacksTweaker4
 			string[] array = Global.WorkerFCResult.ToString().Split('\r', '\n');
 			foreach (string text3 in array)
 			{
-				if (text3.Contains("bytes transferred") && text3.Contains(fileInfoExtend.Length.ToString()))
+				if ((text3.Contains("bytes transferred") | text3.Contains("copied")) && text3.Contains(fileInfoExtend.Length.ToString()))
 				{
 					Global.WorkerFCResult = text3;
 					e.Result = true;
@@ -880,6 +890,7 @@ namespace BlueStacksTweaker4
 			{
 				Logs.E(S.Action.DELETE, e2);
 			}
+			object result = e.Result;
 			int countDown = (e.Result as CopyArg).CountDown;
 			if ((e.Result as CopyArg).CountDown == -1)
 			{

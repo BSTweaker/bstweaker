@@ -11,13 +11,13 @@ namespace bs
 
 		public static bool QUEUE_LOGGING = true;
 
-		protected string action;
+		protected object action;
 
-		protected string comment;
+		protected object comment;
 
-		protected string value;
+		protected object value;
 
-		protected string result;
+		protected object result;
 
 		protected LogLevel logLevel;
 
@@ -60,7 +60,7 @@ namespace bs
 			{
 				lock (thisLockQueueMessage)
 				{
-					Global.QueueMessage.Enqueue(result);
+					Global.QueueMessage.Enqueue((result != null) ? result.ToString() : "");
 				}
 			}
 		}
@@ -75,6 +75,7 @@ namespace bs
 			{
 				try
 				{
+					Directory.CreateDirectory(P.DIR.Log);
 					using (StreamWriter streamWriter = new StreamWriter(new FileStream(outputFile, FileMode.Append, FileAccess.Write)))
 					{
 						if (this != null)
@@ -97,15 +98,15 @@ namespace bs
 			{
 				stringBuilder.Append(Task.CurrentId).Append(":");
 			}
-			if (!string.IsNullOrEmpty(action))
+			if (action != null)
 			{
 				stringBuilder.Append(action).Append(":");
 			}
-			if (!string.IsNullOrEmpty(comment))
+			if (comment != null)
 			{
 				stringBuilder.Append(comment).Append(":");
 			}
-			if (!string.IsNullOrEmpty(value))
+			if (value != null)
 			{
 				stringBuilder.Append(value).Append(":");
 			}

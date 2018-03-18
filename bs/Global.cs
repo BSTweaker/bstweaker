@@ -10,6 +10,12 @@ namespace bs
 {
 	public static class Global
 	{
+		public static bool Debug = false;
+
+		public static Stopwatch stopwatchTotal = new Stopwatch();
+
+		public static bBsDynamicInfo BsDynamicInfo = new bBsDynamicInfo();
+
 		public static int X;
 
 		public static int Y;

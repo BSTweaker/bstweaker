@@ -9,43 +9,6 @@ namespace bs
 {
 	public static class Info
 	{
-		public class BsStaticInfo
-		{
-			private string name;
-
-			private string path;
-
-			public string Name
-			{
-				get
-				{
-					return name;
-				}
-				set
-				{
-					name = value;
-				}
-			}
-
-			public string Path
-			{
-				get
-				{
-					return path;
-				}
-				set
-				{
-					path = value;
-				}
-			}
-
-			public BsStaticInfo(string Name, string Path)
-			{
-				name = Name;
-				path = Path;
-			}
-		}
-
 		public class BsDiskInfo
 		{
 			public string DiskName { get; set; }
@@ -783,20 +746,6 @@ namespace bs
 			{
 				BsRegistry.Write(BsRegistry.IS_PREMIUM, value);
 			}
-		}
-
-		public static List<BsStaticInfo> GetBsStaticInfoList()
-		{
-			List<BsStaticInfo> list = new List<BsStaticInfo>();
-			list.Add(new BsStaticInfo(Lng.PROGRAM_DIR, InstallDir));
-			list.Add(new BsStaticInfo(Lng.USERDATA_DIR, DataDir));
-			list.Add(new BsStaticInfo(Lng.VERSION, Version));
-			string clientVersion;
-			if (Global.BlueStacks3 && !string.IsNullOrEmpty(clientVersion = ClientVersion))
-			{
-				list.Add(new BsStaticInfo(Lng.CLIENT_VERSION, clientVersion));
-			}
-			return list;
 		}
 
 		public static List<BsDiskInfo> GetBsDiskInfoList()

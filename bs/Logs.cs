@@ -9,25 +9,25 @@ namespace bs
 		{
 			public Log(object action, object result, LogLevel logLevel)
 			{
-				base.action = action.ToString();
-				base.result = result.ToString();
+				base.action = action;
+				base.result = result;
 				base.logLevel = logLevel;
 			}
 
 			public Log(object action, object comment, object result, LogLevel logLevel)
 			{
-				base.action = action.ToString();
-				base.comment = comment.ToString();
-				base.result = result.ToString();
+				base.action = action;
+				base.comment = comment;
+				base.result = result;
 				base.logLevel = logLevel;
 			}
 
 			public Log(object action, object comment, object value, object result, LogLevel logLevel)
 			{
-				base.action = action.ToString();
-				base.comment = comment.ToString();
-				base.value = ((value == null) ? null : value.ToString());
-				base.result = result.ToString();
+				base.action = action;
+				base.comment = comment;
+				base.value = value;
+				base.result = result;
 				base.logLevel = logLevel;
 			}
 
@@ -49,14 +49,14 @@ namespace bs
 		{
 			public LogCatch(object action, Exception e)
 			{
-				base.action = action.ToString();
+				base.action = action;
 				result = e.Message;
 			}
 
 			public LogCatch(object action, object comment, Exception e)
 			{
-				base.action = action.ToString();
-				base.comment = comment.ToString();
+				base.action = action;
+				base.comment = comment;
 				result = e.Message;
 			}
 
@@ -64,6 +64,14 @@ namespace bs
 			{
 				WriteToQueue();
 				WriteToFile(Path.Combine(P.DIR.Log, string.Format("{0}.{1}", DateTime.UtcNow.ToString("yyyyMMdd"), P.FILE.LoggerCatch)));
+			}
+		}
+
+		public static void d(object action, object obj1, object obj2 = null, object obj3 = null)
+		{
+			if (Global.Debug)
+			{
+				Go(LogLevel.L_3, action, obj1, obj2, obj3);
 			}
 		}
 

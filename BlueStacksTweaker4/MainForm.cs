@@ -60,7 +60,7 @@ namespace BlueStacksTweaker4
 
 		private bool DEBUG { get; set; }
 
-		private bool IsShown { get; set; }
+		public bool IsShown { get; set; }
 
 		private bool isElevated
 		{
@@ -72,6 +72,13 @@ namespace BlueStacksTweaker4
 
 		public MainForm()
 		{
+			Global.Debug = false;
+			if (Global.Debug)
+			{
+				Global.stopwatchTotal.Start();
+				Global.LogLevelCurrent = LogLevel.L_0;
+				LogBase.WRITE_LOGGING = true;
+			}
 			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 			DEBUG = (fileName.ToLower().Contains("debug") ? true : false);
@@ -128,7 +135,7 @@ namespace BlueStacksTweaker4
 			}
 			else
 			{
-				Text = string.Format("{0} ({1} {2})", "BlueStacks Tweaker 2", Assembly.GetExecutingAssembly().GetName().Version.ToString(), "Debug");
+				Text = string.Format("{0} ({1} {2})", "BlueStacks Tweaker 4", Assembly.GetExecutingAssembly().GetName().Version.ToString(), "Debug");
 			}
 			if (!ANDREY)
 			{
@@ -206,7 +213,7 @@ namespace BlueStacksTweaker4
 				Logs.L_3(S.Action.DEBUG, "Stage 10");
 			}
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.")))
+			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.") | version.StartsWith("4.3.")))
 			{
 				labelNotSupport.Visible = true;
 			}
@@ -341,9 +348,9 @@ namespace BlueStacksTweaker4
 					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
 					stringBuilder.AppendLine("AndroidID: " + Info.GetAndroidID(guid));
 					stringBuilder.AppendLine("WiFiMAC: " + Info.GetWiFiMAC(guid));
-					foreach (Info.BsStaticInfo bsStaticInfo in Info.GetBsStaticInfoList())
+					foreach (bBsStaticInfo bsStaticInfo in bBsStaticInfo.GetBsStaticInfoList())
 					{
-						stringBuilder.AppendLine(bsStaticInfo.Name + " " + bsStaticInfo.Path);
+						stringBuilder.AppendLine(bsStaticInfo.ToString());
 					}
 					Logs.L_3(S.Action.INFO + "\r\n", stringBuilder.ToString());
 					gTabSettings.TabPageSettings_Enter(sender, e);
@@ -753,6 +760,7 @@ namespace BlueStacksTweaker4
 		{
 			IsShown = true;
 			checkBoxWriteToFile.Checked = DEBUG;
+			Logs.d("Form loaded. Time:", Global.stopwatchTotal.ElapsedMilliseconds, true);
 			try
 			{
 				if (File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Offset)))
