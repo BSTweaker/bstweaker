@@ -54,6 +54,11 @@ namespace bs
 			BstkDrvERROR
 		}
 
+		public enum NameOfService4
+		{
+			BstkDrv
+		}
+
 		private enum Controller
 		{
 			Service,
@@ -67,11 +72,21 @@ namespace bs
 		public static List<bsService> GetBsServicesList()
 		{
 			List<bsService> list = new List<bsService>();
-			foreach (NameOfService value in Enum.GetValues(typeof(NameOfService)))
+			if (Global.BlueStacks4)
 			{
-				if (new bsService(value).StatusOfService != 0)
+				if (new bsService(NameOfService.BstkDrv).StatusOfService != 0)
 				{
-					list.Add(new bsService(value));
+					list.Add(new bsService(NameOfService.BstkDrv));
+				}
+			}
+			else
+			{
+				foreach (NameOfService value in Enum.GetValues(typeof(NameOfService)))
+				{
+					if (new bsService(value).StatusOfService != 0)
+					{
+						list.Add(new bsService(value));
+					}
 				}
 			}
 			return list;

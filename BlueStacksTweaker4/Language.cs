@@ -91,6 +91,7 @@ namespace BlueStacksTweaker4
 				FillControl(main.labelRemovePreinstalledShortcuts, ref lng.Labels.RemovePreinstalledShortcuts, Load);
 				FillControl(main.labelDisableLogRotatorSvc, ref lng.Labels.DisableLogRotatorSvc, Load);
 				FillControl(main.labelRemoveAppCenter, ref lng.Labels.RemoveAppCenter, Load);
+				FillControl(main.labelAreWebTabsVisible, ref lng.Labels.AppCenter, Load);
 				FillControl(main.labelRemoveSetupWizard, ref lng.Labels.RemoveGoogleSignin, Load);
 				try
 				{

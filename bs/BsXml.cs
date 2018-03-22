@@ -53,6 +53,11 @@ namespace bs
 						flag = Convert.ToBoolean(xmlElement.InnerText);
 						flag2 = true;
 					}
+					else if (Name == BstConfigEnum.AreWebTabsVisible.ToString())
+					{
+						flag = true;
+						flag2 = true;
+					}
 				}
 			}
 			catch (Exception e)
@@ -97,7 +102,12 @@ namespace bs
 				{
 					XmlDocument xmlDocument = new XmlDocument();
 					xmlDocument.Load(BstConfig.PathToBstConfigCfg);
-					flag = (XmlElement)xmlDocument.GetElementsByTagName(Name.ToString())[0] != null;
+					XmlElement xmlElement = (XmlElement)xmlDocument.GetElementsByTagName(Name.ToString())[0];
+					flag = xmlElement != null;
+					if (Global.BlueStacks4 && xmlElement == null && Name == BstConfigEnum.AreWebTabsVisible.ToString())
+					{
+						flag = true;
+					}
 				}
 			}
 			catch (Exception e)

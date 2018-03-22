@@ -224,6 +224,14 @@ namespace BlueStacksTweaker4
 				buttonWipeSDCard.Visible = false;
 				comboBoxSDCardSizes.Visible = false;
 				buttonWipeSDCardResize.Visible = false;
+				labelRemoveAppCenter.Visible = false;
+				buttonFindPatchMyAppsOnly.Visible = false;
+				panelOem1.Visible = false;
+				panelOem2.Left = 0;
+				panelOem3.Visible = true;
+				checkBoxIsWallpaperChangeAllowed.Left = 164;
+				checkBoxIsWallpaperTempHack.Left = 164;
+				tabControlMain.TabPages.Remove(tabPageBackup);
 			}
 			if (Global.BlueStacks3)
 			{
@@ -444,14 +452,7 @@ namespace BlueStacksTweaker4
 			{
 				toolStripStatusLabelLog.ForeColor = Color.Red;
 			}
-			if (Global.Worker.IsBusy)
-			{
-				tabControlMain.Enabled = false;
-			}
-			else
-			{
-				tabControlMain.Enabled = true;
-			}
+			tabControlMain.Enabled = !Global.Worker.IsBusy;
 		}
 
 		public void DataGridViewSettings(DataGridView dgv)

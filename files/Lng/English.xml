@@ -116,6 +116,7 @@
     <Promo>Promo</Promo>
     <Theme>Theme</Theme>
     <LoginWithGoogle>Login with Google</LoginWithGoogle>
+	<AppCenter>Tabs "App Center" &amp;&amp; "Help Center"</AppCenter>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>

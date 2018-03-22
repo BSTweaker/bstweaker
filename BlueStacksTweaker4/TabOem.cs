@@ -33,6 +33,7 @@ namespace BlueStacksTweaker4
 			FillCheckBoxOnOff(main.checkBoxIsGiftPackEnabled, BstConfigEnum.IsGiftPackEnabled);
 			FillCheckBoxOnOff(main.checkBoxIsFriendsEnabled, BstConfigEnum.IsFriendsEnabled);
 			FillCheckBoxOnOff(main.checkBoxIsWallpaperChangeAllowed, BstConfigEnum.IsWallpaperChangeAllowed);
+			FillCheckBoxOnOff(main.checkBoxAreWebTabsVisible, BstConfigEnum.AreWebTabsVisible);
 		}
 
 		private void FillCheckBoxOnOff(CheckBox checkBox, OemEnum oemEnum)

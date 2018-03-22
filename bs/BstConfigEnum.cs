@@ -5,6 +5,7 @@ namespace bs
 		IsGiftPackEnabled,
 		IsFriendsEnabled,
 		IsWallpaperChangeAllowed,
-		IsWallpaperTempHack
+		IsWallpaperTempHack,
+		AreWebTabsVisible
 	}
 }

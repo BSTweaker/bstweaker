@@ -14,8 +14,6 @@ namespace bs
 
 		public static Stopwatch stopwatchTotal = new Stopwatch();
 
-		public static bBsDynamicInfo BsDynamicInfo = new bBsDynamicInfo();
-
 		public static int X;
 
 		public static int Y;
@@ -284,8 +282,14 @@ namespace bs
 		{
 			get
 			{
-				Process[] processesByName = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BlueStacks));
-				Process[] processesByName2 = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Bluestacks));
+				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BlueStacks)).Length != 0)
+				{
+					return true;
+				}
+				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Bluestacks)).Length != 0)
+				{
+					return true;
+				}
 				List<BsServices.bsService> list = (List<BsServices.bsService>)BsServicesList.DataSource;
 				if (list != null)
 				{
@@ -296,14 +300,6 @@ namespace bs
 							return true;
 						}
 					}
-				}
-				if (processesByName.Length != 0)
-				{
-					return true;
-				}
-				if (processesByName2.Length != 0)
-				{
-					return true;
 				}
 				return false;
 			}

@@ -117,6 +117,7 @@
     <Promo>Промо</Promo>
     <Theme>Темы оформления</Theme>
 	<LoginWithGoogle>Login with Google</LoginWithGoogle>
+	<AppCenter>Вкладки "Центр приложений" &amp;&amp; "Обратная связь"</AppCenter>
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>
