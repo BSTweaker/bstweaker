@@ -131,7 +131,7 @@ namespace bs
 
 		public static State AdbStatus()
 		{
-			string text = new Adb("devices", Redirect.RedirectStandardOutput).Run().Replace("devices", "");
+			string text = new Adb("devices", Redirect.RedirectStandardOutput).RunWOLog().Replace("devices", "");
 			State state = ((!text.Contains("localhost") || !text.Contains(State.device.ToString())) ? State.NotConnected : State.Connected);
 			Logs.L_00(S.Action.ADB, S.ADB.GET_STATE, state, true);
 			return state;
@@ -151,7 +151,7 @@ namespace bs
 		public static void ConnectTcp()
 		{
 			new Adb("connect " + SpecificDevice, Redirect.RedirectStandardOutput).Run();
-			Logs.L_3(S.Action.ADB, SpecificDevice, true);
+			Logs.L_0(S.Action.ADB, SpecificDevice, true);
 		}
 
 		public static string Process_Count(string ProcessName, int line)

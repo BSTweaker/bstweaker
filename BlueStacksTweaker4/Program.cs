@@ -16,19 +16,16 @@ namespace BlueStacksTweaker4
 		{
 			if (onlyInstance)
 			{
-				if (!File.Exists("bs.dll"))
+				if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bs.dll")))
 				{
 					MessageBox.Show("Please unpack all files from archive! (bs.dll not found)");
 					Environment.Exit(1);
 					Application.Exit();
 				}
-				else
-				{
-					Application.EnableVisualStyles();
-					Application.SetCompatibleTextRenderingDefault(false);
-					Application.Run(new MainForm());
-					GC.KeepAlive(mtx);
-				}
+				Application.EnableVisualStyles();
+				Application.SetCompatibleTextRenderingDefault(false);
+				Application.Run(new MainForm());
+				GC.KeepAlive(mtx);
 			}
 			else
 			{

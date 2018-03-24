@@ -104,7 +104,7 @@ namespace bs
 					xmlDocument.Load(BstConfig.PathToBstConfigCfg);
 					XmlElement xmlElement = (XmlElement)xmlDocument.GetElementsByTagName(Name.ToString())[0];
 					flag = xmlElement != null;
-					if (Global.BlueStacks4 && xmlElement == null && Name == BstConfigEnum.AreWebTabsVisible.ToString())
+					if (Global.BlueStacks35 && xmlElement == null && Name == BstConfigEnum.AreWebTabsVisible.ToString())
 					{
 						flag = true;
 					}

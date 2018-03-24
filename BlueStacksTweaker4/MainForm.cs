@@ -58,8 +58,6 @@ namespace BlueStacksTweaker4
 
 		private Stopwatch sw = new Stopwatch();
 
-		private bool DEBUG { get; set; }
-
 		public bool IsShown { get; set; }
 
 		private bool isElevated
@@ -72,16 +70,9 @@ namespace BlueStacksTweaker4
 
 		public MainForm()
 		{
-			Global.Debug = false;
-			if (Global.Debug)
-			{
-				Global.stopwatchTotal.Start();
-				Global.LogLevelCurrent = LogLevel.L_0;
-				LogBase.WRITE_LOGGING = true;
-			}
 			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
-			DEBUG = (fileName.ToLower().Contains("debug") ? true : false);
+			Global.Debug = (fileName.ToLower().Contains("debug") ? true : false);
 			if (fileName.ToLower().Contains("china"))
 			{
 				Global.BlueStacks_China = true;
@@ -91,7 +82,13 @@ namespace BlueStacksTweaker4
 			{
 				Global.BlueStacks_China = false;
 			}
-			if (DEBUG)
+			if (Global.Debug)
+			{
+				Global.stopwatchTotal.Start();
+				Global.LogLevelCurrent = LogLevel.L_0;
+				LogBase.WRITE_LOGGING = true;
+			}
+			if (Global.Debug)
 			{
 				try
 				{
@@ -109,29 +106,15 @@ namespace BlueStacksTweaker4
 
 		private void Go()
 		{
-			if (DEBUG)
-			{
-				Global.LogLevelCurrent = LogLevel.L_0;
-				LogBase.WRITE_LOGGING = true;
-			}
 			Utils.FirstTimeInitialize(false);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 01");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 01");
 			InitializeComponent();
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 02");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 02");
 			VisualStyle.Buttons(tabPageBackup);
-			if (DEBUG)
+			Logs.d(S.Action.DEBUG, "Stage 03");
+			if (!Global.Debug)
 			{
-				Logs.L_3(S.Action.DEBUG, "Stage 03");
-			}
-			if (!DEBUG)
-			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 4", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.0.xx");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 4", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.3.xx");
 			}
 			else
 			{
@@ -143,19 +126,13 @@ namespace BlueStacksTweaker4
 				buttonPatchFrontend.Visible = false;
 				numericUpDownStart.Visible = false;
 			}
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 04");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 04");
 			MinimumSize = new Size(defSize.Width, defSize.Height);
 			Timer timer = new Timer();
 			timer.Enabled = true;
 			timer.Interval = 100;
 			timer.Tick += TimerLog_Tick;
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 05");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 05");
 			Timer timer2 = new Timer();
 			timer2.Enabled = true;
 			timer2.Interval = 1000;
@@ -166,18 +143,12 @@ namespace BlueStacksTweaker4
 				Interval = 1000
 			};
 			timerAdb.Tick += TimerAdb_Tick;
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 06");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 06");
 			Global.CurrentPathFCLeft = new FileInfoExtend
 			{
 				FullName = Path.GetPathRoot(P.DIR.BS.SharedFolder)
 			};
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 07");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 07");
 			Global.CurrentPathFCRight = new FileInfoExtend
 			{
 				Name = "/",
@@ -194,24 +165,15 @@ namespace BlueStacksTweaker4
 			};
 			string version = Info.Version;
 			Global.BlueStacks4 = version.StartsWith("4.");
-			Global.BlueStacks35 = version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks_China;
+			Global.BlueStacks35 = version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks_China | Global.BlueStacks4;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks4;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08");
 			OnLoadInitialize(this, new EventArgs());
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 09");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 09");
 			Language.Load(BSTweakerReg.ReadLanguage());
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 10");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
 			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.") | version.StartsWith("4.3.")))
 			{
@@ -224,6 +186,10 @@ namespace BlueStacksTweaker4
 				buttonWipeSDCard.Visible = false;
 				comboBoxSDCardSizes.Visible = false;
 				buttonWipeSDCardResize.Visible = false;
+				tabControlMain.TabPages.Remove(tabPageBackup);
+			}
+			if (Global.BlueStacks35)
+			{
 				labelRemoveAppCenter.Visible = false;
 				buttonFindPatchMyAppsOnly.Visible = false;
 				panelOem1.Visible = false;
@@ -231,7 +197,6 @@ namespace BlueStacksTweaker4
 				panelOem3.Visible = true;
 				checkBoxIsWallpaperChangeAllowed.Left = 164;
 				checkBoxIsWallpaperTempHack.Left = 164;
-				tabControlMain.TabPages.Remove(tabPageBackup);
 			}
 			if (Global.BlueStacks3)
 			{
@@ -243,10 +208,7 @@ namespace BlueStacksTweaker4
 			}
 			string radioIndex = BSTweakerReg.ReadCheckUpdateTimer();
 			SetRadioIndex(radioIndex);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage END");
-			}
+			Logs.d(S.Action.DEBUG, "Stage END");
 		}
 
 		private void SetRadioIndex(string index)
@@ -262,55 +224,25 @@ namespace BlueStacksTweaker4
 
 		public void OnLoadInitialize(object sender, EventArgs e)
 		{
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/01");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/01");
 			gTabMain = new TabMain(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/02");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/02");
 			gTabSettings = new TabSettings(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/03");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/03");
 			gTabGonfig = new TabConfig(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/04");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/04");
 			gTabHelpers = new TabHelpers(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/05");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/05");
 			gTabFileCommander = new TabFileCommander(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/06");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/06");
 			gTabUtils = new TabUtils(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/07");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/07");
 			gTabOem = new TabOem(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/08");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/08");
 			gTabAbout = new TabAbout(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/09");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/09");
 			gTabBackup = new TabBackup(this);
-			if (DEBUG)
-			{
-				Logs.L_3(S.Action.DEBUG, "Stage 08/10");
-			}
+			Logs.d(S.Action.DEBUG, "Stage 08/10");
 			gFormFolderFileDialog = new FormFolderFileDialog();
 			gFormProgress = new FormProgress();
 			new Language(this);
@@ -760,7 +692,7 @@ namespace BlueStacksTweaker4
 		private void MainForm_Shown(object sender, EventArgs e)
 		{
 			IsShown = true;
-			checkBoxWriteToFile.Checked = DEBUG;
+			checkBoxWriteToFile.Checked = Global.Debug;
 			Logs.d("Form loaded. Time:", Global.stopwatchTotal.ElapsedMilliseconds, true);
 			try
 			{
