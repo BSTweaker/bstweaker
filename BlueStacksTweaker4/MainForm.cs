@@ -82,6 +82,12 @@ namespace BlueStacksTweaker4
 			{
 				Global.BlueStacks_China = false;
 			}
+			if (!Global.BlueStacks_China && !Global.Debug && string.IsNullOrEmpty(bRegistryManager.Instance.Version))
+			{
+				MessageBox.Show("BlueStacks not found (Registry)");
+				Environment.Exit(1);
+				Application.Exit();
+			}
 			if (Global.Debug)
 			{
 				Global.stopwatchTotal.Start();
@@ -641,6 +647,7 @@ namespace BlueStacksTweaker4
 				fWindowState = base.WindowState;
 			}
 			tabControlMain.Size = new Size(base.Size.Width - 20, base.Size.Height - 65);
+			panelBotttomInstance.Size = new Size(base.Size.Width - 24, 26);
 			tabPageFileCommander.Size = new Size(tabControlMain.Size.Width - 8, tabControlMain.Size.Height - 26);
 			panelFCRight.Location = new Point(tabPageFileCommander.Size.Width / 2, 0);
 			Panel panel = panelFCLeft;

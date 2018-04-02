@@ -178,11 +178,11 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.Action.ReadRegistry, regKey.Name + "/" + Parameter, e);
+				Logs.E(S.Action.ReadRegistry, (regKey == null) ? "" : (regKey.Name + "/" + Parameter), e);
 			}
 			if (NeedLog)
 			{
-				Logs.L_3(S.Action.ReadRegistry, regKey.Name + "/" + Parameter, val, flag);
+				Logs.L_3(S.Action.ReadRegistry, (regKey == null) ? "" : (regKey.Name + "/" + Parameter), val, flag);
 			}
 			return val;
 		}
@@ -198,11 +198,11 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.Action.WriteToRegistry, regKey.Name + "/" + Parameter, e);
+				Logs.E(S.Action.WriteToRegistry, (regKey == null) ? "" : (regKey.Name + "/" + Parameter), e);
 			}
 			if (NeedLog)
 			{
-				Logs.L_3(S.Action.WriteToRegistry, regKey.Name + "/" + Parameter, value, flag);
+				Logs.L_3(S.Action.WriteToRegistry, (regKey == null) ? "" : (regKey.Name + "/" + Parameter), value, flag);
 			}
 		}
 	}
