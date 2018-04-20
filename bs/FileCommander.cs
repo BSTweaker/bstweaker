@@ -110,7 +110,7 @@ namespace bs
 		{
 			new DataTable();
 			List<FileInfoExtend> list = new List<FileInfoExtend>();
-			string text = new Adb("shell \"/system/xbin/bstk/su 0 ls -la /" + Folder + " |  awk '{OFS=\"\"|\"\"\"\"; $1=$1} {print}'\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			string text = new Adb("shell \"/system/xbin/bstk/su 0 ls -lA /" + Folder + " |  awk '{OFS=\"\"|\"\"\"\"; $1=$1} {print}'\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 			FileInfoExtend parentInfo = GetParentInfo(Folder);
 			string[] array = text.Split('\r', '\n');
 			foreach (string text2 in array)

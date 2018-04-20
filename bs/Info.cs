@@ -661,9 +661,10 @@ namespace bs
 					string[] array = new Adb("shell \" /system/xbin/bstk/su 0 cat /data/data/com.google.android.gms/shared_prefs/adid_settings.xml \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
 					foreach (string text in array)
 					{
-						if (text.Contains("adid_key"))
+						string text2 = "<string name=\"adid_key\">";
+						if (text.Contains(text2))
 						{
-							result = text.Trim().Replace("<string name=\"adid_key\">", "").Replace("</string>", "");
+							result = text.Trim().Replace(text2, "").Replace("</string>", "");
 							break;
 						}
 					}

@@ -170,6 +170,7 @@ namespace BlueStacksTweaker4
 				Attr = "0775"
 			};
 			string version = Info.Version;
+			Global.BlueStacks3N = version.StartsWith("4.20");
 			Global.BlueStacks4 = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks_China | Global.BlueStacks4;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks4;
@@ -181,7 +182,7 @@ namespace BlueStacksTweaker4
 			Language.Load(BSTweakerReg.ReadLanguage());
 			Logs.d(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.") | version.StartsWith("4.3.")))
+			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.")))
 			{
 				labelNotSupport.Visible = true;
 			}
@@ -193,6 +194,7 @@ namespace BlueStacksTweaker4
 				comboBoxSDCardSizes.Visible = false;
 				buttonWipeSDCardResize.Visible = false;
 				tabControlMain.TabPages.Remove(tabPageBackup);
+				panelDisableWindow.Visible = false;
 			}
 			if (Global.BlueStacks35)
 			{
@@ -1097,12 +1099,10 @@ namespace BlueStacksTweaker4
 
 		private void button2_Click(object sender, EventArgs e)
 		{
-			Console.WriteLine(Helpers.PromoEnableAccessACL());
 		}
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			Console.WriteLine(Helpers.PromoDisableAccessACL());
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)

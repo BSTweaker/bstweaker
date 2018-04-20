@@ -164,7 +164,7 @@ namespace bs
 
 		private static RegistryKey InitKey(string keyName)
 		{
-			return Registry.LocalMachine.OpenSubKey(keyName, true);
+			return RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64).OpenSubKey(keyName, true);
 		}
 
 		private T Read<T>(ref RegistryKey regKey, string Parameter, T DefaultValue, bool NeedLog = true)

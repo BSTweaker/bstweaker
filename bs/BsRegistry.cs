@@ -255,7 +255,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, "ClientInstallDir", RegistryValueKind.String);
+				return new BsRegSummary(Global.BlueStacks3N ? Path.Combine(PATH_TO_BLUESTACKS, "Client") : PATH_TO_BLUESTACKS_GP, "ClientInstallDir", RegistryValueKind.String);
 			}
 		}
 
@@ -263,7 +263,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS_GP, Global.BlueStacks_China ? "Version" : "ClientVersion", RegistryValueKind.String);
+				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_BLUESTACKS : PATH_TO_BLUESTACKS_GP, Global.BlueStacks_China ? "Version" : "ClientVersion", RegistryValueKind.String);
 			}
 		}
 
@@ -463,7 +463,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS_GAME_MANAGER_CONFIG, "OneTimeSetupDone", RegistryValueKind.DWord);
+				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_CONFIG : PATH_TO_BLUESTACKS_GAME_MANAGER_CONFIG, "OneTimeSetupDone", RegistryValueKind.DWord);
 			}
 		}
 
@@ -551,7 +551,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(PATH_TO_ANDROID_GP, "IsOneTimeSetupDone", RegistryValueKind.DWord);
+				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_CONFIG : PATH_TO_ANDROID_GP, "IsOneTimeSetupDone", RegistryValueKind.DWord);
 			}
 		}
 
@@ -664,11 +664,20 @@ namespace bs
 			object obj = string.Empty;
 			try
 			{
-				RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, false);
-				if (registryKey != null)
+				using (RegistryKey registryKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
 				{
-					obj = ((registryKey.GetValue(bsRegSummary.RegParameter, null) == null) ? string.Empty : registryKey.GetValue(bsRegSummary.RegParameter));
-					registryKey.Close();
+					using (RegistryKey registryKey2 = registryKey.OpenSubKey(bsRegSummary.RegPath, false))
+					{
+						if (registryKey2 != null)
+						{
+							obj = ((registryKey2.GetValue(bsRegSummary.RegParameter, null) == null) ? string.Empty : registryKey2.GetValue(bsRegSummary.RegParameter));
+							registryKey2.Close();
+						}
+						if (registryKey != null)
+						{
+							registryKey.Close();
+						}
+					}
 				}
 			}
 			catch (Exception e)
@@ -690,12 +699,21 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, false);
-				if (!(registryKey.GetValue(bsRegSummary.RegParameter, "not found").ToString() == "not found"))
+				using (RegistryKey registryKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
 				{
-					flag = true;
+					using (RegistryKey registryKey2 = registryKey.OpenSubKey(bsRegSummary.RegPath, false))
+					{
+						if (!(registryKey2.GetValue(bsRegSummary.RegParameter, "not found").ToString() == "not found"))
+						{
+							flag = true;
+						}
+						registryKey2.Close();
+						if (registryKey != null)
+						{
+							registryKey.Close();
+						}
+					}
 				}
-				registryKey.Close();
 			}
 			catch
 			{
@@ -711,10 +729,19 @@ namespace bs
 			{
 				try
 				{
-					RegistryKey registryKey = Registry.LocalMachine.CreateSubKey(bsRegSummary.RegPath);
-					registryKey.SetValue(bsRegSummary.RegParameter, value, bsRegSummary.RegKind);
-					registryKey.Close();
-					flag = true;
+					using (RegistryKey registryKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
+					{
+						using (RegistryKey registryKey2 = registryKey.CreateSubKey(bsRegSummary.RegPath))
+						{
+							registryKey2.SetValue(bsRegSummary.RegParameter, value, bsRegSummary.RegKind);
+							registryKey2.Close();
+							if (registryKey != null)
+							{
+								registryKey.Close();
+							}
+							flag = true;
+						}
+					}
 				}
 				catch (Exception e)
 				{
@@ -733,13 +760,18 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, true);
-				if (!string.IsNullOrEmpty(registryKey.GetValue(bsRegSummary.RegParameter, "").ToString()))
+				using (RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
 				{
-					registryKey.DeleteValue(bsRegSummary.RegParameter);
+					using (RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, true))
+					{
+						if (!string.IsNullOrEmpty(registryKey.GetValue(bsRegSummary.RegParameter, "").ToString()))
+						{
+							registryKey.DeleteValue(bsRegSummary.RegParameter);
+						}
+						registryKey.Close();
+						flag = true;
+					}
 				}
-				registryKey.Close();
-				flag = true;
 			}
 			catch (Exception e)
 			{

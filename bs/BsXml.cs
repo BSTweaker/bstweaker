@@ -98,6 +98,10 @@ namespace bs
 			bool flag = false;
 			try
 			{
+				if (!File.Exists(BstConfig.PathToBstConfigCfg))
+				{
+					CreateBstConfig();
+				}
 				if (File.Exists(BstConfig.PathToBstConfigCfg))
 				{
 					XmlDocument xmlDocument = new XmlDocument();
@@ -115,6 +119,35 @@ namespace bs
 				Logs.E(S.Action.READ, Name.ToString(), e);
 			}
 			Logs.L_3(S.Action.CHECK, Name.ToString(), flag);
+			return flag;
+		}
+
+		public static bool CreateBstConfig()
+		{
+			bool flag = false;
+			try
+			{
+				XmlDocument xmlDocument = new XmlDocument();
+				XmlNode newChild = xmlDocument.CreateXmlDeclaration("1.0", "UTF-8", null);
+				xmlDocument.AppendChild(newChild);
+				newChild = xmlDocument.CreateComment("Anatoly Jacobs");
+				xmlDocument.AppendChild(newChild);
+				XmlNode newChild2 = xmlDocument.CreateElement("FeatureManager");
+				xmlDocument.AppendChild(newChild2);
+				XmlNode xmlNode = xmlDocument.CreateNode(XmlNodeType.Element, BstConfigEnum.AreWebTabsVisible.ToString(), null);
+				xmlNode.InnerText = true.ToString().ToLower();
+				xmlDocument.DocumentElement.AppendChild(xmlNode);
+				xmlNode = xmlDocument.CreateNode(XmlNodeType.Element, BstConfigEnum.IsWallpaperChangeAllowed.ToString(), null);
+				xmlNode.InnerText = false.ToString().ToLower();
+				xmlDocument.DocumentElement.AppendChild(xmlNode);
+				xmlDocument.Save(BstConfig.PathToBstConfigCfg);
+				flag = true;
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.CreateBstConfig, e);
+			}
+			Logs.L_3(S.Action.CreateBstConfig, flag);
 			return flag;
 		}
 

@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Security.AccessControl;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace bs
@@ -22,18 +24,38 @@ namespace bs
 			bool flag = false;
 			Bs.ForceKillAll();
 			Global.QueueLog.Clear();
+			CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+			CancellationToken ct = cancellationTokenSource.Token;
 			try
 			{
 				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
 				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 				Logs.L_4(S.Action.Copy, "Please wait ...", true);
+				Task.Factory.StartNew(() =>
+				{
+					int num = 0;
+					while (!ct.IsCancellationRequested)
+					{
+						Logs.L_4(S.Action.Copy, "Please wait " + new string('.', ++num), true);
+						Thread.Sleep(100);
+						if (num > 50)
+						{
+							num = 0;
+						}
+					}
+				});
 				File.Copy(Path.Combine(Info.DataDir, "Android", "Root.vdi"), Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi"), true);
+				cancellationTokenSource.Cancel();
 				new VirtualBox(" internalcommands sethduuid \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 				flag = true;
 			}
 			catch
 			{
+			}
+			finally
+			{
+				cancellationTokenSource.Dispose();
 			}
 			Logs.L_4("Unlock", flag);
 		}
@@ -121,7 +143,7 @@ namespace bs
 		public static bool GoogleSignin(bool Patch)
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell am force-stop " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run());
-			flag = ((!Patch) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")));
+			flag = (Patch ? ((!Global.BlueStacks4) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm disable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: disabled"))) : ((!Global.BlueStacks4) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm enable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: enabled"))));
 			Logs.L_5(S.Action.GOOGLE_SIGN_IN, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
@@ -228,21 +250,23 @@ namespace bs
 			bool flag = false;
 			try
 			{
+				string text = "";
+				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)");
-				Match match = regex.Match(input, 10000);
+				Match match = regex.Match(input);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "17" + match.Groups[3].Value + "17" + match.Groups[5].Value;
 					input = regex.Replace(input, replacement, 1, match.Index);
 					byte[] array2 = Utils.StringToByteArray(input);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -260,21 +284,23 @@ namespace bs
 			bool flag = false;
 			try
 			{
+				string text = "";
+				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)");
-				Match match = regex.Match(input, 10000);
+				Match match = regex.Match(input);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value;
 					input = regex.Replace(input, replacement, 1, match.Index);
 					byte[] array2 = Utils.StringToByteArray(input);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -381,14 +407,16 @@ namespace bs
 			PremiumState premiumState = PremiumState.Error;
 			try
 			{
+				string text = "";
+				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
-				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input, 10000).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input, 10000).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
+				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
 			}
 			catch (Exception e)
 			{
@@ -507,8 +535,10 @@ namespace bs
 			bool flag = false;
 			try
 			{
+				string text = "";
+				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -521,7 +551,7 @@ namespace bs
 					string replacement = match.Groups[1].Value + "000017";
 					input = regex.Replace(input, replacement, 1, match.Index);
 					byte[] array2 = Utils.StringToByteArray(input);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -539,8 +569,10 @@ namespace bs
 			bool flag = false;
 			try
 			{
+				string text = "";
+				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -553,7 +585,7 @@ namespace bs
 					string replacement = match.Groups[1].Value + "2C0417";
 					input = regex.Replace(input, replacement, 1, match.Index);
 					byte[] array2 = Utils.StringToByteArray(input);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -571,8 +603,10 @@ namespace bs
 			ThemeState themeState = ThemeState.Error;
 			try
 			{
+				string text = "";
+				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);

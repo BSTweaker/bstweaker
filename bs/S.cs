@@ -661,6 +661,14 @@ namespace bs
 				}
 			}
 
+			public static string Create
+			{
+				get
+				{
+					return "Create";
+				}
+			}
+
 			public static string WRITE
 			{
 				get
@@ -1114,6 +1122,14 @@ namespace bs
 				get
 				{
 					return "Check";
+				}
+			}
+
+			public static string CreateBstConfig
+			{
+				get
+				{
+					return "Create bst_config";
 				}
 			}
 

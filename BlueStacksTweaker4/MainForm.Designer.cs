@@ -68,14 +68,8 @@ namespace BlueStacksTweaker4
 			this.groupBoxHelpers = new System.Windows.Forms.GroupBox();
 			this.labelStartBSForUseHelpers = new System.Windows.Forms.Label();
 			this.buttonGoogleSigninRemove = new System.Windows.Forms.Button();
-			this.buttonPreinstalledShortcutsRemove = new System.Windows.Forms.Button();
-			this.buttonDisablePurchaseOn = new System.Windows.Forms.Button();
 			this.labelRemoveSetupWizard = new System.Windows.Forms.Label();
-			this.labelRemovePreinstalledShortcuts = new System.Windows.Forms.Label();
-			this.labelDisableWindowOfPurchase = new System.Windows.Forms.Label();
 			this.buttonGoogleSigninRestore = new System.Windows.Forms.Button();
-			this.buttonPreinstalledShortcutsRestore = new System.Windows.Forms.Button();
-			this.buttonDisablePurchaseOff = new System.Windows.Forms.Button();
 			this.tabPageConfig = new System.Windows.Forms.TabPage();
 			this.groupBoxConfig = new System.Windows.Forms.GroupBox();
 			this.groupBoxProfiles = new System.Windows.Forms.GroupBox();
@@ -131,6 +125,8 @@ namespace BlueStacksTweaker4
 			this.maskedTextBoxGUID_Data = new System.Windows.Forms.MaskedTextBox();
 			this.tabPageMain = new System.Windows.Forms.TabPage();
 			this.groupBoxStaticInfo = new System.Windows.Forms.GroupBox();
+			this.button3 = new System.Windows.Forms.Button();
+			this.button1 = new System.Windows.Forms.Button();
 			this.labelNotSupport = new System.Windows.Forms.Label();
 			this.groupBoxDiskSize = new System.Windows.Forms.GroupBox();
 			this.dataGridViewDiskSize = new System.Windows.Forms.DataGridView();
@@ -138,11 +134,8 @@ namespace BlueStacksTweaker4
 			this.groupBoxActions = new System.Windows.Forms.GroupBox();
 			this.buttonForceKillBS = new System.Windows.Forms.Button();
 			this.buttonFullStopBS = new System.Windows.Forms.Button();
-			this.button3 = new System.Windows.Forms.Button();
 			this.buttonStopBS = new System.Windows.Forms.Button();
 			this.buttonStartBS = new System.Windows.Forms.Button();
-			this.button1 = new System.Windows.Forms.Button();
-			this.button2 = new System.Windows.Forms.Button();
 			this.groupBoxServices = new System.Windows.Forms.GroupBox();
 			this.dataGridViewServices = new System.Windows.Forms.DataGridView();
 			this.labelInstance = new System.Windows.Forms.Label();
@@ -287,6 +280,13 @@ namespace BlueStacksTweaker4
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
 			this.buttonUpdateInstance = new System.Windows.Forms.Button();
+			this.panelDisableWindow = new System.Windows.Forms.Panel();
+			this.buttonPreinstalledShortcutsRemove = new System.Windows.Forms.Button();
+			this.buttonDisablePurchaseOn = new System.Windows.Forms.Button();
+			this.labelRemovePreinstalledShortcuts = new System.Windows.Forms.Label();
+			this.labelDisableWindowOfPurchase = new System.Windows.Forms.Label();
+			this.buttonPreinstalledShortcutsRestore = new System.Windows.Forms.Button();
+			this.buttonDisablePurchaseOff = new System.Windows.Forms.Button();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.groupBox10.SuspendLayout();
@@ -355,6 +355,7 @@ namespace BlueStacksTweaker4
 			this.groupBoxCheckForUpdateBST.SuspendLayout();
 			this.groupBoxRadioAutoCheck.SuspendLayout();
 			this.panelBotttomInstance.SuspendLayout();
+			this.panelDisableWindow.SuspendLayout();
 			base.SuspendLayout();
 			this.statusStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
 			this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[5] { this.toolStripStatusLabelLog, this.toolStripStatusLabel1, this.toolStripStatusLabelXDA, this.toolStripStatusLabel4PDA, this.toolStripDropDownButtonLng });
@@ -398,6 +399,7 @@ namespace BlueStacksTweaker4
 			this.toolStripDropDownButtonLng.Name = "toolStripDropDownButtonLng";
 			this.toolStripDropDownButtonLng.Size = new System.Drawing.Size(58, 20);
 			this.toolStripDropDownButtonLng.Text = "English";
+			this.tabPageHelpers.Controls.Add(this.panelDisableWindow);
 			this.tabPageHelpers.Controls.Add(this.groupBox10);
 			this.tabPageHelpers.Controls.Add(this.groupBox9);
 			this.tabPageHelpers.Controls.Add(this.groupBoxHelpers);
@@ -603,7 +605,7 @@ namespace BlueStacksTweaker4
 			this.buttonRootUnlock.AutoSize = true;
 			this.buttonRootUnlock.Image = BlueStacksTweaker4.Properties.Resources.Apply;
 			this.buttonRootUnlock.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonRootUnlock.Location = new System.Drawing.Point(4, 0);
+			this.buttonRootUnlock.Location = new System.Drawing.Point(5, 0);
 			this.buttonRootUnlock.Name = "buttonRootUnlock";
 			this.buttonRootUnlock.Size = new System.Drawing.Size(172, 41);
 			this.buttonRootUnlock.TabIndex = 2;
@@ -665,14 +667,8 @@ namespace BlueStacksTweaker4
 			this.labelRootForBlueStacks.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.groupBoxHelpers.Controls.Add(this.labelStartBSForUseHelpers);
 			this.groupBoxHelpers.Controls.Add(this.buttonGoogleSigninRemove);
-			this.groupBoxHelpers.Controls.Add(this.buttonPreinstalledShortcutsRemove);
-			this.groupBoxHelpers.Controls.Add(this.buttonDisablePurchaseOn);
 			this.groupBoxHelpers.Controls.Add(this.labelRemoveSetupWizard);
-			this.groupBoxHelpers.Controls.Add(this.labelRemovePreinstalledShortcuts);
-			this.groupBoxHelpers.Controls.Add(this.labelDisableWindowOfPurchase);
 			this.groupBoxHelpers.Controls.Add(this.buttonGoogleSigninRestore);
-			this.groupBoxHelpers.Controls.Add(this.buttonPreinstalledShortcutsRestore);
-			this.groupBoxHelpers.Controls.Add(this.buttonDisablePurchaseOff);
 			this.groupBoxHelpers.Location = new System.Drawing.Point(6, 103);
 			this.groupBoxHelpers.Name = "groupBoxHelpers";
 			this.groupBoxHelpers.Size = new System.Drawing.Size(324, 178);
@@ -696,30 +692,6 @@ namespace BlueStacksTweaker4
 			this.buttonGoogleSigninRemove.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonGoogleSigninRemove.UseVisualStyleBackColor = true;
 			this.buttonGoogleSigninRemove.Click += new System.EventHandler(buttonGoogleSignin_Click);
-			this.buttonPreinstalledShortcutsRemove.Image = BlueStacksTweaker4.Properties.Resources.Apply;
-			this.buttonPreinstalledShortcutsRemove.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPreinstalledShortcutsRemove.Location = new System.Drawing.Point(146, 56);
-			this.buttonPreinstalledShortcutsRemove.Name = "buttonPreinstalledShortcutsRemove";
-			this.buttonPreinstalledShortcutsRemove.Size = new System.Drawing.Size(77, 41);
-			this.buttonPreinstalledShortcutsRemove.TabIndex = 2;
-			this.buttonPreinstalledShortcutsRemove.Tag = "True";
-			this.buttonPreinstalledShortcutsRemove.Text = "Patch";
-			this.buttonPreinstalledShortcutsRemove.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonPreinstalledShortcutsRemove.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonPreinstalledShortcutsRemove.UseVisualStyleBackColor = true;
-			this.buttonPreinstalledShortcutsRemove.Click += new System.EventHandler(buttonPreinstalledShortcutsRemove_Click);
-			this.buttonDisablePurchaseOn.Image = BlueStacksTweaker4.Properties.Resources.Apply;
-			this.buttonDisablePurchaseOn.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonDisablePurchaseOn.Location = new System.Drawing.Point(147, 9);
-			this.buttonDisablePurchaseOn.Name = "buttonDisablePurchaseOn";
-			this.buttonDisablePurchaseOn.Size = new System.Drawing.Size(77, 41);
-			this.buttonDisablePurchaseOn.TabIndex = 2;
-			this.buttonDisablePurchaseOn.Tag = "True";
-			this.buttonDisablePurchaseOn.Text = "Patch";
-			this.buttonDisablePurchaseOn.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonDisablePurchaseOn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonDisablePurchaseOn.UseVisualStyleBackColor = true;
-			this.buttonDisablePurchaseOn.Click += new System.EventHandler(buttonDisablePurchaseOn_Click);
 			this.labelRemoveSetupWizard.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.labelRemoveSetupWizard.Location = new System.Drawing.Point(3, 103);
 			this.labelRemoveSetupWizard.Name = "labelRemoveSetupWizard";
@@ -727,20 +699,6 @@ namespace BlueStacksTweaker4
 			this.labelRemoveSetupWizard.TabIndex = 3;
 			this.labelRemoveSetupWizard.Text = "Remove Google Sign in";
 			this.labelRemoveSetupWizard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.labelRemovePreinstalledShortcuts.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelRemovePreinstalledShortcuts.Location = new System.Drawing.Point(3, 56);
-			this.labelRemovePreinstalledShortcuts.Name = "labelRemovePreinstalledShortcuts";
-			this.labelRemovePreinstalledShortcuts.Size = new System.Drawing.Size(138, 41);
-			this.labelRemovePreinstalledShortcuts.TabIndex = 3;
-			this.labelRemovePreinstalledShortcuts.Text = "Remove preinstalled shortcuts from the desktop";
-			this.labelRemovePreinstalledShortcuts.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.labelDisableWindowOfPurchase.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelDisableWindowOfPurchase.Location = new System.Drawing.Point(3, 9);
-			this.labelDisableWindowOfPurchase.Name = "labelDisableWindowOfPurchase";
-			this.labelDisableWindowOfPurchase.Size = new System.Drawing.Size(138, 41);
-			this.labelDisableWindowOfPurchase.TabIndex = 3;
-			this.labelDisableWindowOfPurchase.Text = "Disable the Window of Purchase (+ the big Advert) and One Time Setup";
-			this.labelDisableWindowOfPurchase.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.buttonGoogleSigninRestore.Image = BlueStacksTweaker4.Properties.Resources.Cancel;
 			this.buttonGoogleSigninRestore.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonGoogleSigninRestore.Location = new System.Drawing.Point(227, 103);
@@ -753,30 +711,6 @@ namespace BlueStacksTweaker4
 			this.buttonGoogleSigninRestore.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonGoogleSigninRestore.UseVisualStyleBackColor = true;
 			this.buttonGoogleSigninRestore.Click += new System.EventHandler(buttonGoogleSignin_Click);
-			this.buttonPreinstalledShortcutsRestore.Image = BlueStacksTweaker4.Properties.Resources.Cancel;
-			this.buttonPreinstalledShortcutsRestore.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPreinstalledShortcutsRestore.Location = new System.Drawing.Point(227, 56);
-			this.buttonPreinstalledShortcutsRestore.Name = "buttonPreinstalledShortcutsRestore";
-			this.buttonPreinstalledShortcutsRestore.Size = new System.Drawing.Size(91, 41);
-			this.buttonPreinstalledShortcutsRestore.TabIndex = 2;
-			this.buttonPreinstalledShortcutsRestore.Tag = "False";
-			this.buttonPreinstalledShortcutsRestore.Text = "UnPatch";
-			this.buttonPreinstalledShortcutsRestore.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonPreinstalledShortcutsRestore.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonPreinstalledShortcutsRestore.UseVisualStyleBackColor = true;
-			this.buttonPreinstalledShortcutsRestore.Click += new System.EventHandler(buttonPreinstalledShortcutsRestore_Click);
-			this.buttonDisablePurchaseOff.Image = BlueStacksTweaker4.Properties.Resources.Cancel;
-			this.buttonDisablePurchaseOff.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonDisablePurchaseOff.Location = new System.Drawing.Point(228, 9);
-			this.buttonDisablePurchaseOff.Name = "buttonDisablePurchaseOff";
-			this.buttonDisablePurchaseOff.Size = new System.Drawing.Size(91, 41);
-			this.buttonDisablePurchaseOff.TabIndex = 2;
-			this.buttonDisablePurchaseOff.Tag = "False";
-			this.buttonDisablePurchaseOff.Text = "UnPatch";
-			this.buttonDisablePurchaseOff.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonDisablePurchaseOff.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonDisablePurchaseOff.UseVisualStyleBackColor = true;
-			this.buttonDisablePurchaseOff.Click += new System.EventHandler(buttonDisablePurchaseOff_Click);
 			this.tabPageConfig.Controls.Add(this.groupBoxConfig);
 			this.tabPageConfig.Location = new System.Drawing.Point(4, 22);
 			this.tabPageConfig.Name = "tabPageConfig";
@@ -1260,6 +1194,8 @@ namespace BlueStacksTweaker4
 			this.tabPageMain.TabIndex = 0;
 			this.tabPageMain.Text = "Main";
 			this.tabPageMain.UseVisualStyleBackColor = true;
+			this.groupBoxStaticInfo.Controls.Add(this.button3);
+			this.groupBoxStaticInfo.Controls.Add(this.button1);
 			this.groupBoxStaticInfo.Controls.Add(this.labelNotSupport);
 			this.groupBoxStaticInfo.Controls.Add(this.groupBoxDiskSize);
 			this.groupBoxStaticInfo.Controls.Add(this.dataGridViewStaticInfo);
@@ -1269,6 +1205,22 @@ namespace BlueStacksTweaker4
 			this.groupBoxStaticInfo.TabIndex = 4;
 			this.groupBoxStaticInfo.TabStop = false;
 			this.groupBoxStaticInfo.Text = "Info";
+			this.button3.Location = new System.Drawing.Point(346, 45);
+			this.button3.Name = "button3";
+			this.button3.Size = new System.Drawing.Size(70, 23);
+			this.button3.TabIndex = 5;
+			this.button3.Text = "Test2";
+			this.button3.UseVisualStyleBackColor = true;
+			this.button3.Visible = false;
+			this.button3.Click += new System.EventHandler(button3_Click);
+			this.button1.Location = new System.Drawing.Point(346, 16);
+			this.button1.Name = "button1";
+			this.button1.Size = new System.Drawing.Size(70, 23);
+			this.button1.TabIndex = 5;
+			this.button1.Text = "CreateLng";
+			this.button1.UseVisualStyleBackColor = true;
+			this.button1.Visible = false;
+			this.button1.Click += new System.EventHandler(button1_Click_1);
 			this.labelNotSupport.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 204);
 			this.labelNotSupport.ForeColor = System.Drawing.Color.Red;
 			this.labelNotSupport.Location = new System.Drawing.Point(6, 119);
@@ -1306,9 +1258,6 @@ namespace BlueStacksTweaker4
 			this.groupBoxActions.Controls.Add(this.buttonFullStopBS);
 			this.groupBoxActions.Controls.Add(this.buttonStopBS);
 			this.groupBoxActions.Controls.Add(this.buttonStartBS);
-			this.groupBoxActions.Controls.Add(this.button3);
-			this.groupBoxActions.Controls.Add(this.button1);
-			this.groupBoxActions.Controls.Add(this.button2);
 			this.groupBoxActions.Location = new System.Drawing.Point(431, 6);
 			this.groupBoxActions.Name = "groupBoxActions";
 			this.groupBoxActions.Size = new System.Drawing.Size(234, 164);
@@ -1335,14 +1284,6 @@ namespace BlueStacksTweaker4
 			this.buttonFullStopBS.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
 			this.buttonFullStopBS.UseVisualStyleBackColor = true;
 			this.buttonFullStopBS.Click += new System.EventHandler(buttonFullStopBS_Click);
-			this.button3.Location = new System.Drawing.Point(87, 75);
-			this.button3.Name = "button3";
-			this.button3.Size = new System.Drawing.Size(60, 23);
-			this.button3.TabIndex = 5;
-			this.button3.Text = "Test2";
-			this.button3.UseVisualStyleBackColor = true;
-			this.button3.Visible = false;
-			this.button3.Click += new System.EventHandler(button3_Click);
 			this.buttonStopBS.Image = BlueStacksTweaker4.Properties.Resources.Cancel;
 			this.buttonStopBS.Location = new System.Drawing.Point(6, 88);
 			this.buttonStopBS.Name = "buttonStopBS";
@@ -1363,22 +1304,6 @@ namespace BlueStacksTweaker4
 			this.buttonStartBS.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
 			this.buttonStartBS.UseVisualStyleBackColor = true;
 			this.buttonStartBS.Click += new System.EventHandler(buttonStartBS_Click);
-			this.button1.Location = new System.Drawing.Point(82, 19);
-			this.button1.Name = "button1";
-			this.button1.Size = new System.Drawing.Size(70, 23);
-			this.button1.TabIndex = 5;
-			this.button1.Text = "CreateLng";
-			this.button1.UseVisualStyleBackColor = true;
-			this.button1.Visible = false;
-			this.button1.Click += new System.EventHandler(button1_Click_1);
-			this.button2.Location = new System.Drawing.Point(87, 46);
-			this.button2.Name = "button2";
-			this.button2.Size = new System.Drawing.Size(60, 23);
-			this.button2.TabIndex = 5;
-			this.button2.Text = "Test1";
-			this.button2.UseVisualStyleBackColor = true;
-			this.button2.Visible = false;
-			this.button2.Click += new System.EventHandler(button2_Click);
 			this.groupBoxServices.Controls.Add(this.dataGridViewServices);
 			this.groupBoxServices.Location = new System.Drawing.Point(431, 176);
 			this.groupBoxServices.Name = "groupBoxServices";
@@ -2462,7 +2387,7 @@ namespace BlueStacksTweaker4
 			this.panel1.TabIndex = 0;
 			this.buttonBackupLoad.Image = (System.Drawing.Image)resources.GetObject("buttonBackupLoad.Image");
 			this.buttonBackupLoad.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonBackupLoad.Location = new System.Drawing.Point(84, 5);
+			this.buttonBackupLoad.Location = new System.Drawing.Point(179, 3);
 			this.buttonBackupLoad.Name = "buttonBackupLoad";
 			this.buttonBackupLoad.Size = new System.Drawing.Size(75, 50);
 			this.buttonBackupLoad.TabIndex = 0;
@@ -2472,7 +2397,7 @@ namespace BlueStacksTweaker4
 			this.buttonBackupLoad.Click += new System.EventHandler(buttonBackupLoad_Click);
 			this.buttonBackupNewSave.Image = (System.Drawing.Image)resources.GetObject("buttonBackupNewSave.Image");
 			this.buttonBackupNewSave.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonBackupNewSave.Location = new System.Drawing.Point(3, 5);
+			this.buttonBackupNewSave.Location = new System.Drawing.Point(98, 3);
 			this.buttonBackupNewSave.Name = "buttonBackupNewSave";
 			this.buttonBackupNewSave.Size = new System.Drawing.Size(75, 50);
 			this.buttonBackupNewSave.TabIndex = 0;
@@ -2675,6 +2600,74 @@ namespace BlueStacksTweaker4
 			this.buttonUpdateInstance.TabIndex = 12;
 			this.buttonUpdateInstance.UseVisualStyleBackColor = true;
 			this.buttonUpdateInstance.Click += new System.EventHandler(buttonUpdateInstance_Click);
+			this.panelDisableWindow.Controls.Add(this.buttonPreinstalledShortcutsRemove);
+			this.panelDisableWindow.Controls.Add(this.buttonDisablePurchaseOn);
+			this.panelDisableWindow.Controls.Add(this.labelRemovePreinstalledShortcuts);
+			this.panelDisableWindow.Controls.Add(this.labelDisableWindowOfPurchase);
+			this.panelDisableWindow.Controls.Add(this.buttonPreinstalledShortcutsRestore);
+			this.panelDisableWindow.Controls.Add(this.buttonDisablePurchaseOff);
+			this.panelDisableWindow.Location = new System.Drawing.Point(6, 112);
+			this.panelDisableWindow.Name = "panelDisableWindow";
+			this.panelDisableWindow.Size = new System.Drawing.Size(325, 92);
+			this.panelDisableWindow.TabIndex = 14;
+			this.buttonPreinstalledShortcutsRemove.Image = BlueStacksTweaker4.Properties.Resources.Apply;
+			this.buttonPreinstalledShortcutsRemove.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonPreinstalledShortcutsRemove.Location = new System.Drawing.Point(146, 50);
+			this.buttonPreinstalledShortcutsRemove.Name = "buttonPreinstalledShortcutsRemove";
+			this.buttonPreinstalledShortcutsRemove.Size = new System.Drawing.Size(77, 41);
+			this.buttonPreinstalledShortcutsRemove.TabIndex = 4;
+			this.buttonPreinstalledShortcutsRemove.Tag = "True";
+			this.buttonPreinstalledShortcutsRemove.Text = "Patch";
+			this.buttonPreinstalledShortcutsRemove.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonPreinstalledShortcutsRemove.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+			this.buttonPreinstalledShortcutsRemove.UseVisualStyleBackColor = true;
+			this.buttonDisablePurchaseOn.Image = BlueStacksTweaker4.Properties.Resources.Apply;
+			this.buttonDisablePurchaseOn.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonDisablePurchaseOn.Location = new System.Drawing.Point(147, 3);
+			this.buttonDisablePurchaseOn.Name = "buttonDisablePurchaseOn";
+			this.buttonDisablePurchaseOn.Size = new System.Drawing.Size(77, 41);
+			this.buttonDisablePurchaseOn.TabIndex = 5;
+			this.buttonDisablePurchaseOn.Tag = "True";
+			this.buttonDisablePurchaseOn.Text = "Patch";
+			this.buttonDisablePurchaseOn.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonDisablePurchaseOn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+			this.buttonDisablePurchaseOn.UseVisualStyleBackColor = true;
+			this.labelRemovePreinstalledShortcuts.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
+			this.labelRemovePreinstalledShortcuts.Location = new System.Drawing.Point(3, 50);
+			this.labelRemovePreinstalledShortcuts.Name = "labelRemovePreinstalledShortcuts";
+			this.labelRemovePreinstalledShortcuts.Size = new System.Drawing.Size(138, 41);
+			this.labelRemovePreinstalledShortcuts.TabIndex = 8;
+			this.labelRemovePreinstalledShortcuts.Text = "Remove preinstalled shortcuts from the desktop";
+			this.labelRemovePreinstalledShortcuts.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.labelDisableWindowOfPurchase.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
+			this.labelDisableWindowOfPurchase.Location = new System.Drawing.Point(3, 3);
+			this.labelDisableWindowOfPurchase.Name = "labelDisableWindowOfPurchase";
+			this.labelDisableWindowOfPurchase.Size = new System.Drawing.Size(138, 41);
+			this.labelDisableWindowOfPurchase.TabIndex = 9;
+			this.labelDisableWindowOfPurchase.Text = "Disable the Window of Purchase (+ the big Advert) and One Time Setup";
+			this.labelDisableWindowOfPurchase.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.buttonPreinstalledShortcutsRestore.Image = BlueStacksTweaker4.Properties.Resources.Cancel;
+			this.buttonPreinstalledShortcutsRestore.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonPreinstalledShortcutsRestore.Location = new System.Drawing.Point(227, 50);
+			this.buttonPreinstalledShortcutsRestore.Name = "buttonPreinstalledShortcutsRestore";
+			this.buttonPreinstalledShortcutsRestore.Size = new System.Drawing.Size(91, 41);
+			this.buttonPreinstalledShortcutsRestore.TabIndex = 6;
+			this.buttonPreinstalledShortcutsRestore.Tag = "False";
+			this.buttonPreinstalledShortcutsRestore.Text = "UnPatch";
+			this.buttonPreinstalledShortcutsRestore.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonPreinstalledShortcutsRestore.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+			this.buttonPreinstalledShortcutsRestore.UseVisualStyleBackColor = true;
+			this.buttonDisablePurchaseOff.Image = BlueStacksTweaker4.Properties.Resources.Cancel;
+			this.buttonDisablePurchaseOff.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonDisablePurchaseOff.Location = new System.Drawing.Point(228, 3);
+			this.buttonDisablePurchaseOff.Name = "buttonDisablePurchaseOff";
+			this.buttonDisablePurchaseOff.Size = new System.Drawing.Size(91, 41);
+			this.buttonDisablePurchaseOff.TabIndex = 7;
+			this.buttonDisablePurchaseOff.Tag = "False";
+			this.buttonDisablePurchaseOff.Text = "UnPatch";
+			this.buttonDisablePurchaseOff.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonDisablePurchaseOff.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+			this.buttonDisablePurchaseOff.UseVisualStyleBackColor = true;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
@@ -2785,6 +2778,7 @@ namespace BlueStacksTweaker4
 			this.groupBoxRadioAutoCheck.PerformLayout();
 			this.panelBotttomInstance.ResumeLayout(false);
 			this.panelBotttomInstance.PerformLayout();
+			this.panelDisableWindow.ResumeLayout(false);
 			base.ResumeLayout(false);
 			base.PerformLayout();
 		}
@@ -2802,8 +2796,6 @@ namespace BlueStacksTweaker4
 		internal Label labelStartBSForUseHelpers;
 
 		internal Label labelRootForBlueStacks;
-
-		internal Label labelDisableWindowOfPurchase;
 
 		internal TabPage tabPageConfig;
 
@@ -2869,8 +2861,6 @@ namespace BlueStacksTweaker4
 
 		internal GroupBox groupBoxStaticInfo;
 
-		private Button button2;
-
 		private Button button1;
 
 		internal CheckBox checkBoxWriteToFile;
@@ -2895,13 +2885,9 @@ namespace BlueStacksTweaker4
 
 		public DataGridView dataGridViewServices;
 
-		internal Button buttonDisablePurchaseOn;
-
 		internal Button buttonRootOn;
 
 		internal Button buttonRootOff;
-
-		internal Button buttonDisablePurchaseOff;
 
 		internal GroupBox groupBoxRAM;
 
@@ -3024,12 +3010,6 @@ namespace BlueStacksTweaker4
 		internal GroupBox groupBoxUtils;
 
 		internal TabPage tabPageUtils;
-
-		internal Button buttonPreinstalledShortcutsRemove;
-
-		internal Label labelRemovePreinstalledShortcuts;
-
-		internal Button buttonPreinstalledShortcutsRestore;
 
 		internal GroupBox groupBoxProfiles;
 
@@ -3292,5 +3272,19 @@ namespace BlueStacksTweaker4
 		internal CheckBox checkBoxAreWebTabsVisible;
 
 		internal Label labelAreWebTabsVisible;
+
+		private Panel panelDisableWindow;
+
+		internal Button buttonPreinstalledShortcutsRemove;
+
+		internal Button buttonDisablePurchaseOn;
+
+		internal Label labelRemovePreinstalledShortcuts;
+
+		internal Label labelDisableWindowOfPurchase;
+
+		internal Button buttonPreinstalledShortcutsRestore;
+
+		internal Button buttonDisablePurchaseOff;
 	}
 }

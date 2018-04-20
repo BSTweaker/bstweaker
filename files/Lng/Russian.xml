@@ -116,7 +116,7 @@
 	<Premium>Премиум</Premium>
     <Promo>Промо</Promo>
     <Theme>Темы оформления</Theme>
-	<LoginWithGoogle>Login with Google</LoginWithGoogle>
+	<LoginWithGoogle>Вход с помощью аккаунта Google</LoginWithGoogle>
 	<AppCenter>Вкладки "Центр приложений" &amp;&amp; "Обратная связь"</AppCenter>
   </Labels>
   <StaticStrings>
