@@ -76,6 +76,8 @@
     <WipeDataResize>Spazio dati</WipeDataResize>
     <WipeSDCardResize>Spazio sdcard</WipeSDCardResize>
     <HowTo>Guida</HowTo>
+    <SuInstall>Install SuperSu</SuInstall>
+    <SuOpen>Open SuperSu</SuOpen>
   </Buttons>
   <Labels>
     <StopBSForUse>Chiudi BlueStack Prima Di Utilizzare La Funzione!</StopBSForUse>

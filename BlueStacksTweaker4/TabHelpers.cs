@@ -38,6 +38,16 @@ namespace BlueStacksTweaker4
 			});
 		}
 
+		internal void buttonInstallSuperSu_Click(object sender, EventArgs e)
+		{
+			Global.appSuperSu.Install();
+		}
+
+		internal void buttonOpenSuperSu_Click(object sender, EventArgs e)
+		{
+			Global.appSuperSu.Open();
+		}
+
 		private void WorkerForButtonRoot_DoWork(object sender, DoWorkEventArgs e)
 		{
 			object[] array = (object[])e.Argument;

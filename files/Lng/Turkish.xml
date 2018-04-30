@@ -78,6 +78,8 @@
     <WipeDataResize>Verileri yeniden boyutlandır</WipeDataResize>
     <WipeSDCardResize>SDCard'ı yeniden boyutlandır</WipeSDCardResize>
     <HowTo>Nasıl?</HowTo>
+    <SuInstall>Install SuperSu</SuInstall>
+    <SuOpen>Open SuperSu</SuOpen>
   </Buttons>
   <Labels>
     <StopBSForUse>Kullanmak için BlueStacks'i durdur!</StopBSForUse>

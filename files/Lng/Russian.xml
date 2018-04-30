@@ -79,6 +79,8 @@
     <WipeDataResize>Resize data</WipeDataResize>
     <WipeSDCardResize>Resize sdcard</WipeSDCardResize>
     <HowTo>How To</HowTo>
+	<SuInstall>Установка SuperSu</SuInstall>
+    <SuOpen>Открыть SuperSu</SuOpen>
   </Buttons>
   <Labels>	
     <StopBSForUse>Остановите BlueStacks!</StopBSForUse>

@@ -673,7 +673,12 @@ namespace bs
 			}
 			set
 			{
-				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run());
+				bool flag = Adb.AdbConnected();
+				if (flag)
+				{
+					string value2 = new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run();
+					flag = string.IsNullOrEmpty(value2) | "Success".Equals(value2);
+				}
 				Logs.L_4(S.Action.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag);
 			}
 		}

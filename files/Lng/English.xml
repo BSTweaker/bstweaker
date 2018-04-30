@@ -46,6 +46,7 @@
     <GoToFolder>Go to Folder</GoToFolder>
     <System>System</System>
     <Data>Data</Data>
+    <SDCard>SDCard</SDCard>
   </MenuItems>
   <Buttons>
     <Apply>Apply</Apply>
@@ -78,6 +79,8 @@
     <WipeDataResize>Resize data</WipeDataResize>
     <WipeSDCardResize>Resize sdcard</WipeSDCardResize>
     <HowTo>How-To</HowTo>
+    <SuInstall>Install SuperSu</SuInstall>
+    <SuOpen>Open SuperSu</SuOpen>
   </Buttons>
   <Labels>
     <StopBSForUse>Stop BlueStacks for use!</StopBSForUse>
@@ -116,7 +119,7 @@
     <Promo>Promo</Promo>
     <Theme>Theme</Theme>
     <LoginWithGoogle>Login with Google</LoginWithGoogle>
-	<AppCenter>Tabs "App Center" &amp;&amp; "Help Center"</AppCenter>
+    <AppCenter>Tabs "App Center" &amp;&amp; "Help Center"</AppCenter>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>

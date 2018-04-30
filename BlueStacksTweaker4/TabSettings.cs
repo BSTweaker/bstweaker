@@ -64,7 +64,6 @@ namespace BlueStacksTweaker4
 		internal void ButtonGoogleAdvIDChange_Click(object sender, EventArgs e)
 		{
 			UniversalMethods.WorkerUniversal(WorkerForButtonGoogleAdvIDChange_DoWork, Worker_RunWorkerForButtonGoogleAdvIDChangeCompleted);
-			ButtonGoogleAdvIDRead_Click(sender, e);
 		}
 
 		private void WorkerForButtonGoogleAdvIDChange_DoWork(object sender, DoWorkEventArgs e)

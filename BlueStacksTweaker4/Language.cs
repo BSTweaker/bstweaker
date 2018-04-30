@@ -143,6 +143,8 @@ namespace BlueStacksTweaker4
 				text5 = buttonUtilsCompressFull.Text = text3;
 				buttonDPIApply.Text = text5;
 				FillControl(main.buttonRootUnlock, ref lng.Buttons.Unlock, Load);
+				FillControl(main.buttonInstallSuperSu, ref lng.Buttons.SuInstall, Load);
+				FillControl(main.buttonOpenSuperSu, ref lng.Buttons.SuOpen, Load);
 				FillControl(main.buttonShell, ref lng.Buttons.Shell, Load);
 				FillControl(main.buttonStartBS, ref lng.Buttons.StartBS, Load);
 				FillControl(main.buttonStopBS, ref lng.Buttons.StopBS, Load);

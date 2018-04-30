@@ -985,21 +985,27 @@ namespace BlueStacksTweaker4
 				Button button6 = buttonRootOn;
 				enabled = buttonRootOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 				button6.Enabled = enabled;
-				Button button7 = buttonPreinstalledShortcutsRemove;
-				Button button8 = buttonPreinstalledShortcutsRestore;
-				Button button9 = buttonGoogleSigninRemove;
-				Button button10 = buttonGoogleSigninRestore;
-				Button button11 = buttonDisablePurchaseOn;
-				flag3 = button9.Enabled = button10.Enabled = button11.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
-				enabled = button8.Enabled = flag3;
+				Button button7 = buttonInstallSuperSu;
+				enabled = buttonOpenSuperSu.Enabled = buttonRootOn.Enabled;
 				button7.Enabled = enabled;
+				Button button8 = buttonInstallSuperSu;
+				enabled = buttonOpenSuperSu.Visible = buttonRootOn.Visible;
+				button8.Visible = enabled;
+				Button button9 = buttonPreinstalledShortcutsRemove;
+				Button button10 = buttonPreinstalledShortcutsRestore;
+				Button button11 = buttonGoogleSigninRemove;
+				Button button12 = buttonGoogleSigninRestore;
+				Button button13 = buttonDisablePurchaseOn;
+				flag3 = button11.Enabled = button12.Enabled = button13.Enabled = buttonDisablePurchaseOff.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
+				enabled = button10.Enabled = flag3;
+				button9.Enabled = enabled;
 				labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
 			}
 			if (tabControlMain.SelectedTab == tabPageUtils)
 			{
 				buttonUtilsCompressFull.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
-				Button button12 = buttonWipeData;
-				button12.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
+				Button button14 = buttonWipeData;
+				button14.Enabled = buttonWipeSDCard.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
 				labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
 				labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
 				labelStopBSForUseUtilsFactoryReset.Visible = Global.IsBlueStacksRunning;
@@ -1023,11 +1029,11 @@ namespace BlueStacksTweaker4
 				buttonShell.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 				buttonFCCopyLeft.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
 				buttonFCCopyRight.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-				Button button13 = buttonFCUpRight;
-				Button button14 = buttonFCUpdateRight;
+				Button button15 = buttonFCUpRight;
+				Button button16 = buttonFCUpdateRight;
 				bool flag3 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected);
-				bool enabled = (button14.Enabled = flag3);
-				button13.Enabled = enabled;
+				bool enabled = (button16.Enabled = flag3);
+				button15.Enabled = enabled;
 				toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
 				toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 				toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
@@ -1103,6 +1109,11 @@ namespace BlueStacksTweaker4
 
 		private void button3_Click(object sender, EventArgs e)
 		{
+			App app = new App();
+			app.Name = "com.android.vending";
+			app.PackageName = "com.android.vending";
+			app.ActivityName = "com.google.android.finsky.activities.MainActivity";
+			app.Open("https://play.google.com/store/apps/details?id=game");
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)
@@ -1258,6 +1269,16 @@ namespace BlueStacksTweaker4
 				gTabHelpers.buttonThemePatchOff();
 			}
 			gTabHelpers.TabPageHelpers_Enter(sender, e);
+		}
+
+		private void buttonInstallSuperSu_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonInstallSuperSu_Click(sender, e);
+		}
+
+		private void buttonOpenSuperSu_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonOpenSuperSu_Click(sender, e);
 		}
 	}
 }

@@ -179,7 +179,7 @@ namespace bs
 		public bool Open()
 		{
 			bool flag = Adb.AdbConnected() && !new Adb("shell am start -n " + PackageName + "/" + ActivityName, Adb.Redirect.RedirectStandardOutput).Run().Contains("Error");
-			Logs.L_3(S.Action.OPEN_APP, PackageName, flag);
+			Logs.L_5(S.Action.OPEN_APP, PackageName, flag);
 			return flag;
 		}
 
@@ -214,7 +214,7 @@ namespace bs
 		public bool Install()
 		{
 			bool flag = Adb.AdbConnected() && new Adb("install -r \"" + FullPath, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
-			Logs.L_3(S.Action.INSTALL_APP, PackageName, flag);
+			Logs.L_5(S.Action.INSTALL_APP, PackageName, flag);
 			return flag;
 		}
 

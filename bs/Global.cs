@@ -18,6 +18,14 @@ namespace bs
 
 		public static int Y;
 
+		public static App appSuperSu = new App
+		{
+			PackageName = "eu.chainfire.supersu",
+			ActivityName = ".MainActivity",
+			Name = "SuperSu",
+			FullPath = Path.Combine(P.DIR.Tweaker.Utils, "SuperSU_v2.79.apk")
+		};
+
 		private static int autoCheck = 2;
 
 		private static string siteAddress;

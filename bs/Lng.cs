@@ -157,6 +157,10 @@ namespace bs
 			public string WipeSDCardResize;
 
 			public string HowTo;
+
+			public string SuInstall;
+
+			public string SuOpen;
 		}
 
 		public class Label
