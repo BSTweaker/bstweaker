@@ -205,7 +205,7 @@ namespace BlueStacksTweaker4
 					name,
 					Lng.PREPARE
 				});
-				if (freeSpace2 <= Global.DDBlockSize)
+				if (freeSpace2 <= Global.DDBlockSize * 20)
 				{
 					Global.WorkerFC.CancelAsync();
 					e.Result = true;
@@ -213,12 +213,13 @@ namespace BlueStacksTweaker4
 				if (Global.WorkerFC.CancellationPending)
 				{
 					new Adb("shell \" system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
-					e.Result = TabFileCommander.GetFreeSpace(false, partition) <= Global.DDBlockSize;
-					new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
 					break;
 				}
 				Thread.Sleep(100);
 			}
+			e.Result = TabFileCommander.GetFreeSpace(false, partition) <= Global.DDBlockSize * 20;
+			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/LOST.DIR", Adb.Redirect.RedirectStandardOutput).Run();
+			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
 		}
 
 		private void _subWorkerForButtonUtilsCompress_DoWork(object sender, DoWorkEventArgs e)
@@ -292,8 +293,15 @@ namespace BlueStacksTweaker4
 		private void WorkerFCForButtonUtilsAddZero_DoWork(object sender, DoWorkEventArgs e)
 		{
 			string partition = (e.Argument as CopyArg).Partition;
+			if ((e.Argument as CopyArg).Name == "System")
+			{
+				new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run();
+			}
 			new Adb("shell \"/system/xbin/bstk/su 0 mkdir " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
-			for (int i = 0; i < 100; i++)
+			int num = (int)(TabFileCommander.GetTotalSpace(false, partition) / (20 * Global.DDBlockSize));
+			Logs.L_3(S.Action.COMPRESS, "Iteration count", num);
+			for (int i = 0; i <= num; i++)
 			{
 				if (Global.WorkerFC.CancellationPending)
 				{
@@ -302,6 +310,8 @@ namespace BlueStacksTweaker4
 				e.Result = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " count=20 if=/dev/zero of=" + partition + "/Tmp/zero" + i + "_" + Utils.RandomHEX(4) + "\"", Adb.Redirect.RedirectStandardOutput).Run();
 				Console.WriteLine("dd:{0}", e.Result);
 			}
+			long freeSpace = TabFileCommander.GetFreeSpace(false, partition);
+			e.Result = freeSpace <= Global.DDBlockSize * 20;
 		}
 
 		private void WorkerForButtonUtilsStageBoth_ProgressChanged(object sender, ProgressChangedEventArgs e)

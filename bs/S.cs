@@ -733,6 +733,14 @@ namespace bs
 				}
 			}
 
+			public static string GetChild
+			{
+				get
+				{
+					return "GetChild";
+				}
+			}
+
 			public static string VBOX
 			{
 				get

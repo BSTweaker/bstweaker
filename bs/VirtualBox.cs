@@ -108,32 +108,36 @@ namespace bs
 		public static List<Child> GetChildForVdi(string FullPathToVdi)
 		{
 			List<Child> list = new List<Child>();
-			string input = new VirtualBox("showhdinfo " + FullPathToVdi, Redirect.RedirectStandardOutput).Run();
-			Match match = new Regex("Child UUIDs:([\\s\\S]*)").Match(input);
+			string text = new VirtualBox("showhdinfo " + FullPathToVdi, Redirect.RedirectStandardOutput).Run();
+			Match match = new Regex("Child UUIDs:([\\s\\S]*)").Match(text);
 			if (match.Success)
 			{
 				string[] array = match.Groups[1].ToString().Trim().Split();
-				foreach (string text in array)
+				foreach (string text2 in array)
 				{
-					if (string.IsNullOrEmpty(text))
+					if (string.IsNullOrEmpty(text2))
 					{
 						continue;
 					}
-					foreach (Child item in GetChildForVdi(text))
+					foreach (Child item in GetChildForVdi(text2))
 					{
 						list.Insert(0, item);
 					}
-					string pathForVdi = GetPathForVdi(text);
+					string pathForVdi = GetPathForVdi(text2);
 					if (!string.IsNullOrEmpty(pathForVdi) && !pathForVdi.Contains("_fd"))
 					{
 						list.Insert(0, new Child
 						{
 							Name = "Child",
-							UUID = text,
+							UUID = text2,
 							FullPath = pathForVdi
 						});
 					}
 				}
+			}
+			else
+			{
+				Logs.L_3(S.Action.GetChild, FullPathToVdi + " has no childs\r\n", text);
 			}
 			return list;
 		}

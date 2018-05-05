@@ -336,7 +336,7 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.DEVICE_0, false);
+				return Path.Combine(P.DIR.BS.Android, P.FILE.Root_vdi);
 			}
 			set
 			{
@@ -348,7 +348,7 @@ namespace bs
 		{
 			get
 			{
-				string text = (string)BsRegistry.Read(BsRegistry.DEVICE_1, false);
+				string text = Path.Combine(P.DIR.BS.Android, P.FILE.Data_vdi);
 				if (Global.BlueStacks35 | Global.BlueStacks4)
 				{
 					text = text.Replace(".vdi", "") + BSTweakerReg.BlueStacksAndroidNum + ".vdi";
@@ -365,7 +365,7 @@ namespace bs
 		{
 			get
 			{
-				string text = (string)BsRegistry.Read(BsRegistry.DEVICE_2, false);
+				string text = Path.Combine(P.DIR.BS.Android, P.FILE.SDCard_vdi);
 				if (Global.BlueStacks35)
 				{
 					text = text.Replace(".vdi", "") + BSTweakerReg.BlueStacksAndroidNum + ".vdi";
@@ -919,12 +919,11 @@ namespace bs
 
 		private static string getSize(string fileName)
 		{
-			string text = Path.Combine(P.DIR.BS.Android, fileName);
-			if (!File.Exists(text))
+			if (!File.Exists(fileName))
 			{
 				return "---";
 			}
-			return Convert.ToInt32(Math.Round(Convert.ToDecimal(new FileInfo(text).Length) / 1024m / 1024m)).ToString();
+			return Convert.ToInt32(Math.Round(Convert.ToDecimal(new FileInfo(fileName).Length) / 1024m / 1024m)).ToString();
 		}
 
 		private static string getSizeSnapshot(string fullPath)

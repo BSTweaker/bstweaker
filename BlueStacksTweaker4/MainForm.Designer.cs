@@ -1309,7 +1309,7 @@ namespace BlueStacksTweaker4
 			this.button3.Name = "button3";
 			this.button3.Size = new System.Drawing.Size(70, 23);
 			this.button3.TabIndex = 5;
-			this.button3.Text = "Test2";
+			this.button3.Text = "Test";
 			this.button3.UseVisualStyleBackColor = true;
 			this.button3.Visible = false;
 			this.button3.Click += new System.EventHandler(button3_Click);
@@ -1675,7 +1675,7 @@ namespace BlueStacksTweaker4
 			this.checkBoxLockFactoryReset.AutoSize = true;
 			this.checkBoxLockFactoryReset.Checked = true;
 			this.checkBoxLockFactoryReset.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.checkBoxLockFactoryReset.Location = new System.Drawing.Point(98, 8);
+			this.checkBoxLockFactoryReset.Location = new System.Drawing.Point(98, 13);
 			this.checkBoxLockFactoryReset.Name = "checkBoxLockFactoryReset";
 			this.checkBoxLockFactoryReset.Size = new System.Drawing.Size(50, 17);
 			this.checkBoxLockFactoryReset.TabIndex = 17;

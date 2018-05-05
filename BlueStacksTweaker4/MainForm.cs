@@ -1109,11 +1109,7 @@ namespace BlueStacksTweaker4
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			App app = new App();
-			app.Name = "com.android.vending";
-			app.PackageName = "com.android.vending";
-			app.ActivityName = "com.google.android.finsky.activities.MainActivity";
-			app.Open("https://play.google.com/store/apps/details?id=game");
+			TabFileCommander.GetTotalSpace(false, "/data");
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)
