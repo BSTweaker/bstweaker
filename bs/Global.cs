@@ -72,8 +72,6 @@ namespace bs
 			}
 		}
 
-		public static bool BlueStacks_China { get; set; }
-
 		public static bool BlueStacks3 { get; set; }
 
 		public static bool BlueStacks35 { get; set; }

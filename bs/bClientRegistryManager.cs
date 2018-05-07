@@ -7,7 +7,7 @@ namespace bs
 	{
 		public RegistryKey mBGPKey;
 
-		public string mBGPString = "Software\\BlueStacksGP";
+		public string mBGPString = "Software\\BlueStacksGP" + BSTweakerReg.Oem;
 
 		private RegistryKey mBGPUserKey;
 

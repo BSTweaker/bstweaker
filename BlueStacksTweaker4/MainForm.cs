@@ -13,6 +13,7 @@ using System.Text;
 using System.Windows.Forms;
 using BlueStacksTweaker4.Properties;
 using bs;
+using Microsoft.Win32;
 
 namespace BlueStacksTweaker4
 {
@@ -73,16 +74,17 @@ namespace BlueStacksTweaker4
 			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 			Global.Debug = (fileName.ToLower().Contains("debug") ? true : false);
-			if (fileName.ToLower().Contains("china"))
+			if (BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks", "Version", RegistryValueKind.String)))
 			{
-				Global.BlueStacks_China = true;
-				BSTweakerReg.BlueStacksReg = "BlueStacks_china_gmgr";
+				BSTweakerReg.Oem = "";
 			}
-			else
+			else if (BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks_bgp_kk", "Version", RegistryValueKind.String)))
 			{
-				Global.BlueStacks_China = false;
+				BSTweakerReg.Oem = "_bgp_kk";
 			}
-			if (!Global.BlueStacks_China && !Global.Debug && string.IsNullOrEmpty(bRegistryManager.Instance.Version))
+			BSTweakerReg.BlueStacksReg = "BlueStacks" + BSTweakerReg.Oem;
+			BSTweakerReg.BlueStacksGPReg = "BlueStacksGP" + BSTweakerReg.Oem;
+			if (!Global.Debug && string.IsNullOrEmpty(bRegistryManager.Instance.Version))
 			{
 				MessageBox.Show("BlueStacks not found (Registry)");
 				Environment.Exit(1);
@@ -172,7 +174,7 @@ namespace BlueStacksTweaker4
 			string version = Info.Version;
 			Global.BlueStacks3N = version.StartsWith("4.20");
 			Global.BlueStacks4 = version.StartsWith("4.");
-			Global.BlueStacks35 = version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks_China | Global.BlueStacks4;
+			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks4;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks4;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
@@ -182,7 +184,7 @@ namespace BlueStacksTweaker4
 			Language.Load(BSTweakerReg.ReadLanguage());
 			Logs.d(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.")))
+			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.")))
 			{
 				labelNotSupport.Visible = true;
 			}
@@ -205,6 +207,7 @@ namespace BlueStacksTweaker4
 				panelOem3.Visible = true;
 				checkBoxIsWallpaperChangeAllowed.Left = 164;
 				checkBoxIsWallpaperTempHack.Left = 164;
+				tabControlMain.TabPages.Remove(tabPageBackup);
 			}
 			if (Global.BlueStacks3)
 			{
@@ -1109,7 +1112,8 @@ namespace BlueStacksTweaker4
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			TabFileCommander.GetTotalSpace(false, "/data");
+			Console.WriteLine(BsRegistry.PATH_TO_BLUESTACKS);
+			Console.WriteLine(BsRegistry.PATH_TO_BLUESTACKS_GP);
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)

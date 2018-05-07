@@ -85,17 +85,9 @@ namespace bs
 			{
 				if (!Environment.Is64BitOperatingSystem)
 				{
-					if (!Global.BlueStacks_China)
-					{
-						return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksGPReg);
-					}
-					return Path.Combine("SOFTWARE", "BlueStacksCN");
+					return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksGPReg);
 				}
-				if (!Global.BlueStacks_China)
-				{
-					return Path.Combine("SOFTWARE", "WOW6432Node", BSTweakerReg.BlueStacksGPReg);
-				}
-				return Path.Combine("SOFTWARE", "WOW6432Node", "BlueStacksCN");
+				return Path.Combine("SOFTWARE", "WOW6432Node", BSTweakerReg.BlueStacksGPReg);
 			}
 		}
 
@@ -263,7 +255,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_BLUESTACKS : PATH_TO_BLUESTACKS_GP, Global.BlueStacks_China ? "Version" : "ClientVersion", RegistryValueKind.String);
+				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_BLUESTACKS : PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
 			}
 		}
 
@@ -694,7 +686,7 @@ namespace bs
 			return obj;
 		}
 
-		internal static bool IsExist(BsRegSummary bsRegSummary)
+		public static bool IsExist(BsRegSummary bsRegSummary)
 		{
 			bool flag = false;
 			try

@@ -13,6 +13,7 @@ using System.Text;
 using System.Windows.Forms;
 using BlueStacksTweaker4.Properties;
 using bs;
+using Microsoft.Win32;
 
 namespace BlueStacksTweaker4
 {
@@ -371,7 +372,7 @@ namespace BlueStacksTweaker4
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
 			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(0, 17);
 			this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-			this.toolStripStatusLabel1.Size = new System.Drawing.Size(474, 17);
+			this.toolStripStatusLabel1.Size = new System.Drawing.Size(473, 17);
 			this.toolStripStatusLabel1.Spring = true;
 			this.toolStripStatusLabelXDA.ActiveLinkColor = System.Drawing.Color.Black;
 			this.toolStripStatusLabelXDA.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
@@ -380,7 +381,7 @@ namespace BlueStacksTweaker4
 			this.toolStripStatusLabelXDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelXDA.LinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Name = "toolStripStatusLabelXDA";
-			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(84, 17);
+			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(85, 17);
 			this.toolStripStatusLabelXDA.Text = "XDA-dev.com";
 			this.toolStripStatusLabelXDA.VisitedLinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);

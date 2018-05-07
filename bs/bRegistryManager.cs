@@ -138,7 +138,7 @@ namespace bs
 
 		private void Init()
 		{
-			mBaseKeyPath = "Software\\BlueStacks";
+			mBaseKeyPath = "Software\\BlueStacks" + BSTweakerReg.Oem;
 			mGMBaseKeyPath = mBaseKeyPath + "\\BlueStacksGameManager";
 			mHostConfigKeyPath = mBaseKeyPath + "\\Config";
 			mCloudKeyPath = mBaseKeyPath + "Agent\\Cloud";

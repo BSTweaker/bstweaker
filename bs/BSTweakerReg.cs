@@ -6,11 +6,13 @@ namespace bs
 {
 	public static class BSTweakerReg
 	{
-		public static string BlueStacksReg = "BlueStacks";
-
-		public static string BlueStacksGPReg = "BlueStacksGP";
+		public static string Oem = "";
 
 		public static string BlueStacksAndroid = "Android";
+
+		public static string BlueStacksReg { get; set; }
+
+		public static string BlueStacksGPReg { get; set; }
 
 		public static string BlueStacksAndroidNum
 		{
