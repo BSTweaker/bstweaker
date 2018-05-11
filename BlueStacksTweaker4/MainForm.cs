@@ -172,10 +172,10 @@ namespace BlueStacksTweaker4
 				Attr = "0775"
 			};
 			string version = Info.Version;
-			Global.BlueStacks3N = version.StartsWith("4.20");
-			Global.BlueStacks4 = version.StartsWith("4.");
-			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks4;
-			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks4;
+			Global.BlueStacks4Pre = version.StartsWith("4.20");
+			Global.BlueStacks3N = version.StartsWith("4.");
+			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
+			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			Logs.d(S.Action.DEBUG, "Stage 08");
@@ -189,7 +189,7 @@ namespace BlueStacksTweaker4
 				labelNotSupport.Visible = true;
 			}
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
-			if (Global.BlueStacks4)
+			if (Global.BlueStacks3N)
 			{
 				checkedListBoxCompress.Items.RemoveAt(2);
 				buttonWipeSDCard.Visible = false;
@@ -957,7 +957,7 @@ namespace BlueStacksTweaker4
 				}
 				bool flag3;
 				bool enabled;
-				if (Global.BlueStacks35 | Global.BlueStacks4)
+				if (Global.BlueStacks35 | Global.BlueStacks3N)
 				{
 					object selectedValue = comboBoxInstance.SelectedValue;
 					Button button3 = buttonRootOn;
@@ -1148,7 +1148,7 @@ namespace BlueStacksTweaker4
 			{
 				Global.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
 				Global.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
-				if (!Global.BlueStacks4)
+				if (!Global.BlueStacks3N)
 				{
 					Global.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
 				}

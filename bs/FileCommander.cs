@@ -123,7 +123,7 @@ namespace bs
 				if (text3.StartsWith("d"))
 				{
 					string[] array2 = text2.Split('|');
-					if (Global.BlueStacks4)
+					if (Global.BlueStacks3N)
 					{
 						for (int j = 1; j < array2.Length - 1; j++)
 						{
@@ -164,7 +164,7 @@ namespace bs
 				else if (text3.StartsWith("-"))
 				{
 					string[] array3 = text2.Split('|');
-					if (Global.BlueStacks4)
+					if (Global.BlueStacks3N)
 					{
 						for (int k = 1; k < array3.Length - 1; k++)
 						{

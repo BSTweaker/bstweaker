@@ -72,7 +72,7 @@ namespace bs
 		public static List<bsService> GetBsServicesList()
 		{
 			List<bsService> list = new List<bsService>();
-			if (Global.BlueStacks4)
+			if (Global.BlueStacks3N)
 			{
 				if (new bsService(NameOfService.BstkDrv).StatusOfService != 0)
 				{

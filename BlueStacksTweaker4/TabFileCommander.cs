@@ -593,7 +593,7 @@ namespace BlueStacksTweaker4
 							continue;
 						}
 						string[] array3 = text4.Split('|');
-						if (Global.BlueStacks4)
+						if (Global.BlueStacks3N)
 						{
 							for (int j = 1; j < array3.Length - 1; j++)
 							{
@@ -1093,7 +1093,7 @@ namespace BlueStacksTweaker4
 				{
 					path = ((path == null) ? Global.CurrentPathFCRight.FullName : path);
 					string[] array = new Adb("shell \"/system/xbin/bstk/su 0 df " + path + " | awk '{print $2'} \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
-					if (Global.BlueStacks4)
+					if (Global.BlueStacks3N)
 					{
 						if (array.Length >= 3)
 						{
@@ -1126,7 +1126,7 @@ namespace BlueStacksTweaker4
 				{
 					path = ((path == null) ? Global.CurrentPathFCRight.FullName : path);
 					string[] array = new Adb("shell \"/system/xbin/bstk/su 0 df " + path + " | awk '{print $4'} \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
-					if (Global.BlueStacks4)
+					if (Global.BlueStacks3N)
 					{
 						if (array.Length >= 3)
 						{
@@ -1253,7 +1253,7 @@ namespace BlueStacksTweaker4
 				{
 					string text = Value.Substring(Value.Length - 1);
 					string text2 = Value;
-					if (!Global.BlueStacks4)
+					if (!Global.BlueStacks3N)
 					{
 						text2 = Value.Replace(text, "");
 					}

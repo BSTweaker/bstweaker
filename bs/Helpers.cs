@@ -143,7 +143,7 @@ namespace bs
 		public static bool GoogleSignin(bool Patch)
 		{
 			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell am force-stop " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run());
-			flag = (Patch ? ((!Global.BlueStacks4) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm disable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: disabled"))) : ((!Global.BlueStacks4) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm enable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: enabled"))));
+			flag = (Patch ? ((!Global.BlueStacks3N) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm disable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: disabled"))) : ((!Global.BlueStacks3N) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm enable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: enabled"))));
 			Logs.L_5(S.Action.GOOGLE_SIGN_IN, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
@@ -251,7 +251,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -259,8 +259,8 @@ namespace bs
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
-				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)");
-				Match match = regex.Match(input);
+				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
+				Match match = regex.Match(input, 75000);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "17" + match.Groups[3].Value + "17" + match.Groups[5].Value;
@@ -289,7 +289,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -297,8 +297,8 @@ namespace bs
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
-				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)");
-				Match match = regex.Match(input);
+				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
+				Match match = regex.Match(input, 75000);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value;
@@ -416,7 +416,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -424,7 +424,7 @@ namespace bs
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
-				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A.{0,40}17)").Match(input).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
+				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, 75000).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, 75000).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
 			}
 			catch (Exception e)
 			{
@@ -544,7 +544,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -578,7 +578,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -612,7 +612,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks3N) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] array;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{

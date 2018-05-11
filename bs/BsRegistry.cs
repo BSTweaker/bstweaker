@@ -135,7 +135,7 @@ namespace bs
 		{
 			get
 			{
-				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", (Global.BlueStacks35 | Global.BlueStacks4) ? "Android" : BSTweakerReg.BlueStacksAndroid, "BlockDevice", "0");
+				return Path.Combine("SOFTWARE", BSTweakerReg.BlueStacksReg, "Guests", (Global.BlueStacks35 | Global.BlueStacks3N) ? "Android" : BSTweakerReg.BlueStacksAndroid, "BlockDevice", "0");
 			}
 		}
 
@@ -247,7 +247,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(Global.BlueStacks3N ? Path.Combine(PATH_TO_BLUESTACKS, "Client") : PATH_TO_BLUESTACKS_GP, "ClientInstallDir", RegistryValueKind.String);
+				return new BsRegSummary(Global.BlueStacks4Pre ? Path.Combine(PATH_TO_BLUESTACKS, "Client") : PATH_TO_BLUESTACKS_GP, "ClientInstallDir", RegistryValueKind.String);
 			}
 		}
 
@@ -255,7 +255,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_BLUESTACKS : PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
+				return new BsRegSummary(Global.BlueStacks4Pre ? PATH_TO_BLUESTACKS : PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
 			}
 		}
 
@@ -455,7 +455,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_CONFIG : PATH_TO_BLUESTACKS_GAME_MANAGER_CONFIG, "OneTimeSetupDone", RegistryValueKind.DWord);
+				return new BsRegSummary(Global.BlueStacks4Pre ? PATH_TO_CONFIG : PATH_TO_BLUESTACKS_GAME_MANAGER_CONFIG, "OneTimeSetupDone", RegistryValueKind.DWord);
 			}
 		}
 
@@ -543,7 +543,7 @@ namespace bs
 		{
 			get
 			{
-				return new BsRegSummary(Global.BlueStacks3N ? PATH_TO_CONFIG : PATH_TO_ANDROID_GP, "IsOneTimeSetupDone", RegistryValueKind.DWord);
+				return new BsRegSummary(Global.BlueStacks4Pre ? PATH_TO_CONFIG : PATH_TO_ANDROID_GP, "IsOneTimeSetupDone", RegistryValueKind.DWord);
 			}
 		}
 

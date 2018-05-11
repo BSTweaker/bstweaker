@@ -103,7 +103,7 @@ namespace BlueStacksTweaker4
 
 		internal void buttonDisableUpdater_Click(bool Patch)
 		{
-			if (Global.BlueStacks35 | Global.BlueStacks4)
+			if (Global.BlueStacks35 | Global.BlueStacks3N)
 			{
 				Helpers.UpdaterDisable_2(Patch);
 				if (Patch)
