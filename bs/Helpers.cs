@@ -271,6 +271,10 @@ namespace bs
 						fileStream2.Write(array2, 0, array2.Length);
 					}
 				}
+				Info.IsPremium = 1;
+				BstConfig bstConfig = new BstConfig(BstConfigEnum.IsWallpaperChangeAllowed.ToString());
+				bstConfig.OnOff = true;
+				bstConfig.Save();
 			}
 			catch
 			{
@@ -305,6 +309,10 @@ namespace bs
 						fileStream2.Write(array2, 0, array2.Length);
 					}
 				}
+				Info.IsPremium = 0;
+				BstConfig bstConfig = new BstConfig(BstConfigEnum.IsWallpaperChangeAllowed.ToString());
+				bstConfig.OnOff = false;
+				bstConfig.Save();
 			}
 			catch
 			{
