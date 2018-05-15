@@ -227,10 +227,7 @@ namespace BlueStacksTweaker4
 				FillControl(ref Lng.NO_UPDATES, ref lng.StaticStrings.NoUpdate, Load);
 				FillControl(ref Lng.REMOVE_INSTANCES, ref lng.StaticStrings.RemoveInstances, Load);
 				main.labelHintFactoryReset.Text = Lng.REMOVE_INSTANCES;
-				if (main.IsShown)
-				{
-					main.dataGridViewStaticInfo.DataSource = bBsStaticInfo.GetBsStaticInfoList();
-				}
+				main.dataGridViewStaticInfo.DataSource = bBsStaticInfo.GetBsStaticInfoList();
 			}
 			catch (Exception e)
 			{

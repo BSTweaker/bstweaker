@@ -105,7 +105,7 @@
     <IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>Only Stop in SysTrayMenu </IsOnlyStopButtonToBeAddedInContextMenuOFSysTray>
     <IsGamePadEnabled>GamePad</IsGamePadEnabled>
     <IsUseFrontendBanner>Frontend Banner (2.6 - 2.7)</IsUseFrontendBanner>
-    <RestartBStoApllyChanges>Restart BlueStacks to aplly changes</RestartBStoApllyChanges>
+    <RestartBStoApllyChanges>Restart BlueStacks to apply changes</RestartBStoApllyChanges>
     <RemoveGoogleSignin>Disable Google sign in (not recommended)</RemoveGoogleSignin>
     <Instance>Instance</Instance>
     <IsGiftPackEnabled>Tab Gift</IsGiftPackEnabled>

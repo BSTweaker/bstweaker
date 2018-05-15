@@ -910,9 +910,9 @@ namespace BlueStacksTweaker4
 
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
+			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			if (tabControlMain.SelectedTab == tabPageMain)
 			{
-				Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 				buttonStopBS.Enabled = Global.IsBlueStacksRunning;
 				buttonFullStopBS.Enabled = Global.IsBlueStacksRunning;
 				if (!dataGridViewDiskSize.Focused)
@@ -1112,8 +1112,8 @@ namespace BlueStacksTweaker4
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			Console.WriteLine(BsRegistry.PATH_TO_BLUESTACKS);
-			Console.WriteLine(BsRegistry.PATH_TO_BLUESTACKS_GP);
+			long num = 123456L;
+			Console.WriteLine(string.Format("Answer:{0:# ###}MB", num));
 		}
 
 		private void buttonGoogleSignin_Click(object sender, EventArgs e)

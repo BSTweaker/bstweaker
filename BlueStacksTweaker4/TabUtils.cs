@@ -130,16 +130,20 @@ namespace BlueStacksTweaker4
 			List<Info.BsDiskInfo> bsDiskInfoList = Info.GetBsDiskInfoList();
 			foreach (Info.BsDiskInfo item in bsDiskInfoList)
 			{
+				Logs.L_1("Disk size before compression", item.DiskName + ":  " + item.DiskSize);
 				main.listBoxCompressInfo.Items.Add(item.DiskName + ":  " + item.DiskSize);
 			}
 			foreach (int checkedIndex in main.checkedListBoxCompress.CheckedIndices)
 			{
 				CopyArg copyArgsForPartition = GetCopyArgsForPartition(checkedIndex);
-				UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage1_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, copyArgsForPartition);
-				main.gFormProgress.ShowDialog();
-				if (!Global.IsCompressionStageOK)
+				if (!Global.BlueStacks35 || Info.IsRootUnlocked == RootState.Unlocked || !(copyArgsForPartition.Name == "System"))
 				{
-					break;
+					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage1_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, copyArgsForPartition);
+					main.gFormProgress.ShowDialog();
+					if (!Global.IsCompressionStageOK)
+					{
+						break;
+					}
 				}
 			}
 			Global.IsCompressionStageOK = true;
@@ -147,23 +151,21 @@ namespace BlueStacksTweaker4
 			{
 				for (int i = 0; i < 5; i++)
 				{
-					if (Bs.ForceKillAll())
+					bool num = Bs.ForceKillAll();
+					Logs.L_1(S.Action.STOP, string.Format("Try to stop BS. Bs is stopped: {0}", !Global.IsBlueStacksRunning));
+					if (num)
 					{
 						break;
 					}
 					Thread.Sleep(5000);
 				}
+				Logs.L_1(S.Action.STOP, string.Format("Bs is stopped: {0}", !Global.IsBlueStacksRunning));
 				Global.QueueLog.Clear();
 				foreach (Info.BsDiskInfo item2 in bsDiskInfoList)
 				{
 					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage2_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, item2);
 					main.gFormProgress.ShowDialog();
-					if (!Global.IsCompressionStageOK)
-					{
-						break;
-					}
 				}
-				Bs.ForceKillAll();
 				Global.QueueLog.Clear();
 			}
 			Logs.L_5(S.Action.COMPRESS, Global.IsCompressionStageOK);
@@ -171,6 +173,7 @@ namespace BlueStacksTweaker4
 			main.listBoxCompressInfo.Items.Add(Lng.AFTER);
 			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
 			{
+				Logs.L_1("Compress result", bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize, true);
 				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
 			}
 		}
@@ -219,7 +222,9 @@ namespace BlueStacksTweaker4
 			}
 			e.Result = TabFileCommander.GetFreeSpace(false, partition) <= Global.DDBlockSize * 20;
 			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/LOST.DIR", Adb.Redirect.RedirectStandardOutput).Run();
+			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/Tmp/*", Adb.Redirect.RedirectStandardOutput).Run();
 			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
+			Thread.Sleep(5000);
 		}
 
 		private void _subWorkerForButtonUtilsCompress_DoWork(object sender, DoWorkEventArgs e)
@@ -267,7 +272,7 @@ namespace BlueStacksTweaker4
 			{
 				Logs.E(S.Action.START, e2);
 			}
-			Bs.ForceKillAll();
+			Logs.L_1("Compression", fullPath, (bool)e.Result);
 			Global.QueueLog.Clear();
 		}
 
@@ -300,15 +305,14 @@ namespace BlueStacksTweaker4
 			}
 			new Adb("shell \"/system/xbin/bstk/su 0 mkdir " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
 			int num = (int)(TabFileCommander.GetTotalSpace(false, partition) / (20 * Global.DDBlockSize));
-			Logs.L_3(S.Action.COMPRESS, "Iteration count", num);
+			Logs.L_3(S.Action.COMPRESS, string.Format("Iteration count for {0}", partition), num);
 			for (int i = 0; i <= num; i++)
 			{
 				if (Global.WorkerFC.CancellationPending)
 				{
 					break;
 				}
-				e.Result = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " count=20 if=/dev/zero of=" + partition + "/Tmp/zero" + i + "_" + Utils.RandomHEX(4) + "\"", Adb.Redirect.RedirectStandardOutput).Run();
-				Console.WriteLine("dd:{0}", e.Result);
+				e.Result = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " count=20 if=/dev/zero of=" + partition + "/Tmp/zero" + i + "_" + Utils.RandomHEX(4) + "\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 			}
 			long freeSpace = TabFileCommander.GetFreeSpace(false, partition);
 			e.Result = freeSpace <= Global.DDBlockSize * 20;

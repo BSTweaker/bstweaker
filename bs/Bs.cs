@@ -68,6 +68,7 @@ namespace bs
 				}
 			}
 			Logs.L_4(S.Action.FULL_STOP, flag);
+			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			return flag;
 		}
 
@@ -79,7 +80,8 @@ namespace bs
 			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bluestacks.exe\" /F");
 			Logs.L_4(S.Action.FORCE_KILL, flag);
 			Thread.Sleep(1000);
-			return flag;
+			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
+			return !Global.IsBlueStacksRunning;
 		}
 	}
 }

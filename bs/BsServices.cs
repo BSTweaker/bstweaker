@@ -163,7 +163,7 @@ namespace bs
 				{
 					flag = true;
 				}
-				Logs.L_4(S.Action.STOP, nameOfService, flag);
+				Logs.L_00(S.Action.STOP, nameOfService, flag);
 			}
 			catch (Exception e)
 			{

@@ -1114,35 +1114,36 @@ namespace BlueStacksTweaker4
 
 		internal static long GetFreeSpace(bool LeftRight, string path = null)
 		{
-			long result = 0L;
+			long num = 0L;
 			try
 			{
 				if (LeftRight)
 				{
 					path = ((path == null) ? Path.GetPathRoot(Global.CurrentPathFCLeft.FullName) : path);
-					result = new DriveInfo(path).AvailableFreeSpace;
+					num = new DriveInfo(path).AvailableFreeSpace;
 				}
 				else
 				{
 					path = ((path == null) ? Global.CurrentPathFCRight.FullName : path);
-					string[] array = new Adb("shell \"/system/xbin/bstk/su 0 df " + path + " | awk '{print $4'} \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
+					string[] array = new Adb("shell \"/system/xbin/bstk/su 0 df " + path + " | awk '{print $4'} \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
 					if (Global.BlueStacks3N)
 					{
 						if (array.Length >= 3)
 						{
-							result = ConvertKMGToBytes(array[2]);
+							num = ConvertKMGToBytes(array[2]);
 						}
 					}
 					else if (array.Length >= 4)
 					{
-						result = ConvertKMGToBytes(array[3]);
+						num = ConvertKMGToBytes(array[3]);
 					}
+					Logs.L_1("Free space", string.Format("{0}MB", num / 1024 / 1024));
 				}
 			}
 			catch
 			{
 			}
-			return result;
+			return num;
 		}
 
 		private void DataGridSettings(DataGridView dgv, bool IsWindows)

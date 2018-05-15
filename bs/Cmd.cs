@@ -93,10 +93,10 @@ namespace bs
 					{
 						if (process.Id == Process.GetCurrentProcess().Id)
 						{
-							Logs.L_0(S.Action.NoNeedKill, process.ProcessName, true);
+							Logs.L_00(S.Action.NoNeedKill, process.ProcessName, true);
 							continue;
 						}
-						Logs.L_0(S.Action.TryToKill, process.ProcessName, true);
+						Logs.L_00(S.Action.TryToKill, process.ProcessName, true);
 						process.Kill();
 						process.WaitForExit(1000);
 						Logs.L_4(S.Action.Kill, process.ProcessName, true);
@@ -108,7 +108,6 @@ namespace bs
 					return false;
 				}
 			}
-			Logs.L_4(S.Action.Kill, true);
 			return true;
 		}
 
