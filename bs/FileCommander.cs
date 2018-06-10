@@ -199,7 +199,7 @@ namespace bs
 				}
 				else if (!(text3.StartsWith("l") | text3.StartsWith("b") | text3.StartsWith("c")))
 				{
-					Logs.L_3(S.Action.GET, S.ADB.LS, string.Format("not supported mod {0}", text2));
+					Logs.L_00(S.Action.GET, S.ADB.LS, string.Format("not supported mod {0}", text2));
 				}
 			}
 			return Utils.ConvertToDataTable(list);

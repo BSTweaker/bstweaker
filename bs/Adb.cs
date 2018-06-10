@@ -132,7 +132,7 @@ namespace bs
 		public static State AdbStatus()
 		{
 			string text = new Adb("devices", Redirect.RedirectStandardOutput).RunWOLog().Replace("devices", "");
-			State state = ((!text.Contains("localhost") || !text.Contains(State.device.ToString())) ? State.NotConnected : State.Connected);
+			State state = ((!text.Contains(SpecificDevice) || !text.Contains(State.device.ToString())) ? State.NotConnected : State.Connected);
 			Logs.L_00(S.Action.ADB, S.ADB.GET_STATE, state, true);
 			return state;
 		}

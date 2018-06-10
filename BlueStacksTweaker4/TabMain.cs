@@ -75,7 +75,17 @@ namespace BlueStacksTweaker4
 
 		internal void ButtonFullStopBS_Click(object sender, EventArgs e)
 		{
-			UniversalMethods.WorkerUniversal(WorkerForButtonFullStopBS_DoWork);
+			if (!Global.Worker.IsBusy)
+			{
+				Global.Worker = new BackgroundWorker
+				{
+					WorkerSupportsCancellation = true,
+					WorkerReportsProgress = true
+				};
+				Global.Worker.DoWork += WorkerForButtonFullStopBS_DoWork;
+				Global.Worker.RunWorkerCompleted += WorkerForButtonFullStopBS_RunWorkerCompleted;
+				Global.Worker.RunWorkerAsync();
+			}
 		}
 
 		private void WorkerForButtonFullStopBS_DoWork(object sender, DoWorkEventArgs e)
@@ -83,14 +93,34 @@ namespace BlueStacksTweaker4
 			Bs.FullStop();
 		}
 
+		private void WorkerForButtonFullStopBS_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+		{
+			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
+		}
+
 		internal void ButtonForceKillBS_Click(object sender, EventArgs e)
 		{
-			UniversalMethods.WorkerUniversal(WorkerForButtonForceKillBS_DoWork);
+			if (!Global.Worker.IsBusy)
+			{
+				Global.Worker = new BackgroundWorker
+				{
+					WorkerSupportsCancellation = true,
+					WorkerReportsProgress = true
+				};
+				Global.Worker.DoWork += WorkerForButtonForceKillBS_DoWork;
+				Global.Worker.RunWorkerCompleted += WorkerForButtonForceKillBS_RunWorkerCompleted;
+				Global.Worker.RunWorkerAsync();
+			}
 		}
 
 		private void WorkerForButtonForceKillBS_DoWork(object sender, DoWorkEventArgs e)
 		{
 			Bs.ForceKillAll();
+		}
+
+		private void WorkerForButtonForceKillBS_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+		{
+			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 		}
 	}
 }
