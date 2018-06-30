@@ -19,9 +19,9 @@ namespace BlueStacksTweaker4.Properties
 			}
 		}
 
-		[ApplicationScopedSetting]
 		[DefaultSettingValue("")]
 		[DebuggerNonUserCode]
+		[ApplicationScopedSetting]
 		public string StopBlueStacksForUse
 		{
 			get

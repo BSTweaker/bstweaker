@@ -19,6 +19,8 @@ namespace BlueStacksTweaker4
 {
 	public partial class MainForm : Form
 	{
+		private Timer timerLog;
+
 		private bool ANDREY;
 
 		public Timer timerAdb;
@@ -136,15 +138,17 @@ namespace BlueStacksTweaker4
 			}
 			Logs.d(S.Action.DEBUG, "Stage 04");
 			MinimumSize = new Size(defSize.Width, defSize.Height);
+			timerLog = new Timer
+			{
+				Enabled = true,
+				Interval = 100
+			};
+			timerLog.Tick += TimerLog_Tick;
+			Logs.d(S.Action.DEBUG, "Stage 05");
 			Timer timer = new Timer();
 			timer.Enabled = true;
-			timer.Interval = 100;
-			timer.Tick += TimerLog_Tick;
-			Logs.d(S.Action.DEBUG, "Stage 05");
-			Timer timer2 = new Timer();
-			timer2.Enabled = true;
-			timer2.Interval = 1000;
-			timer2.Tick += TimerInfo_Tick;
+			timer.Interval = 1000;
+			timer.Tick += TimerInfo_Tick;
 			timerAdb = new Timer
 			{
 				Enabled = true,
@@ -172,7 +176,7 @@ namespace BlueStacksTweaker4
 				Attr = "0775"
 			};
 			string version = Info.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20");
+			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
@@ -184,7 +188,7 @@ namespace BlueStacksTweaker4
 			Language.Load(BSTweakerReg.ReadLanguage());
 			Logs.d(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.")))
+			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30")))
 			{
 				labelNotSupport.Visible = true;
 			}
@@ -381,7 +385,12 @@ namespace BlueStacksTweaker4
 		{
 			if (Global.QueueLog.Count > 0)
 			{
+				timerLog.Interval = 1;
 				toolStripStatusLabelLog.Text = Global.QueueLog.Dequeue();
+			}
+			else if (timerLog.Interval != 100)
+			{
+				timerLog.Interval = 100;
 			}
 			if (toolStripStatusLabelLog.Text.Contains("True"))
 			{
@@ -395,7 +404,14 @@ namespace BlueStacksTweaker4
 			{
 				toolStripStatusLabelLog.ForeColor = Color.Red;
 			}
-			tabControlMain.Enabled = !Global.Worker.IsBusy;
+			if (Global.Refactoring)
+			{
+				tabControlMain.Enabled = !Global.Worker.IsBusy && !Global.WorkerBusy;
+			}
+			else
+			{
+				tabControlMain.Enabled = !Global.Worker.IsBusy;
+			}
 		}
 
 		public void DataGridViewSettings(DataGridView dgv)

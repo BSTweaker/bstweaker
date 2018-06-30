@@ -15,11 +15,25 @@ namespace BlueStacksTweaker4
 
 		private void buttonFCCancelCopy_Click(object sender, EventArgs e)
 		{
-			if (Global.WorkerFC != null && Global.WorkerFC.IsBusy)
+			try
 			{
-				Global.WorkerFC.CancelAsync();
+				if (Global.WorkerFC != null && Global.WorkerFC.IsBusy)
+				{
+					Global.WorkerFC.CancelAsync();
+				}
+				if (Global.Worker != null && Global.Worker.IsBusy)
+				{
+					Global.Worker.CancelAsync();
+				}
+				if (Global.tokenSource != null)
+				{
+					Global.tokenSource.Cancel();
+				}
 			}
-			Global.Worker.CancelAsync();
+			catch (Exception e2)
+			{
+				Logs.E(S.Action.CancelTask, e2);
+			}
 		}
 	}
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Security.AccessControl;
@@ -11,6 +12,8 @@ namespace bs
 {
 	public class Helpers
 	{
+		private static int startat = 50000;
+
 		public static bool IsUpdaterDisabled_2
 		{
 			get
@@ -245,6 +248,30 @@ namespace bs
 			return flag;
 		}
 
+		public static PremiumState GetPremiumState()
+		{
+			PremiumState premiumState = PremiumState.Error;
+			try
+			{
+				string text = "";
+				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				byte[] array;
+				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, startat).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, startat).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.FIND_PATTERN, e);
+			}
+			Logs.L_00(S.Action.FIND_PATTERN, premiumState, premiumState == PremiumState.Patched || premiumState == PremiumState.NotPatched);
+			return premiumState;
+		}
+
 		public static void PremiumPatchOn()
 		{
 			bool flag = false;
@@ -260,11 +287,20 @@ namespace bs
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
-				Match match = regex.Match(input, 50000);
-				if (match.Success)
+				Match match = regex.Match(input, startat);
+				List<Match> list = new List<Match>();
+				while (match.Success)
 				{
-					string replacement = match.Groups[1].Value + "17" + match.Groups[3].Value + "17" + match.Groups[5].Value;
-					input = regex.Replace(input, replacement, 1, match.Index);
+					Logs.L_4("000", match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value);
+					Console.WriteLine(string.Format("{0:d6} ", match.Index) + match.Groups[1].Value + match.Groups[2].Value + match.Groups[3].Value + match.Groups[4].Value + match.Groups[5].Value + " " + match.Groups[6].Value + " " + match.Groups[7].Value);
+					list.Add(match);
+					match = match.NextMatch();
+				}
+				if (list.Count > 0)
+				{
+					int index = (Global.BlueStacks4Pre ? (list.Count - 1) : 0);
+					string replacement = list[index].Groups[1].Value + "17" + list[index].Groups[3].Value + "17" + list[index].Groups[5].Value;
+					input = regex.Replace(input, replacement, 1, list[index].Index);
 					byte[] array2 = Utils.StringToByteArray(input);
 					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
@@ -298,7 +334,7 @@ namespace bs
 				}
 				string input = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
-				Match match = regex.Match(input, 50000);
+				Match match = regex.Match(input, startat);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value;
@@ -408,30 +444,6 @@ namespace bs
 			}
 			Logs.L_00(S.Action.FIND_PATTERN, promoState, promoState == PromoState.Patched || promoState == PromoState.NotPatched);
 			return promoState;
-		}
-
-		public static PremiumState GetPremiumState()
-		{
-			PremiumState premiumState = PremiumState.Error;
-			try
-			{
-				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
-				byte[] array;
-				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
-				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
-				}
-				string input = BitConverter.ToString(array).Replace("-", "");
-				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, 50000).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, 50000).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.FIND_PATTERN, e);
-			}
-			Logs.L_00(S.Action.FIND_PATTERN, premiumState, premiumState == PremiumState.Patched || premiumState == PremiumState.NotPatched);
-			return premiumState;
 		}
 
 		public static void UpdaterPatchOn()

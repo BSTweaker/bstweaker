@@ -216,6 +216,7 @@ namespace BlueStacksTweaker4
 				if (Global.WorkerFC.CancellationPending)
 				{
 					new Adb("shell \" system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
+					new Adb("shell \" system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
 					break;
 				}
 				Thread.Sleep(100);

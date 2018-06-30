@@ -22,6 +22,12 @@ namespace BlueStacksTweaker4
 					Environment.Exit(1);
 					Application.Exit();
 				}
+				if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bs2.dll")))
+				{
+					MessageBox.Show("Please unpack all files from archive! (bs2.dll not found)");
+					Environment.Exit(1);
+					Application.Exit();
+				}
 				Application.EnableVisualStyles();
 				Application.SetCompatibleTextRenderingDefault(false);
 				Application.Run(new MainForm());

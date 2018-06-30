@@ -7,8 +7,10 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using bs;
+using BS2;
 
 namespace BlueStacksTweaker4
 {
@@ -523,7 +525,23 @@ namespace BlueStacksTweaker4
 
 		internal void FCCopyLeft()
 		{
-			if (main.dataGridViewFCLeft.CurrentRow != null)
+			if (Global.Refactoring)
+			{
+				Global.tokenSource = new CancellationTokenSource();
+				CancellationToken token = Global.tokenSource.Token;
+				R_FileCommander_WindowsToAndroid fc = new R_FileCommander_WindowsToAndroid();
+				fc.ProgressChanged += Fc_ProgressChanged;
+				fc.WorkCompleted += Fc_WorkCompleted;
+				FileInfoExtend SumFileInfoInWindows_From = main.dataGridViewFCLeft.CurrentRow.Cells[0].Value as FileInfoExtend;
+				FileInfoExtend SumFileInfoInAndroid_To = (FileInfoExtend)Global.CurrentPathFCRight.Clone();
+				SumFileInfoInAndroid_To.FullName = string.Format("{0}/{1}", (Global.CurrentPathFCRight.FullName == "/") ? string.Empty : Global.CurrentPathFCRight.FullName, SumFileInfoInWindows_From.Name);
+				Task<bool> task = Task<bool>.Factory.StartNew(() => fc.CopyFileWindowsToAndroid(SumFileInfoInWindows_From, SumFileInfoInAndroid_To, token), token);
+				Console.WriteLine("Process running...");
+				Global.WorkerBusy = true;
+				main.gFormProgress.ShowDialog();
+				Console.WriteLine(task.Status);
+			}
+			else if (main.dataGridViewFCLeft.CurrentRow != null)
 			{
 				FileInfoExtend fileInfoExtend = main.dataGridViewFCLeft.CurrentRow.Cells[0].Value as FileInfoExtend;
 				FileInfoExtend fileInfoExtend2 = (FileInfoExtend)Global.CurrentPathFCRight.Clone();
@@ -553,6 +571,26 @@ namespace BlueStacksTweaker4
 					main.gFormProgress.ShowDialog();
 				}
 			}
+		}
+
+		private void Fc_WorkCompleted(bool obj)
+		{
+			Global.WorkerBusy = false;
+			main.InvokeEx(() =>
+			{
+				main.gFormProgress.Close();
+			});
+		}
+
+		private void Fc_ProgressChanged(ProgressInfo progressInfo)
+		{
+			Console.WriteLine("Progress " + progressInfo.Percent);
+			main.InvokeEx(() =>
+			{
+				main.gFormProgress.customProgressBarTransfer.Value = progressInfo.Percent;
+				main.gFormProgress.labelTranferFile.Text = progressInfo.FileName;
+				main.gFormProgress.customProgressBarTransfer.CustomText = progressInfo.TransferredBytesFromTotalBytes;
+			});
 		}
 
 		private void WorkerForButtonFCCopyRightFolder_DoWork(object sender, DoWorkEventArgs e)
@@ -692,6 +730,7 @@ namespace BlueStacksTweaker4
 				if (Global.WorkerFC.CancellationPending)
 				{
 					new Adb("shell \" system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
+					new Adb("shell \" system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
 				}
 				Thread.Sleep(100);
 			}
@@ -837,6 +876,7 @@ namespace BlueStacksTweaker4
 					if (Global.WorkerFC.CancellationPending)
 					{
 						new Adb("shell \" system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
+						new Adb("shell \" system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
 					}
 					Thread.Sleep(100);
 				}

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net40</TargetFramework>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <AssemblyName>bs2</AssemblyName>
+    <RootNamespace>bs2</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CompilerVersion>2.2.0</CompilerVersion>
+    <OutputPath>$(BuildRoot)</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\bs\bs.csproj" />
+  </ItemGroup>
+</Project>

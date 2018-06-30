@@ -4,6 +4,7 @@ using System.Data;
 using System.Diagnostics;
 using System.IO;
 using System.ServiceProcess;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace bs
@@ -11,6 +12,12 @@ namespace bs
 	public static class Global
 	{
 		public static bool Debug = false;
+
+		public static bool Refactoring = false;
+
+		public static bool WorkerBusy = false;
+
+		public static CancellationTokenSource tokenSource = null;
 
 		public static Stopwatch stopwatchTotal = new Stopwatch();
 
