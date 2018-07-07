@@ -1,5 +1,3 @@
-using System.IO;
-
 namespace bs
 {
 	public class Lng
@@ -387,59 +385,6 @@ namespace bs
 			CheckBoxes = new CheckBox();
 			StaticStrings = new StaticString();
 			RadioButtons = new RadioButton();
-		}
-
-		public static Lng Instance(string FileName)
-		{
-			Lng lng = new Lng();
-			if (string.IsNullOrEmpty(FileName))
-			{
-				FileName = "English.xml";
-			}
-			string text = Path.Combine(P.DIR.Tweaker.Lng, FileName);
-			if (File.Exists(text))
-			{
-				lng = Serialize.LoadClass<Lng>(text);
-			}
-			lng.InitializeStatic();
-			return lng;
-		}
-
-		private void InitializeStatic()
-		{
-			bool load = true;
-			FillControl(ref BS_RUNNING, ref StaticStrings.BSRunning, load);
-			FillControl(ref ADB_CONNECTED, ref StaticStrings.ADBConnected, load);
-			FillControl(ref PROGRAM_DIR, ref StaticStrings.ProgramDir, load);
-			FillControl(ref USERDATA_DIR, ref StaticStrings.UserDataDir, load);
-			FillControl(ref VERSION, ref StaticStrings.Version, load);
-			FillControl(ref CLIENT_VERSION, ref StaticStrings.ClientVersion, load);
-			FillControl(ref TOTAL_RAM, ref StaticStrings.TotalRam, load);
-			FillControl(ref FREE_SPACE, ref StaticStrings.FreeSpace, load);
-			FillControl(ref ACCEPT_DELETE_FOLDER, ref StaticStrings.AcceptDeleteFolder, load);
-			FillControl(ref ACCEPT_DELETE_FILE, ref StaticStrings.AcceptDeleteFile, load);
-			FillControl(ref BEFORE, ref StaticStrings.Before, load);
-			FillControl(ref AFTER, ref StaticStrings.After, load);
-			FillControl(ref UPDATE_PROFILE, ref StaticStrings.UpdateProfile, load);
-			FillControl(ref ENABLE_PROFILE, ref StaticStrings.EnableProfile, load);
-			FillControl(ref NEW_VERSION, ref StaticStrings.NewVersion, load);
-			FillControl(ref NO_UPDATES, ref StaticStrings.NoUpdate, load);
-			FillControl(ref REMOVE_INSTANCES, ref StaticStrings.RemoveInstances, load);
-		}
-
-		private static void FillControl(ref string Str, ref string LngText, bool Load)
-		{
-			if (Load)
-			{
-				if (!string.IsNullOrEmpty(LngText))
-				{
-					Str = LngText;
-				}
-			}
-			else
-			{
-				LngText = Str;
-			}
 		}
 	}
 }

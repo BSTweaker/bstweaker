@@ -16,9 +16,9 @@ namespace bs
 			File
 		}
 
-		private string name;
+		private string name = "";
 
-		private string fullName;
+		private string fullName = "";
 
 		private FileInfoExtend parent;
 
@@ -32,8 +32,6 @@ namespace bs
 
 		private string group;
 
-		private FileInfoExtend summaryInfo;
-
 		private LeftRightEnums leftRigth;
 
 		private TypeEnums type;
@@ -42,7 +40,7 @@ namespace bs
 		{
 			get
 			{
-				return name;
+				return name.Trim();
 			}
 			set
 			{
@@ -110,23 +108,11 @@ namespace bs
 			}
 		}
 
-		public FileInfoExtend SummaryInfo
-		{
-			get
-			{
-				return summaryInfo;
-			}
-			set
-			{
-				summaryInfo = value;
-			}
-		}
-
 		public string FullName
 		{
 			get
 			{
-				return fullName;
+				return fullName.Trim();
 			}
 			set
 			{
@@ -168,24 +154,6 @@ namespace bs
 			{
 				type = value;
 			}
-		}
-
-		public void Chown(string Owner = null, string Group = null)
-		{
-			if (Owner == null)
-			{
-				Owner = this.Owner;
-			}
-			if (Group == null)
-			{
-				Group = this.Group;
-			}
-			new Adb("shell \"/system/xbin/bstk/su 0 chown " + Owner + "." + Group + " " + FullName + " \"", Adb.Redirect.RedirectStandardOutput).Run();
-		}
-
-		public void Chmod(string Mode)
-		{
-			new Adb("shell \"/system/xbin/bstk/su 0 chmod " + Mode + " " + FullName + " \"", Adb.Redirect.RedirectStandardOutput).Run();
 		}
 
 		public object Clone()

@@ -7,7 +7,7 @@
     <RootNamespace>bs</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <CompilerVersion>2.2.0</CompilerVersion>
-    <OutputPath>$(BuildRoot)</OutputPath>
+    <OutputPath>$(BuildRoot)DLLs\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />

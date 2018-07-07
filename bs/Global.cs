@@ -13,8 +13,6 @@ namespace bs
 	{
 		public static bool Debug = false;
 
-		public static bool Refactoring = false;
-
 		public static bool WorkerBusy = false;
 
 		public static CancellationTokenSource tokenSource = null;
@@ -66,6 +64,8 @@ namespace bs
 		private static BindingSource bsServicesList = new BindingSource();
 
 		private static BindingSource bsDataSizeList = new BindingSource();
+
+		public static bool Refactoring { get; set; }
 
 		public static int AutoCheck
 		{
@@ -254,10 +254,6 @@ namespace bs
 				workerCounter = value;
 			}
 		}
-
-		public static DataTable DtDirectoryAndFileLeft { get; set; }
-
-		public static DataTable DtDirectoryAndFileRight { get; set; }
 
 		public static DataTable DtProfiles { get; set; }
 

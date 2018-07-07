@@ -5,12 +5,11 @@
     <TargetFrameworkProfile>Client</TargetFrameworkProfile>
     <AssemblyName>bs2</AssemblyName>
     <RootNamespace>bs2</RootNamespace>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <Prefer32Bit>false</Prefer32Bit>
     <CompilerVersion>2.2.0</CompilerVersion>
-    <OutputPath>$(BuildRoot)</OutputPath>
+    <OutputPath>$(BuildRoot)DLLs\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\bs\bs.csproj" />
+    <Reference Include="System" />
   </ItemGroup>
 </Project>

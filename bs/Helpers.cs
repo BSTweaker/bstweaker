@@ -292,7 +292,6 @@ namespace bs
 				while (match.Success)
 				{
 					Logs.L_4("000", match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value);
-					Console.WriteLine(string.Format("{0:d6} ", match.Index) + match.Groups[1].Value + match.Groups[2].Value + match.Groups[3].Value + match.Groups[4].Value + match.Groups[5].Value + " " + match.Groups[6].Value + " " + match.Groups[7].Value);
 					list.Add(match);
 					match = match.NextMatch();
 				}
