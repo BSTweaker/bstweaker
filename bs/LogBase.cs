@@ -5,11 +5,9 @@ using System.Threading.Tasks;
 
 namespace bs
 {
-	public class LogBase
+	public abstract class LogBase
 	{
-		public static bool WRITE_LOGGING = false;
-
-		public static bool QUEUE_LOGGING = true;
+		public static bool Log_ToFile;
 
 		protected object action;
 
@@ -21,57 +19,53 @@ namespace bs
 
 		protected LogLevel logLevel;
 
-		private static object thisLockQueue = new object();
+		private static object thisLockStandartEvent = new object();
 
-		private static object thisLockQueueMessage = new object();
+		private static object thisLockImportantEvent = new object();
 
-		private static object thisLockFile = new object();
+		private static object thisLockToFileEvent = new object();
 
-		protected LogBase()
+		public static event EventHandler<LogEventArgs> LogEvent_Standart;
+
+		public static event EventHandler<LogEventArgs> LogEvent_Important;
+
+		internal LogBase()
 		{
 		}
 
-		protected void Write()
-		{
-		}
+		public abstract void Write();
 
-		protected void WriteStat()
+		protected void SendStandartEvent()
 		{
-		}
-
-		protected void WriteRet()
-		{
-		}
-
-		protected void WriteToQueue()
-		{
-			if (QUEUE_LOGGING)
+			lock (thisLockStandartEvent)
 			{
-				lock (thisLockQueue)
+				EventHandler<LogEventArgs> logEvent_Standart = LogBase.LogEvent_Standart;
+				if (logEvent_Standart != null)
 				{
-					Global.QueueLog.Enqueue(ToString());
+					logEvent_Standart(this, new LogEventArgs(ToString()));
 				}
 			}
 		}
 
-		protected void WriteToQueueMessage()
+		protected void SendImportantEvent()
 		{
-			if (QUEUE_LOGGING)
+			lock (thisLockImportantEvent)
 			{
-				lock (thisLockQueueMessage)
+				EventHandler<LogEventArgs> logEvent_Important = LogBase.LogEvent_Important;
+				if (logEvent_Important != null)
 				{
-					Global.QueueMessage.Enqueue((result != null) ? result.ToString() : "");
+					logEvent_Important(this, new LogEventArgs((result != null) ? result.ToString() : ""));
 				}
 			}
 		}
 
 		protected void WriteToFile(string outputFile)
 		{
-			if (!WRITE_LOGGING)
+			if (!Log_ToFile)
 			{
 				return;
 			}
-			lock (thisLockFile)
+			lock (thisLockToFileEvent)
 			{
 				try
 				{
@@ -90,7 +84,7 @@ namespace bs
 			}
 		}
 
-		protected new string ToString()
+		public sealed override string ToString()
 		{
 			StringBuilder stringBuilder = new StringBuilder();
 			stringBuilder.Append(DateTime.UtcNow).Append(":");

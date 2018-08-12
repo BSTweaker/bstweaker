@@ -98,24 +98,6 @@ namespace bs
 			}
 		}
 
-		public static void FirstTimeInitialize(bool IsExample)
-		{
-			try
-			{
-				if (LogBase.WRITE_LOGGING)
-				{
-					Directory.CreateDirectory(P.DIR.Log);
-				}
-				else if (Directory.Exists(P.DIR.Log))
-				{
-					Directory.Delete(P.DIR.Log, true);
-				}
-			}
-			catch
-			{
-			}
-		}
-
 		public static string RandomHEX(int size)
 		{
 			StringBuilder stringBuilder = new StringBuilder();

@@ -66,7 +66,6 @@ namespace BlueStacksTweaker5
 				{
 					return;
 				}
-				Global.QueueLog.Clear();
 				string text = "Clone-" + DateTime.UtcNow.ToString("yyyyMMdd-hhmmss");
 				main.gFormFolderFileDialog.textBoxFolderFileName.Text = text;
 				FormSettings(main.gFormFolderFileDialog, FormMode.CreateProfile);
@@ -298,7 +297,6 @@ namespace BlueStacksTweaker5
 				MessageBox.Show(text2 + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 			}
 			Bs.ForceKillAll();
-			Global.QueueLog.Clear();
 			Logs.L_3(S.Action.UNREGISTERVM, text, flag);
 			return flag;
 		}
@@ -324,7 +322,6 @@ namespace BlueStacksTweaker5
 				MessageBox.Show(text2 + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 			}
 			Bs.ForceKillAll();
-			Global.QueueLog.Clear();
 			Logs.L_3(S.Action.REGISTERVM, text, flag);
 			return flag;
 		}

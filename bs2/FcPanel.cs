@@ -4,48 +4,36 @@ using System.IO;
 using System.Text.RegularExpressions;
 using bs;
 
-namespace BS2
+namespace bs2
 {
 	public class FcPanel
 	{
-		private FileCommander _main;
-
-		public FcPanel()
+		public List<FileInfoEx_Windows> GetListDirectoryAndFileWin(string Folder)
 		{
-			_main = new FileCommander();
-		}
-
-		public List<FileInfoExtend> GetListDirectoryAndFileWin(string Folder)
-		{
-			List<FileInfoExtend> list = new List<FileInfoExtend>();
-			List<FileInfoExtend> foldersWin = GetFoldersWin(Folder);
-			List<FileInfoExtend> filesWin = GetFilesWin(Folder);
+			List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
+			List<FileInfoEx_Windows> foldersWin = GetFoldersWin(Folder);
+			List<FileInfoEx_Windows> filesWin = GetFilesWin(Folder);
 			list.AddRange(foldersWin);
 			list.AddRange(filesWin);
 			return list;
 		}
 
-		private List<FileInfoExtend> GetFilesWin(string CurrentPath, string Mask = "*.*")
+		private List<FileInfoEx_Windows> GetFilesWin(string CurrentPath, string Mask = "*.*")
 		{
-			List<FileInfoExtend> list = new List<FileInfoExtend>();
+			List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
 			try
 			{
 				if (Directory.Exists(CurrentPath))
 				{
 					FileInfo[] files = new DirectoryInfo(CurrentPath).GetFiles(Mask);
-					FileInfoExtend parentInfoWin = GetParentInfoWin(CurrentPath);
+					FileInfoEx_Windows parentInfoWin = GetParentInfoWin(CurrentPath);
 					FileInfo[] array = files;
 					foreach (FileInfo fileInfo in array)
 					{
-						FileInfoExtend item = new FileInfoExtend
+						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_TypeEnums.File, fileInfo.FullName)
 						{
-							Name = fileInfo.Name,
-							FullName = fileInfo.FullName,
 							Parent = parentInfoWin,
-							Length = fileInfo.Length,
-							SLength = fileInfo.Length.ToString("#,0"),
-							LeftRigth = FileInfoExtend.LeftRightEnums.Windows,
-							Type = FileInfoExtend.TypeEnums.File
+							Length = fileInfo.Length
 						};
 						list.Add(item);
 					}
@@ -58,27 +46,22 @@ namespace BS2
 			return list;
 		}
 
-		private List<FileInfoExtend> GetFoldersWin(string CurrentPath, string Mask = "*.*")
+		private List<FileInfoEx_Windows> GetFoldersWin(string CurrentPath, string Mask = "*.*")
 		{
-			List<FileInfoExtend> list = new List<FileInfoExtend>();
+			List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
 			try
 			{
 				if (Directory.Exists(CurrentPath))
 				{
 					DirectoryInfo[] directories = new DirectoryInfo(CurrentPath).GetDirectories(Mask);
-					FileInfoExtend parentInfoWin = GetParentInfoWin(CurrentPath);
+					FileInfoEx_Windows parentInfoWin = GetParentInfoWin(CurrentPath);
 					DirectoryInfo[] array = directories;
 					foreach (DirectoryInfo directoryInfo in array)
 					{
-						FileInfoExtend item = new FileInfoExtend
+						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_TypeEnums.Folder, directoryInfo.FullName)
 						{
-							Name = directoryInfo.Name,
-							FullName = directoryInfo.FullName,
 							Parent = parentInfoWin,
-							Length = -1L,
-							SLength = "Folder",
-							LeftRigth = FileInfoExtend.LeftRightEnums.Windows,
-							Type = FileInfoExtend.TypeEnums.Folder
+							Length = -1L
 						};
 						list.Add(item);
 					}
@@ -91,20 +74,17 @@ namespace BS2
 			return list;
 		}
 
-		public FileInfoExtend GetParentInfoWin(string CurrentPath)
+		public FileInfoEx_Windows GetParentInfoWin(string CurrentPath)
 		{
 			DirectoryInfo directoryInfo = new DirectoryInfo(CurrentPath);
-			return new FileInfoExtend
-			{
-				FullName = directoryInfo.FullName
-			};
+			return new FileInfoEx_Windows(FileInfoEx_TypeEnums.Folder, directoryInfo.FullName);
 		}
 
-		public List<FileInfoExtend> GetListDirectoryAndFileAndroid(string Folder)
+		public List<FileInfoEx_Android> GetListDirectoryAndFileAndroid(string Folder)
 		{
-			List<FileInfoExtend> list = new List<FileInfoExtend>();
-			string text = new Adb("shell \"/system/xbin/bstk/su 0 ls -la \\\"/" + Folder + "\\\" |  awk '{OFS=\"\"|\"\"\"\"; $1=$1} {print}'\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-			FileInfoExtend parentInfoAndroid = GetParentInfoAndroid(Folder);
+			List<FileInfoEx_Android> list = new List<FileInfoEx_Android>();
+			string text = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 ls -la \\\"{0}\\\" |  awk '{{OFS=\"\"|\"\"\"\"; $1=$1}}{{print}}'\"", Folder), Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			FileInfoEx_Android parentInfoAndroid = GetParentInfoAndroid(Folder);
 			string[] array = text.Split('\r', '\n');
 			foreach (string text2 in array)
 			{
@@ -145,18 +125,14 @@ namespace BS2
 							reference2 = reference2 + " " + array2[l];
 						}
 					}
-					FileInfoExtend item = new FileInfoExtend
+					string fullPath = ((Folder == "/") ? string.Format("{0}{1}", Folder, array2[5]) : string.Format("{0}/{1}", Folder, array2[5]));
+					string owner = array2[1];
+					string text4 = array2[2];
+					string attr = array2[0];
+					FileInfoEx_Android item = new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, fullPath, owner, text4, attr)
 					{
-						Name = array2[5],
-						FullName = ((Folder == "/") ? string.Format("{0}{1}", Folder, array2[5]) : string.Format("{0}/{1}", Folder, array2[5])),
 						Parent = parentInfoAndroid,
-						Length = -1L,
-						SLength = "Folder",
-						Attr = array2[0],
-						Owner = array2[1],
-						Group = array2[2],
-						LeftRigth = FileInfoExtend.LeftRightEnums.Android,
-						Type = FileInfoExtend.TypeEnums.Folder
+						Length = -1L
 					};
 					list.Add(item);
 				}
@@ -178,18 +154,14 @@ namespace BS2
 					}
 					long result = 0L;
 					long.TryParse(array3[3], out result);
-					FileInfoExtend item2 = new FileInfoExtend
+					string fullPath2 = ((Folder == "/") ? string.Format("{0}{1}", Folder, array3[6]) : string.Format("{0}/{1}", Folder, array3[6]));
+					string owner2 = array3[1];
+					string text5 = array3[2];
+					string attr2 = array3[0];
+					FileInfoEx_Android item2 = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, fullPath2, owner2, text5, attr2)
 					{
-						Name = array3[6],
-						FullName = ((Folder == "/") ? string.Format("{0}{1}", Folder, array3[6]) : string.Format("{0}/{1}", Folder, array3[6])),
 						Parent = parentInfoAndroid,
-						Length = result,
-						SLength = result.ToString("#,0"),
-						Attr = array3[0],
-						Owner = array3[1],
-						Group = array3[2],
-						LeftRigth = FileInfoExtend.LeftRightEnums.Android,
-						Type = FileInfoExtend.TypeEnums.File
+						Length = result
 					};
 					list.Add(item2);
 				}
@@ -201,31 +173,35 @@ namespace BS2
 			return list;
 		}
 
-		public FileInfoExtend GetParentInfoAndroid(string Folder)
+		public FileInfoEx_Android GetParentInfoAndroid(string Folder)
 		{
-			FileInfoExtend fileInfoExtend = new FileInfoExtend
-			{
-				Owner = "0",
-				Group = "0",
-				FullName = ((Folder == "/") ? "/" : string.Format("{0}", Folder))
-			};
-			string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 stat \\\"{0}\\\" |  grep Access\"", fileInfoExtend.FullName), Adb.Redirect.RedirectStandardOutput).Run().Split('|');
+			string text = ((Folder == "/") ? "/" : string.Format("{0}", Folder));
+			string owner = "0";
+			string text2 = "0";
+			string attr = "0755";
+			string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 stat \\\"{0}\\\" |  grep Access\"", text), Adb.Redirect.RedirectStandardOutput).Run().Split('|');
 			if (array.Length != 0)
 			{
 				string pattern = "Uid:[^0-9]{0,10}([0-9]{1,5}).*Gid";
 				string pattern2 = "Gid:[^0-9]{0,10}([0-9]{1,5})";
+				string pattern3 = "Access:[^0-9]{0,10}([0-9]{1,4})\\/";
 				Match match = Regex.Match(array[0], pattern);
 				Match match2 = Regex.Match(array[0], pattern2);
+				Match match3 = Regex.Match(array[0], pattern3);
 				if (match.Success)
 				{
-					fileInfoExtend.Owner = match.Groups[1].Value;
+					owner = match.Groups[1].Value;
 				}
 				if (match2.Success)
 				{
-					fileInfoExtend.Group = match2.Groups[1].Value;
+					text2 = match2.Groups[1].Value;
+				}
+				if (match3.Success)
+				{
+					attr = match3.Groups[1].Value;
 				}
 			}
-			return fileInfoExtend;
+			return new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, text, owner, text2, attr);
 		}
 
 		public List<Owner> GetListOwners()

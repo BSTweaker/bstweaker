@@ -4,8 +4,9 @@ namespace bs2
 	{
 		OK,
 		Error,
-		NotEnoughFreeSpace,
+		Not_Enough_Free_Space,
 		Cancelled,
-		LinkError
+		Link_Error,
+		Read_Only_Filesystem
 	}
 }

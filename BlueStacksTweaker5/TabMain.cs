@@ -1,5 +1,5 @@
 using System;
-using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using bs;
 
@@ -73,54 +73,32 @@ namespace BlueStacksTweaker5
 			Bs.Stop();
 		}
 
-		internal void ButtonFullStopBS_Click(object sender, EventArgs e)
+		internal async void ButtonFullStopBS_Click(object sender, EventArgs e)
 		{
-			if (!Global.Worker.IsBusy)
+			Global.WorkerBusy = true;
+			try
 			{
-				Global.Worker = new BackgroundWorker
-				{
-					WorkerSupportsCancellation = true,
-					WorkerReportsProgress = true
-				};
-				Global.Worker.DoWork += WorkerForButtonFullStopBS_DoWork;
-				Global.Worker.RunWorkerCompleted += WorkerForButtonFullStopBS_RunWorkerCompleted;
-				Global.Worker.RunWorkerAsync();
+				await Task<bool>.Factory.StartNew(() => Bs.FullStop());
 			}
-		}
-
-		private void WorkerForButtonFullStopBS_DoWork(object sender, DoWorkEventArgs e)
-		{
-			Bs.FullStop();
-		}
-
-		private void WorkerForButtonFullStopBS_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-		{
-			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
-		}
-
-		internal void ButtonForceKillBS_Click(object sender, EventArgs e)
-		{
-			if (!Global.Worker.IsBusy)
+			catch (Exception e2)
 			{
-				Global.Worker = new BackgroundWorker
-				{
-					WorkerSupportsCancellation = true,
-					WorkerReportsProgress = true
-				};
-				Global.Worker.DoWork += WorkerForButtonForceKillBS_DoWork;
-				Global.Worker.RunWorkerCompleted += WorkerForButtonForceKillBS_RunWorkerCompleted;
-				Global.Worker.RunWorkerAsync();
+				Logs.E(S.Action.FULL_STOP, e2);
 			}
+			Global.WorkerBusy = false;
 		}
 
-		private void WorkerForButtonForceKillBS_DoWork(object sender, DoWorkEventArgs e)
+		internal async void ButtonForceKillBS_Click(object sender, EventArgs e)
 		{
-			Bs.ForceKillAll();
-		}
-
-		private void WorkerForButtonForceKillBS_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-		{
-			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
+			Global.WorkerBusy = true;
+			try
+			{
+				await Task<bool>.Factory.StartNew(() => Bs.ForceKillAll());
+			}
+			catch (Exception e2)
+			{
+				Logs.E(S.Action.FORCE_KILL, e2);
+			}
+			Global.WorkerBusy = false;
 		}
 	}
 }

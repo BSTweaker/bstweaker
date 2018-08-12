@@ -13,15 +13,13 @@ using System.Text;
 using System.Windows.Forms;
 using BlueStacksTweaker5.Properties;
 using bs;
-using BS2;
+using bs2;
 using Microsoft.Win32;
 
 namespace BlueStacksTweaker5
 {
 	public partial class MainForm : Form
 	{
-		private Timer timerLog;
-
 		private bool ANDREY;
 
 		public Timer timerAdb;
@@ -77,6 +75,7 @@ namespace BlueStacksTweaker5
 			Global.Refactoring = false;
 			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
+			LogBase.LogEvent_Standart += LogBase_LogEvent_Standart;
 			Global.Debug = (fileName.ToLower().Contains("debug") ? true : false);
 			if (BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks", "Version", RegistryValueKind.String)))
 			{
@@ -102,7 +101,7 @@ namespace BlueStacksTweaker5
 			{
 				Global.stopwatchTotal.Start();
 				Global.LogLevelCurrent = LogLevel.L_0;
-				LogBase.WRITE_LOGGING = true;
+				LogBase.Log_ToFile = true;
 			}
 			if (Global.Debug)
 			{
@@ -120,9 +119,31 @@ namespace BlueStacksTweaker5
 			Go();
 		}
 
+		private void LogBase_LogEvent_Standart(object sender, LogEventArgs e)
+		{
+			this.InvokeEx(() =>
+			{
+				if (toolStripStatusLabelLog != null)
+				{
+					toolStripStatusLabelLog.Text = e.Message;
+					if (e.Message.Contains("True"))
+					{
+						toolStripStatusLabelLog.ForeColor = Color.Green;
+					}
+					else if (e.Message.Contains("False"))
+					{
+						toolStripStatusLabelLog.ForeColor = Color.Black;
+					}
+					else
+					{
+						toolStripStatusLabelLog.ForeColor = Color.Red;
+					}
+				}
+			});
+		}
+
 		private void Go()
 		{
-			Utils.FirstTimeInitialize(false);
 			Logs.d(S.Action.DEBUG, "Stage 01");
 			InitializeComponent();
 			Logs.d(S.Action.DEBUG, "Stage 02");
@@ -145,15 +166,14 @@ namespace BlueStacksTweaker5
 			if (Global.Refactoring)
 			{
 				this.button3.Visible = true;
+				buttonFree.Visible = true;
 			}
+			buttonFree.Click += (sender, e) =>
+			{
+				MessageBox.Show("Hello", "Warning");
+			};
 			Logs.d(S.Action.DEBUG, "Stage 04");
 			MinimumSize = new Size(defSize.Width, defSize.Height);
-			timerLog = new Timer
-			{
-				Enabled = true,
-				Interval = 100
-			};
-			timerLog.Tick += TimerLog_Tick;
 			Logs.d(S.Action.DEBUG, "Stage 05");
 			Timer timer = new Timer();
 			timer.Enabled = true;
@@ -166,30 +186,12 @@ namespace BlueStacksTweaker5
 			};
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.d(S.Action.DEBUG, "Stage 06");
-			Global.CurrentPathFCLeft = new FileInfoExtend
-			{
-				FullName = Path.GetPathRoot(P.DIR.BS.SharedFolder)
-			};
-			Logs.d(S.Action.DEBUG, "Stage 07");
-			Global.CurrentPathFCRight = new FileInfoExtend
-			{
-				Name = "/",
-				FullName = "/",
-				Parent = new FileInfoExtend
-				{
-					FullName = "/"
-				},
-				Length = -1L,
-				SLength = "Folder",
-				Group = "0",
-				Owner = "0",
-				Attr = "0775"
-			};
 			string version = Info.Version;
 			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
+			Logs.d(S.Action.DEBUG, "Stage 07");
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			Logs.d(S.Action.DEBUG, "Stage 08");
@@ -291,8 +293,7 @@ namespace BlueStacksTweaker5
 			if (checkBoxWriteToFile.Checked)
 			{
 				Global.LogLevelCurrent = LogLevel.L_0;
-				LogBase.WRITE_LOGGING = true;
-				Utils.FirstTimeInitialize(false);
+				LogBase.Log_ToFile = true;
 				try
 				{
 					StringBuilder stringBuilder = new StringBuilder();
@@ -339,9 +340,8 @@ namespace BlueStacksTweaker5
 					return;
 				}
 			}
-			LogBase.WRITE_LOGGING = false;
 			Global.LogLevelCurrent = LogLevel.L_4;
-			Utils.FirstTimeInitialize(false);
+			LogBase.Log_ToFile = false;
 		}
 
 		private void TimerAdb_Tick(object sender, EventArgs e)
@@ -397,39 +397,6 @@ namespace BlueStacksTweaker5
 		{
 			toolStripDropDownButtonLng.DropDownItems.Clear();
 			new Language(this);
-		}
-
-		private void TimerLog_Tick(object sender, EventArgs e)
-		{
-			if (Global.QueueLog.Count > 0)
-			{
-				timerLog.Interval = 1;
-				toolStripStatusLabelLog.Text = Global.QueueLog.Dequeue();
-			}
-			else if (timerLog.Interval != 100)
-			{
-				timerLog.Interval = 100;
-			}
-			if (toolStripStatusLabelLog.Text.Contains("True"))
-			{
-				toolStripStatusLabelLog.ForeColor = Color.Green;
-			}
-			else if (toolStripStatusLabelLog.Text.Contains("False"))
-			{
-				toolStripStatusLabelLog.ForeColor = Color.Black;
-			}
-			else
-			{
-				toolStripStatusLabelLog.ForeColor = Color.Red;
-			}
-			if (Global.Refactoring)
-			{
-				tabControlMain.Enabled = !Global.Worker.IsBusy && !Global.WorkerBusy;
-			}
-			else
-			{
-				tabControlMain.Enabled = !Global.Worker.IsBusy;
-			}
 		}
 
 		public void DataGridViewSettings(DataGridView dgv)
@@ -612,15 +579,20 @@ namespace BlueStacksTweaker5
 
 		private void buttonFCCopyRight_Click(object sender, EventArgs e)
 		{
-			gTabFileCommander.FCCopyRight();
+			List<FileInfoEx_Android> list = new List<FileInfoEx_Android>();
+			foreach (DataGridViewRow selectedRow in dataGridViewFCRight.SelectedRows)
+			{
+				list.Add(selectedRow.DataBoundItem as FileInfoEx_Android);
+			}
+			gTabFileCommander.FCCopyRight(list);
 		}
 
 		private void buttonFCCopyLeft_Click(object sender, EventArgs e)
 		{
-			List<FileInfoExtend> list = new List<FileInfoExtend>();
+			List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
 			foreach (DataGridViewRow selectedRow in dataGridViewFCLeft.SelectedRows)
 			{
-				list.Add(selectedRow.DataBoundItem as FileInfoExtend);
+				list.Add(selectedRow.DataBoundItem as FileInfoEx_Windows);
 			}
 			gTabFileCommander.FCCopyLeft(list);
 		}
@@ -690,36 +662,9 @@ namespace BlueStacksTweaker5
 				fcSize = base.Size;
 				fWindowState = base.WindowState;
 			}
-			tabControlMain.Size = new Size(base.Size.Width - 20, base.Size.Height - 65);
-			panelBotttomInstance.Size = new Size(base.Size.Width - 24, 26);
-			tabPageFileCommander.Size = new Size(tabControlMain.Size.Width - 8, tabControlMain.Size.Height - 26);
-			panelFCRight.Location = new Point(tabPageFileCommander.Size.Width / 2, 0);
 			Panel panel = panelFCLeft;
-			Size size = (panelFCRight.Size = new Size
-			{
-				Width = tabPageFileCommander.Size.Width / 2,
-				Height = tabPageFileCommander.Size.Height
-			});
-			panel.Size = size;
-			DataGridView dataGridView = dataGridViewFCLeft;
-			size = dataGridViewFCRight.Size = new Size
-			{
-				Width = tabPageFileCommander.Size.Width / 2 - 3,
-				Height = tabPageFileCommander.Size.Height - 119
-			};
-			dataGridView.Size = size;
-			Label label = labelFCFreeSpaceLeft;
-			label.Location = labelFCFreeSpaceRight.Location = new Point(3, base.Size.Height - 134);
-			labelDragAndDrop.Location = new Point(120, base.Size.Height - 134);
-			if (defSize.Width == 700)
-			{
-				panelStatus.Location = new Point(base.Size.Width - 168, 3);
-			}
-			else
-			{
-				panelStatus.Location = new Point(base.Size.Width - 168 * base.Size.Width / 700, 3);
-			}
-			panelBotttomInstance.Location = new Point(3, base.Size.Height - 90);
+			panel.Width = panelFCRight.Width = tabPageFileCommander.Width / 2 - 3;
+			panelFCRight.Left = panelFCLeft.Width + 6;
 		}
 
 		private void tabControlMain_Selecting(object sender, TabControlCancelEventArgs e)
@@ -814,7 +759,6 @@ namespace BlueStacksTweaker5
 			bool flag = Convert.ToBoolean((sender as Button).Tag);
 			string startType = (flag ? "disabled" : "auto");
 			Bs.ForceKillAll();
-			Global.QueueLog.Clear();
 			BsServices.ServiceStartType(BsServices.NameOfService.BstHdLogRotatorSvc, startType);
 			gTabUtils.ButtonDisableLogRotator(flag);
 		}
@@ -950,6 +894,7 @@ namespace BlueStacksTweaker5
 
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
+			tabControlMain.Enabled = !Global.Worker.IsBusy && !Global.WorkerBusy;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			if (tabControlMain.SelectedTab == tabPageMain)
 			{
@@ -1152,7 +1097,12 @@ namespace BlueStacksTweaker5
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			new FcPanel().GetListDirectoryAndFileAndroid("/data/tmp");
+			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, "mama", "0", "0");
+			FileInfoEx_Android fileInfoEx_Android2 = new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, "/data", "0", "0");
+			FileInfoEx_Android fileInfoEx_Android3 = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, "/data/.bluestacks.prop", "0", "0");
+			Console.WriteLine("Name:[{0}] FullPath:[{1}]", fileInfoEx_Android.Name, fileInfoEx_Android.FullName);
+			Console.WriteLine("Name:[{0}] FullPath:[{1}]", fileInfoEx_Android2.Name, fileInfoEx_Android2.FullName);
+			Console.WriteLine("Name:[{0}] FullPath:[{1}]", fileInfoEx_Android3.Name, fileInfoEx_Android3.FullName);
 		}
 
 		private void Gz_WorkCompleted(bool obj)
@@ -1346,7 +1296,7 @@ namespace BlueStacksTweaker5
 			}
 			try
 			{
-				List<FileInfoExtend> list = new List<FileInfoExtend>();
+				List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
 				string[] array = (string[])e.Data.GetData(DataFormats.FileDrop);
 				foreach (string text in array)
 				{
@@ -1354,38 +1304,28 @@ namespace BlueStacksTweaker5
 					if (attributes.HasFlag(FileAttributes.Directory))
 					{
 						DirectoryInfo directoryInfo = new DirectoryInfo(text);
-						if (directoryInfo.Root.ToString() != Path.GetPathRoot(Global.CurrentPathFCLeft.FullName))
+						if (directoryInfo.Root.ToString() != Path.GetPathRoot(gTabFileCommander.CurrentPathFCLeft.FullName))
 						{
 							Logs.L_5(S.Action.Error, string.Format("Copying from {0} is not supported!", directoryInfo.Root));
 							break;
 						}
-						FileInfoExtend item = new FileInfoExtend
+						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_TypeEnums.Folder, directoryInfo.FullName)
 						{
-							Name = directoryInfo.Name,
-							FullName = directoryInfo.FullName,
-							Length = -1L,
-							SLength = "Folder",
-							LeftRigth = FileInfoExtend.LeftRightEnums.Windows,
-							Type = FileInfoExtend.TypeEnums.Folder
+							Length = -1L
 						};
 						list.Add(item);
 					}
 					else
 					{
 						FileInfo fileInfo = new FileInfo(text);
-						if (Path.GetPathRoot(fileInfo.FullName) != Path.GetPathRoot(Global.CurrentPathFCLeft.FullName))
+						if (Path.GetPathRoot(fileInfo.FullName) != Path.GetPathRoot(gTabFileCommander.CurrentPathFCLeft.FullName))
 						{
 							Logs.L_5(S.Action.Error, string.Format("Copying from {0} is not supported!", Path.GetPathRoot(fileInfo.FullName)));
 							break;
 						}
-						FileInfoExtend item2 = new FileInfoExtend
+						FileInfoEx_Windows item2 = new FileInfoEx_Windows(FileInfoEx_TypeEnums.File, fileInfo.FullName)
 						{
-							Name = fileInfo.Name,
-							FullName = fileInfo.FullName,
-							Length = fileInfo.Length,
-							SLength = fileInfo.Length.ToString("#,0"),
-							LeftRigth = FileInfoExtend.LeftRightEnums.Windows,
-							Type = FileInfoExtend.TypeEnums.File
+							Length = fileInfo.Length
 						};
 						list.Add(item2);
 					}
@@ -1396,6 +1336,10 @@ namespace BlueStacksTweaker5
 			{
 				Logs.E(S.Action.Copy, e2);
 			}
+		}
+
+		private void comboBoxDataSizes_SelectedIndexChanged(object sender, EventArgs e)
+		{
 		}
 	}
 }

@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using bs;
 
-namespace BS2
+namespace bs2
 {
 	public class FileCommander
 	{
@@ -21,13 +21,16 @@ namespace BS2
 			}
 		}
 
-		public void CreateFolderBS(string FullFolderName)
+		public string CreateFolderBS(string FullFolderName)
 		{
+			bool flag = false;
 			string text = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 mkdir \\\"{0}\\\" \"", FullFolderName), Adb.Redirect.RedirectStandardOutput).Run();
-			Logs.L_5(S.Action.CREATE_FOLDER, text, string.IsNullOrEmpty(text) || text.Contains("File exists"));
+			flag = string.IsNullOrEmpty(text) || text.Contains("File exists");
+			Logs.L_5(S.Action.CREATE_FOLDER, FullFolderName, text, flag);
+			return text;
 		}
 
-		internal List<string> GetSubFolders(FileInfoExtend SumFileInfoFrom)
+		internal List<string> GetSubFolders(FileInfoEx_Android SumFileInfoFrom)
 		{
 			string fullName = SumFileInfoFrom.FullName;
 			List<string> list = new List<string> { SumFileInfoFrom.Name };
@@ -88,39 +91,6 @@ namespace BS2
 			{
 				Logs.E(S.Action.CREATE_FOLDER, e);
 			}
-		}
-
-		internal long GetFreeSpace(FileInfoExtend fileInfo)
-		{
-			long num = 0L;
-			try
-			{
-				if (fileInfo.LeftRigth == FileInfoExtend.LeftRightEnums.Windows)
-				{
-					num = new DriveInfo(Path.GetPathRoot(fileInfo.FullName)).AvailableFreeSpace;
-				}
-				else
-				{
-					string arg = fileInfo.FullName.Substring(0, fileInfo.FullName.Length - fileInfo.Name.Length);
-					string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 df \\\"{0}\\\" | awk '{{print $4'}} \"", arg), Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
-					if (Global.BlueStacks3N)
-					{
-						if (array.Length >= 3)
-						{
-							num = ConvertKMGToBytes(array[2]);
-						}
-					}
-					else if (array.Length >= 4)
-					{
-						num = ConvertKMGToBytes(array[3]);
-					}
-					Logs.L_1("Free space", string.Format("{0}MB", num / 1024 / 1024));
-				}
-			}
-			catch
-			{
-			}
-			return num;
 		}
 
 		public long ConvertKMGToBytes(string Value)
@@ -212,18 +182,18 @@ namespace BS2
 			return array2;
 		}
 
-		public long GetFreeSpace(bool LeftRight, string path)
+		public long GetFreeSpace(bool LeftRight, string pathRoot)
 		{
 			long num = 0L;
 			try
 			{
 				if (LeftRight)
 				{
-					num = new DriveInfo(path).AvailableFreeSpace;
+					num = new DriveInfo(pathRoot).AvailableFreeSpace;
 				}
 				else
 				{
-					string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 df \\\"{0}\\\" | awk '{{print $4'}} \"", path), Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
+					string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 df \\\"{0}\\\" | awk '{{print $4'}} \"", pathRoot), Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
 					if (Global.BlueStacks3N)
 					{
 						if (array.Length >= 3)

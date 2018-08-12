@@ -4,8 +4,8 @@ using System.Runtime.CompilerServices;
 
 namespace BlueStacksTweaker5.Properties
 {
-	[CompilerGenerated]
 	[GeneratedCode("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "14.0.0.0")]
+	[CompilerGenerated]
 	internal sealed class Settings : ApplicationSettingsBase
 	{
 		private static Settings defaultInstance = (Settings)SettingsBase.Synchronized(new Settings());

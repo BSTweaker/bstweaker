@@ -13,7 +13,7 @@ using System.Text;
 using System.Windows.Forms;
 using BlueStacksTweaker5.Properties;
 using bs;
-using BS2;
+using bs2;
 using Microsoft.Win32;
 
 namespace BlueStacksTweaker5
@@ -136,6 +136,7 @@ namespace BlueStacksTweaker5
 			this.maskedTextBoxGUID_Data = new System.Windows.Forms.MaskedTextBox();
 			this.tabPageMain = new System.Windows.Forms.TabPage();
 			this.groupBoxStaticInfo = new System.Windows.Forms.GroupBox();
+			this.buttonFree = new System.Windows.Forms.Button();
 			this.button3 = new System.Windows.Forms.Button();
 			this.button1 = new System.Windows.Forms.Button();
 			this.labelNotSupport = new System.Windows.Forms.Label();
@@ -169,6 +170,7 @@ namespace BlueStacksTweaker5
 			this.checkBoxLogRotator = new System.Windows.Forms.CheckBox();
 			this.buttonHowToUtils = new System.Windows.Forms.Button();
 			this.groupBoxFactoryResetWipe = new System.Windows.Forms.GroupBox();
+			this.labelNotSupported = new System.Windows.Forms.Label();
 			this.comboBoxSDCardSizes = new System.Windows.Forms.ComboBox();
 			this.comboBoxDataSizes = new System.Windows.Forms.ComboBox();
 			this.checkBoxLockFactoryResetWipe = new System.Windows.Forms.CheckBox();
@@ -292,7 +294,6 @@ namespace BlueStacksTweaker5
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
 			this.buttonUpdateInstance = new System.Windows.Forms.Button();
-			this.labelNotSupported = new System.Windows.Forms.Label();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.panelDisableWindow.SuspendLayout();
@@ -372,11 +373,16 @@ namespace BlueStacksTweaker5
 			this.statusStrip.Stretch = false;
 			this.statusStrip.TabIndex = 1;
 			this.statusStrip.Text = "statusStrip1";
+			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(0, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(472, 17);
+			this.toolStripStatusLabelLog.Spring = true;
+			this.toolStripStatusLabelLog.Text = "Info";
+			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.toolStripStatusLabel1.AutoSize = false;
+			this.toolStripStatusLabel1.BackColor = System.Drawing.SystemColors.Control;
 			this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-			this.toolStripStatusLabel1.Size = new System.Drawing.Size(474, 17);
-			this.toolStripStatusLabel1.Spring = true;
+			this.toolStripStatusLabel1.Size = new System.Drawing.Size(1, 17);
 			this.toolStripStatusLabelXDA.ActiveLinkColor = System.Drawing.Color.Black;
 			this.toolStripStatusLabelXDA.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
 			this.toolStripStatusLabelXDA.ForeColor = System.Drawing.Color.DarkOrange;
@@ -384,7 +390,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelXDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelXDA.LinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Name = "toolStripStatusLabelXDA";
-			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(84, 17);
+			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(85, 17);
 			this.toolStripStatusLabelXDA.Text = "XDA-dev.com";
 			this.toolStripStatusLabelXDA.VisitedLinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
@@ -437,6 +443,7 @@ namespace BlueStacksTweaker5
 			this.buttonPreinstalledShortcutsRemove.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonPreinstalledShortcutsRemove.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonPreinstalledShortcutsRemove.UseVisualStyleBackColor = true;
+			this.buttonPreinstalledShortcutsRemove.Click += new System.EventHandler(buttonPreinstalledShortcutsRemove_Click);
 			this.buttonDisablePurchaseOn.Image = BlueStacksTweaker5.Properties.Resources.Apply;
 			this.buttonDisablePurchaseOn.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonDisablePurchaseOn.Location = new System.Drawing.Point(136, 3);
@@ -448,6 +455,7 @@ namespace BlueStacksTweaker5
 			this.buttonDisablePurchaseOn.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonDisablePurchaseOn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonDisablePurchaseOn.UseVisualStyleBackColor = true;
+			this.buttonDisablePurchaseOn.Click += new System.EventHandler(buttonDisablePurchaseOn_Click);
 			this.labelRemovePreinstalledShortcuts.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.labelRemovePreinstalledShortcuts.Location = new System.Drawing.Point(3, 50);
 			this.labelRemovePreinstalledShortcuts.Name = "labelRemovePreinstalledShortcuts";
@@ -473,6 +481,7 @@ namespace BlueStacksTweaker5
 			this.buttonPreinstalledShortcutsRestore.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonPreinstalledShortcutsRestore.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonPreinstalledShortcutsRestore.UseVisualStyleBackColor = true;
+			this.buttonPreinstalledShortcutsRestore.Click += new System.EventHandler(buttonPreinstalledShortcutsRestore_Click);
 			this.buttonDisablePurchaseOff.Image = BlueStacksTweaker5.Properties.Resources.Cancel;
 			this.buttonDisablePurchaseOff.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonDisablePurchaseOff.Location = new System.Drawing.Point(228, 3);
@@ -484,6 +493,7 @@ namespace BlueStacksTweaker5
 			this.buttonDisablePurchaseOff.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonDisablePurchaseOff.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonDisablePurchaseOff.UseVisualStyleBackColor = true;
+			this.buttonDisablePurchaseOff.Click += new System.EventHandler(buttonDisablePurchaseOff_Click);
 			this.groupBox10.Controls.Add(this.labelDisableAutoupdater);
 			this.groupBox10.Controls.Add(this.buttonHowToHelpers);
 			this.groupBox10.Controls.Add(this.buttonDisableUpdaterPatch);
@@ -1298,6 +1308,7 @@ namespace BlueStacksTweaker5
 			this.tabPageMain.TabIndex = 0;
 			this.tabPageMain.Text = "Main";
 			this.tabPageMain.UseVisualStyleBackColor = true;
+			this.groupBoxStaticInfo.Controls.Add(this.buttonFree);
 			this.groupBoxStaticInfo.Controls.Add(this.button3);
 			this.groupBoxStaticInfo.Controls.Add(this.button1);
 			this.groupBoxStaticInfo.Controls.Add(this.labelNotSupport);
@@ -1309,6 +1320,13 @@ namespace BlueStacksTweaker5
 			this.groupBoxStaticInfo.TabIndex = 4;
 			this.groupBoxStaticInfo.TabStop = false;
 			this.groupBoxStaticInfo.Text = "Info";
+			this.buttonFree.Location = new System.Drawing.Point(346, 75);
+			this.buttonFree.Name = "buttonFree";
+			this.buttonFree.Size = new System.Drawing.Size(70, 23);
+			this.buttonFree.TabIndex = 8;
+			this.buttonFree.Text = "Free";
+			this.buttonFree.UseVisualStyleBackColor = true;
+			this.buttonFree.Visible = false;
 			this.button3.Location = new System.Drawing.Point(346, 45);
 			this.button3.Name = "button3";
 			this.button3.Size = new System.Drawing.Size(70, 23);
@@ -1493,7 +1511,7 @@ namespace BlueStacksTweaker5
 			this.labelAdbStatus.Size = new System.Drawing.Size(29, 13);
 			this.labelAdbStatus.TabIndex = 8;
 			this.labelAdbStatus.Text = "ADB";
-			this.tabControlMain.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.tabControlMain.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.tabControlMain.Controls.Add(this.tabPageMain);
 			this.tabControlMain.Controls.Add(this.tabPageSettings);
 			this.tabControlMain.Controls.Add(this.tabPageConfig);
@@ -1612,6 +1630,13 @@ namespace BlueStacksTweaker5
 			this.groupBoxFactoryResetWipe.TabIndex = 19;
 			this.groupBoxFactoryResetWipe.TabStop = false;
 			this.groupBoxFactoryResetWipe.Text = "Full Reset && Resize Data + SDCard";
+			this.labelNotSupported.Location = new System.Drawing.Point(9, 37);
+			this.labelNotSupported.Name = "labelNotSupported";
+			this.labelNotSupported.Size = new System.Drawing.Size(172, 30);
+			this.labelNotSupported.TabIndex = 19;
+			this.labelNotSupported.Text = "It is not supported yet";
+			this.labelNotSupported.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.labelNotSupported.Visible = false;
 			this.comboBoxSDCardSizes.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.comboBoxSDCardSizes.FormattingEnabled = true;
 			this.comboBoxSDCardSizes.Location = new System.Drawing.Point(98, 19);
@@ -1624,6 +1649,7 @@ namespace BlueStacksTweaker5
 			this.comboBoxDataSizes.Name = "comboBoxDataSizes";
 			this.comboBoxDataSizes.Size = new System.Drawing.Size(83, 21);
 			this.comboBoxDataSizes.TabIndex = 18;
+			this.comboBoxDataSizes.SelectedIndexChanged += new System.EventHandler(comboBoxDataSizes_SelectedIndexChanged);
 			this.checkBoxLockFactoryResetWipe.AutoSize = true;
 			this.checkBoxLockFactoryResetWipe.Checked = true;
 			this.checkBoxLockFactoryResetWipe.CheckState = System.Windows.Forms.CheckState.Checked;
@@ -2114,7 +2140,7 @@ namespace BlueStacksTweaker5
 			this.tabPageFileCommander.TabIndex = 4;
 			this.tabPageFileCommander.Text = "FM";
 			this.tabPageFileCommander.UseVisualStyleBackColor = true;
-			this.panelFCRight.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+			this.panelFCRight.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.panelFCRight.Controls.Add(this.labelDragAndDrop);
 			this.panelFCRight.Controls.Add(this.buttonShell);
 			this.panelFCRight.Controls.Add(this.labelFCFreeSpaceRight);
@@ -2123,12 +2149,13 @@ namespace BlueStacksTweaker5
 			this.panelFCRight.Controls.Add(this.buttonFCUpdateRight);
 			this.panelFCRight.Controls.Add(this.dataGridViewFCRight);
 			this.panelFCRight.Controls.Add(this.buttonFCUpRight);
-			this.panelFCRight.Location = new System.Drawing.Point(366, 0);
+			this.panelFCRight.Location = new System.Drawing.Point(336, 3);
 			this.panelFCRight.Name = "panelFCRight";
-			this.panelFCRight.Size = new System.Drawing.Size(306, 289);
+			this.panelFCRight.Size = new System.Drawing.Size(330, 283);
 			this.panelFCRight.TabIndex = 9;
+			this.labelDragAndDrop.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 			this.labelDragAndDrop.AutoSize = true;
-			this.labelDragAndDrop.Location = new System.Drawing.Point(120, 276);
+			this.labelDragAndDrop.Location = new System.Drawing.Point(141, 268);
 			this.labelDragAndDrop.Name = "labelDragAndDrop";
 			this.labelDragAndDrop.Size = new System.Drawing.Size(186, 13);
 			this.labelDragAndDrop.TabIndex = 12;
@@ -2144,11 +2171,13 @@ namespace BlueStacksTweaker5
 			this.buttonShell.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonShell.UseVisualStyleBackColor = true;
 			this.buttonShell.Click += new System.EventHandler(buttonShell_Click);
+			this.labelFCFreeSpaceRight.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.labelFCFreeSpaceRight.AutoSize = true;
-			this.labelFCFreeSpaceRight.Location = new System.Drawing.Point(3, 274);
+			this.labelFCFreeSpaceRight.Location = new System.Drawing.Point(3, 268);
 			this.labelFCFreeSpaceRight.Name = "labelFCFreeSpaceRight";
-			this.labelFCFreeSpaceRight.Size = new System.Drawing.Size(0, 13);
+			this.labelFCFreeSpaceRight.Size = new System.Drawing.Size(31, 13);
 			this.labelFCFreeSpaceRight.TabIndex = 11;
+			this.labelFCFreeSpaceRight.Text = "Free:";
 			this.buttonFCCopyRight.Enabled = false;
 			this.buttonFCCopyRight.Image = BlueStacksTweaker5.Properties.Resources.Left;
 			this.buttonFCCopyRight.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -2182,6 +2211,7 @@ namespace BlueStacksTweaker5
 			this.dataGridViewFCRight.AllowUserToAddRows = false;
 			this.dataGridViewFCRight.AllowUserToDeleteRows = false;
 			this.dataGridViewFCRight.AllowUserToResizeRows = false;
+			this.dataGridViewFCRight.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.dataGridViewFCRight.BackgroundColor = System.Drawing.SystemColors.Window;
 			dataGridViewCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
 			dataGridViewCellStyle.BackColor = System.Drawing.SystemColors.Control;
@@ -2194,10 +2224,10 @@ namespace BlueStacksTweaker5
 			this.dataGridViewFCRight.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			this.dataGridViewFCRight.ContextMenuStrip = this.contextMenuStripFCRight;
 			this.dataGridViewFCRight.GridColor = System.Drawing.SystemColors.Window;
-			this.dataGridViewFCRight.Location = new System.Drawing.Point(3, 73);
+			this.dataGridViewFCRight.Location = new System.Drawing.Point(0, 73);
 			this.dataGridViewFCRight.Name = "dataGridViewFCRight";
 			this.dataGridViewFCRight.ReadOnly = true;
-			this.dataGridViewFCRight.Size = new System.Drawing.Size(302, 172);
+			this.dataGridViewFCRight.Size = new System.Drawing.Size(327, 168);
 			this.dataGridViewFCRight.TabIndex = 0;
 			this.dataGridViewFCRight.Tag = "Right";
 			this.dataGridViewFCRight.DragDrop += new System.Windows.Forms.DragEventHandler(dataGridViewFCRight_DragDrop);
@@ -2264,6 +2294,7 @@ namespace BlueStacksTweaker5
 			this.buttonFCUpRight.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonFCUpRight.UseVisualStyleBackColor = true;
 			this.buttonFCUpRight.Click += new System.EventHandler(buttonFCUpRight_Click);
+			this.panelFCLeft.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.panelFCLeft.BackColor = System.Drawing.Color.Transparent;
 			this.panelFCLeft.Controls.Add(this.labelFCFreeSpaceLeft);
 			this.panelFCLeft.Controls.Add(this.labelFCLeft);
@@ -2271,15 +2302,17 @@ namespace BlueStacksTweaker5
 			this.panelFCLeft.Controls.Add(this.buttonFCUpLeft);
 			this.panelFCLeft.Controls.Add(this.buttonFCUpdateLeft);
 			this.panelFCLeft.Controls.Add(this.buttonFCCopyLeft);
-			this.panelFCLeft.Location = new System.Drawing.Point(0, 0);
+			this.panelFCLeft.Location = new System.Drawing.Point(3, 3);
 			this.panelFCLeft.Name = "panelFCLeft";
-			this.panelFCLeft.Size = new System.Drawing.Size(306, 289);
+			this.panelFCLeft.Size = new System.Drawing.Size(330, 283);
 			this.panelFCLeft.TabIndex = 8;
+			this.labelFCFreeSpaceLeft.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.labelFCFreeSpaceLeft.AutoSize = true;
-			this.labelFCFreeSpaceLeft.Location = new System.Drawing.Point(3, 274);
+			this.labelFCFreeSpaceLeft.Location = new System.Drawing.Point(3, 268);
 			this.labelFCFreeSpaceLeft.Name = "labelFCFreeSpaceLeft";
-			this.labelFCFreeSpaceLeft.Size = new System.Drawing.Size(0, 13);
+			this.labelFCFreeSpaceLeft.Size = new System.Drawing.Size(31, 13);
 			this.labelFCFreeSpaceLeft.TabIndex = 10;
+			this.labelFCFreeSpaceLeft.Text = "Free:";
 			this.labelFCLeft.AutoSize = true;
 			this.labelFCLeft.Location = new System.Drawing.Point(3, 57);
 			this.labelFCLeft.Name = "labelFCLeft";
@@ -2289,6 +2322,7 @@ namespace BlueStacksTweaker5
 			this.dataGridViewFCLeft.AllowUserToAddRows = false;
 			this.dataGridViewFCLeft.AllowUserToDeleteRows = false;
 			this.dataGridViewFCLeft.AllowUserToResizeRows = false;
+			this.dataGridViewFCLeft.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.dataGridViewFCLeft.BackgroundColor = System.Drawing.SystemColors.Window;
 			dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
 			dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
@@ -2304,7 +2338,7 @@ namespace BlueStacksTweaker5
 			this.dataGridViewFCLeft.Location = new System.Drawing.Point(0, 73);
 			this.dataGridViewFCLeft.Name = "dataGridViewFCLeft";
 			this.dataGridViewFCLeft.ReadOnly = true;
-			this.dataGridViewFCLeft.Size = new System.Drawing.Size(303, 172);
+			this.dataGridViewFCLeft.Size = new System.Drawing.Size(327, 168);
 			this.dataGridViewFCLeft.TabIndex = 0;
 			this.dataGridViewFCLeft.Tag = "Left";
 			this.contextMenuStripFCLeft.ImageScalingSize = new System.Drawing.Size(20, 20);
@@ -2697,6 +2731,7 @@ namespace BlueStacksTweaker5
 			this.labelResultUpdate.Size = new System.Drawing.Size(37, 13);
 			this.labelResultUpdate.TabIndex = 4;
 			this.labelResultUpdate.Text = "Result";
+			this.panelBotttomInstance.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.panelBotttomInstance.BackColor = System.Drawing.Color.White;
 			this.panelBotttomInstance.Controls.Add(this.buttonUpdateInstance);
 			this.panelBotttomInstance.Controls.Add(this.labelInstance);
@@ -2715,13 +2750,6 @@ namespace BlueStacksTweaker5
 			this.buttonUpdateInstance.TabIndex = 12;
 			this.buttonUpdateInstance.UseVisualStyleBackColor = true;
 			this.buttonUpdateInstance.Click += new System.EventHandler(buttonUpdateInstance_Click);
-			this.labelNotSupported.Location = new System.Drawing.Point(9, 37);
-			this.labelNotSupported.Name = "labelNotSupported";
-			this.labelNotSupported.Size = new System.Drawing.Size(172, 30);
-			this.labelNotSupported.TabIndex = 19;
-			this.labelNotSupported.Text = "It is not supported yet";
-			this.labelNotSupported.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			this.labelNotSupported.Visible = false;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
@@ -3348,5 +3376,7 @@ namespace BlueStacksTweaker5
 		internal Label labelDragAndDrop;
 
 		internal Label labelNotSupported;
+
+		private Button buttonFree;
 	}
 }

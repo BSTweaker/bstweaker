@@ -36,5 +36,9 @@ namespace BlueStacksTweaker5
 				Logs.E(S.Action.CancelTask, e2);
 			}
 		}
+
+		private void panelInfo_Paint(object sender, PaintEventArgs e)
+		{
+		}
 	}
 }

@@ -78,20 +78,5 @@ namespace BlueStacksTweaker5
 				Global.WorkerFC.RunWorkerAsync(ArgumentForRunWorker);
 			}
 		}
-
-		internal static void WorkerFC(DoWorkEventHandler MethodDoWork, RunWorkerCompletedEventHandler MethodRunWorkerCompleted, object ArgumentForRunWorker = null)
-		{
-			if (!Global.WorkerFC.IsBusy)
-			{
-				Global.WorkerFC = new BackgroundWorker
-				{
-					WorkerSupportsCancellation = true,
-					WorkerReportsProgress = true
-				};
-				Global.WorkerFC.DoWork += MethodDoWork;
-				Global.WorkerFC.RunWorkerCompleted += MethodRunWorkerCompleted;
-				Global.WorkerFC.RunWorkerAsync(ArgumentForRunWorker);
-			}
-		}
 	}
 }

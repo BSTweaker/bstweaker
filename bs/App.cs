@@ -164,7 +164,6 @@ namespace bs
 							}
 						}
 					}
-					Global.QueueLog.Clear();
 					list.Sort((App a1, App a2) => a1.CompareTo(a2));
 					Serialize.SaveUniversal(list, Path.Combine(P.DIR.ACCHANGER.Apps, P.FILE.XML.Apps));
 				}

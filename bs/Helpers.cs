@@ -26,7 +26,6 @@ namespace bs
 		{
 			bool flag = false;
 			Bs.ForceKillAll();
-			Global.QueueLog.Clear();
 			CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 			CancellationToken ct = cancellationTokenSource.Token;
 			try

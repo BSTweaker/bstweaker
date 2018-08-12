@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace bs
 {
-	public static class Global
+	public class Global
 	{
 		public static bool Debug = false;
 
@@ -34,10 +34,6 @@ namespace bs
 		private static int autoCheck = 2;
 
 		private static string siteAddress;
-
-		private static Queue<string> queueLog = new Queue<string>(100);
-
-		private static Queue<string> queueMessage = new Queue<string>(100);
 
 		private static LogLevel logLevelCurrent = LogLevel.L_4;
 
@@ -115,6 +111,18 @@ namespace bs
 
 		public static ThemeState pThemeState { get; set; }
 
+		public static long DDBlockSize
+		{
+			get
+			{
+				return dDBlockSize;
+			}
+			set
+			{
+				dDBlockSize = value;
+			}
+		}
+
 		public static List<Child> ChildsRoot { get; set; }
 
 		public static List<Child> ChildsData { get; set; }
@@ -122,30 +130,6 @@ namespace bs
 		public static List<Child> ChildsSDCard { get; set; }
 
 		public static bool IsStopUpdate { get; set; }
-
-		public static Queue<string> QueueLog
-		{
-			get
-			{
-				return queueLog;
-			}
-			set
-			{
-				queueLog = value;
-			}
-		}
-
-		public static Queue<string> QueueMessage
-		{
-			get
-			{
-				return queueMessage;
-			}
-			set
-			{
-				queueMessage = value;
-			}
-		}
 
 		public static LogLevel LogLevelCurrent
 		{
@@ -259,35 +243,7 @@ namespace bs
 
 		public static DataTable DtBackups { get; set; }
 
-		public static FileInfoExtend CurrentPathFCLeft { get; set; }
-
-		public static FileInfoExtend CurrentPathFCRight { get; set; }
-
 		public static List<App> BackupAppList { get; set; }
-
-		public static object WorkerFCResult
-		{
-			get
-			{
-				return workerFCResult;
-			}
-			set
-			{
-				workerFCResult = value;
-			}
-		}
-
-		public static long DDBlockSize
-		{
-			get
-			{
-				return dDBlockSize;
-			}
-			set
-			{
-				dDBlockSize = value;
-			}
-		}
 
 		public static bool IsBlueStacksRunning
 		{
@@ -301,7 +257,7 @@ namespace bs
 				{
 					return true;
 				}
-				List<BsServices.bsService> list = (List<BsServices.bsService>)BsServicesList.DataSource;
+				List<BsServices.bsService> list = BsServices.GetBsServicesList();
 				if (list != null)
 				{
 					foreach (BsServices.bsService item in list)

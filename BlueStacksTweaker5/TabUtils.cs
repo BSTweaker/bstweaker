@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using bs;
 using bs2;
-using BS2;
 
 namespace BlueStacksTweaker5
 {
@@ -112,6 +111,7 @@ namespace BlueStacksTweaker5
 		internal void buttonUtilsCompressFull(object sender, EventArgs e)
 		{
 			main.gFormProgress = new FormProgress();
+			main.gFormProgress.customProgressBarTotal.Visible = false;
 			if (!File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr)))
 			{
 				MessageBox.Show(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
@@ -157,13 +157,11 @@ namespace BlueStacksTweaker5
 					Thread.Sleep(5000);
 				}
 				Logs.L_1(S.Action.STOP, string.Format("Bs is stopped: {0}", !Global.IsBlueStacksRunning));
-				Global.QueueLog.Clear();
 				foreach (Info.BsDiskInfo item2 in bsDiskInfoList)
 				{
 					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage2_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, item2);
 					main.gFormProgress.ShowDialog();
 				}
-				Global.QueueLog.Clear();
 			}
 			Logs.L_5(S.Action.COMPRESS, Global.IsCompressionStageOK);
 			main.listBoxCompressInfo.Items.Add(new string('-', 10));
@@ -272,7 +270,6 @@ namespace BlueStacksTweaker5
 				Logs.E(S.Action.START, e2);
 			}
 			Logs.L_1("Compression", fullPath, (bool)e.Result);
-			Global.QueueLog.Clear();
 		}
 
 		private int GetPercentFromStringVB(string input)
@@ -485,7 +482,6 @@ namespace BlueStacksTweaker5
 			if (comboBox.Items.Count >= 0 && comboBox.SelectedIndex != -1 && (path = comboBox.SelectedValue.ToString()) != null)
 			{
 				Bs.ForceKillAll();
-				Global.QueueLog.Clear();
 				Global.tokenSource = new CancellationTokenSource();
 				CancellationToken token = Global.tokenSource.Token;
 				GZip gzVdi = new GZip();

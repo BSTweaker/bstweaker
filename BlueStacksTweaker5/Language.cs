@@ -191,7 +191,6 @@ namespace BlueStacksTweaker5
 				FillControl(main.toolStripMenuItemFCChown, ref lng.MenuItems.ChangeOwner, Load);
 				FillControl(main.toolStripMenuItemFCChmod, ref lng.MenuItems.ChangePermissions, Load);
 				FillControl(main.toolStripMenuItemGoToFolder, ref lng.MenuItems.GoToFolder, Load);
-				new FileInfoExtend();
 				DataGridView[] array = new DataGridView[2] { main.dataGridViewFCRight, main.dataGridViewFCLeft };
 				for (int i = 0; i < array.Length; i++)
 				{
