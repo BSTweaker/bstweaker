@@ -61,13 +61,13 @@ namespace bs2
 				foreach (FileInfo fileInfo in array)
 				{
 					_token.ThrowIfCancellationRequested();
-					FileInfoEx_Windows obj = new FileInfoEx_Windows(FileInfoEx_TypeEnums.File, fileInfo.FullName)
+					FileInfoEx_Windows obj = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, fileInfo.FullName)
 					{
 						FullName = fileInfo.FullName,
 						Length = fileInfo.Length
 					};
 					string fullPath = string.Format("{0}/{1}/{2}", fullName, Path.GetDirectoryName(fileInfo.FullName).Replace(directoryInfo.FullName, ""), fileInfo.Name).Replace("\\", "/").Replace("//", "/");
-					FileInfoEx_Android to2 = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, fullPath, to.Owner, to.Group);
+					FileInfoEx_Android to2 = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath, to.Owner, to.Group);
 					FcCopyEx_Windows fcCopyEx_Windows = new FcCopyEx_Windows(obj, _token);
 					fcCopyEx_Windows.CopyFile_W_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
 					{
@@ -120,13 +120,13 @@ namespace bs2
 			string text = ".tmp." + Utils.RandomHEX(6);
 			fileInfoEx_Windows.FullName = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, text);
 			string fullPath = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, text);
-			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, fullPath, "0", "0")
+			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath)
 			{
 				Length = _from.Length
 			};
 			try
 			{
-				if (_from.Length > new FileCommander().GetFreeSpace(false, to.GetPathRoot()))
+				if (_from.Length > new FileCommander().GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, to.GetPathRoot()))
 				{
 					throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
 				}

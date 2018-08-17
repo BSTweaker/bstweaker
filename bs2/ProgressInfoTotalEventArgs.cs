@@ -8,7 +8,7 @@ namespace bs2
 
 		public int TotalFilesCount { get; private set; }
 
-		public int PercentTotal
+		public int Percent
 		{
 			get
 			{

@@ -1,8 +1,9 @@
+using System.Collections.Generic;
 using bs;
 
 namespace bs2
 {
-	public class FileInfoEx_Android : FileInfoEx, IFileInfoExBoth, IFileInfoExAndroid
+	public class FileInfoEx_Android : FileInfoEx, IFileInfoEx, IFileInfoExAndroid
 	{
 		public override string Name
 		{
@@ -20,7 +21,23 @@ namespace bs2
 
 		public string Attr { get; private set; }
 
-		public FileInfoEx_Android(FileInfoEx_TypeEnums type, string fullPath, string owner, string group, string attr)
+		public bool IsExist
+		{
+			get
+			{
+				return new Adb(string.Format("shell \"/system/xbin/bstk/su 0 stat \\\"{0}\\\" | grep Size \"", base.FullName), Adb.Redirect.RedirectStandardOutput).Run().Contains("Size");
+			}
+		}
+
+		public bool IsNotExist
+		{
+			get
+			{
+				return new Adb(string.Format("shell \"/system/xbin/bstk/su 0 stat \\\"{0}\\\" \"", base.FullName), Adb.Redirect.RedirectStandardOutput).Run().Contains("No such");
+			}
+		}
+
+		public FileInfoEx_Android(FileInfoEx_FolderFile_Enums type, string fullPath, string owner, string group, string attr)
 		{
 			base.Type = type;
 			base.FullName = fullPath.Trim();
@@ -29,8 +46,13 @@ namespace bs2
 			Attr = attr;
 		}
 
-		public FileInfoEx_Android(FileInfoEx_TypeEnums type, string fullPath, string owner, string group)
+		public FileInfoEx_Android(FileInfoEx_FolderFile_Enums type, string fullPath, string owner, string group)
 			: this(type, fullPath, owner, group, "0755")
+		{
+		}
+
+		public FileInfoEx_Android(FileInfoEx_FolderFile_Enums type, string fullPath)
+			: this(type, fullPath, "0", "0", "0755")
 		{
 		}
 
@@ -81,7 +103,7 @@ namespace bs2
 
 		public override void Delete()
 		{
-			if (base.Type == FileInfoEx_TypeEnums.Folder)
+			if (base.Type == FileInfoEx_FolderFile_Enums.Folder)
 			{
 				new Adb(string.Format("shell \"/system/xbin/bstk/su 0 rm -rf \\\"{0}\\\" \"", base.FullName), Adb.Redirect.RedirectStandardError).Run();
 			}
@@ -94,6 +116,21 @@ namespace bs2
 		public override string GetPathRoot()
 		{
 			return base.FullName.Substring(0, base.FullName.Length - Name.Length);
+		}
+
+		public List<string> GetSubFolders()
+		{
+			string fullName = base.FullName;
+			List<string> list = new List<string> { Name };
+			string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 du \\\"{0}\\\" | awk -F'\t' '{{print $2}}' \"", base.FullName), Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
+			foreach (string text in array)
+			{
+				if (!string.IsNullOrEmpty(text) && text.Length > base.FullName.Length)
+				{
+					list.Add(Name + text.Substring(base.FullName.Length));
+				}
+			}
+			return list;
 		}
 	}
 }

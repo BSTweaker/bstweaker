@@ -272,8 +272,6 @@ namespace bs
 			}
 		}
 
-		public static bool IsRWMount { get; set; }
-
 		public static bool IsCompressionStageOK { get; set; }
 
 		public static bool IsAdbConnected { get; set; }

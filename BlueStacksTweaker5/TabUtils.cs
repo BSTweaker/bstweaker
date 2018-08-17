@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -22,7 +20,7 @@ namespace BlueStacksTweaker5
 			public string Size { get; set; }
 		}
 
-		private class CopyArg
+		private class PartitionInfo
 		{
 			public string Name;
 
@@ -73,6 +71,59 @@ namespace BlueStacksTweaker5
 			SetStateLogLotator();
 		}
 
+		private ReturnCode ZeroAdd(string partition, CancellationToken token)
+		{
+			ReturnCode result = ReturnCode.Error;
+			Task<ReturnCode> task = new Task<ReturnCode>(() =>
+			{
+				FileCommander fileCommander = new FileCommander();
+				fileCommander.ZeroAdd_ProgressChanged += Fc_ZeroAdd_ProgressChanged;
+				result = fileCommander.ZeroAdd(partition, token);
+				FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, partition + "/Tmp");
+				foreach (FileInfoEx_Android item in new FcPanel().GetListDirectoryAndFileAndroid(fileInfoEx_Android.FullName))
+				{
+					item.Delete();
+				}
+				fileInfoEx_Android.Delete();
+				Thread.Sleep(1000);
+				return result;
+			});
+			task.Start();
+			task.Wait();
+			return result;
+		}
+
+		private void Fc_ZeroAdd_ProgressChanged(object sender, ProgressInfoFreeSpaceEventArgs progressInfo)
+		{
+			main.InvokeEx(() =>
+			{
+				main.gFormProgress.customProgressBarTransfer.Value = 100 - progressInfo.Percent;
+			});
+		}
+
+		private ReturnCode VboxCompressDisk(Info.BsDiskInfo bsDiskInfo, CancellationToken token)
+		{
+			ReturnCode result = ReturnCode.Error;
+			VBox vbox = new VBox();
+			vbox.Run_ProgressChanged += Vbox_Run_ProgressChanged;
+			Task<ReturnCode> task = new Task<ReturnCode>(() =>
+			{
+				result = vbox.Compress(bsDiskInfo, token);
+				return result;
+			});
+			task.Start();
+			task.Wait();
+			return result;
+		}
+
+		private void Vbox_Run_ProgressChanged(object sender, ProgressInfoVboxEventArgs progressInfo)
+		{
+			main.InvokeEx(() =>
+			{
+				main.gFormProgress.customProgressBarTransfer.Value = progressInfo.Percent;
+			});
+		}
+
 		private List<Vdi> GetVdi(VdiEnum vdiEnum)
 		{
 			List<Vdi> list = new List<Vdi>();
@@ -88,248 +139,202 @@ namespace BlueStacksTweaker5
 			return list;
 		}
 
-		private CopyArg GetCopyArgsForPartition(int index)
+		private PartitionInfo GetPartitionInfo(int index)
 		{
-			CopyArg copyArg = new CopyArg
+			PartitionInfo partitionInfo = new PartitionInfo
 			{
 				Name = "System",
 				Partition = "/system"
 			};
 			if (index == 1)
 			{
-				copyArg.Name = "Data";
-				copyArg.Partition = "/data";
+				partitionInfo.Name = "Data";
+				partitionInfo.Partition = "/data";
 			}
 			if (index == 2)
 			{
-				copyArg.Name = "SDCard";
-				copyArg.Partition = "/storage/sdcard";
+				partitionInfo.Name = "SDCard";
+				partitionInfo.Partition = "/storage/sdcard";
 			}
-			return copyArg;
+			return partitionInfo;
 		}
 
-		internal void buttonUtilsCompressFull(object sender, EventArgs e)
+		internal async void buttonUtilsCompressFull(object sender, EventArgs e)
 		{
-			main.gFormProgress = new FormProgress();
-			main.gFormProgress.customProgressBarTotal.Visible = false;
 			if (!File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr)))
 			{
 				MessageBox.Show(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 				return;
 			}
+			main.gFormProgress = new FormProgress();
+			main.gFormProgress.customProgressBarTotal.Visible = true;
+			ReturnCode result = ReturnCode.Error;
+			Global.tokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.tokenSource.Token;
 			if (Global.BlueStacks3 && !main.checkBoxWithChild.Checked)
 			{
 				main.checkBoxWithChild.Checked = true;
-				main.gFormProgress.ShowDialog();
 			}
 			main.listBoxCompressInfo.Items.Clear();
 			main.listBoxCompressInfo.Items.Add(Lng.BEFORE);
-			List<Info.BsDiskInfo> bsDiskInfoList = Info.GetBsDiskInfoList();
-			foreach (Info.BsDiskInfo item in bsDiskInfoList)
+			CheckedListBox.CheckedIndexCollection checkedPartitions = main.checkedListBoxCompress.CheckedIndices;
+			Task<ReturnCode> task = new Task<ReturnCode>(() =>
 			{
-				Logs.L_1("Disk size before compression", item.DiskName + ":  " + item.DiskSize);
-				main.listBoxCompressInfo.Items.Add(item.DiskName + ":  " + item.DiskSize);
-			}
-			foreach (int checkedIndex in main.checkedListBoxCompress.CheckedIndices)
-			{
-				CopyArg copyArgsForPartition = GetCopyArgsForPartition(checkedIndex);
-				if (!Global.BlueStacks35 || Info.IsRootUnlocked == RootState.Unlocked || !(copyArgsForPartition.Name == "System"))
+				try
 				{
-					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage1_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, copyArgsForPartition);
-					main.gFormProgress.ShowDialog();
-					if (!Global.IsCompressionStageOK)
+					main.InvokeEx(() =>
 					{
-						break;
+						main.gFormProgress.labelTranferFile.Text = Lng.PREPARE;
+					});
+					Global.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
+					Global.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
+					if (!Global.BlueStacks3N)
+					{
+						Global.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
 					}
-				}
-			}
-			Global.IsCompressionStageOK = true;
-			if (Global.IsCompressionStageOK)
-			{
-				for (int i = 0; i < 5; i++)
-				{
-					bool num = Bs.ForceKillAll();
-					Logs.L_1(S.Action.STOP, string.Format("Try to stop BS. Bs is stopped: {0}", !Global.IsBlueStacksRunning));
-					if (num)
+					List<Info.BsDiskInfo> listBsDiskInfo = Info.GetBsDiskInfoList();
+					int currentIndex = 0;
+					main.InvokeEx(() =>
 					{
-						break;
-					}
-					Thread.Sleep(5000);
-				}
-				Logs.L_1(S.Action.STOP, string.Format("Bs is stopped: {0}", !Global.IsBlueStacksRunning));
-				foreach (Info.BsDiskInfo item2 in bsDiskInfoList)
-				{
-					UniversalMethods.WorkerUniversal(WorkerForButtonUtilsStage2_DoWork, WorkerForButtonUtilsStageBoth_ProgressChanged, WorkerForButtonUtilsStageBoth_RunWorkerCompleted, item2);
-					main.gFormProgress.ShowDialog();
-				}
-			}
-			Logs.L_5(S.Action.COMPRESS, Global.IsCompressionStageOK);
-			main.listBoxCompressInfo.Items.Add(new string('-', 10));
-			main.listBoxCompressInfo.Items.Add(Lng.AFTER);
-			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
-			{
-				Logs.L_1("Compress result", bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize, true);
-				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
-			}
-		}
-
-		private void WorkerForButtonUtilsStage1_DoWork(object sender, DoWorkEventArgs e)
-		{
-			_subWorkerForButtonUtilsAddZero_DoWork(sender, e);
-		}
-
-		private void WorkerForButtonUtilsStage2_DoWork(object sender, DoWorkEventArgs e)
-		{
-			_subWorkerForButtonUtilsCompress_DoWork(sender, e);
-		}
-
-		private void _subWorkerForButtonUtilsAddZero_DoWork(object sender, DoWorkEventArgs e)
-		{
-			string partition = (e.Argument as CopyArg).Partition;
-			string name = (e.Argument as CopyArg).Name;
-			FileCommander fileCommander = new FileCommander();
-			e.Result = false;
-			if (name == "System" && !Global.IsRWMount)
-			{
-				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / & /system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
-				Logs.L_3(S.Action.REMOUNT, Global.IsRWMount);
-			}
-			long freeSpace = fileCommander.GetFreeSpace(false, partition);
-			UniversalMethods.WorkerFC(WorkerFCForButtonUtilsAddZero_DoWork, e.Argument);
-			while (Global.WorkerFC.IsBusy)
-			{
-				long freeSpace2 = fileCommander.GetFreeSpace(false, partition);
-				Global.Worker.ReportProgress((int)((freeSpace > 0) ? ((freeSpace - freeSpace2) * 100 / freeSpace) : 0), new string[2]
-				{
-					name,
-					Lng.PREPARE
-				});
-				if (freeSpace2 <= Global.DDBlockSize * 20)
-				{
-					Global.WorkerFC.CancelAsync();
-					e.Result = true;
-				}
-				if (Global.WorkerFC.CancellationPending)
-				{
-					new Adb("shell \" system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
-					new Adb("shell \" system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
-					break;
-				}
-				Thread.Sleep(100);
-			}
-			e.Result = fileCommander.GetFreeSpace(false, partition) <= Global.DDBlockSize * 20;
-			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/LOST.DIR", Adb.Redirect.RedirectStandardOutput).Run();
-			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/Tmp/*", Adb.Redirect.RedirectStandardOutput).Run();
-			new Adb("shell \"/system/xbin/bstk/su 0 rm -rf " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
-			Thread.Sleep(5000);
-		}
-
-		private void _subWorkerForButtonUtilsCompress_DoWork(object sender, DoWorkEventArgs e)
-		{
-			string fullPath = (e.Argument as Info.BsDiskInfo).FullPath;
-			string diskName = (e.Argument as Info.BsDiskInfo).DiskName;
-			e.Result = false;
-			string fileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr);
-			string arguments = "modifyhd \"" + fullPath + "\" --compact";
-			StringBuilder stringBuilder = new StringBuilder();
-			try
-			{
-				using (Process process = new Process())
-				{
-					process.StartInfo.FileName = fileName;
-					process.StartInfo.Arguments = arguments;
-					process.StartInfo.CreateNoWindow = true;
-					process.StartInfo.RedirectStandardOutput = true;
-					process.StartInfo.RedirectStandardError = true;
-					process.StartInfo.UseShellExecute = false;
-					process.StartInfo.WindowStyle = ProcessWindowStyle.Normal;
-					process.Start();
-					string empty = string.Empty;
-					int num = 0;
-					while (!Global.Worker.CancellationPending && !process.StandardError.EndOfStream)
-					{
-						empty = ((char)process.StandardError.Read()).ToString();
-						stringBuilder.Append(empty);
-						int percentFromStringVB = GetPercentFromStringVB(stringBuilder.ToString());
-						if (percentFromStringVB != num)
+						foreach (Info.BsDiskInfo item in listBsDiskInfo)
 						{
-							Global.Worker.ReportProgress(percentFromStringVB, new string[2]
+							token.ThrowIfCancellationRequested();
+							main.gFormProgress.customProgressBarTotal.Value = 100 * currentIndex++ / listBsDiskInfo.Count;
+							Logs.L_1("Disk size before compression", item.DiskName + ":  " + item.DiskSize);
+							main.listBoxCompressInfo.Items.Add(item.DiskName + ":  " + item.DiskSize);
+							if (Global.Refactoring)
 							{
-								diskName,
-								Lng.COMPLETIONS
-							});
-							num = percentFromStringVB;
-							Thread.Sleep(100);
+								Thread.Sleep(1000);
+							}
 						}
-						e.Result = percentFromStringVB == 100;
+					});
+					currentIndex = 0;
+					foreach (int item2 in checkedPartitions)
+					{
+						token.ThrowIfCancellationRequested();
+						PartitionInfo partitionInfo = GetPartitionInfo(item2);
+						main.InvokeEx(() =>
+						{
+							CustomProgressBar customProgressBarTotal = main.gFormProgress.customProgressBarTotal;
+							int num = currentIndex;
+							currentIndex = num + 1;
+							customProgressBarTotal.Value = 100 * num / checkedPartitions.Count;
+							main.gFormProgress.labelTranferFile.Text = partitionInfo.Name;
+						});
+						if (!Global.BlueStacks35 || Info.IsRootUnlocked == RootState.Unlocked || !(partitionInfo.Name == "System"))
+						{
+							result = ZeroAdd(partitionInfo.Partition, token);
+							if (result != ReturnCode.OK)
+							{
+								throw new ExceptionWithCode(result);
+							}
+							if (Global.Refactoring)
+							{
+								Thread.Sleep(1000);
+							}
+						}
+					}
+					if (!StopBS(token))
+					{
+						throw new ExceptionWithCode(ReturnCode.Can_Not_Stop);
+					}
+					currentIndex = 0;
+					foreach (Info.BsDiskInfo bsDiskInfo in listBsDiskInfo)
+					{
+						main.InvokeEx(() =>
+						{
+							CustomProgressBar customProgressBarTotal = main.gFormProgress.customProgressBarTotal;
+							int num = currentIndex;
+							currentIndex = num + 1;
+							customProgressBarTotal.Value = 100 * num / listBsDiskInfo.Count;
+							main.gFormProgress.labelTranferFile.Text = bsDiskInfo.DiskName;
+						});
+						result = VboxCompressDisk(bsDiskInfo, token);
+						if (result != ReturnCode.OK)
+						{
+							throw new ExceptionWithCode(result);
+						}
+						if (Global.Refactoring)
+						{
+							Thread.Sleep(1000);
+						}
 					}
 				}
-			}
-			catch (Exception e2)
-			{
-				Logs.E(S.Action.START, e2);
-			}
-			Logs.L_1("Compression", fullPath, (bool)e.Result);
-		}
-
-		private int GetPercentFromStringVB(string input)
-		{
-			int result = -1;
-			int num = input.LastIndexOf("%");
-			if (num != -1 && num != 1)
-			{
-				int.TryParse(input.Substring(num - 2, 2), out result);
-			}
-			switch (result)
-			{
-			default:
+				catch (ExceptionWithCode)
+				{
+				}
+				catch (Exception e2)
+				{
+					Logs.E(S.Action.COMPRESS, e2);
+				}
 				return result;
-			case 0:
-				return 100;
-			case -1:
-				return 0;
+			});
+			task.Start();
+			new Task(() =>
+			{
+				main.InvokeEx(() =>
+				{
+					if (!main.gFormProgress.Visible)
+					{
+						main.gFormProgress.ShowDialog(main);
+					}
+				});
+			}).Start();
+			if (task == null)
+			{
+				return;
 			}
+			await task.ContinueWith((Task<ReturnCode> r) =>
+			{
+				main.InvokeEx(() =>
+				{
+					main.listBoxCompressInfo.Items.Add(new string('-', 10));
+					main.listBoxCompressInfo.Items.Add(Lng.AFTER);
+					foreach (Info.BsDiskInfo bsDiskInfo2 in Info.GetBsDiskInfoList())
+					{
+						Logs.L_1("Compress result", bsDiskInfo2.DiskName + ":  " + bsDiskInfo2.DiskSize, true);
+						main.listBoxCompressInfo.Items.Add(bsDiskInfo2.DiskName + ":  " + bsDiskInfo2.DiskSize);
+					}
+					main.gFormProgress.Close();
+				});
+				Logs.L_5(S.Action.COMPRESS, r.Result, r.Result == ReturnCode.OK);
+			});
 		}
 
-		private void WorkerFCForButtonUtilsAddZero_DoWork(object sender, DoWorkEventArgs e)
+		private bool StopBS(CancellationToken token)
 		{
-			string partition = (e.Argument as CopyArg).Partition;
-			FileCommander fileCommander = new FileCommander();
-			if ((e.Argument as CopyArg).Name == "System")
+			bool flag = false;
+			int num = 5;
+			int millisecondsTimeout = 10000;
+			for (int i = 0; i < num; i++)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / \"", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run();
-			}
-			new Adb("shell \"/system/xbin/bstk/su 0 mkdir " + partition + "/Tmp", Adb.Redirect.RedirectStandardOutput).Run();
-			int num = (int)(fileCommander.GetTotalSpace(false, partition) / (20 * Global.DDBlockSize));
-			Logs.L_3(S.Action.COMPRESS, string.Format("Iteration count for {0}", partition), num);
-			for (int i = 0; i <= num; i++)
-			{
-				if (Global.WorkerFC.CancellationPending)
+				if (token.IsCancellationRequested)
 				{
 					break;
 				}
-				e.Result = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " count=20 if=/dev/zero of=" + partition + "/Tmp/zero" + i + "_" + Utils.RandomHEX(4) + "\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				Bs.FullStop();
+				Logs.L_1(S.Action.STOP, string.Format("Try to stop BS. Bs is stopped: {0}", flag = !Global.IsBlueStacksRunning));
+				if (flag)
+				{
+					break;
+				}
+				Thread.Sleep(millisecondsTimeout);
 			}
-			long freeSpace = fileCommander.GetFreeSpace(false, partition);
-			e.Result = freeSpace <= Global.DDBlockSize * 20;
-		}
-
-		private void WorkerForButtonUtilsStageBoth_ProgressChanged(object sender, ProgressChangedEventArgs e)
-		{
-			main.gFormProgress.customProgressBarTransfer.Value = ((e.ProgressPercentage > 100) ? 100 : e.ProgressPercentage);
-			if (e.UserState != null)
+			for (int j = 0; j < num; j++)
 			{
-				main.gFormProgress.labelTranferFile.Text = (e.UserState as string[])[1] + ":" + (e.UserState as string[])[0];
+				if (token.IsCancellationRequested)
+				{
+					break;
+				}
+				flag = Bs.ForceKillAll();
+				Logs.L_1(S.Action.STOP, string.Format("Try to kill BS. Bs is stopped: {0}", flag));
+				if (flag)
+				{
+					break;
+				}
+				Thread.Sleep(millisecondsTimeout);
 			}
-		}
-
-		private void WorkerForButtonUtilsStageBoth_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-		{
-			main.gFormProgress.customProgressBarTransfer.Value = 0;
-			main.gFormProgress.Close();
-			Logs.L_5(S.Action.COMPRESS, (bool)e.Result);
-			Global.IsCompressionStageOK = (bool)e.Result;
+			return flag;
 		}
 
 		internal void buttonOpenFolderBS(object sender, EventArgs e)
@@ -517,6 +522,18 @@ namespace BlueStacksTweaker5
 				{
 					Logs.E("Move files", e2);
 				}
+				if (Global.BlueStacks4Pre)
+				{
+					new VirtualBox("storageattach Android --storagectl SATA --port 1 --device 0  --type hdd --mtype normal --medium none", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+					for (int i = 0; i < 10; i++)
+					{
+						string text2 = Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_" + i + ".vdi");
+						if (File.Exists(text2))
+						{
+							new VirtualBox("closemedium disk  \"" + text2 + "\" --delete", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+						}
+					}
+				}
 				List<FileInfo> list = new List<FileInfo>();
 				List<FileInfo> filesInfo = Utils.GetFilesInfo(Path.Combine(P.DIR.BS.Android, "Snapshots"), "{*}.vdi");
 				List<FileInfo> filesInfo2 = Utils.GetFilesInfo(P.DIR.BS.Android, "*_fd.vdi");
@@ -564,6 +581,11 @@ namespace BlueStacksTweaker5
 					}
 				}
 				new VirtualBox("registervm \"" + Path.Combine(Info.DataDir, "Android", "Android.bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+				if (Global.BlueStacks4Pre)
+				{
+					new VirtualBox("createmedium --filename  \"" + Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_0.vdi") + "\" --diffparent \"" + text + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+					new VirtualBox("storageattach Android --storagectl SATA --port 1 --device 0  --type hdd --mtype normal --medium \"" + Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_0.vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+				}
 			}
 			Logs.L_4("Resize + Wipe " + e.vdiEnum.ToString(), "End", flag);
 			Global.WorkerBusy = false;
@@ -573,10 +595,6 @@ namespace BlueStacksTweaker5
 		{
 			bool result = false;
 			string path = Path.Combine(P.DIR.BS.InstallDir, P.FILE.XML.Android_bstk_in);
-			if (!File.Exists(path))
-			{
-				path = Path.Combine(P.DIR.BS.Android, P.FILE.XML.Android_bstk_in);
-			}
 			string empty = string.Empty;
 			if (File.Exists(path))
 			{

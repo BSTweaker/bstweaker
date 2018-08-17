@@ -1,6 +1,6 @@
 namespace bs2
 {
-	public abstract class FileInfoEx : IFileInfoExBoth
+	public abstract class FileInfoEx : IFileInfoEx
 	{
 		public abstract string Name { get; }
 
@@ -12,7 +12,7 @@ namespace bs2
 		{
 			get
 			{
-				if (Type == FileInfoEx_TypeEnums.File)
+				if (Type == FileInfoEx_FolderFile_Enums.File)
 				{
 					return Length.ToString("#,0");
 				}
@@ -22,7 +22,7 @@ namespace bs2
 
 		public FileInfoEx Parent { get; set; }
 
-		public FileInfoEx_TypeEnums Type { get; protected set; }
+		public FileInfoEx_FolderFile_Enums Type { get; protected set; }
 
 		public abstract void Delete();
 

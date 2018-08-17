@@ -1,6 +1,6 @@
 namespace bs2
 {
-	public interface IFileInfoExBoth
+	internal interface IFileInfoEx
 	{
 		void Delete();
 

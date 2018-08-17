@@ -1,14 +1,87 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using bs;
 
 namespace bs2
 {
 	public class FileCommander
 	{
+		public event EventHandler<ProgressInfoFreeSpaceEventArgs> ZeroAdd_ProgressChanged;
+
+		public ReturnCode ZeroAdd(string partition, CancellationToken token)
+		{
+			ReturnCode result = ReturnCode.Error;
+			if (partition == "/system")
+			{
+				RemountSystem();
+			}
+			CreateFolderBS(partition + "/Tmp");
+			long totalSpace = GetTotalSpace(false, partition);
+			int countOfIteration = (int)(totalSpace / (20 * Global.DDBlockSize));
+			Logs.L_3(S.Action.COMPRESS, string.Format("Iteration count for {0}", partition), countOfIteration);
+			Task<ReturnCode> task = null;
+			string answer;
+			try
+			{
+				task = new Task<ReturnCode>(() =>
+				{
+					for (int i = 0; i <= countOfIteration; i++)
+					{
+						string arg = partition + "/Tmp/zero_" + i + "_" + Utils.RandomHEX(4);
+						answer = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 dd count=20 bs={0} if=/dev/zero of={1}\"", Global.DDBlockSize, arg), Adb.Redirect.RedirectStandardOutput).Run();
+						if (answer.Contains("No space"))
+						{
+							result = ReturnCode.OK;
+							break;
+						}
+						if (token.IsCancellationRequested)
+						{
+							break;
+						}
+					}
+					return result;
+				});
+				task.Start();
+				while (!task.IsCompleted)
+				{
+					token.ThrowIfCancellationRequested();
+					if (this.ZeroAdd_ProgressChanged != null)
+					{
+						ProgressInfoFreeSpaceEventArgs e = new ProgressInfoFreeSpaceEventArgs(GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, partition), totalSpace);
+						this.ZeroAdd_ProgressChanged(this, e);
+					}
+					for (int num = 0; num < 100; num++)
+					{
+						if (task.IsCompleted)
+						{
+							break;
+						}
+						Thread.Sleep(1);
+					}
+				}
+			}
+			catch (OperationCanceledException)
+			{
+				if (task != null)
+				{
+					task.Wait();
+					TaskStatus status = task.Status;
+				}
+				result = ReturnCode.Cancelled;
+			}
+			catch (Exception e2)
+			{
+				Logs.E(S.Action.COMPRESS, e2);
+			}
+			answer = new Adb("shell \"/system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			answer = new Adb("shell \"/system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			return result;
+		}
+
 		public void CreateFolderWin(string fullFolderName)
 		{
 			try
@@ -28,21 +101,6 @@ namespace bs2
 			flag = string.IsNullOrEmpty(text) || text.Contains("File exists");
 			Logs.L_5(S.Action.CREATE_FOLDER, FullFolderName, text, flag);
 			return text;
-		}
-
-		internal List<string> GetSubFolders(FileInfoEx_Android SumFileInfoFrom)
-		{
-			string fullName = SumFileInfoFrom.FullName;
-			List<string> list = new List<string> { SumFileInfoFrom.Name };
-			string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 du \\\"{0}\\\" | awk -F'\t' '{{print $2}}' \"", SumFileInfoFrom.FullName), Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
-			foreach (string text in array)
-			{
-				if (!string.IsNullOrEmpty(text) && text.Length > SumFileInfoFrom.FullName.Length)
-				{
-					list.Add(SumFileInfoFrom.Name + text.Substring(SumFileInfoFrom.FullName.Length));
-				}
-			}
-			return list;
 		}
 
 		internal long GetFileSizeInAndroid(string FileName)
@@ -182,12 +240,12 @@ namespace bs2
 			return array2;
 		}
 
-		public long GetFreeSpace(bool LeftRight, string pathRoot)
+		public long GetFreeSpace(FileInfoEx_WindowsAndroid_Enums windAndr, string pathRoot)
 		{
 			long num = 0L;
 			try
 			{
-				if (LeftRight)
+				if (FileInfoEx_WindowsAndroid_Enums.Windows.Equals(windAndr))
 				{
 					num = new DriveInfo(pathRoot).AvailableFreeSpace;
 				}
@@ -243,6 +301,11 @@ namespace bs2
 			{
 			}
 			return result;
+		}
+
+		public void RemountSystem()
+		{
+			new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / & /system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run();
 		}
 	}
 }

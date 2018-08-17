@@ -35,10 +35,10 @@ namespace BlueStacksTweaker5
 			DataGridSettings(main.dataGridViewFCLeft, true);
 			DataGridSettings(main.dataGridViewFCRight, false);
 			string pathRoot = Path.GetPathRoot(P.DIR.BS.SharedFolder);
-			CurrentPathFCLeft = new FileInfoEx_Windows(FileInfoEx_TypeEnums.Folder, pathRoot);
-			CurrentPathFCRight = new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, "/", "0", "0")
+			CurrentPathFCLeft = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.Folder, pathRoot);
+			CurrentPathFCRight = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, "/")
 			{
-				Parent = new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, "/", "0", "0"),
+				Parent = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, "/"),
 				Length = -1L
 			};
 			main.labelFCLeft.Text = CurrentPathFCLeft.FullName;
@@ -154,7 +154,7 @@ namespace BlueStacksTweaker5
 			FileInfoEx fileInfoEx = dataGridView.CurrentRow.DataBoundItem as FileInfoEx;
 			if (fileInfoEx is FileInfoEx_Windows)
 			{
-				if (fileInfoEx.Type == FileInfoEx_TypeEnums.Folder)
+				if (fileInfoEx.Type == FileInfoEx_FolderFile_Enums.Folder)
 				{
 					CurrentPathFCLeft = (FileInfoEx_Windows)fileInfoEx;
 					FillFCLeft(sender, e);
@@ -164,7 +164,7 @@ namespace BlueStacksTweaker5
 					new Cmd(fileInfoEx.FullName).Run();
 				}
 			}
-			if (fileInfoEx is FileInfoEx_Android && fileInfoEx.Type == FileInfoEx_TypeEnums.Folder)
+			if (fileInfoEx is FileInfoEx_Android && fileInfoEx.Type == FileInfoEx_FolderFile_Enums.Folder)
 			{
 				CurrentPathFCRight = (FileInfoEx_Android)fileInfoEx;
 				FillFCRight(sender, e);
@@ -239,7 +239,7 @@ namespace BlueStacksTweaker5
 			string text = fileCommander.ConvertByteToOctal(array);
 			FormSettings(main.gFormFolderFileDialog, FormMode.Chmod);
 			CheckBox checkBoxDialogIncludeSubfolderPerm = main.gFormFolderFileDialog.checkBoxDialogIncludeSubfolderPerm;
-			checkBoxDialogIncludeSubfolderPerm.Visible = main.gFormFolderFileDialog.checkBoxDontSetExecuteChild.Visible = fileInfoEx_Android.Type == FileInfoEx_TypeEnums.Folder;
+			checkBoxDialogIncludeSubfolderPerm.Visible = main.gFormFolderFileDialog.checkBoxDontSetExecuteChild.Visible = fileInfoEx_Android.Type == FileInfoEx_FolderFile_Enums.Folder;
 			main.gFormFolderFileDialog.checkBoxUID.Checked = Convert.ToBoolean(array[0]);
 			main.gFormFolderFileDialog.checkBoxGID.Checked = Convert.ToBoolean(array[1]);
 			main.gFormFolderFileDialog.checkBoxSticky.Checked = Convert.ToBoolean(array[2]);
@@ -281,7 +281,7 @@ namespace BlueStacksTweaker5
 			main.gFormFolderFileDialog.comboBoxGroups.DisplayMember = "FullInfo";
 			main.gFormFolderFileDialog.comboBoxGroups.ValueMember = "";
 			FormSettings(main.gFormFolderFileDialog, FormMode.Chown);
-			main.gFormFolderFileDialog.checkBoxDialogIncludeSubfolderOwner.Visible = fileInfoEx_Android.Type == FileInfoEx_TypeEnums.Folder;
+			main.gFormFolderFileDialog.checkBoxDialogIncludeSubfolderOwner.Visible = fileInfoEx_Android.Type == FileInfoEx_FolderFile_Enums.Folder;
 			int num = listOwners2.FindIndex(new Owner(fileInfoEx_Android.Group).IndexOf);
 			int num2 = listOwners.FindIndex(new Owner(fileInfoEx_Android.Owner).IndexOf);
 			if (num != -1)
@@ -390,7 +390,7 @@ namespace BlueStacksTweaker5
 					continue;
 				}
 				main.gFormFolderFileDialog.textBoxFolderFileName.Text = fileInfoEx.Name;
-				main.gFormFolderFileDialog.labelDialogAccept.Text = ((fileInfoEx.Type == FileInfoEx_TypeEnums.Folder) ? Lng.ACCEPT_DELETE_FOLDER : Lng.ACCEPT_DELETE_FILE);
+				main.gFormFolderFileDialog.labelDialogAccept.Text = ((fileInfoEx.Type == FileInfoEx_FolderFile_Enums.Folder) ? Lng.ACCEPT_DELETE_FOLDER : Lng.ACCEPT_DELETE_FILE);
 				main.gFormFolderFileDialog.ShowDialog();
 				if (main.gFormFolderFileDialog.DialogResult == DialogResult.Yes || main.gFormFolderFileDialog.DialogResult == DialogResult.OK)
 				{
@@ -435,7 +435,7 @@ namespace BlueStacksTweaker5
 				}
 				FileInfoEx_Android fileInfoEx_Android = item;
 				selectionFileName = fileInfoEx_Android.Name;
-				FileInfoEx_TypeEnums type = fileInfoEx_Android.Type;
+				FileInfoEx_FolderFile_Enums type = fileInfoEx_Android.Type;
 				string fullName = Path.Combine(CurrentPathFCLeft.FullName, fileInfoEx_Android.Name);
 				FileInfoEx_Windows SumFileInfoInWindows_To = new FileInfoEx_Windows(type, fullName);
 				FcCopyEx_Android fcCopy = new FcCopyEx_Android(fileInfoEx_Android, token);
@@ -443,7 +443,7 @@ namespace BlueStacksTweaker5
 				fcCopy.CopyFile_A_ProgressTotalChanged += FcCopy_CopyFile_ProgressTotalChanged;
 				try
 				{
-					task = ((fileInfoEx_Android.Type != FileInfoEx_TypeEnums.Folder) ? Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyFileToWindowsTo(SumFileInfoInWindows_To)) : Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyDirectoryToWindowsTo(SumFileInfoInWindows_To)));
+					task = ((fileInfoEx_Android.Type != FileInfoEx_FolderFile_Enums.Folder) ? Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyFileToWindowsTo(SumFileInfoInWindows_To)) : Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyDirectoryToWindowsTo(SumFileInfoInWindows_To)));
 					new Task(() =>
 					{
 						main.InvokeEx(() =>
@@ -502,7 +502,7 @@ namespace BlueStacksTweaker5
 				}
 				FileInfoEx_Windows fileInfoEx_Windows = item;
 				selectionFileName = fileInfoEx_Windows.Name;
-				FileInfoEx_TypeEnums type = fileInfoEx_Windows.Type;
+				FileInfoEx_FolderFile_Enums type = fileInfoEx_Windows.Type;
 				string fullPath = string.Format("{0}/{1}", (CurrentPathFCRight.FullName == "/") ? string.Empty : CurrentPathFCRight.FullName, fileInfoEx_Windows.Name);
 				FileInfoEx_Android SumFileInfoInAndroid_To = new FileInfoEx_Android(type, fullPath, CurrentPathFCRight.Owner, CurrentPathFCRight.Group);
 				FcCopyEx_Windows fcCopy = new FcCopyEx_Windows(fileInfoEx_Windows, token);
@@ -510,7 +510,7 @@ namespace BlueStacksTweaker5
 				fcCopy.CopyFile_W_ProgressTotalChanged += FcCopy_CopyFile_ProgressTotalChanged;
 				try
 				{
-					task = ((fileInfoEx_Windows.Type != FileInfoEx_TypeEnums.Folder) ? Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyFileToAndroidTo(SumFileInfoInAndroid_To)) : Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyDirectoryToAndroidTo(SumFileInfoInAndroid_To)));
+					task = ((fileInfoEx_Windows.Type != FileInfoEx_FolderFile_Enums.Folder) ? Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyFileToAndroidTo(SumFileInfoInAndroid_To)) : Task<ReturnCode>.Factory.StartNew(() => fcCopy.CopyDirectoryToAndroidTo(SumFileInfoInAndroid_To)));
 					new Task(() =>
 					{
 						main.InvokeEx(() =>
@@ -552,8 +552,7 @@ namespace BlueStacksTweaker5
 		{
 			main.InvokeEx(() =>
 			{
-				Console.WriteLine(progressInfo.CurrentFileCounter);
-				main.gFormProgress.customProgressBarTotal.Value = progressInfo.PercentTotal;
+				main.gFormProgress.customProgressBarTotal.Value = progressInfo.Percent;
 				main.gFormProgress.customProgressBarTotal.CustomText = string.Format("{0}/{1}", progressInfo.CurrentFileCounter, progressInfo.TotalFilesCount);
 			});
 		}
@@ -625,14 +624,13 @@ namespace BlueStacksTweaker5
 				dataGridViewColumn = dataGridViewFCRight.SortedColumn;
 				sortOrder = dataGridViewFCRight.SortOrder;
 			}
-			if (Info.IsRootUnlocked == RootState.Unlocked && !Global.IsRWMount)
+			if (Info.IsRootUnlocked == RootState.Unlocked)
 			{
-				Global.IsRWMount = string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / & /system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run());
-				Logs.L_3(S.Action.REMOUNT, Global.IsRWMount);
+				new FileCommander().RemountSystem();
 			}
 			main.labelFCRight.Text = CurrentPathFCRight.FullName;
 			FileCommander fileCommander = new FileCommander();
-			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, fileCommander.GetFreeSpace(false, CurrentPathFCRight.FullName));
+			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, fileCommander.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, CurrentPathFCRight.FullName));
 			List<FileInfoEx_Android> listDirectoryAndFileAndroid = new FcPanel().GetListDirectoryAndFileAndroid(CurrentPathFCRight.FullName);
 			main.dataGridViewFCRight.DataSource = new BindingListEx<FileInfoEx_Android>(listDirectoryAndFileAndroid);
 			if (dataGridViewColumn != null && sortOrder != SortOrder.None)
@@ -654,7 +652,7 @@ namespace BlueStacksTweaker5
 			}
 			FileCommander fileCommander = new FileCommander();
 			main.labelFCLeft.Text = CurrentPathFCLeft.FullName;
-			main.labelFCFreeSpaceLeft.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, fileCommander.GetFreeSpace(true, CurrentPathFCLeft.FullName));
+			main.labelFCFreeSpaceLeft.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, fileCommander.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, CurrentPathFCLeft.FullName));
 			List<FileInfoEx_Windows> listDirectoryAndFileWin = new FcPanel().GetListDirectoryAndFileWin(CurrentPathFCLeft.FullName);
 			main.dataGridViewFCLeft.DataSource = new BindingListEx<FileInfoEx_Windows>(listDirectoryAndFileWin);
 			if (dataGridViewColumn != null && sortOrder != SortOrder.None)

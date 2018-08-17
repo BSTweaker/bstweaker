@@ -1,6 +1,6 @@
 namespace bs2
 {
-	public enum FileInfoEx_TypeEnums
+	public enum FileInfoEx_FolderFile_Enums
 	{
 		Folder,
 		File

@@ -30,7 +30,7 @@ namespace bs2
 					FileInfo[] array = files;
 					foreach (FileInfo fileInfo in array)
 					{
-						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_TypeEnums.File, fileInfo.FullName)
+						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, fileInfo.FullName)
 						{
 							Parent = parentInfoWin,
 							Length = fileInfo.Length
@@ -58,7 +58,7 @@ namespace bs2
 					DirectoryInfo[] array = directories;
 					foreach (DirectoryInfo directoryInfo in array)
 					{
-						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_TypeEnums.Folder, directoryInfo.FullName)
+						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.Folder, directoryInfo.FullName)
 						{
 							Parent = parentInfoWin,
 							Length = -1L
@@ -77,7 +77,7 @@ namespace bs2
 		public FileInfoEx_Windows GetParentInfoWin(string CurrentPath)
 		{
 			DirectoryInfo directoryInfo = new DirectoryInfo(CurrentPath);
-			return new FileInfoEx_Windows(FileInfoEx_TypeEnums.Folder, directoryInfo.FullName);
+			return new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.Folder, directoryInfo.FullName);
 		}
 
 		public List<FileInfoEx_Android> GetListDirectoryAndFileAndroid(string Folder)
@@ -129,7 +129,7 @@ namespace bs2
 					string owner = array2[1];
 					string text4 = array2[2];
 					string attr = array2[0];
-					FileInfoEx_Android item = new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, fullPath, owner, text4, attr)
+					FileInfoEx_Android item = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, fullPath, owner, text4, attr)
 					{
 						Parent = parentInfoAndroid,
 						Length = -1L
@@ -158,7 +158,7 @@ namespace bs2
 					string owner2 = array3[1];
 					string text5 = array3[2];
 					string attr2 = array3[0];
-					FileInfoEx_Android item2 = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, fullPath2, owner2, text5, attr2)
+					FileInfoEx_Android item2 = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath2, owner2, text5, attr2)
 					{
 						Parent = parentInfoAndroid,
 						Length = result
@@ -201,7 +201,7 @@ namespace bs2
 					attr = match3.Groups[1].Value;
 				}
 			}
-			return new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, text, owner, text2, attr);
+			return new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, text, owner, text2, attr);
 		}
 
 		public List<Owner> GetListOwners()

@@ -133,11 +133,12 @@ namespace bs
 							FullPath = pathForVdi
 						});
 					}
+					Logs.L_4(S.Action.GetChild, text2, true);
 				}
 			}
 			else
 			{
-				Logs.L_3(S.Action.GetChild, FullPathToVdi + " has no childs\r\n", text);
+				Logs.L_4(S.Action.GetChild, FullPathToVdi + " has no childs\r\n", text, true);
 			}
 			return list;
 		}

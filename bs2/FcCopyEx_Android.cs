@@ -40,7 +40,7 @@ namespace bs2
 			{
 				new FileCommander().CleanTmp();
 				FileInfoEx_Android fileInfoEx_Android = _from;
-				List<string> subFolders = new FileCommander().GetSubFolders(_from);
+				List<string> subFolders = _from.GetSubFolders();
 				int result = 1;
 				int num = 0;
 				int.TryParse(new Adb(string.Format("shell \"/system/xbin/bstk/su 0 find \\\"{0}\\\" -type f | wc -l \"", _from.FullName), Adb.Redirect.RedirectStandardOutput).Run(), out result);
@@ -55,12 +55,12 @@ namespace bs2
 					{
 						_token.ThrowIfCancellationRequested();
 						FileInfoEx_Android fileInfoEx_Android2 = item2;
-						if (item2.Type == FileInfoEx_TypeEnums.Folder)
+						if (item2.Type == FileInfoEx_FolderFile_Enums.Folder)
 						{
 							continue;
 						}
 						string fullName = Path.Combine(text2, item2.Name);
-						FileInfoEx_Windows to2 = new FileInfoEx_Windows(FileInfoEx_TypeEnums.File, fullName)
+						FileInfoEx_Windows to2 = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, fullName)
 						{
 							Length = item2.Length
 						};
@@ -110,7 +110,7 @@ namespace bs2
 			ReturnCode returnCode = ReturnCode.Error;
 			try
 			{
-				if (_from.Length > new FileCommander().GetFreeSpace(true, to.GetPathRoot()))
+				if (_from.Length > new FileCommander().GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, to.GetPathRoot()))
 				{
 					throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
 				}
@@ -123,7 +123,7 @@ namespace bs2
 				string fullName = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, text);
 				FileInfoEx_Windows fileInfoEx_Windows = new FileInfoEx_Windows(to.Type, fullName);
 				string fullPath = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, text);
-				FileInfoEx_Android to2 = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, fullPath, "0", "0")
+				FileInfoEx_Android to2 = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath)
 				{
 					Length = _from.Length
 				};
@@ -176,10 +176,6 @@ namespace bs2
 		public ReturnCode CopyFileToAndroidTo(FileInfoEx_Android to)
 		{
 			ReturnCode returnCode = ReturnCode.Error;
-			if (Global.Refactoring)
-			{
-				Global.DDBlockSize = 64L;
-			}
 			Task<string> task = null;
 			try
 			{
@@ -193,12 +189,11 @@ namespace bs2
 				while (!task.IsCompleted)
 				{
 					_token.ThrowIfCancellationRequested();
-					long fileSizeInAndroid = new FileCommander().GetFileSizeInAndroid(to.FullName);
-					ProgressInfoEventArgs e = new ProgressInfoEventArgs(_from.Name, fileSizeInAndroid, _from.Length);
-					EventHandler<ProgressInfoEventArgs> eventHandler2 = this.CopyFile_A_ProgressChanged;
-					if (eventHandler2 != null)
+					if (this.CopyFile_A_ProgressChanged != null)
 					{
-						eventHandler2(this, e);
+						long fileSizeInAndroid = new FileCommander().GetFileSizeInAndroid(to.FullName);
+						ProgressInfoEventArgs e = new ProgressInfoEventArgs(_from.Name, fileSizeInAndroid, _from.Length);
+						this.CopyFile_A_ProgressChanged(this, e);
 					}
 					for (int num = 0; num < 100; num++)
 					{
@@ -231,8 +226,8 @@ namespace bs2
 			}
 			catch (OperationCanceledException)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell \"/system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"/system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				new Adb("shell \"/system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 				if (task != null)
 				{
 					task.Wait();
@@ -244,10 +239,10 @@ namespace bs2
 			{
 				Logs.E(S.Action.Copy, e2);
 			}
-			EventHandler<ReturnCodeEventArgs> eventHandler3 = this.CopyFile_A_WorkCompleted;
-			if (eventHandler3 != null)
+			EventHandler<ReturnCodeEventArgs> eventHandler2 = this.CopyFile_A_WorkCompleted;
+			if (eventHandler2 != null)
 			{
-				eventHandler3(this, new ReturnCodeEventArgs(returnCode));
+				eventHandler2(this, new ReturnCodeEventArgs(returnCode));
 			}
 			return returnCode;
 		}

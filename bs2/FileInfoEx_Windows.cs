@@ -2,13 +2,13 @@ using System.IO;
 
 namespace bs2
 {
-	public class FileInfoEx_Windows : FileInfoEx, IFileInfoExBoth
+	public class FileInfoEx_Windows : FileInfoEx, IFileInfoEx
 	{
 		public override string Name
 		{
 			get
 			{
-				if (base.Type == FileInfoEx_TypeEnums.File)
+				if (base.Type == FileInfoEx_FolderFile_Enums.File)
 				{
 					return Path.GetFileName(base.FullName);
 				}
@@ -16,7 +16,7 @@ namespace bs2
 			}
 		}
 
-		public FileInfoEx_Windows(FileInfoEx_TypeEnums type, string fullName)
+		public FileInfoEx_Windows(FileInfoEx_FolderFile_Enums type, string fullName)
 		{
 			base.Type = type;
 			base.FullName = fullName;
@@ -26,7 +26,7 @@ namespace bs2
 		{
 			try
 			{
-				if (base.Type == FileInfoEx_TypeEnums.Folder)
+				if (base.Type == FileInfoEx_FolderFile_Enums.Folder)
 				{
 					if (Directory.Exists(base.FullName))
 					{

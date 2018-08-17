@@ -7,6 +7,7 @@ namespace bs2
 		Not_Enough_Free_Space,
 		Cancelled,
 		Link_Error,
-		Read_Only_Filesystem
+		Read_Only_Filesystem,
+		Can_Not_Stop
 	}
 }

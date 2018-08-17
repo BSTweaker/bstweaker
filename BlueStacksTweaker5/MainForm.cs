@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using BlueStacksTweaker5.Properties;
 using bs;
@@ -45,18 +46,6 @@ namespace BlueStacksTweaker5
 		public FormFolderFileDialog gFormFolderFileDialog;
 
 		public FormProgress gFormProgress;
-
-		private static Size fcSize;
-
-		private static Size defSize;
-
-		private Size fSize = new Size
-		{
-			Width = defSize.Width,
-			Height = defSize.Height
-		};
-
-		private FormWindowState fWindowState;
 
 		private Stopwatch sw = new Stopwatch();
 
@@ -168,12 +157,6 @@ namespace BlueStacksTweaker5
 				this.button3.Visible = true;
 				buttonFree.Visible = true;
 			}
-			buttonFree.Click += (sender, e) =>
-			{
-				MessageBox.Show("Hello", "Warning");
-			};
-			Logs.d(S.Action.DEBUG, "Stage 04");
-			MinimumSize = new Size(defSize.Width, defSize.Height);
 			Logs.d(S.Action.DEBUG, "Stage 05");
 			Timer timer = new Timer();
 			timer.Enabled = true;
@@ -205,14 +188,6 @@ namespace BlueStacksTweaker5
 				labelNotSupport.Visible = true;
 			}
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
-			if (Global.BlueStacks4Pre)
-			{
-				comboBoxDataSizes.Visible = false;
-				buttonWipeDataResize.Visible = false;
-				labelNotSupported.Visible = true;
-				checkBoxLockFactoryResetWipe.Visible = false;
-				labelHintFactoryReset.Visible = false;
-			}
 			if (Global.BlueStacks3N)
 			{
 				checkedListBoxCompress.Items.RemoveAt(2);
@@ -365,7 +340,6 @@ namespace BlueStacksTweaker5
 			else
 			{
 				Global.IsAdbConnected = false;
-				Global.IsRWMount = false;
 			}
 			labelAdbStatus.Text = Lng.ADB_CONNECTED;
 			pictureBoxAdbStatus.Image = (Global.IsAdbConnected ? Resources.GreenSphere : Resources.RedSphere);
@@ -641,49 +615,13 @@ namespace BlueStacksTweaker5
 
 		private void MainForm_Load(object sender, EventArgs e)
 		{
-			defSize = base.Size;
-			if (defSize.Width < 700)
-			{
-				defSize.Width = 700;
-			}
-			if (defSize.Height < 410)
-			{
-				defSize.Height = 410;
-			}
-			MaximumSize = defSize;
-			MinimumSize = defSize;
-			MainForm_Resize(sender, e);
 		}
 
 		private void MainForm_Resize(object sender, EventArgs e)
 		{
-			if (tabControlMain.SelectedTab == tabPageFileCommander)
-			{
-				fcSize = base.Size;
-				fWindowState = base.WindowState;
-			}
 			Panel panel = panelFCLeft;
-			panel.Width = panelFCRight.Width = tabPageFileCommander.Width / 2 - 3;
+			panel.Width = panelFCRight.Width = (tabControlMain.Width - 26) / 2 - 3;
 			panelFCRight.Left = panelFCLeft.Width + 6;
-		}
-
-		private void tabControlMain_Selecting(object sender, TabControlCancelEventArgs e)
-		{
-			bool flag = tabControlMain.SelectedTab == tabPageFileCommander;
-			base.FormBorderStyle = (flag ? FormBorderStyle.Sizable : FormBorderStyle.Sizable);
-			base.MaximizeBox = flag;
-			if (flag)
-			{
-				MaximumSize = new Size(0, 0);
-				base.SizeGripStyle = SizeGripStyle.Auto;
-			}
-			else
-			{
-				MaximumSize = defSize;
-				base.SizeGripStyle = SizeGripStyle.Hide;
-			}
-			base.WindowState = (flag ? fWindowState : FormWindowState.Normal);
-			base.Size = (flag ? fcSize : new Size(defSize.Width, defSize.Height));
 		}
 
 		private void MainForm_Shown(object sender, EventArgs e)
@@ -892,6 +830,324 @@ namespace BlueStacksTweaker5
 			gTabAbout.ButtonCheckUpd_Click(0);
 		}
 
+		internal static string GetUrlWithParams(string url)
+		{
+			string text = "bgp";
+			string clientVersion = Info.ClientVersion;
+			string text2 = "2.50.53.8324";
+			string userGUID = Info.UserGUID;
+			string text3 = "en-US";
+			string text4 = "";
+			url += "?oem=";
+			url += text;
+			url += "&prod_ver=";
+			url += clientVersion;
+			url += "&eng_ver=";
+			url += text2;
+			url += "&guid=";
+			url += userGUID;
+			url += "&locale=";
+			url += text3;
+			if (!string.IsNullOrEmpty(text4))
+			{
+				url += "&partner=";
+			}
+			url += text4;
+			return url;
+		}
+
+		public static string DecryptString(string decryptString)
+		{
+			string userGUID = Info.UserGUID;
+			decryptString = decryptString.Replace(" ", "+");
+			byte[] array = Convert.FromBase64String(decryptString);
+			using (Aes aes = Aes.Create())
+			{
+				Rfc2898DeriveBytes rfc2898DeriveBytes = new Rfc2898DeriveBytes(userGUID, new byte[13]
+				{
+					73, 118, 97, 110, 32, 77, 101, 100, 118, 101,
+					100, 101, 118
+				});
+				aes.Key = rfc2898DeriveBytes.GetBytes(32);
+				aes.IV = rfc2898DeriveBytes.GetBytes(16);
+				using (MemoryStream memoryStream = new MemoryStream())
+				{
+					using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateDecryptor(), CryptoStreamMode.Write))
+					{
+						cryptoStream.Write(array, 0, array.Length);
+						cryptoStream.Close();
+					}
+					decryptString = Encoding.Unicode.GetString(memoryStream.ToArray());
+					return decryptString;
+				}
+			}
+		}
+
+		private void button2_Click(object sender, EventArgs e)
+		{
+		}
+
+		private void button3_Click(object sender, EventArgs e)
+		{
+		}
+
+		private void Gz_WorkCompleted(bool obj)
+		{
+			Logs.L_5("Unzipping. Ready", obj);
+		}
+
+		private void Gz_ProgressInfo(long Progress)
+		{
+			Logs.L_5("Unzipping. Progress", Progress, true);
+		}
+
+		private void buttonGoogleSignin_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.ButtonGoogleSignin_Click(sender, e);
+		}
+
+		private void toolStripStatusLabelXDA_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.Link.Xda);
+		}
+
+		private void buttonFindPatchMyAppsOnly_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.Link.OnlyMyAppsTab);
+		}
+
+		private void comboBoxInstance_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			Instance obj = comboBoxInstance.SelectedValue as Instance;
+			Adb.SpecificDevice = obj.BstEmulatorNameTcp;
+			BSTweakerReg.BlueStacksAndroid = obj.Name;
+			if (IsShown)
+			{
+				FillChildForVdi(checkBoxWithChild.Checked);
+			}
+		}
+
+		private async void FillChildForVdi(bool IsNeedChild)
+		{
+			Global.WorkerBusy = true;
+			Task task = new Task(() =>
+			{
+				if (IsNeedChild)
+				{
+					Global.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
+					Global.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
+					if (!Global.BlueStacks3N)
+					{
+						Global.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
+					}
+				}
+				else
+				{
+					Global.ChildsRoot = new List<Child>();
+					Global.ChildsData = new List<Child>();
+					Global.ChildsSDCard = new List<Child>();
+				}
+			});
+			task.Start();
+			await task.ContinueWith(r =>
+			{
+				Global.WorkerBusy = false;
+				this.InvokeEx(() =>
+				{
+					if (tabControlMain.SelectedTab == tabPageUtils)
+					{
+						gTabUtils.TabPageUtils_Enter(new object(), new EventArgs());
+					}
+				});
+			});
+		}
+
+		private void dataGridViewDiskSize_Scroll(object sender, ScrollEventArgs e)
+		{
+			dataGridViewDiskSize.Focus();
+		}
+
+		private void buttonWipeData_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeData_Click(sender, e);
+		}
+
+		private void buttonWipeSDCard_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeSDCard_Click(sender, e);
+		}
+
+		private void toolStripDropDownButton1_Click(object sender, EventArgs e)
+		{
+		}
+
+		private void buttonWipeSDCardResize_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeSDCardResize_Click(sender, e);
+		}
+
+		private void buttonWipeDataResize_Click(object sender, EventArgs e)
+		{
+			gTabUtils.buttonWipeDataResize_Click(sender, e);
+		}
+
+		private void buttonDisableUpdater_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonDisableUpdater_Click(Convert.ToBoolean((sender as Button).Tag));
+			gTabHelpers.TabPageHelpers_Enter(sender, e);
+		}
+
+		private void buttonPremiumPatch_Click(object sender, EventArgs e)
+		{
+			if (Convert.ToBoolean((sender as Button).Tag))
+			{
+				gTabHelpers.buttonPremiumPatchOn();
+			}
+			else
+			{
+				gTabHelpers.buttonPremiumPatchOff();
+			}
+			gTabHelpers.TabPageHelpers_Enter(sender, e);
+		}
+
+		private void radioButton_CheckedChanged(object sender, EventArgs e)
+		{
+			Global.AutoCheck = Convert.ToInt32((sender as RadioButton).Tag);
+			if (IsShown)
+			{
+				BSTweakerReg.WriteCheckUpdateTimer(Global.AutoCheck.ToString());
+			}
+		}
+
+		private void buttonPromo_Click(object sender, EventArgs e)
+		{
+			if (Convert.ToBoolean((sender as Button).Tag))
+			{
+				gTabHelpers.buttonPromoDisable();
+			}
+			else
+			{
+				gTabHelpers.buttonPromoEnable();
+			}
+			gTabHelpers.TabPageHelpers_Enter(sender, e);
+		}
+
+		private void buttonUpdateInstance_Click(object sender, EventArgs e)
+		{
+			int selectedIndex = comboBoxInstance.SelectedIndex;
+			comboBoxInstance.DataSource = Instance.GetList();
+			if (comboBoxInstance.Items.Count > selectedIndex)
+			{
+				comboBoxInstance.SelectedIndex = selectedIndex;
+			}
+		}
+
+		private void buttonThemePatch_Click(object sender, EventArgs e)
+		{
+			if (Convert.ToBoolean((sender as Button).Tag))
+			{
+				gTabHelpers.buttonThemePatchOn();
+			}
+			else
+			{
+				gTabHelpers.buttonThemePatchOff();
+			}
+			gTabHelpers.TabPageHelpers_Enter(sender, e);
+		}
+
+		private void buttonInstallSuperSu_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonInstallSuperSu_Click(sender, e);
+		}
+
+		private void buttonOpenSuperSu_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonOpenSuperSu_Click(sender, e);
+		}
+
+		private void dataGridViewFCRight_DragEnter(object sender, DragEventArgs e)
+		{
+			if (Global.IsAdbConnected && e.Data.GetDataPresent(DataFormats.FileDrop, false))
+			{
+				e.Effect = DragDropEffects.Copy;
+			}
+		}
+
+		private void dataGridViewFCRight_DragDrop(object sender, DragEventArgs e)
+		{
+			if (!Global.IsAdbConnected)
+			{
+				return;
+			}
+			try
+			{
+				List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
+				string[] array = (string[])e.Data.GetData(DataFormats.FileDrop);
+				foreach (string text in array)
+				{
+					FileAttributes attributes = File.GetAttributes(text);
+					if (attributes.HasFlag(FileAttributes.Directory))
+					{
+						DirectoryInfo directoryInfo = new DirectoryInfo(text);
+						if (directoryInfo.Root.ToString() != Path.GetPathRoot(gTabFileCommander.CurrentPathFCLeft.FullName))
+						{
+							Logs.L_5(S.Action.Error, string.Format("Copying from {0} is not supported!", directoryInfo.Root));
+							break;
+						}
+						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.Folder, directoryInfo.FullName)
+						{
+							Length = -1L
+						};
+						list.Add(item);
+					}
+					else
+					{
+						FileInfo fileInfo = new FileInfo(text);
+						if (Path.GetPathRoot(fileInfo.FullName) != Path.GetPathRoot(gTabFileCommander.CurrentPathFCLeft.FullName))
+						{
+							Logs.L_5(S.Action.Error, string.Format("Copying from {0} is not supported!", Path.GetPathRoot(fileInfo.FullName)));
+							break;
+						}
+						FileInfoEx_Windows item2 = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, fileInfo.FullName)
+						{
+							Length = fileInfo.Length
+						};
+						list.Add(item2);
+					}
+				}
+				gTabFileCommander.FCCopyLeft(list);
+			}
+			catch (Exception e2)
+			{
+				Logs.E(S.Action.Copy, e2);
+			}
+		}
+
+		private void comboBoxDataSizes_SelectedIndexChanged(object sender, EventArgs e)
+		{
+		}
+
+		private void checkBoxWithChild_Click(object sender, EventArgs e)
+		{
+			comboBoxInstance_SelectedIndexChanged(sender, e);
+		}
+
+		private void buttonFree_Click(object sender, EventArgs e)
+		{
+			for (int i = 0; i < 100; i++)
+			{
+			}
+			using (FileStream fileStream = new FileStream("c:\\100\\1GB.txt", FileMode.Create))
+			{
+				byte[] buffer = new byte[1024];
+				new Random().NextBytes(buffer);
+				for (int j = 0; j < 1000000; j++)
+				{
+					fileStream.Write(buffer, 0, 1024);
+				}
+			}
+		}
+
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
 			tabControlMain.Enabled = !Global.Worker.IsBusy && !Global.WorkerBusy;
@@ -1036,310 +1292,6 @@ namespace BlueStacksTweaker5
 				buttonBackupCreateNew.Enabled = Global.IsBlueStacksRunning;
 				buttonBackupLoad.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			}
-		}
-
-		internal static string GetUrlWithParams(string url)
-		{
-			string text = "bgp";
-			string clientVersion = Info.ClientVersion;
-			string text2 = "2.50.53.8324";
-			string userGUID = Info.UserGUID;
-			string text3 = "en-US";
-			string text4 = "";
-			url += "?oem=";
-			url += text;
-			url += "&prod_ver=";
-			url += clientVersion;
-			url += "&eng_ver=";
-			url += text2;
-			url += "&guid=";
-			url += userGUID;
-			url += "&locale=";
-			url += text3;
-			if (!string.IsNullOrEmpty(text4))
-			{
-				url += "&partner=";
-			}
-			url += text4;
-			return url;
-		}
-
-		public static string DecryptString(string decryptString)
-		{
-			string userGUID = Info.UserGUID;
-			decryptString = decryptString.Replace(" ", "+");
-			byte[] array = Convert.FromBase64String(decryptString);
-			using (Aes aes = Aes.Create())
-			{
-				Rfc2898DeriveBytes rfc2898DeriveBytes = new Rfc2898DeriveBytes(userGUID, new byte[13]
-				{
-					73, 118, 97, 110, 32, 77, 101, 100, 118, 101,
-					100, 101, 118
-				});
-				aes.Key = rfc2898DeriveBytes.GetBytes(32);
-				aes.IV = rfc2898DeriveBytes.GetBytes(16);
-				using (MemoryStream memoryStream = new MemoryStream())
-				{
-					using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateDecryptor(), CryptoStreamMode.Write))
-					{
-						cryptoStream.Write(array, 0, array.Length);
-						cryptoStream.Close();
-					}
-					decryptString = Encoding.Unicode.GetString(memoryStream.ToArray());
-					return decryptString;
-				}
-			}
-		}
-
-		private void button2_Click(object sender, EventArgs e)
-		{
-		}
-
-		private void button3_Click(object sender, EventArgs e)
-		{
-			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, "mama", "0", "0");
-			FileInfoEx_Android fileInfoEx_Android2 = new FileInfoEx_Android(FileInfoEx_TypeEnums.Folder, "/data", "0", "0");
-			FileInfoEx_Android fileInfoEx_Android3 = new FileInfoEx_Android(FileInfoEx_TypeEnums.File, "/data/.bluestacks.prop", "0", "0");
-			Console.WriteLine("Name:[{0}] FullPath:[{1}]", fileInfoEx_Android.Name, fileInfoEx_Android.FullName);
-			Console.WriteLine("Name:[{0}] FullPath:[{1}]", fileInfoEx_Android2.Name, fileInfoEx_Android2.FullName);
-			Console.WriteLine("Name:[{0}] FullPath:[{1}]", fileInfoEx_Android3.Name, fileInfoEx_Android3.FullName);
-		}
-
-		private void Gz_WorkCompleted(bool obj)
-		{
-			Logs.L_5("Unzipping. Ready", obj);
-		}
-
-		private void Gz_ProgressInfo(long Progress)
-		{
-			Logs.L_5("Unzipping. Progress", Progress, true);
-		}
-
-		private void buttonGoogleSignin_Click(object sender, EventArgs e)
-		{
-			gTabHelpers.ButtonGoogleSignin_Click(sender, e);
-		}
-
-		private void toolStripStatusLabelXDA_Click(object sender, EventArgs e)
-		{
-			Process.Start(S.Link.Xda);
-		}
-
-		private void buttonFindPatchMyAppsOnly_Click(object sender, EventArgs e)
-		{
-			Process.Start(S.Link.OnlyMyAppsTab);
-		}
-
-		private void comboBoxInstance_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			Instance obj = comboBoxInstance.SelectedValue as Instance;
-			Adb.SpecificDevice = obj.BstEmulatorNameTcp;
-			BSTweakerReg.BlueStacksAndroid = obj.Name;
-			if (IsShown)
-			{
-				UniversalMethods.WorkerUniversal(WorkerForChildList_DoWork, WorkerForChildList_RunWorkerCompleted, checkBoxWithChild.Checked);
-			}
-		}
-
-		private void WorkerForChildList_DoWork(object sender, DoWorkEventArgs e)
-		{
-			if ((bool)e.Argument)
-			{
-				Global.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
-				Global.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
-				if (!Global.BlueStacks3N)
-				{
-					Global.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
-				}
-			}
-			else
-			{
-				Global.ChildsRoot = new List<Child>();
-				Global.ChildsData = new List<Child>();
-				Global.ChildsSDCard = new List<Child>();
-			}
-		}
-
-		private void WorkerForChildList_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-		{
-			if (tabControlMain.SelectedTab == tabPageUtils)
-			{
-				if (gFormProgress != null)
-				{
-					gFormProgress.Close();
-				}
-				gTabUtils.TabPageUtils_Enter(sender, new EventArgs());
-			}
-		}
-
-		private void dataGridViewDiskSize_Scroll(object sender, ScrollEventArgs e)
-		{
-			dataGridViewDiskSize.Focus();
-		}
-
-		private void checkBoxWithChild_CheckedChanged(object sender, EventArgs e)
-		{
-			comboBoxInstance_SelectedIndexChanged(sender, e);
-		}
-
-		private void buttonWipeData_Click(object sender, EventArgs e)
-		{
-			gTabUtils.buttonWipeData_Click(sender, e);
-		}
-
-		private void buttonWipeSDCard_Click(object sender, EventArgs e)
-		{
-			gTabUtils.buttonWipeSDCard_Click(sender, e);
-		}
-
-		private void toolStripDropDownButton1_Click(object sender, EventArgs e)
-		{
-		}
-
-		private void buttonWipeSDCardResize_Click(object sender, EventArgs e)
-		{
-			gTabUtils.buttonWipeSDCardResize_Click(sender, e);
-		}
-
-		private void buttonWipeDataResize_Click(object sender, EventArgs e)
-		{
-			gTabUtils.buttonWipeDataResize_Click(sender, e);
-		}
-
-		private void buttonDisableUpdater_Click(object sender, EventArgs e)
-		{
-			gTabHelpers.buttonDisableUpdater_Click(Convert.ToBoolean((sender as Button).Tag));
-			gTabHelpers.TabPageHelpers_Enter(sender, e);
-		}
-
-		private void buttonPremiumPatch_Click(object sender, EventArgs e)
-		{
-			if (Convert.ToBoolean((sender as Button).Tag))
-			{
-				gTabHelpers.buttonPremiumPatchOn();
-			}
-			else
-			{
-				gTabHelpers.buttonPremiumPatchOff();
-			}
-			gTabHelpers.TabPageHelpers_Enter(sender, e);
-		}
-
-		private void radioButton_CheckedChanged(object sender, EventArgs e)
-		{
-			Global.AutoCheck = Convert.ToInt32((sender as RadioButton).Tag);
-			if (IsShown)
-			{
-				BSTweakerReg.WriteCheckUpdateTimer(Global.AutoCheck.ToString());
-			}
-		}
-
-		private void buttonPromo_Click(object sender, EventArgs e)
-		{
-			if (Convert.ToBoolean((sender as Button).Tag))
-			{
-				gTabHelpers.buttonPromoDisable();
-			}
-			else
-			{
-				gTabHelpers.buttonPromoEnable();
-			}
-			gTabHelpers.TabPageHelpers_Enter(sender, e);
-		}
-
-		private void buttonUpdateInstance_Click(object sender, EventArgs e)
-		{
-			int selectedIndex = comboBoxInstance.SelectedIndex;
-			comboBoxInstance.DataSource = Instance.GetList();
-			if (comboBoxInstance.Items.Count > selectedIndex)
-			{
-				comboBoxInstance.SelectedIndex = selectedIndex;
-			}
-		}
-
-		private void buttonThemePatch_Click(object sender, EventArgs e)
-		{
-			if (Convert.ToBoolean((sender as Button).Tag))
-			{
-				gTabHelpers.buttonThemePatchOn();
-			}
-			else
-			{
-				gTabHelpers.buttonThemePatchOff();
-			}
-			gTabHelpers.TabPageHelpers_Enter(sender, e);
-		}
-
-		private void buttonInstallSuperSu_Click(object sender, EventArgs e)
-		{
-			gTabHelpers.buttonInstallSuperSu_Click(sender, e);
-		}
-
-		private void buttonOpenSuperSu_Click(object sender, EventArgs e)
-		{
-			gTabHelpers.buttonOpenSuperSu_Click(sender, e);
-		}
-
-		private void dataGridViewFCRight_DragEnter(object sender, DragEventArgs e)
-		{
-			if (Global.IsAdbConnected && e.Data.GetDataPresent(DataFormats.FileDrop, false))
-			{
-				e.Effect = DragDropEffects.Copy;
-			}
-		}
-
-		private void dataGridViewFCRight_DragDrop(object sender, DragEventArgs e)
-		{
-			if (!Global.IsAdbConnected)
-			{
-				return;
-			}
-			try
-			{
-				List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
-				string[] array = (string[])e.Data.GetData(DataFormats.FileDrop);
-				foreach (string text in array)
-				{
-					FileAttributes attributes = File.GetAttributes(text);
-					if (attributes.HasFlag(FileAttributes.Directory))
-					{
-						DirectoryInfo directoryInfo = new DirectoryInfo(text);
-						if (directoryInfo.Root.ToString() != Path.GetPathRoot(gTabFileCommander.CurrentPathFCLeft.FullName))
-						{
-							Logs.L_5(S.Action.Error, string.Format("Copying from {0} is not supported!", directoryInfo.Root));
-							break;
-						}
-						FileInfoEx_Windows item = new FileInfoEx_Windows(FileInfoEx_TypeEnums.Folder, directoryInfo.FullName)
-						{
-							Length = -1L
-						};
-						list.Add(item);
-					}
-					else
-					{
-						FileInfo fileInfo = new FileInfo(text);
-						if (Path.GetPathRoot(fileInfo.FullName) != Path.GetPathRoot(gTabFileCommander.CurrentPathFCLeft.FullName))
-						{
-							Logs.L_5(S.Action.Error, string.Format("Copying from {0} is not supported!", Path.GetPathRoot(fileInfo.FullName)));
-							break;
-						}
-						FileInfoEx_Windows item2 = new FileInfoEx_Windows(FileInfoEx_TypeEnums.File, fileInfo.FullName)
-						{
-							Length = fileInfo.Length
-						};
-						list.Add(item2);
-					}
-				}
-				gTabFileCommander.FCCopyLeft(list);
-			}
-			catch (Exception e2)
-			{
-				Logs.E(S.Action.Copy, e2);
-			}
-		}
-
-		private void comboBoxDataSizes_SelectedIndexChanged(object sender, EventArgs e)
-		{
 		}
 	}
 }
