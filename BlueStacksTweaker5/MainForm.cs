@@ -62,18 +62,22 @@ namespace BlueStacksTweaker5
 		public MainForm()
 		{
 			Global.Refactoring = false;
-			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
+			string myName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 			LogBase.LogEvent_Standart += LogBase_LogEvent_Standart;
-			Global.Debug = (fileName.ToLower().Contains("debug") ? true : false);
-			if (BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks", "Version", RegistryValueKind.String)))
+			Global.Debug = (myName.ToLower().Contains("debug") ? true : false);
+			BSTweakerReg.Oem = ((Func<string>)(() =>
 			{
-				BSTweakerReg.Oem = "";
-			}
-			else if (BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks_bgp_kk", "Version", RegistryValueKind.String)))
-			{
-				BSTweakerReg.Oem = "_bgp_kk";
-			}
+				string result = "";
+				bool num = myName.ToLower().Contains("bgp_kk");
+				bool flag = BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks", "Version", RegistryValueKind.String));
+				bool flag2 = BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks_bgp_kk", "Version", RegistryValueKind.String));
+				if ((num && flag2) || (!flag && flag2))
+				{
+					result = "_bgp_kk";
+				}
+				return result;
+			}))();
 			BSTweakerReg.BlueStacksReg = "BlueStacks" + BSTweakerReg.Oem;
 			BSTweakerReg.BlueStacksGPReg = "BlueStacksGP" + BSTweakerReg.Oem;
 			if (Global.Refactoring)
