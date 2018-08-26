@@ -376,7 +376,7 @@ namespace BlueStacksTweaker5
 			this.statusStrip.Text = "statusStrip1";
 			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(472, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(473, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -391,7 +391,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelXDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelXDA.LinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Name = "toolStripStatusLabelXDA";
-			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(85, 17);
+			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(84, 17);
 			this.toolStripStatusLabelXDA.Text = "XDA-dev.com";
 			this.toolStripStatusLabelXDA.VisitedLinkColor = System.Drawing.Color.DarkOrange;
 			this.toolStripStatusLabelXDA.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
@@ -1905,12 +1905,12 @@ namespace BlueStacksTweaker5
 			this.labelRestartBStoApllyChanges.Size = new System.Drawing.Size(178, 13);
 			this.labelRestartBStoApllyChanges.TabIndex = 3;
 			this.labelRestartBStoApllyChanges.Text = "Restart BlueStacks to aplly changes";
-			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.AutoSize = true;
-			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Location = new System.Drawing.Point(6, 124);
+			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Location = new System.Drawing.Point(6, 113);
 			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Name = "labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray";
-			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Size = new System.Drawing.Size(135, 13);
+			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Size = new System.Drawing.Size(155, 35);
 			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.TabIndex = 3;
 			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Text = "Only Stop in SysTrayMenu ";
+			this.labelIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.checkBoxIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Appearance = System.Windows.Forms.Appearance.Button;
 			this.checkBoxIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.BackColor = System.Drawing.SystemColors.Window;
 			this.checkBoxIsOnlyStopButtonToBeAddedInContextMenuOFSysTray.Checked = true;
