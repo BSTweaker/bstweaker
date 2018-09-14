@@ -437,6 +437,17 @@ namespace bs
 				}
 			}
 
+			public class MDB
+			{
+				public static string Phones
+				{
+					get
+					{
+						return "phones.mdb";
+					}
+				}
+			}
+
 			public class XML
 			{
 				public static string OrderList

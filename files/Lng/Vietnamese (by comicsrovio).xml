@@ -120,6 +120,9 @@
     <Theme>Chủ đề</Theme>
     <LoginWithGoogle>Đăng nhập với Google</LoginWithGoogle>
     <AppCenter>Thanh "App Center" &amp;&amp; "Help Center"</AppCenter>
+	<DeviceModel>Device Model</DeviceModel>
+    <DeviceCountry>Country</DeviceCountry>
+    <DeviceOperator>Operator</DeviceOperator>	
   </Labels>
   <StaticStrings>
     <Version>Phiên bản</Version>

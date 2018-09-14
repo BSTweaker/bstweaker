@@ -120,6 +120,9 @@
     <Theme>Темы оформления</Theme>
 	<LoginWithGoogle>Вход с помощью аккаунта Google</LoginWithGoogle>
 	<AppCenter>Вкладки "Центр приложений" &amp;&amp; "Обратная связь"</AppCenter>
+	<DeviceModel>Модель устройства</DeviceModel>
+    <DeviceCountry>Страна</DeviceCountry>
+    <DeviceOperator>Оператор</DeviceOperator>	
   </Labels>
   <StaticStrings>
     <Version>Версия</Version>

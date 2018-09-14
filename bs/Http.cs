@@ -46,7 +46,10 @@ namespace bs
 			string text = string.Empty;
 			try
 			{
-				Console.WriteLine(url);
+				if (Global.Refactoring)
+				{
+					Console.WriteLine(url);
+				}
 				request = (HttpWebRequest)WebRequest.Create(url);
 				request.Timeout = TimeOut * 1000;
 				request.AllowAutoRedirect = false;
@@ -62,7 +65,10 @@ namespace bs
 				requestStream.Write(bytes, 0, bytes.Length);
 				requestStream.Close();
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
-				Console.WriteLine(text);
+				if (Global.Refactoring)
+				{
+					Console.WriteLine(text);
+				}
 				Logs.L_3(S.Action.HTTP_POST, "Answer", text);
 			}
 			catch (Exception e)

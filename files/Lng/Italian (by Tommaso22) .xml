@@ -117,6 +117,9 @@
     <Theme>Tema</Theme>
 	<LoginWithGoogle>Login with Google</LoginWithGoogle>
 	<AppCenter>Sezioni "App Centre" e "Help Centre"</AppCenter>
+	<DeviceModel>Device Model</DeviceModel>
+    <DeviceCountry>Country</DeviceCountry>
+    <DeviceOperator>Operator</DeviceOperator>	
   </Labels>
   <StaticStrings>
     <Version>Versione</Version>

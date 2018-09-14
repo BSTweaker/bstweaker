@@ -4,8 +4,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Security.AccessControl;
 using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace bs
@@ -20,46 +18,6 @@ namespace bs
 			{
 				return Info.ManifestUrl == string.Empty;
 			}
-		}
-
-		public static void UnlockRoot(Instance instance)
-		{
-			bool flag = false;
-			Bs.ForceKillAll();
-			CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-			CancellationToken ct = cancellationTokenSource.Token;
-			try
-			{
-				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
-				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
-				Logs.L_4(S.Action.Copy, "Please wait ...", true);
-				Task.Factory.StartNew(() =>
-				{
-					int num = 0;
-					while (!ct.IsCancellationRequested)
-					{
-						Logs.L_4(S.Action.Copy, "Please wait " + new string('.', ++num), true);
-						Thread.Sleep(100);
-						if (num > 50)
-						{
-							num = 0;
-						}
-					}
-				});
-				File.Copy(Path.Combine(Info.DataDir, "Android", "Root.vdi"), Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi"), true);
-				cancellationTokenSource.Cancel();
-				new VirtualBox(" internalcommands sethduuid \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
-				new VirtualBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
-				flag = true;
-			}
-			catch
-			{
-			}
-			finally
-			{
-				cancellationTokenSource.Dispose();
-			}
-			Logs.L_4("Unlock", flag);
 		}
 
 		private static bool MakeRootNormal()

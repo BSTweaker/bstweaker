@@ -653,6 +653,14 @@ namespace bs
 				}
 			}
 
+			public static string ChangePhone
+			{
+				get
+				{
+					return "Change phone";
+				}
+			}
+
 			public static string READ
 			{
 				get
@@ -1069,6 +1077,14 @@ namespace bs
 				}
 			}
 
+			public static string LoadDb
+			{
+				get
+				{
+					return "Load db";
+				}
+			}
+
 			public static string CLEAN_APP
 			{
 				get
@@ -1186,6 +1202,14 @@ namespace bs
 				get
 				{
 					return "Updater";
+				}
+			}
+
+			public static string CreateProp
+			{
+				get
+				{
+					return "Create Prop";
 				}
 			}
 		}

@@ -17,15 +17,11 @@ namespace bs2
 
 		private CancellationToken _token;
 
-		public event EventHandler<ProgressInfoVboxEventArgs> Run_ProgressChanged;
+		public event EventHandler<ProgressInfoVboxEventArgs> Run_PercentChanged;
 
-		public VBox()
+		public VBox(string arguments, Redirect redirect, CancellationToken token)
 		{
 			_ps = new Process();
-		}
-
-		private void Initialize(string arguments, Redirect redirect, CancellationToken token)
-		{
 			_psi = new ProcessStartInfo
 			{
 				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr),
@@ -40,7 +36,17 @@ namespace bs2
 			_token = token;
 		}
 
-		private ReturnCode RunWithProgress()
+		public ReturnCode RunWithReturnCode()
+		{
+			return RunWithReturnCode("");
+		}
+
+		public ReturnCode RunWithReturnCode(string valueToMatch)
+		{
+			return RunWithReturnCode("", false);
+		}
+
+		public ReturnCode RunWithReturnCode(string valueToMatch, bool exactMatch)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
 			ReturnCode returnCode;
@@ -49,18 +55,33 @@ namespace bs2
 				string empty = string.Empty;
 				_ps.Start();
 				StreamReader streamReader = (Redirect.RedirectStandardError.Equals(_redirect) ? _ps.StandardError : _ps.StandardOutput);
-				this.Run_ProgressChanged(this, new ProgressInfoVboxEventArgs(0));
+				EventHandler<ProgressInfoVboxEventArgs> eventHandler = this.Run_PercentChanged;
+				if (eventHandler != null)
+				{
+					eventHandler(this, new ProgressInfoVboxEventArgs(0));
+				}
 				while (!streamReader.EndOfStream)
 				{
 					_token.ThrowIfCancellationRequested();
 					empty = ((char)streamReader.Read()).ToString();
 					stringBuilder.Append(empty);
-					int percentFromStringVB = GetPercentFromStringVB(stringBuilder.ToString());
-					this.Run_ProgressChanged(this, new ProgressInfoVboxEventArgs(percentFromStringVB));
+					if (this.Run_PercentChanged != null)
+					{
+						int percentFromStringVB = GetPercentFromStringVB(stringBuilder.ToString());
+						this.Run_PercentChanged(this, new ProgressInfoVboxEventArgs(percentFromStringVB));
+					}
 					Thread.Sleep(1);
 				}
-				this.Run_ProgressChanged(this, new ProgressInfoVboxEventArgs(100));
-				returnCode = ReturnCode.OK;
+				if (Global.Refactoring)
+				{
+					Console.WriteLine("Result: {0}", stringBuilder);
+				}
+				EventHandler<ProgressInfoVboxEventArgs> eventHandler2 = this.Run_PercentChanged;
+				if (eventHandler2 != null)
+				{
+					eventHandler2(this, new ProgressInfoVboxEventArgs(100));
+				}
+				returnCode = ((!string.IsNullOrEmpty(valueToMatch) && ((!exactMatch) ? (!stringBuilder.ToString().Contains(valueToMatch)) : (!stringBuilder.ToString().Trim().Equals(valueToMatch)))) ? ReturnCode.Error : ReturnCode.OK);
 			}
 			catch (OperationCanceledException)
 			{
@@ -71,15 +92,8 @@ namespace bs2
 				Logs.E(S.Action.VBOX, string.Format("{0} {1}", _psi.FileName, _psi.Arguments), e);
 				returnCode = ReturnCode.Error;
 			}
-			Logs.L_3(S.Action.VBOX, returnCode == ReturnCode.OK);
+			Logs.L_3(S.Action.VBOX, string.IsNullOrEmpty(valueToMatch) ? null : stringBuilder, returnCode == ReturnCode.OK);
 			return returnCode;
-		}
-
-		public ReturnCode Compress(Info.BsDiskInfo bsDiskInfo, CancellationToken token)
-		{
-			string arguments = "modifyhd \"" + bsDiskInfo.FullPath + "\" --compact";
-			Initialize(arguments, Redirect.RedirectStandardError, token);
-			return RunWithProgress();
 		}
 
 		private int GetPercentFromStringVB(string input)

@@ -38,6 +38,22 @@ namespace bs
 			}
 		}
 
+		internal static BsRegistry.BsRegSummary PhoneOperator
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "PhoneOperator", RegistryValueKind.String);
+			}
+		}
+
+		internal static BsRegistry.BsRegSummary PhoneCountry
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "PhoneCountry", RegistryValueKind.String);
+			}
+		}
+
 		internal static BsRegistry.BsRegSummary Language
 		{
 			get
@@ -70,6 +86,26 @@ namespace bs
 		public static string ReadPhone()
 		{
 			return (string)BsRegistry.Read(Phone);
+		}
+
+		public static void WritePhoneOperator(string value)
+		{
+			BsRegistry.Write(PhoneOperator, value);
+		}
+
+		public static string ReadPhoneOperator()
+		{
+			return (string)BsRegistry.Read(PhoneOperator);
+		}
+
+		public static void WritePhoneCountry(string value)
+		{
+			BsRegistry.Write(PhoneCountry, value);
+		}
+
+		public static string ReadPhoneCountry()
+		{
+			return (string)BsRegistry.Read(PhoneCountry);
 		}
 
 		public static void WriteLanguage(string value)

@@ -160,6 +160,7 @@ namespace BlueStacksTweaker5
 			{
 				this.button3.Visible = true;
 				buttonFree.Visible = true;
+				button1.Visible = true;
 			}
 			Logs.d(S.Action.DEBUG, "Stage 05");
 			Timer timer = new Timer();
@@ -286,7 +287,7 @@ namespace BlueStacksTweaker5
 					stringBuilder.AppendLine("Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
 					stringBuilder.AppendLine("IsProcessElevated: " + isElevated.ToString());
 					stringBuilder.AppendLine("Environment: " + AppDomain.CurrentDomain.BaseDirectory);
-					stringBuilder.AppendLine("Phones exist: " + Directory.Exists(P.DIR.Tweaker.Phones).ToString());
+					stringBuilder.AppendLine("Phones db exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.MDB.Phones)).ToString());
 					stringBuilder.AppendLine("Utils exist: " + Directory.Exists(P.DIR.Tweaker.Utils).ToString());
 					stringBuilder.AppendLine("suX86 exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)).ToString());
 					stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker);
@@ -891,6 +892,14 @@ namespace BlueStacksTweaker5
 		{
 		}
 
+		private void Vbox_Run_ProgressChanged(object sender, ProgressInfoVboxEventArgs progressInfo)
+		{
+			this.InvokeEx(() =>
+			{
+				gFormProgress.customProgressBarTransfer.Value = progressInfo.Percent;
+			});
+		}
+
 		private void button3_Click(object sender, EventArgs e)
 		{
 		}
@@ -1296,6 +1305,20 @@ namespace BlueStacksTweaker5
 				buttonBackupCreateNew.Enabled = Global.IsBlueStacksRunning;
 				buttonBackupLoad.Enabled = Global.IsBlueStacksRunning && Global.IsAdbConnected;
 			}
+		}
+
+		private void comboBoxCountries_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			gTabSettings.comboBoxCountries_SelectedIndexChanged(sender, e);
+		}
+
+		private void comboBoxOperators_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			gTabSettings.comboBoxOperators_SelectedIndexChanged(sender, e);
+		}
+
+		private void labelPhoneDeviceModel_Click(object sender, EventArgs e)
+		{
 		}
 	}
 }

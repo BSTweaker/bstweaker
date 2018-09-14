@@ -139,7 +139,7 @@ namespace bs2
 			}
 		}
 
-		internal void CreateTmp()
+		public void CreateTmp()
 		{
 			try
 			{

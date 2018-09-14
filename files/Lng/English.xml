@@ -46,7 +46,6 @@
     <GoToFolder>Go to Folder</GoToFolder>
     <System>System</System>
     <Data>Data</Data>
-    <SDCard>SDCard</SDCard>
   </MenuItems>
   <Buttons>
     <Apply>Apply</Apply>
@@ -120,6 +119,9 @@
     <Theme>Theme</Theme>
     <LoginWithGoogle>Login with Google</LoginWithGoogle>
     <AppCenter>Tabs "App Center" &amp;&amp; "Help Center"</AppCenter>
+    <DeviceModel>Device Model</DeviceModel>
+    <DeviceCountry>Country</DeviceCountry>
+    <DeviceOperator>Operator</DeviceOperator>
   </Labels>
   <StaticStrings>
     <Version>Version</Version>

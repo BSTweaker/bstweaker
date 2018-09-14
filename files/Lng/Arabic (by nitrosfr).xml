@@ -117,6 +117,9 @@
     <Theme>المظهر والسمات</Theme>
     <LoginWithGoogle>تسجيل الدخول بواسطة حسابك على قوقل</LoginWithGoogle>
 	<AppCenter>تبويبات "مركز الألعاب" &amp;&amp; "مركز المساعدة"</AppCenter>
+	<DeviceModel>Device Model</DeviceModel>
+    <DeviceCountry>Country</DeviceCountry>
+    <DeviceOperator>Operator</DeviceOperator>
   </Labels>
   <StaticStrings>
     <Version>الإصدار</Version>

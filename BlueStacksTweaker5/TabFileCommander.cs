@@ -267,7 +267,7 @@ namespace BlueStacksTweaker5
 			}
 		}
 
-		internal void FCChown(string Owner = null, string Group = null)
+		internal void FCChown()
 		{
 			FileInfoEx_Android fileInfoEx_Android = main.dataGridViewFCRight.CurrentRow.DataBoundItem as FileInfoEx_Android;
 			main.gFormFolderFileDialog.textBoxFolderFileName.Text = fileInfoEx_Android.Name;

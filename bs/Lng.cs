@@ -239,6 +239,12 @@ namespace bs
 
 			public string AppCenter;
 
+			public string DeviceModel;
+
+			public string DeviceCountry;
+
+			public string DeviceOperator;
+
 			public Label()
 			{
 				NotSupport = "This version {0} is not supported!!!";

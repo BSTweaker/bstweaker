@@ -72,14 +72,18 @@ namespace bs2
 					fcCopyEx_Windows.CopyFile_W_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
 					{
 						progressInfo.FileName = _from.Name;
-						EventHandler<ProgressInfoEventArgs> eventHandler2 = this.CopyFile_W_ProgressChanged;
-						if (eventHandler2 != null)
+						EventHandler<ProgressInfoEventArgs> eventHandler3 = this.CopyFile_W_ProgressChanged;
+						if (eventHandler3 != null)
 						{
-							eventHandler2(sender, progressInfo);
+							eventHandler3(sender, progressInfo);
 						}
 					};
 					returnCode = fcCopyEx_Windows.CopyFileToAndroidTo(to2);
-					this.CopyFile_W_ProgressTotalChanged(this, new ProgressInfoTotalEventArgs(++num, totalFilesCount));
+					EventHandler<ProgressInfoTotalEventArgs> eventHandler = this.CopyFile_W_ProgressTotalChanged;
+					if (eventHandler != null)
+					{
+						eventHandler(this, new ProgressInfoTotalEventArgs(++num, totalFilesCount));
+					}
 					if (returnCode != ReturnCode.OK)
 					{
 						throw new ExceptionWithCode(returnCode);
@@ -100,10 +104,10 @@ namespace bs2
 				Logs.E(S.Action.Copy, e);
 			}
 			Logs.L_5(S.Action.COPY, _from.Name, returnCode, returnCode == ReturnCode.OK);
-			EventHandler<ReturnCodeEventArgs> eventHandler = this.CopyDirectory_W_WorkCompleted;
-			if (eventHandler != null)
+			EventHandler<ReturnCodeEventArgs> eventHandler2 = this.CopyDirectory_W_WorkCompleted;
+			if (eventHandler2 != null)
 			{
-				eventHandler(this, new ReturnCodeEventArgs(returnCode));
+				eventHandler2(this, new ReturnCodeEventArgs(returnCode));
 			}
 			return returnCode;
 		}

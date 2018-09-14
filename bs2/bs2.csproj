@@ -11,5 +11,9 @@
   <ItemGroup>
     <ProjectReference Include="..\bs\bs.csproj" />
     <Reference Include="System" />
+    <Reference Include="System.Data" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
   </ItemGroup>
 </Project>

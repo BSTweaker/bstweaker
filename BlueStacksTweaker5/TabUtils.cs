@@ -73,23 +73,16 @@ namespace BlueStacksTweaker5
 
 		private ReturnCode ZeroAdd(string partition, CancellationToken token)
 		{
-			ReturnCode result = ReturnCode.Error;
-			Task<ReturnCode> task = new Task<ReturnCode>(() =>
+			FileCommander fileCommander = new FileCommander();
+			fileCommander.ZeroAdd_ProgressChanged += Fc_ZeroAdd_ProgressChanged;
+			ReturnCode result = fileCommander.ZeroAdd(partition, token);
+			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, partition + "/Tmp");
+			foreach (FileInfoEx_Android item in new FcPanel().GetListDirectoryAndFileAndroid(fileInfoEx_Android.FullName))
 			{
-				FileCommander fileCommander = new FileCommander();
-				fileCommander.ZeroAdd_ProgressChanged += Fc_ZeroAdd_ProgressChanged;
-				result = fileCommander.ZeroAdd(partition, token);
-				FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, partition + "/Tmp");
-				foreach (FileInfoEx_Android item in new FcPanel().GetListDirectoryAndFileAndroid(fileInfoEx_Android.FullName))
-				{
-					item.Delete();
-				}
-				fileInfoEx_Android.Delete();
-				Thread.Sleep(1000);
-				return result;
-			});
-			task.Start();
-			task.Wait();
+				item.Delete();
+			}
+			fileInfoEx_Android.Delete();
+			Thread.Sleep(1000);
 			return result;
 		}
 
@@ -103,20 +96,12 @@ namespace BlueStacksTweaker5
 
 		private ReturnCode VboxCompressDisk(Info.BsDiskInfo bsDiskInfo, CancellationToken token)
 		{
-			ReturnCode result = ReturnCode.Error;
-			VBox vbox = new VBox();
-			vbox.Run_ProgressChanged += Vbox_Run_ProgressChanged;
-			Task<ReturnCode> task = new Task<ReturnCode>(() =>
-			{
-				result = vbox.Compress(bsDiskInfo, token);
-				return result;
-			});
-			task.Start();
-			task.Wait();
-			return result;
+			VBox vBox = new VBox("modifyhd \"" + bsDiskInfo.FullPath + "\" --compact", Redirect.RedirectStandardError, token);
+			vBox.Run_PercentChanged += Vbox_Run_PercentChanged;
+			return vBox.RunWithReturnCode();
 		}
 
-		private void Vbox_Run_ProgressChanged(object sender, ProgressInfoVboxEventArgs progressInfo)
+		private void Vbox_Run_PercentChanged(object sender, ProgressInfoVboxEventArgs progressInfo)
 		{
 			main.InvokeEx(() =>
 			{

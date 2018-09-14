@@ -2,33 +2,9 @@ namespace bs
 {
 	public class Phone
 	{
-		private string name;
+		public string Name { get; private set; }
 
-		private string fullPath;
-
-		public string Name
-		{
-			get
-			{
-				return name;
-			}
-			set
-			{
-				name = value;
-			}
-		}
-
-		public string FullPath
-		{
-			get
-			{
-				return fullPath;
-			}
-			set
-			{
-				fullPath = value;
-			}
-		}
+		public string FullPath { get; private set; }
 
 		public Phone(string Name, string FullPath)
 		{

@@ -92,6 +92,9 @@ namespace BlueStacksTweaker5
 				FillControl(main.labelDisableLogRotatorSvc, ref lng.Labels.DisableLogRotatorSvc, Load);
 				FillControl(main.labelRemoveAppCenter, ref lng.Labels.RemoveAppCenter, Load);
 				FillControl(main.labelAreWebTabsVisible, ref lng.Labels.AppCenter, Load);
+				FillControl(main.labelPhoneDeviceModel, ref lng.Labels.DeviceModel, Load);
+				FillControl(main.labelPhoneCountry, ref lng.Labels.DeviceCountry, Load);
+				FillControl(main.labelPhoneOperator, ref lng.Labels.DeviceOperator, Load);
 				FillControl(main.labelRemoveSetupWizard, ref lng.Labels.RemoveGoogleSignin, Load);
 				try
 				{

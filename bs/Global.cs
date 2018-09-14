@@ -53,8 +53,6 @@ namespace bs
 
 		private static BackgroundWorker workerCycle = new BackgroundWorker();
 
-		private static object workerFCResult = new object();
-
 		private static long dDBlockSize = 16777216L;
 
 		private static BindingSource bsServicesList = new BindingSource();

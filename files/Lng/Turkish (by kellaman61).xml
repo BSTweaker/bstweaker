@@ -119,6 +119,9 @@
     <Theme>Tema</Theme>
     <LoginWithGoogle>Google ile Giriş Yap</LoginWithGoogle>
 	<AppCenter>"Uygulama Merkezi" &amp;&amp; "Yardım Merkezi" Sekmeleri</AppCenter>
+	<DeviceModel>Device Model</DeviceModel>
+    <DeviceCountry>Country</DeviceCountry>
+    <DeviceOperator>Operator</DeviceOperator>	
   </Labels>
   <StaticStrings>
     <Version>Sürüm</Version>

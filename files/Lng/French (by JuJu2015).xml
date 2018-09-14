@@ -120,6 +120,9 @@
     <Theme>Thème</Theme>
     <LoginWithGoogle>Se connecter avec Google</LoginWithGoogle>
     <AppCenter>Onglets "Centre d'applications" &amp;&amp; "Centre d'aide"</AppCenter>
+	<DeviceModel>Device Model</DeviceModel>
+    <DeviceCountry>Country</DeviceCountry>
+    <DeviceOperator>Operator</DeviceOperator>	
   </Labels>
   <StaticStrings>
     <Version>Version</Version>

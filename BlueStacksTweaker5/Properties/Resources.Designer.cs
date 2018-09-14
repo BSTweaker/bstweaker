@@ -59,6 +59,22 @@ namespace BlueStacksTweaker5.Properties
 			}
 		}
 
+		internal static string bluestacks_prop_default_4_4
+		{
+			get
+			{
+				return ResourceManager.GetString("bluestacks_prop_default_4_4", resourceCulture);
+			}
+		}
+
+		internal static string bluestacks_prop_default_7_1
+		{
+			get
+			{
+				return ResourceManager.GetString("bluestacks_prop_default_7_1", resourceCulture);
+			}
+		}
+
 		internal static Bitmap Cancel
 		{
 			get
