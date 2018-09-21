@@ -81,6 +81,8 @@ namespace bs
 
 		public static bool BlueStacks4Pre { get; set; }
 
+		public static bool BlueStacks4 { get; set; }
+
 		public static string SiteAddress
 		{
 			get
@@ -260,7 +262,7 @@ namespace bs
 				{
 					foreach (BsServices.bsService item in list)
 					{
-						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstkDrv && item.StatusOfService == ServiceControllerStatus.Running))
+						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstkDrv && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BlueStacksDrv && item.StatusOfService == ServiceControllerStatus.Running))
 						{
 							return true;
 						}

@@ -43,7 +43,7 @@ namespace bs2
 				List<string> subFolders = _from.GetSubFolders();
 				int result = 1;
 				int num = 0;
-				int.TryParse(new Adb(string.Format("shell \"/system/xbin/bstk/su 0 find \\\"{0}\\\" -type f | wc -l \"", _from.FullName), Adb.Redirect.RedirectStandardOutput).Run(), out result);
+				int.TryParse(new Adb("shell \"/system/xbin/bstk/su 0 find \\\"" + _from.FullName + "\\\" -type f | wc -l \"", Adb.Redirect.RedirectStandardOutput).Run(), out result);
 				foreach (string item in subFolders)
 				{
 					_token.ThrowIfCancellationRequested();

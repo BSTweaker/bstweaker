@@ -148,7 +148,7 @@ namespace bs
 									File.Copy(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86), Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86), true);
 									string text2 = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, P.FILE.SU_X86);
 									text = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " if=" + text2 + " of=/system/xbin/su\"", Adb.Redirect.RedirectStandardOutput).Run();
-									if (!File.Exists(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86)))
+									if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86)))
 									{
 										File.Delete(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86));
 									}
@@ -338,6 +338,21 @@ namespace bs
 						fileStream2.Write(array2, 0, array2.Length);
 					}
 				}
+				else
+				{
+					regex = new Regex("6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00");
+					match = regex.Match(input);
+					if (match.Success)
+					{
+						string replacement2 = "6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
+						input = regex.Replace(input, replacement2, 1, match.Index);
+						byte[] array3 = Utils.StringToByteArray(input);
+						using (FileStream fileStream3 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+						{
+							fileStream3.Write(array3, 0, array3.Length);
+						}
+					}
+				}
 			}
 			catch
 			{
@@ -371,6 +386,21 @@ namespace bs
 						fileStream2.Write(array2, 0, array2.Length);
 					}
 				}
+				else
+				{
+					regex = new Regex("6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00");
+					match = regex.Match(input);
+					if (match.Success)
+					{
+						string replacement2 = "6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
+						input = regex.Replace(input, replacement2, 1, match.Index);
+						byte[] array3 = Utils.StringToByteArray(input);
+						using (FileStream fileStream3 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+						{
+							fileStream3.Write(array3, 0, array3.Length);
+						}
+					}
+				}
 			}
 			catch
 			{
@@ -393,6 +423,33 @@ namespace bs
 				string input = BitConverter.ToString(array).Replace("-", "");
 				new Stopwatch().Start();
 				promoState = (new Regex("7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input).Success ? PromoState.Patched : ((!new Regex("61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input).Success) ? PromoState.PatternNotFound : PromoState.NotPatched));
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.FIND_PATTERN, e);
+			}
+			Logs.L_00(S.Action.FIND_PATTERN, promoState, promoState == PromoState.Patched || promoState == PromoState.NotPatched);
+			if (promoState == PromoState.PatternNotFound)
+			{
+				promoState = GetPromoState4();
+			}
+			return promoState;
+		}
+
+		public static PromoState GetPromoState4()
+		{
+			PromoState promoState = PromoState.Error;
+			try
+			{
+				byte[] array;
+				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				{
+					array = new byte[fileStream.Length];
+					fileStream.Read(array, 0, (int)fileStream.Length);
+				}
+				string input = BitConverter.ToString(array).Replace("-", "");
+				new Stopwatch().Start();
+				promoState = (new Regex("6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00").Match(input).Success ? PromoState.Patched : ((!new Regex("6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00").Match(input).Success) ? PromoState.PatternNotFound : PromoState.NotPatched));
 			}
 			catch (Exception e)
 			{

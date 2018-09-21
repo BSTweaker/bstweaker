@@ -22,7 +22,7 @@ namespace bs2
 			CreateFolderBS(partition + "/Tmp");
 			long totalSpace = GetTotalSpace(false, partition);
 			int countOfIteration = (int)(totalSpace / (20 * Global.DDBlockSize));
-			Logs.L_3(S.Action.COMPRESS, string.Format("Iteration count for {0}", partition), countOfIteration);
+			Logs.L_3(S.Action.COMPRESS, "Iteration count for " + partition, countOfIteration);
 			Task<ReturnCode> task = null;
 			string answer;
 			try
@@ -97,7 +97,7 @@ namespace bs2
 		public string CreateFolderBS(string FullFolderName)
 		{
 			bool flag = false;
-			string text = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 mkdir \\\"{0}\\\" \"", FullFolderName), Adb.Redirect.RedirectStandardOutput).Run();
+			string text = new Adb("shell \"/system/xbin/bstk/su 0 mkdir \\\"" + FullFolderName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 			flag = string.IsNullOrEmpty(text) || text.Contains("File exists");
 			Logs.L_5(S.Action.CREATE_FOLDER, FullFolderName, text, flag);
 			return text;
@@ -106,7 +106,7 @@ namespace bs2
 		internal long GetFileSizeInAndroid(string FileName)
 		{
 			long result = 0L;
-			string text = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 stat \\\"{0}\\\" | grep Size \"", FileName), Adb.Redirect.RedirectStandardOutput).Run();
+			string text = new Adb("shell \"/system/xbin/bstk/su 0 stat \\\"" + FileName + "\\\" | grep Size \"", Adb.Redirect.RedirectStandardOutput).Run();
 			if (!text.Contains("No such file or directory"))
 			{
 				string pattern = "Size:[^0-9]{0,10}([0-9]{1,20}).*Blocks";
@@ -251,7 +251,7 @@ namespace bs2
 				}
 				else
 				{
-					string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 df \\\"{0}\\\" | awk '{{print $4'}} \"", pathRoot), Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
+					string[] array = new Adb("shell \"/system/xbin/bstk/su 0 df \\\"" + pathRoot + "\\\" | awk '{print $4'} \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
 					if (Global.BlueStacks3N)
 					{
 						if (array.Length >= 3)

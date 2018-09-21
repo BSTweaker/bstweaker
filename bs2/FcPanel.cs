@@ -83,7 +83,7 @@ namespace bs2
 		public List<FileInfoEx_Android> GetListDirectoryAndFileAndroid(string Folder)
 		{
 			List<FileInfoEx_Android> list = new List<FileInfoEx_Android>();
-			string text = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 ls -la \\\"{0}\\\" |  awk '{{OFS=\"\"|\"\"\"\"; $1=$1}}{{print}}'\"", Folder), Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			string text = new Adb("shell \"/system/xbin/bstk/su 0 ls -la \\\"" + Folder + "\\\" |  awk '{OFS=\"\"|\"\"\"\"; $1=$1}{print}'\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 			FileInfoEx_Android parentInfoAndroid = GetParentInfoAndroid(Folder);
 			string[] array = text.Split('\r', '\n');
 			foreach (string text2 in array)
@@ -125,7 +125,7 @@ namespace bs2
 							reference2 = reference2 + " " + array2[l];
 						}
 					}
-					string fullPath = ((Folder == "/") ? string.Format("{0}{1}", Folder, array2[5]) : string.Format("{0}/{1}", Folder, array2[5]));
+					string fullPath = ((Folder == "/") ? (Folder + array2[5]) : (Folder + "/" + array2[5]));
 					string owner = array2[1];
 					string text4 = array2[2];
 					string attr = array2[0];
@@ -154,7 +154,7 @@ namespace bs2
 					}
 					long result = 0L;
 					long.TryParse(array3[3], out result);
-					string fullPath2 = ((Folder == "/") ? string.Format("{0}{1}", Folder, array3[6]) : string.Format("{0}/{1}", Folder, array3[6]));
+					string fullPath2 = ((Folder == "/") ? (Folder + array3[6]) : (Folder + "/" + array3[6]));
 					string owner2 = array3[1];
 					string text5 = array3[2];
 					string attr2 = array3[0];
@@ -179,7 +179,7 @@ namespace bs2
 			string owner = "0";
 			string text2 = "0";
 			string attr = "0755";
-			string[] array = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 stat \\\"{0}\\\" |  grep Access\"", text), Adb.Redirect.RedirectStandardOutput).Run().Split('|');
+			string[] array = new Adb("shell \"/system/xbin/bstk/su 0 stat \\\"" + text + "\\\" |  grep Access\"", Adb.Redirect.RedirectStandardOutput).Run().Split('|');
 			if (array.Length != 0)
 			{
 				string pattern = "Uid:[^0-9]{0,10}([0-9]{1,5}).*Gid";

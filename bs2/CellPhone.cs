@@ -184,7 +184,7 @@ namespace bs2
 
 		public bool SendProp(string fileName)
 		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb(string.Format("push \"{0}\" /data/.bluestacks.prop", fileName), Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
+			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + fileName + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
 			Logs.L_4(S.Action.ADB, S.ADB.SET_PHONE, flag);
 			return flag;
 		}
@@ -237,12 +237,12 @@ namespace bs2
 
 		private void Replace(ref string input, string search, object replacement)
 		{
-			input = Regex.Replace(input, string.Format("{0}=.*\n", search), string.Format("{0}={1}\n", search, replacement));
+			input = Regex.Replace(input, search + "=.*\n", string.Format("{0}={1}\n", search, replacement));
 		}
 
 		private void ReplaceSpecific(ref string input, string search, object replacement)
 		{
-			input = Regex.Replace(input, string.Format("{0}.*\n", search), string.Format("{0}\n", replacement));
+			input = Regex.Replace(input, search + ".*\n", string.Format("{0}\n", replacement));
 		}
 
 		private static DataTable GetObjectList(string query)
@@ -250,7 +250,7 @@ namespace bs2
 			DataSet dataSet = new DataSet();
 			try
 			{
-				using (OleDbConnection oleDbConnection = new OleDbConnection(string.Format("Provider=Microsoft.Jet.OLEDB.4.0;Data Source={0};Jet OLEDB:Database Password=f59a8aeb5f794833", Path.Combine(P.DIR.Tweaker.Utils, P.FILE.MDB.Phones))))
+				using (OleDbConnection oleDbConnection = new OleDbConnection("Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + Path.Combine(P.DIR.Tweaker.Utils, P.FILE.MDB.Phones) + ";Jet OLEDB:Database Password=f59a8aeb5f794833"))
 				{
 					oleDbConnection.Open();
 					new OleDbDataAdapter(query, oleDbConnection).Fill(dataSet);

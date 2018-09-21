@@ -1118,7 +1118,7 @@ namespace BlueStacksTweaker5
 						FileInfo fileInfo = new FileInfo(text);
 						if (Path.GetPathRoot(fileInfo.FullName) != Path.GetPathRoot(gTabFileCommander.CurrentPathFCLeft.FullName))
 						{
-							Logs.L_5(S.Action.Error, string.Format("Copying from {0} is not supported!", Path.GetPathRoot(fileInfo.FullName)));
+							Logs.L_5(S.Action.Error, "Copying from " + Path.GetPathRoot(fileInfo.FullName) + " is not supported!");
 							break;
 						}
 						FileInfoEx_Windows item2 = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, fileInfo.FullName)

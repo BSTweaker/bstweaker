@@ -46,6 +46,7 @@ namespace bs
 
 		public enum NameOfService
 		{
+			BlueStacksDrv,
 			BstHdAndroidSvc,
 			BstHdDrv,
 			BstHdPlusAndroidSvc,
@@ -77,6 +78,10 @@ namespace bs
 				if (new bsService(NameOfService.BstkDrv).StatusOfService != 0)
 				{
 					list.Add(new bsService(NameOfService.BstkDrv));
+				}
+				if (new bsService(NameOfService.BlueStacksDrv).StatusOfService != 0)
+				{
+					list.Add(new bsService(NameOfService.BlueStacksDrv));
 				}
 			}
 			else
@@ -186,7 +191,7 @@ namespace bs
 
 		private static Controller GetController(NameOfService nameOfService)
 		{
-			if (!nameOfService.Equals(NameOfService.BstHdDrv) && !nameOfService.Equals(NameOfService.BstkDrv))
+			if (!(nameOfService.Equals(NameOfService.BstHdDrv) | nameOfService.Equals(NameOfService.BstkDrv) | nameOfService.Equals(NameOfService.BlueStacksDrv)))
 			{
 				return Controller.Service;
 			}

@@ -13,7 +13,9 @@ namespace BlueStacksTweaker5
 		public Language(MainForm Main)
 		{
 			main = Main;
-			main.toolStripDropDownButtonLng.DropDownItems.AddRange(GetList());
+			ToolStripItemCollection dropDownItems = main.toolStripDropDownButtonLng.DropDownItems;
+			ToolStripItem[] list = GetList();
+			dropDownItems.AddRange(list);
 		}
 
 		public static void Load(string FileName)
