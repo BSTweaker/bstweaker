@@ -28,11 +28,19 @@ namespace bs
 				}
 			}
 
+			public static string BSTweaker
+			{
+				get
+				{
+					return "http://bit.ly/2O6nDZ1";
+				}
+			}
+
 			public static string CheckUpdate
 			{
 				get
 				{
-					return "http://ajacobs-com.1gb.ru/BSTVersion.php";
+					return "http://aj-bzd.1gb.ru/BSTVersion.php";
 				}
 			}
 

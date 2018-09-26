@@ -92,7 +92,7 @@ namespace bs2
 				Logs.E(S.Action.VBOX, string.Format("{0} {1}", _psi.FileName, _psi.Arguments), e);
 				returnCode = ReturnCode.Error;
 			}
-			Logs.L_3(S.Action.VBOX, string.IsNullOrEmpty(valueToMatch) ? null : stringBuilder, returnCode == ReturnCode.OK);
+			Logs.L_3(S.Action.VBOX, "Output:" + stringBuilder, returnCode == ReturnCode.OK);
 			return returnCode;
 		}
 

@@ -288,7 +288,7 @@ namespace bs
 		{
 			get
 			{
-				return (string)BsRegistry.Read(BsRegistry.VERSION);
+				return (string)BsRegistry.Read(BsRegistry.VERSION, false);
 			}
 			set
 			{

@@ -54,7 +54,7 @@ namespace BlueStacksTweaker5
 					formNewVersion.ShowDialog();
 					if (formNewVersion.DialogResult == DialogResult.OK)
 					{
-						Process.Start(S.Link.GoogleDrive);
+						Process.Start(S.Link.BSTweaker);
 					}
 				}
 				else

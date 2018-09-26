@@ -107,5 +107,30 @@ namespace bs
 			}
 			return text.Trim();
 		}
+
+		public HttpWebResponse Check(int TimeOut = 15)
+		{
+			HttpWebResponse result = null;
+			try
+			{
+				url += arguments;
+				request = (HttpWebRequest)WebRequest.Create(url);
+				request.Timeout = TimeOut * 1000;
+				request.AllowAutoRedirect = false;
+				request.Method = "GET";
+				request.ContentType = "text/html; charset=utf-8";
+				request.KeepAlive = true;
+				if (webProxy != null)
+				{
+					request.Proxy = webProxy;
+				}
+				result = (HttpWebResponse)request.GetResponse();
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.HTTP_GET, url, e);
+			}
+			return result;
+		}
 	}
 }

@@ -337,6 +337,22 @@ namespace bs
 					}
 				}
 
+				public static string BstkSvc
+				{
+					get
+					{
+						return "BstkSVC.exe";
+					}
+				}
+
+				public static string Hd_Player
+				{
+					get
+					{
+						return "HD-Player.exe";
+					}
+				}
+
 				public static string Hd_RunApp
 				{
 					get

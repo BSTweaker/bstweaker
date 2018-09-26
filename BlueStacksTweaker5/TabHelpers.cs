@@ -166,43 +166,51 @@ namespace BlueStacksTweaker5
 				string arguments = "storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none";
 				string num = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
 				new VBox(arguments, Redirect.RedirectStandardError, token).RunWithReturnCode();
-				byte[] buffer = new byte[1024];
+				byte[] buffer = new byte[4096];
 				Task task = new Task(() =>
 				{
 					using (FileStream fileStream = new FileStream(Path.Combine(Info.DataDir, "Android", "Root.vdi"), FileMode.Open, FileAccess.Read))
 					{
 						using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi"), FileMode.Create, FileAccess.Write))
 						{
-							while (fileStream.Read(buffer, 0, 1024) > 0)
+							while (fileStream.Read(buffer, 0, 4096) > 0)
 							{
-								fileStream2.Write(buffer, 0, 1024);
+								fileStream2.Write(buffer, 0, 4096);
 							}
 						}
 					}
 				});
 				task.Start();
+				long totalSizeCopy = 0L;
+				long totalSizeOriginal = new FileInfo(Path.Combine(Info.DataDir, "Android", "Root.vdi")).Length;
 				Task.Factory.StartNew(() =>
 				{
-					long num2 = 0L;
-					long length = new FileInfo(Path.Combine(Info.DataDir, "Android", "Root.vdi")).Length;
 					while (!task.IsCompleted)
 					{
 						if (File.Exists(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi")))
 						{
-							num2 = new FileInfo(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi")).Length;
+							totalSizeCopy = new FileInfo(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi")).Length;
 						}
-						int num3 = (int)(num2 * 100 / ((length != 0L) ? length : 1));
-						Logs.L_4(S.Action.Copy, string.Format("Please wait. Ready:{0}%", num3), true);
+						int num2 = (int)(totalSizeCopy * 100 / ((totalSizeOriginal != 0L) ? totalSizeOriginal : 1));
+						Logs.L_4(S.Action.Copy, string.Format("Please wait. Ready:{0}%", num2), true);
 						Thread.Sleep(50);
 					}
 				});
 				task.Wait();
+				if (File.Exists(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi")))
+				{
+					totalSizeCopy = new FileInfo(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi")).Length;
+				}
+				Logs.L_4(S.Action.Copy, "First stage is ready. Result", totalSizeCopy == totalSizeOriginal);
+				Thread.Sleep(1000);
+				Logs.L_4(S.Action.Copy, "Second stage. Please wait", true);
 				new VBox(" internalcommands sethduuid \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"", Redirect.RedirectStandardError, token).RunWithReturnCode();
 				new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"", Redirect.RedirectStandardError, token).RunWithReturnCode();
 				flag = true;
 			}
-			catch
+			catch (Exception e)
 			{
+				Logs.E("Unlock", e);
 			}
 			Logs.L_4("Unlock", flag);
 		}

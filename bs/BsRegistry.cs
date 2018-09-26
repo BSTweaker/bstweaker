@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Microsoft.Win32;
 
 namespace bs
@@ -684,6 +685,51 @@ namespace bs
 				Logs.L_3(S.Action.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()));
 			}
 			return obj;
+		}
+
+		public static bool IsBsExist(BsRegSummary bsRegSummary)
+		{
+			bool flag = false;
+			bool flag2 = false;
+			try
+			{
+				using (RegistryKey registryKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
+				{
+					using (RegistryKey registryKey2 = registryKey.OpenSubKey("SOFTWARE", false))
+					{
+						string[] subKeyNames = registryKey2.GetSubKeyNames();
+						int startIndex = bsRegSummary.RegPath.LastIndexOf('\\');
+						string value = bsRegSummary.RegPath.Substring(startIndex).Replace("\\", "");
+						if (subKeyNames.Contains(value))
+						{
+							flag2 = true;
+						}
+					}
+				}
+				if (flag2)
+				{
+					using (RegistryKey registryKey3 = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
+					{
+						using (RegistryKey registryKey4 = registryKey3.OpenSubKey(bsRegSummary.RegPath, false))
+						{
+							if (!(registryKey4.GetValue(bsRegSummary.RegParameter, "not found").ToString() == "not found"))
+							{
+								flag = true;
+							}
+							registryKey4.Close();
+							if (registryKey3 != null)
+							{
+								registryKey3.Close();
+							}
+						}
+					}
+				}
+			}
+			catch
+			{
+			}
+			Logs.L_3(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
+			return flag;
 		}
 
 		public static bool IsExist(BsRegSummary bsRegSummary)

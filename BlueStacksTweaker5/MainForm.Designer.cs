@@ -6,6 +6,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Management;
+using System.Net;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Security.Principal;
@@ -41,7 +42,6 @@ namespace BlueStacksTweaker5
 			this.statusStrip = new System.Windows.Forms.StatusStrip();
 			this.toolStripStatusLabelLog = new System.Windows.Forms.ToolStripStatusLabel();
 			this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-			this.toolStripStatusLabelXDA = new System.Windows.Forms.ToolStripStatusLabel();
 			this.toolStripStatusLabel4PDA = new System.Windows.Forms.ToolStripStatusLabel();
 			this.toolStripDropDownButtonLng = new System.Windows.Forms.ToolStripDropDownButton();
 			this.tabPageHelpers = new System.Windows.Forms.TabPage();
@@ -142,6 +142,7 @@ namespace BlueStacksTweaker5
 			this.maskedTextBoxGUID_Data = new System.Windows.Forms.MaskedTextBox();
 			this.tabPageMain = new System.Windows.Forms.TabPage();
 			this.groupBoxStaticInfo = new System.Windows.Forms.GroupBox();
+			this.buttonFree2 = new System.Windows.Forms.Button();
 			this.buttonFree = new System.Windows.Forms.Button();
 			this.button3 = new System.Windows.Forms.Button();
 			this.button1 = new System.Windows.Forms.Button();
@@ -300,6 +301,8 @@ namespace BlueStacksTweaker5
 			this.labelResultUpdate = new System.Windows.Forms.Label();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
 			this.buttonUpdateInstance = new System.Windows.Forms.Button();
+			this.toolStripStatusLabelBSTweaker = new System.Windows.Forms.ToolStripStatusLabel();
+			System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
 			this.statusStrip.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
 			this.panelDisableWindow.SuspendLayout();
@@ -371,7 +374,7 @@ namespace BlueStacksTweaker5
 			this.panelBotttomInstance.SuspendLayout();
 			base.SuspendLayout();
 			this.statusStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
-			this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[5] { this.toolStripStatusLabelLog, this.toolStripStatusLabel1, this.toolStripStatusLabelXDA, this.toolStripStatusLabel4PDA, this.toolStripDropDownButtonLng });
+			this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[6] { this.toolStripStatusLabelLog, this.toolStripStatusLabel1, toolStripStatusLabel, this.toolStripStatusLabel4PDA, this.toolStripStatusLabelBSTweaker, this.toolStripDropDownButtonLng });
 			this.statusStrip.Location = new System.Drawing.Point(0, 350);
 			this.statusStrip.Name = "statusStrip";
 			this.statusStrip.Size = new System.Drawing.Size(684, 22);
@@ -379,9 +382,11 @@ namespace BlueStacksTweaker5
 			this.statusStrip.Stretch = false;
 			this.statusStrip.TabIndex = 1;
 			this.statusStrip.Text = "statusStrip1";
+			this.statusStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(statusStrip_ItemClicked);
 			this.toolStripStatusLabelLog.AutoSize = false;
+			this.toolStripStatusLabelLog.Font = new System.Drawing.Font("Segoe UI Light", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(473, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(411, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -389,33 +394,34 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabel1.BackColor = System.Drawing.SystemColors.Control;
 			this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
 			this.toolStripStatusLabel1.Size = new System.Drawing.Size(1, 17);
-			this.toolStripStatusLabelXDA.ActiveLinkColor = System.Drawing.Color.Black;
-			this.toolStripStatusLabelXDA.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
-			this.toolStripStatusLabelXDA.ForeColor = System.Drawing.Color.DarkOrange;
-			this.toolStripStatusLabelXDA.IsLink = true;
-			this.toolStripStatusLabelXDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
-			this.toolStripStatusLabelXDA.LinkColor = System.Drawing.Color.DarkOrange;
-			this.toolStripStatusLabelXDA.Name = "toolStripStatusLabelXDA";
-			this.toolStripStatusLabelXDA.Size = new System.Drawing.Size(84, 17);
-			this.toolStripStatusLabelXDA.Text = "XDA-dev.com";
-			this.toolStripStatusLabelXDA.VisitedLinkColor = System.Drawing.Color.DarkOrange;
-			this.toolStripStatusLabelXDA.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
+			toolStripStatusLabel.ActiveLinkColor = System.Drawing.Color.Black;
+			toolStripStatusLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9f, System.Drawing.FontStyle.Bold);
+			toolStripStatusLabel.ForeColor = System.Drawing.Color.DarkOrange;
+			toolStripStatusLabel.IsLink = true;
+			toolStripStatusLabel.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+			toolStripStatusLabel.LinkColor = System.Drawing.Color.DarkOrange;
+			toolStripStatusLabel.Name = "toolStripStatusLabelXDA";
+			toolStripStatusLabel.Size = new System.Drawing.Size(53, 17);
+			toolStripStatusLabel.Text = "xda.com";
+			toolStripStatusLabel.VisitedLinkColor = System.Drawing.Color.DarkOrange;
+			toolStripStatusLabel.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
 			this.toolStripStatusLabel4PDA.ActiveLinkColor = System.Drawing.Color.Black;
-			this.toolStripStatusLabel4PDA.Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold);
+			this.toolStripStatusLabel4PDA.Font = new System.Drawing.Font("Segoe UI Semibold", 9f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabel4PDA.ForeColor = System.Drawing.SystemColors.HotTrack;
 			this.toolStripStatusLabel4PDA.IsLink = true;
 			this.toolStripStatusLabel4PDA.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabel4PDA.LinkColor = System.Drawing.SystemColors.HotTrack;
 			this.toolStripStatusLabel4PDA.Name = "toolStripStatusLabel4PDA";
-			this.toolStripStatusLabel4PDA.Size = new System.Drawing.Size(53, 17);
-			this.toolStripStatusLabel4PDA.Text = "4PDA.ru";
+			this.toolStripStatusLabel4PDA.Size = new System.Drawing.Size(48, 17);
+			this.toolStripStatusLabel4PDA.Text = "4pda.ru";
 			this.toolStripStatusLabel4PDA.VisitedLinkColor = System.Drawing.SystemColors.HotTrack;
 			this.toolStripStatusLabel4PDA.Click += new System.EventHandler(toolStripStatusLabel4PDA_Click);
 			this.toolStripDropDownButtonLng.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+			this.toolStripDropDownButtonLng.Font = new System.Drawing.Font("Segoe UI Light", 8f);
 			this.toolStripDropDownButtonLng.Image = (System.Drawing.Image)resources.GetObject("toolStripDropDownButtonLng.Image");
 			this.toolStripDropDownButtonLng.ImageTransparentColor = System.Drawing.Color.Magenta;
 			this.toolStripDropDownButtonLng.Name = "toolStripDropDownButtonLng";
-			this.toolStripDropDownButtonLng.Size = new System.Drawing.Size(58, 20);
+			this.toolStripDropDownButtonLng.Size = new System.Drawing.Size(52, 20);
 			this.toolStripDropDownButtonLng.Text = "English";
 			this.tabPageHelpers.Controls.Add(this.panelDisableWindow);
 			this.tabPageHelpers.Controls.Add(this.groupBox10);
@@ -1399,6 +1405,7 @@ namespace BlueStacksTweaker5
 			this.tabPageMain.Text = "Main";
 			this.tabPageMain.UseVisualStyleBackColor = true;
 			this.groupBoxStaticInfo.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.groupBoxStaticInfo.Controls.Add(this.buttonFree2);
 			this.groupBoxStaticInfo.Controls.Add(this.buttonFree);
 			this.groupBoxStaticInfo.Controls.Add(this.button3);
 			this.groupBoxStaticInfo.Controls.Add(this.button1);
@@ -1411,6 +1418,14 @@ namespace BlueStacksTweaker5
 			this.groupBoxStaticInfo.TabIndex = 4;
 			this.groupBoxStaticInfo.TabStop = false;
 			this.groupBoxStaticInfo.Text = "Info";
+			this.buttonFree2.Location = new System.Drawing.Point(346, 104);
+			this.buttonFree2.Name = "buttonFree2";
+			this.buttonFree2.Size = new System.Drawing.Size(70, 23);
+			this.buttonFree2.TabIndex = 8;
+			this.buttonFree2.Text = "Free";
+			this.buttonFree2.UseVisualStyleBackColor = true;
+			this.buttonFree2.Visible = false;
+			this.buttonFree2.Click += new System.EventHandler(buttonFree2_Click);
 			this.buttonFree.Location = new System.Drawing.Point(346, 75);
 			this.buttonFree.Name = "buttonFree";
 			this.buttonFree.Size = new System.Drawing.Size(70, 23);
@@ -2878,6 +2893,16 @@ namespace BlueStacksTweaker5
 			this.buttonUpdateInstance.TabIndex = 12;
 			this.buttonUpdateInstance.UseVisualStyleBackColor = true;
 			this.buttonUpdateInstance.Click += new System.EventHandler(buttonUpdateInstance_Click);
+			this.toolStripStatusLabelBSTweaker.Font = new System.Drawing.Font("Segoe UI Semibold", 9f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 204);
+			this.toolStripStatusLabelBSTweaker.ForeColor = System.Drawing.Color.DarkCyan;
+			this.toolStripStatusLabelBSTweaker.IsLink = true;
+			this.toolStripStatusLabelBSTweaker.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+			this.toolStripStatusLabelBSTweaker.LinkColor = System.Drawing.Color.DarkCyan;
+			this.toolStripStatusLabelBSTweaker.Name = "toolStripStatusLabelBSTweaker";
+			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(73, 17);
+			this.toolStripStatusLabelBSTweaker.Text = "bstweaker.tk";
+			this.toolStripStatusLabelBSTweaker.VisitedLinkColor = System.Drawing.Color.DarkCyan;
+			this.toolStripStatusLabelBSTweaker.Click += new System.EventHandler(toolStripStatusLabelBSTweaker_Click);
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
@@ -3350,8 +3375,6 @@ namespace BlueStacksTweaker5
 
 		internal Button buttonBackupLoad;
 
-		private ToolStripStatusLabel toolStripStatusLabelXDA;
-
 		public Button buttonFindPatchMyAppsOnly;
 
 		internal Label labelRemoveAppCenter;
@@ -3515,5 +3538,9 @@ namespace BlueStacksTweaker5
 		internal Label labelPhoneCountry;
 
 		internal Label labelPhoneDeviceModel;
+
+		private Button buttonFree2;
+
+		private ToolStripStatusLabel toolStripStatusLabelBSTweaker;
 	}
 }

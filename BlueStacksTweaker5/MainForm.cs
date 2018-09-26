@@ -6,6 +6,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Management;
+using System.Net;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Security.Principal;
@@ -70,8 +71,8 @@ namespace BlueStacksTweaker5
 			{
 				string result = "";
 				bool num = myName.ToLower().Contains("bgp_kk");
-				bool flag = BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks", "Version", RegistryValueKind.String));
-				bool flag2 = BsRegistry.IsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks_bgp_kk", "Version", RegistryValueKind.String));
+				bool flag = BsRegistry.IsBsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks", "Version", RegistryValueKind.String));
+				bool flag2 = BsRegistry.IsBsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks_bgp_kk", "Version", RegistryValueKind.String));
 				if ((num && flag2) || (!flag && flag2))
 				{
 					result = "_bgp_kk";
@@ -158,6 +159,7 @@ namespace BlueStacksTweaker5
 			}
 			if (Global.Refactoring)
 			{
+				buttonFree2.Visible = true;
 				this.button3.Visible = true;
 				buttonFree.Visible = true;
 				button1.Visible = true;
@@ -1319,6 +1321,40 @@ namespace BlueStacksTweaker5
 
 		private void labelPhoneDeviceModel_Click(object sender, EventArgs e)
 		{
+		}
+
+		private void buttonFree2_Click(object sender, EventArgs e)
+		{
+			string pattern = "http://cdn.bluestacks.com/downloads/4.30.{0}.{1}/BlueStacks-Installer_amd64_BS3_native.exe";
+			pattern = "http://cdn.bluestacks.com/downloads/3.60.{0}.{1}/BlueStacks-Installer_3.60.{0}.{1}_native.exe";
+			new List<Func<HttpWebResponse>>();
+			new Task(() =>
+			{
+				for (int i = 82; i < 90; i++)
+				{
+					for (int j = 3409; j < 3500; j++)
+					{
+						string text = string.Format(pattern, i, j);
+						HttpWebResponse httpWebResponse = new Http(text).Check();
+						if (httpWebResponse != null)
+						{
+							Logs.L_4(text, httpWebResponse.StatusCode, true);
+							Logs.L_4(text, httpWebResponse.ContentLength, true);
+						}
+					}
+				}
+				Console.WriteLine("Processing complete. ");
+				Logs.L_4("Processing complete. ", true);
+			}).Start();
+		}
+
+		private void statusStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+		{
+		}
+
+		private void toolStripStatusLabelBSTweaker_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.Link.BSTweaker);
 		}
 	}
 }

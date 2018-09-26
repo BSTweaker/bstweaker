@@ -257,12 +257,16 @@ namespace bs
 				{
 					return true;
 				}
+				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Hd_Player)).Length != 0)
+				{
+					return true;
+				}
 				List<BsServices.bsService> list = BsServices.GetBsServicesList();
 				if (list != null)
 				{
 					foreach (BsServices.bsService item in list)
 					{
-						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstkDrv && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BlueStacksDrv && item.StatusOfService == ServiceControllerStatus.Running))
+						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running))
 						{
 							return true;
 						}

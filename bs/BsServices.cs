@@ -46,11 +46,8 @@ namespace bs
 
 		public enum NameOfService
 		{
-			BlueStacksDrv,
 			BstHdAndroidSvc,
-			BstHdDrv,
 			BstHdPlusAndroidSvc,
-			BstkDrv,
 			BstHdLogRotatorSvc,
 			BstkDrvERROR
 		}
@@ -73,25 +70,11 @@ namespace bs
 		public static List<bsService> GetBsServicesList()
 		{
 			List<bsService> list = new List<bsService>();
-			if (Global.BlueStacks3N)
+			foreach (NameOfService value in Enum.GetValues(typeof(NameOfService)))
 			{
-				if (new bsService(NameOfService.BstkDrv).StatusOfService != 0)
+				if (new bsService(value).StatusOfService != 0)
 				{
-					list.Add(new bsService(NameOfService.BstkDrv));
-				}
-				if (new bsService(NameOfService.BlueStacksDrv).StatusOfService != 0)
-				{
-					list.Add(new bsService(NameOfService.BlueStacksDrv));
-				}
-			}
-			else
-			{
-				foreach (NameOfService value in Enum.GetValues(typeof(NameOfService)))
-				{
-					if (new bsService(value).StatusOfService != 0)
-					{
-						list.Add(new bsService(value));
-					}
+					list.Add(new bsService(value));
 				}
 			}
 			return list;
@@ -191,11 +174,7 @@ namespace bs
 
 		private static Controller GetController(NameOfService nameOfService)
 		{
-			if (!(nameOfService.Equals(NameOfService.BstHdDrv) | nameOfService.Equals(NameOfService.BstkDrv) | nameOfService.Equals(NameOfService.BlueStacksDrv)))
-			{
-				return Controller.Service;
-			}
-			return Controller.Device;
+			return Controller.Service;
 		}
 
 		private static bool IsServiceExists(NameOfService nameOfService)
