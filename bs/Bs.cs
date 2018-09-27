@@ -73,7 +73,7 @@ namespace bs
 		public static bool ForceKillAll()
 		{
 			bool flag = true;
-			flag = flag & FullStop() & Cmd.KillProcess("HD-") & Cmd.KillProcess(P.FILE.EXE.BlueStacks) & Cmd.KillProcess(P.FILE.EXE.Bluestacks) & Cmd.KillProcess(P.FILE.EXE.BstkSvc);
+			flag = flag & FullStop() & BsServices.StopService(BsServices.NameOfService.BstkDrv) & BsServices.StopService(BsServices.NameOfService.BstHdDrv) & BsServices.StopService(BsServices.NameOfService.BlueStacksDrv) & Cmd.KillProcess("HD-") & Cmd.KillProcess(P.FILE.EXE.BlueStacks) & Cmd.KillProcess(P.FILE.EXE.Bluestacks) & Cmd.KillProcess(P.FILE.EXE.BstkSvc);
 			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"HD-*\" /F");
 			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bstksvc.exe\" /F");
 			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bluestacks.exe\" /F");

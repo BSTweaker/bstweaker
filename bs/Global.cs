@@ -59,6 +59,8 @@ namespace bs
 
 		private static BindingSource bsDataSizeList = new BindingSource();
 
+		public static List<BsServices.bsService> ListServices = new List<BsServices.bsService>();
+
 		public static bool Refactoring { get; set; }
 
 		public static int AutoCheck
@@ -249,6 +251,17 @@ namespace bs
 		{
 			get
 			{
+				ListServices = BsServices.GetBsServicesList();
+				if (ListServices != null)
+				{
+					foreach (BsServices.bsService listService in ListServices)
+					{
+						if ((listService.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BstkDrv && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BlueStacksDrv && listService.StatusOfService == ServiceControllerStatus.Running))
+						{
+							return true;
+						}
+					}
+				}
 				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BlueStacks)).Length != 0)
 				{
 					return true;
@@ -260,17 +273,6 @@ namespace bs
 				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Hd_Player)).Length != 0)
 				{
 					return true;
-				}
-				List<BsServices.bsService> list = BsServices.GetBsServicesList();
-				if (list != null)
-				{
-					foreach (BsServices.bsService item in list)
-					{
-						if ((item.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running) | (item.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && item.StatusOfService == ServiceControllerStatus.Running))
-						{
-							return true;
-						}
-					}
 				}
 				return false;
 			}
