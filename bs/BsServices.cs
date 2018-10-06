@@ -94,7 +94,6 @@ namespace bs
 					}
 				}
 			}
-			Console.WriteLine(string.Format("ID:{0} {1}", id, "End"));
 			return list;
 		}
 

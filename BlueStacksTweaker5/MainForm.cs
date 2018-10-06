@@ -205,6 +205,9 @@ namespace BlueStacksTweaker5
 				buttonWipeSDCardResize.Visible = false;
 				tabControlMain.TabPages.Remove(tabPageBackup);
 				panelDisableWindow.Visible = false;
+				Label label = labelXposedPatch;
+				Button button = buttonXposedPatch;
+				label.Visible = button.Visible = buttonXposedUnPatch.Visible = true;
 			}
 			if (Global.BlueStacks35)
 			{
@@ -220,10 +223,10 @@ namespace BlueStacksTweaker5
 			if (Global.BlueStacks3)
 			{
 				dataGridViewProfiles.Visible = false;
-				Button button = buttonProfileLoad;
-				Button button2 = buttonProfileSaveUpdate;
-				Button button3 = buttonProfileCreate;
-				button.Visible = button2.Visible = button3.Visible = buttonProfileDelete.Visible = false;
+				Button button2 = buttonProfileLoad;
+				Button button3 = buttonProfileSaveUpdate;
+				Button button4 = buttonProfileCreate;
+				button2.Visible = button3.Visible = button4.Visible = buttonProfileDelete.Visible = false;
 			}
 			string radioIndex = BSTweakerReg.ReadCheckUpdateTimer();
 			SetRadioIndex(radioIndex);
@@ -1203,27 +1206,33 @@ namespace BlueStacksTweaker5
 				Button button6 = buttonRootOn;
 				enabled = buttonRootOff.Enabled = IsBlueStacksRunning && Global.IsAdbConnected;
 				button6.Enabled = enabled;
-				Button button7 = buttonInstallSuperSu;
-				enabled = buttonOpenSuperSu.Enabled = buttonRootOn.Enabled;
-				button7.Enabled = enabled;
+				Button button7 = buttonRepairSuperSu;
 				Button button8 = buttonInstallSuperSu;
+				flag3 = buttonOpenSuperSu.Enabled = buttonRootOn.Enabled;
+				enabled = button8.Enabled = flag3;
+				button7.Enabled = enabled;
+				Button button9 = buttonInstallSuperSu;
 				enabled = buttonOpenSuperSu.Visible = buttonRootOn.Visible;
-				button8.Visible = enabled;
-				Button button9 = buttonPreinstalledShortcutsRemove;
-				Button button10 = buttonPreinstalledShortcutsRestore;
-				Button button11 = buttonGoogleSigninRemove;
-				Button button12 = buttonGoogleSigninRestore;
-				Button button13 = buttonDisablePurchaseOn;
-				flag3 = button11.Enabled = button12.Enabled = button13.Enabled = buttonDisablePurchaseOff.Enabled = IsBlueStacksRunning && Global.IsAdbConnected;
-				enabled = button10.Enabled = flag3;
-				button9.Enabled = enabled;
+				button9.Visible = enabled;
+				buttonRepairSuperSu.Visible = buttonInstallSuperSu.Visible && buttonRootOn.Enabled;
+				Button button10 = buttonXposedPatch;
+				enabled = buttonXposedUnPatch.Enabled = IsBlueStacksRunning && Global.IsAdbConnected;
+				button10.Enabled = enabled;
+				Button button11 = buttonPreinstalledShortcutsRemove;
+				Button button12 = buttonPreinstalledShortcutsRestore;
+				Button button13 = buttonGoogleSigninRemove;
+				Button button14 = buttonGoogleSigninRestore;
+				Button button15 = buttonDisablePurchaseOn;
+				flag3 = button13.Enabled = button14.Enabled = button15.Enabled = buttonDisablePurchaseOff.Enabled = IsBlueStacksRunning && Global.IsAdbConnected;
+				enabled = button12.Enabled = flag3;
+				button11.Enabled = enabled;
 				labelStartBSForUseHelpers.Visible = !Global.IsAdbConnected;
 			}
 			if (tabControlMain.SelectedTab == tabPageUtils)
 			{
 				buttonUtilsCompressFull.Enabled = IsBlueStacksRunning && Global.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
-				Button button14 = buttonWipeData;
-				button14.Enabled = buttonWipeSDCard.Enabled = IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
+				Button button16 = buttonWipeData;
+				button16.Enabled = buttonWipeSDCard.Enabled = IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
 				labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
 				labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
 				labelStopBSForUseUtilsFactoryReset.Visible = IsBlueStacksRunning;
@@ -1247,11 +1256,11 @@ namespace BlueStacksTweaker5
 				buttonShell.Enabled = IsBlueStacksRunning && Global.IsAdbConnected;
 				buttonFCCopyLeft.Enabled = IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
 				buttonFCCopyRight.Enabled = IsBlueStacksRunning && Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-				Button button15 = buttonFCUpRight;
-				Button button16 = buttonFCUpdateRight;
+				Button button17 = buttonFCUpRight;
+				Button button18 = buttonFCUpdateRight;
 				bool flag3 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected);
-				bool enabled = (button16.Enabled = flag3);
-				button15.Enabled = enabled;
+				bool enabled = (button18.Enabled = flag3);
+				button17.Enabled = enabled;
 				toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
 				toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 				toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
@@ -1328,25 +1337,40 @@ namespace BlueStacksTweaker5
 
 		private void buttonFree2_Click(object sender, EventArgs e)
 		{
+			BsLinkChecker();
 		}
 
 		private void BsLinkChecker()
 		{
-			string pattern = "http://cdn.bluestacks.com/downloads/4.30.{0}.{1}/BlueStacks-Installer_amd64_BS3_native.exe";
-			pattern = "http://cdn.bluestacks.com/downloads/3.60.{0}.{1}/BlueStacks-Installer_3.60.{0}.{1}_native.exe";
+			string pattern = "http://cdn3.bluestacks.com/public/beta-1/BlueStacks_HD_AppPlayerICS_setup_0.{0}.{1}.{2}_REL.msi";
 			new List<Func<HttpWebResponse>>();
+			int minMajor = 8;
+			int minMinor = 12;
+			int minBuild = 3700;
 			new Task(() =>
 			{
-				for (int i = 82; i < 90; i++)
+				for (int i = minMajor; i <= 70; i++)
 				{
-					for (int j = 3409; j < 3500; j++)
+					for (int j = minMinor; j <= 13; j++)
 					{
-						string text = string.Format(pattern, i, j);
-						HttpWebResponse httpWebResponse = new Http(text).Check();
-						if (httpWebResponse != null)
+						for (int k = minBuild; k < 3710; k++)
 						{
-							Logs.L_4(text, httpWebResponse.StatusCode, true);
-							Logs.L_4(text, httpWebResponse.ContentLength, true);
+							string text = string.Format(pattern, i, j, k);
+							Console.WriteLine("Check {0}", text);
+							HttpWebResponse httpWebResponse = new Http(text).Check(10);
+							if (httpWebResponse != null)
+							{
+								Logs.L_4(text, httpWebResponse.StatusCode, true);
+								Logs.L_4(text, httpWebResponse.ContentLength, true);
+								Console.WriteLine("Found {0}", text);
+								Console.WriteLine("Found {0}", httpWebResponse.StatusCode);
+								if (httpWebResponse.StatusCode == HttpStatusCode.OK)
+								{
+									minBuild = k + 1;
+									minMinor = j + 1;
+									Logs.L_4("Found", text);
+								}
+							}
 						}
 					}
 				}
@@ -1362,6 +1386,21 @@ namespace BlueStacksTweaker5
 		private void toolStripStatusLabelBSTweaker_Click(object sender, EventArgs e)
 		{
 			Process.Start(S.Link.BSTweaker);
+		}
+
+		private void buttonRepairSuperSu_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonRepairSuperSu_Click(sender, e);
+		}
+
+		private void buttonXposedPatch_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonXposedPatch_Click(sender, e);
+		}
+
+		private void buttonXposedUnPatch_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonXposedUnPatch_Click(sender, e);
 		}
 	}
 }

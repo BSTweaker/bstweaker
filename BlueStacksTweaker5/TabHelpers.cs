@@ -52,6 +52,41 @@ namespace BlueStacksTweaker5
 			Global.appSuperSu.Open();
 		}
 
+		internal void buttonRepairSuperSu_Click(object sender, EventArgs e)
+		{
+			Helpers.RootRepair();
+		}
+
+		internal void buttonXposedPatch_Click(object sender, EventArgs e)
+		{
+			App app = new App
+			{
+				PackageName = "com.bluestacks.appmart",
+				Name = "App"
+			};
+			App app2 = new App
+			{
+				PackageName = "com.bluestacks.bstfolder",
+				Name = "App"
+			};
+			Logs.L_4(S.Action.PATCH, app.Hide() & app2.Hide());
+		}
+
+		internal void buttonXposedUnPatch_Click(object sender, EventArgs e)
+		{
+			App app = new App
+			{
+				PackageName = "com.bluestacks.appmart",
+				Name = "App"
+			};
+			App app2 = new App
+			{
+				PackageName = "com.bluestacks.bstfolder",
+				Name = "App"
+			};
+			Logs.L_4(S.Action.UNPATCH, app.Unhide() & app2.Unhide());
+		}
+
 		private void WorkerForButtonRoot_DoWork(object sender, DoWorkEventArgs e)
 		{
 			object[] array = (object[])e.Argument;

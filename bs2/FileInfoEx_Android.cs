@@ -21,22 +21,6 @@ namespace bs2
 
 		public string Attr { get; private set; }
 
-		public bool IsExist
-		{
-			get
-			{
-				return new Adb("shell \"/system/xbin/bstk/su 0 stat \\\"" + base.FullName + "\\\" | grep Size \"", Adb.Redirect.RedirectStandardOutput).Run().Contains("Size");
-			}
-		}
-
-		public bool IsNotExist
-		{
-			get
-			{
-				return new Adb("shell \"/system/xbin/bstk/su 0 stat \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run().Contains("No such");
-			}
-		}
-
 		public FileInfoEx_Android(FileInfoEx_FolderFile_Enums type, string fullPath, string owner, string group, string attr)
 		{
 			base.Type = type;

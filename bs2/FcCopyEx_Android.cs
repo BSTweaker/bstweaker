@@ -47,7 +47,7 @@ namespace bs2
 				foreach (string item in subFolders)
 				{
 					_token.ThrowIfCancellationRequested();
-					string text = ((item.Length > fileInfoEx_Android.FullName.Length) ? item.Substring(fileInfoEx_Android.FullName.Length) : "");
+					string text = ((item.Length > fileInfoEx_Android.Name.Length) ? item.Substring(fileInfoEx_Android.Name.Length + 1) : "");
 					string text2 = Path.Combine(to.FullName, text.Replace("/", "\\"));
 					string folder = string.Format("{0}/{1}", _from.FullName, text.Replace("//", "/"));
 					Directory.CreateDirectory(text2);

@@ -869,6 +869,14 @@ namespace bs
 				}
 			}
 
+			public static string RootRepair
+			{
+				get
+				{
+					return "Root Repair";
+				}
+			}
+
 			public static string GUID
 			{
 				get

@@ -205,6 +205,32 @@ namespace bs
 			return flag;
 		}
 
+		public static bool RootRepair()
+		{
+			bool flag = Adb.AdbConnected();
+			if (flag)
+			{
+				new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 mkdir /system/bin/.ext", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 su --install", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 su --daemon&", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell /system/xbin/bstk/su 0 setenforce 0", Adb.Redirect.RedirectStandardOutput).Run();
+				flag = new Adb("shell ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("root");
+			}
+			Logs.L_5(S.Action.RootRepair, flag);
+			return flag;
+		}
+
 		public static PremiumState GetPremiumState()
 		{
 			PremiumState premiumState = PremiumState.Error;

@@ -203,6 +203,26 @@ namespace bs
 			return flag;
 		}
 
+		public bool Hide()
+		{
+			string text = "";
+			if (Adb.AdbConnected())
+			{
+				text = new Adb("shell /system/xbin/bstk/su 0 pm hide " + PackageName, Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			}
+			return text.Contains("new hidden state: true");
+		}
+
+		public bool Unhide()
+		{
+			string text = "";
+			if (Adb.AdbConnected())
+			{
+				text = new Adb("shell /system/xbin/bstk/su 0 pm unhide " + PackageName, Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			}
+			return text.Contains("new hidden state: false");
+		}
+
 		public bool CleanCache()
 		{
 			bool flag = IsInstalled && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -rf /data/data/" + PackageName + "/cache/*", Adb.Redirect.RedirectStandardOutput).Run());
