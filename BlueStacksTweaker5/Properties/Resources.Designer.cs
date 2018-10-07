@@ -9,8 +9,8 @@ using System.Runtime.CompilerServices;
 namespace BlueStacksTweaker5.Properties
 {
 	[CompilerGenerated]
-	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
 	[DebuggerNonUserCode]
+	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
 	internal class Resources
 	{
 		private static ResourceManager resourceMan;

@@ -59,7 +59,7 @@ namespace bs2
 						{
 							continue;
 						}
-						string fullName = Path.Combine(text2, item2.Name);
+						string fullName = Path.Combine(text2, Usefull.CleanFileName(item2.Name));
 						FileInfoEx_Windows to2 = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, fullName)
 						{
 							Length = item2.Length

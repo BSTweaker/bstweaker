@@ -436,7 +436,7 @@ namespace BlueStacksTweaker5
 				FileInfoEx_Android fileInfoEx_Android = item;
 				selectionFileName = fileInfoEx_Android.Name;
 				FileInfoEx_FolderFile_Enums type = fileInfoEx_Android.Type;
-				string fullName = Path.Combine(CurrentPathFCLeft.FullName, fileInfoEx_Android.Name);
+				string fullName = Path.Combine(CurrentPathFCLeft.FullName, Usefull.CleanFileName(fileInfoEx_Android.Name));
 				FileInfoEx_Windows SumFileInfoInWindows_To = new FileInfoEx_Windows(type, fullName);
 				FcCopyEx_Android fcCopy = new FcCopyEx_Android(fileInfoEx_Android, token);
 				fcCopy.CopyFile_A_ProgressChanged += CopyFile_ProgressChanged;

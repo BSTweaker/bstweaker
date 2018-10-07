@@ -1183,7 +1183,6 @@ namespace BlueStacksTweaker5
 					enabled = button3.Visible = flag3;
 					bool flag6 = enabled;
 					buttonRootUnlock.Visible = !flag6;
-					labelStartBSForUseRoot.Visible = !Global.IsAdbConnected && buttonRootOn.Visible;
 					labelStopBSForUseRoot.Visible = IsBlueStacksRunning && buttonRootUnlock.Visible;
 					buttonPromoDisable.Enabled = !IsBlueStacksRunning && Global.pPromoState == PromoState.NotPatched;
 					buttonPromoEnable.Enabled = !IsBlueStacksRunning && Global.pPromoState == PromoState.Patched;
@@ -1191,13 +1190,14 @@ namespace BlueStacksTweaker5
 					buttonDisableUpdaterUnPatch.Enabled = !IsBlueStacksRunning && Global.pUpdaterState == UpdaterState.Patched;
 					buttonThemePatchOn.Enabled = !IsBlueStacksRunning && Global.pThemeState == ThemeState.NotPatched;
 					buttonThemePatchOff.Enabled = !IsBlueStacksRunning && Global.pThemeState == ThemeState.Patched;
+					buttonRootReconnect.Visible = true;
+					buttonRootReconnect.Enabled = !IsBlueStacksRunning && flag6;
 				}
 				else
 				{
 					Button button4 = buttonRootOn;
 					enabled = buttonRootOff.Visible = true;
 					button4.Visible = enabled;
-					labelStartBSForUseRoot.Visible = !Global.IsAdbConnected;
 					Button button5 = buttonDisableUpdaterUnPatch;
 					enabled = buttonDisableUpdaterPatch.Enabled = !Helpers.IsUpdaterDisabled_2;
 					button5.Enabled = !enabled;
@@ -1401,6 +1401,11 @@ namespace BlueStacksTweaker5
 		private void buttonXposedUnPatch_Click(object sender, EventArgs e)
 		{
 			gTabHelpers.buttonXposedUnPatch_Click(sender, e);
+		}
+
+		private void buttonRootReconnect_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonRootReconnect_Click(sender, e);
 		}
 	}
 }

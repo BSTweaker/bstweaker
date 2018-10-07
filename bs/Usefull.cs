@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 
 namespace bs
 {
@@ -15,6 +17,11 @@ namespace bs
 				list[index] = list[num];
 				list[num] = value;
 			}
+		}
+
+		public static string CleanFileName(string fileName)
+		{
+			return Path.GetInvalidFileNameChars().Aggregate(fileName, (string current, char c) => current.Replace(c.ToString(), "_"));
 		}
 	}
 }

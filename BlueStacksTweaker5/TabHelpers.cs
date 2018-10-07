@@ -249,5 +249,50 @@ namespace BlueStacksTweaker5
 			}
 			Logs.L_4("Unlock", flag);
 		}
+
+		internal async void buttonRootReconnect_Click(object sender, EventArgs e)
+		{
+			Global.WorkerBusy = true;
+			Instance instance = main.comboBoxInstance.SelectedValue as Instance;
+			Task task = new Task(() =>
+			{
+				RootRconnect(instance);
+			});
+			task.Start();
+			await task.ContinueWith(c =>
+			{
+				Global.WorkerBusy = false;
+			});
+		}
+
+		public static void RootRconnect(Instance instance)
+		{
+			bool flag = false;
+			Bs.ForceKillAll();
+			Global.tokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.tokenSource.Token;
+			try
+			{
+				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
+				if (File.Exists(Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi")))
+				{
+					Logs.L_4(S.Action.RootRepair, "First stage. Please wait", true);
+					new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none", Redirect.RedirectStandardError, token).RunWithReturnCode();
+					Thread.Sleep(1000);
+					Logs.L_4(S.Action.RootRepair, "Second stage. Please wait", true);
+					new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\"", Redirect.RedirectStandardError, token).RunWithReturnCode();
+					flag = true;
+				}
+				else
+				{
+					string text2 = "File " + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "does not exist";
+				}
+			}
+			catch (Exception e)
+			{
+				Logs.E("Reconnect", e);
+			}
+			Logs.L_4(S.Action.RootRepair, flag);
+		}
 	}
 }
