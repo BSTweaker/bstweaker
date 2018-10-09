@@ -147,7 +147,7 @@ namespace BlueStacksTweaker5
 			Logs.d(S.Action.DEBUG, "Stage 03");
 			if (!Global.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.30.xx");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.31.xx");
 			}
 			else
 			{
@@ -179,11 +179,16 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.d(S.Action.DEBUG, "Stage 06");
 			string version = Info.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30");
+			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Logs.d(S.Action.DEBUG, "Stage 07");
+			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31")))
+			{
+				labelNotSupport.Visible = true;
+				Global.BlueStacks4Pre = true;
+			}
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
 			Logs.d(S.Action.DEBUG, "Stage 08");
@@ -192,10 +197,6 @@ namespace BlueStacksTweaker5
 			Language.Load(BSTweakerReg.ReadLanguage());
 			Logs.d(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
-			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30")))
-			{
-				labelNotSupport.Visible = true;
-			}
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
 			if (Global.BlueStacks3N)
 			{
@@ -1190,7 +1191,7 @@ namespace BlueStacksTweaker5
 					buttonDisableUpdaterUnPatch.Enabled = !IsBlueStacksRunning && Global.pUpdaterState == UpdaterState.Patched;
 					buttonThemePatchOn.Enabled = !IsBlueStacksRunning && Global.pThemeState == ThemeState.NotPatched;
 					buttonThemePatchOff.Enabled = !IsBlueStacksRunning && Global.pThemeState == ThemeState.Patched;
-					buttonRootReconnect.Visible = true;
+					buttonRootReconnect.Visible = flag6;
 					buttonRootReconnect.Enabled = !IsBlueStacksRunning && flag6;
 				}
 				else
