@@ -21,10 +21,13 @@ namespace BlueStacksTweaker5
 
 		public void TabPageHelpers_Enter(object sender, EventArgs e)
 		{
-			Global.pPremiumState = Helpers.GetPremiumState();
-			Global.pPromoState = Helpers.GetPromoState();
-			Global.pUpdaterState = Helpers.GetUpdaterState();
-			Global.pThemeState = Helpers.GetThemeState();
+			if (!main.IsBlueStacksRunning)
+			{
+				Global.pPremiumState = Helpers.GetPremiumState();
+				Global.pPromoState = Helpers.GetPromoState();
+				Global.pUpdaterState = Helpers.GetUpdaterState();
+				Global.pThemeState = Helpers.GetThemeState();
+			}
 		}
 
 		internal void ButtonShell_Click(object sender, EventArgs e)

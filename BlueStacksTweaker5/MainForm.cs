@@ -50,7 +50,7 @@ namespace BlueStacksTweaker5
 
 		private Stopwatch sw = new Stopwatch();
 
-		private bool IsBlueStacksRunning;
+		public bool IsBlueStacksRunning;
 
 		public bool IsShown { get; set; }
 
@@ -1124,7 +1124,27 @@ namespace BlueStacksTweaker5
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
 			tabControlMain.Enabled = !Global.Worker.IsBusy && !Global.WorkerBusy;
+			if (!Global.WorkerTimer.IsBusy)
+			{
+				Global.stopwatchTotal.Restart();
+				Global.WorkerTimer = new BackgroundWorker
+				{
+					WorkerSupportsCancellation = true,
+					WorkerReportsProgress = true
+				};
+				Global.WorkerTimer.DoWork += WorkerTimer_DoWork;
+				Global.WorkerTimer.RunWorkerCompleted += WorkerTimer_RunWorkerCompleted;
+				Global.WorkerTimer.RunWorkerAsync();
+			}
+		}
+
+		private void WorkerTimer_DoWork(object sender, DoWorkEventArgs e)
+		{
 			IsBlueStacksRunning = Global.IsBlueStacksRunning;
+		}
+
+		private void WorkerTimer_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+		{
 			Global.BsServicesList.DataSource = Global.ListServices;
 			labelBlueStacksRunning.Text = Lng.BS_RUNNING;
 			pictureBoxBlueStacksRunning.Image = (IsBlueStacksRunning ? Resources.GreenSphere : Resources.RedSphere);

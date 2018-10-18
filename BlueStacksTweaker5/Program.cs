@@ -31,9 +31,9 @@ namespace BlueStacksTweaker5
 				array3 = array2;
 				foreach (string text2 in array3)
 				{
-					if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DLLs", text2 + ".dll")))
+					if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DLLs", text2 + ".dll")) && !File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, text2 + ".dll")))
 					{
-						MessageBox.Show("Please unpack all files from archive! (DLLs\\" + text2 + ".dll not found)");
+						MessageBox.Show("Please unpack all files from archive! (" + text2 + ".dll not found)");
 						Environment.Exit(1);
 						Application.Exit();
 					}

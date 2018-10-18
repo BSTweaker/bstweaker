@@ -59,7 +59,7 @@ namespace bs
 
 		private static BindingSource bsDataSizeList = new BindingSource();
 
-		public static List<BsServices.bsService> ListServices = new List<BsServices.bsService>();
+		public static BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
 
 		public static bool Refactoring { get; set; }
 
@@ -205,6 +205,8 @@ namespace bs
 			}
 		}
 
+		public static List<BsServices.bsService> ListServices = new List<BsServices.bsService>();
+
 		public static BackgroundWorker WorkerAdb
 		{
 			get
@@ -251,6 +253,10 @@ namespace bs
 		{
 			get
 			{
+				if (Refactoring)
+				{
+					Thread.Sleep(2500);
+				}
 				ListServices = BsServices.GetBsServicesList();
 				if (ListServices != null)
 				{
