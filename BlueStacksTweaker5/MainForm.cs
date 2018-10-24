@@ -147,7 +147,7 @@ namespace BlueStacksTweaker5
 			Logs.d(S.Action.DEBUG, "Stage 03");
 			if (!Global.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.31.xx");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.31.56");
 			}
 			else
 			{
@@ -184,7 +184,21 @@ namespace BlueStacksTweaker5
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Logs.d(S.Action.DEBUG, "Stage 07");
-			if (!(version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31")))
+			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31");
+			if (version.StartsWith("4.31"))
+			{
+				string[] array = version.Split('.');
+				if (array.Length > 2)
+				{
+					int result;
+					int.TryParse(array[2], out result);
+					if (result > 56)
+					{
+						flag = false;
+					}
+				}
+			}
+			if (!flag)
 			{
 				labelNotSupport.Visible = true;
 				Global.BlueStacks4Pre = true;
@@ -276,60 +290,73 @@ namespace BlueStacksTweaker5
 			Language.Save("English.xml");
 		}
 
-		private void checkBoxWriteToFile_CheckedChanged(object sender, EventArgs e)
+		private async void checkBoxWriteToFile_CheckedChanged(object sender, EventArgs e)
 		{
 			if (checkBoxWriteToFile.Checked)
 			{
 				Global.LogLevelCurrent = LogLevel.L_0;
 				LogBase.Log_ToFile = true;
-				try
+				Global.WorkerBusy = true;
+				Task task = new Task(() =>
 				{
-					StringBuilder stringBuilder = new StringBuilder();
-					object obj = new ManagementObjectSearcher("SELECT Caption FROM Win32_OperatingSystem").Get().Cast<ManagementObject>().Select((ManagementObject x) => x.GetPropertyValue("Caption"))
-						.FirstOrDefault();
-					obj = ((obj != null) ? obj.ToString() : "Unknown");
-					obj = string.Concat(obj, Environment.Is64BitOperatingSystem ? " x64" : " x86");
-					obj = string.Concat(obj, " ", Environment.OSVersion);
-					stringBuilder.AppendLine("WindowsVersion: " + obj);
-					stringBuilder.AppendLine("NET Version: " + Environment.Version.ToString());
-					stringBuilder.AppendLine("Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
-					stringBuilder.AppendLine("IsProcessElevated: " + isElevated.ToString());
-					stringBuilder.AppendLine("Environment: " + AppDomain.CurrentDomain.BaseDirectory);
-					stringBuilder.AppendLine("Phones db exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.MDB.Phones)).ToString());
-					stringBuilder.AppendLine("Utils exist: " + Directory.Exists(P.DIR.Tweaker.Utils).ToString());
-					stringBuilder.AppendLine("suX86 exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)).ToString());
-					stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker);
-					stringBuilder.AppendLine("HdCommonState: " + BsGUID.HdCommonStateChecker);
-					stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked);
-					stringBuilder.AppendLine("PremiumState: " + Helpers.GetPremiumState());
-					stringBuilder.AppendLine("PromoState: " + Helpers.GetPromoState());
-					stringBuilder.AppendLine("ThemeState: " + Helpers.GetThemeState());
-					stringBuilder.AppendLine("UpdaterState: " + Helpers.GetUpdaterState());
-					string guid = Info.Guid;
-					stringBuilder.AppendLine("GUID: " + guid);
-					stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
-					stringBuilder.AppendLine("AndroidID: " + Info.GetAndroidID(guid));
-					stringBuilder.AppendLine("WiFiMAC: " + Info.GetWiFiMAC(guid));
-					foreach (bBsStaticInfo bsStaticInfo in bBsStaticInfo.GetBsStaticInfoList())
+					try
 					{
-						stringBuilder.AppendLine(bsStaticInfo.ToString());
+						StringBuilder stringBuilder = new StringBuilder();
+						object obj = new ManagementObjectSearcher("SELECT Caption FROM Win32_OperatingSystem").Get().Cast<ManagementObject>().Select((ManagementObject x) => x.GetPropertyValue("Caption"))
+							.FirstOrDefault();
+						obj = ((obj != null) ? obj.ToString() : "Unknown");
+						obj = string.Concat(obj, Environment.Is64BitOperatingSystem ? " x64" : " x86");
+						obj = string.Concat(obj, " ", Environment.OSVersion);
+						stringBuilder.AppendLine("WindowsVersion: " + obj);
+						stringBuilder.AppendLine("NET Version: " + Environment.Version.ToString());
+						stringBuilder.AppendLine("Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
+						stringBuilder.AppendLine("IsProcessElevated: " + isElevated.ToString());
+						stringBuilder.AppendLine("Environment: " + AppDomain.CurrentDomain.BaseDirectory);
+						stringBuilder.AppendLine("Phones db exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.MDB.Phones)).ToString());
+						stringBuilder.AppendLine("Utils exist: " + Directory.Exists(P.DIR.Tweaker.Utils).ToString());
+						stringBuilder.AppendLine("suX86 exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)).ToString());
+						stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker);
+						stringBuilder.AppendLine("HdCommonState: " + BsGUID.HdCommonStateChecker);
+						stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked);
+						stringBuilder.AppendLine("PremiumState: " + Helpers.GetPremiumState());
+						stringBuilder.AppendLine("PromoState: " + Helpers.GetPromoState());
+						stringBuilder.AppendLine("ThemeState: " + Helpers.GetThemeState());
+						stringBuilder.AppendLine("UpdaterState: " + Helpers.GetUpdaterState());
+						string guid = Info.Guid;
+						stringBuilder.AppendLine("GUID: " + guid);
+						stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
+						stringBuilder.AppendLine("AndroidID: " + Info.GetAndroidID(guid));
+						stringBuilder.AppendLine("WiFiMAC: " + Info.GetWiFiMAC(guid));
+						foreach (bBsStaticInfo bsStaticInfo in bBsStaticInfo.GetBsStaticInfoList())
+						{
+							stringBuilder.AppendLine(bsStaticInfo.ToString());
+						}
+						Logs.L_3(S.Action.INFO + "\r\n", stringBuilder.ToString());
+						this.InvokeEx(() =>
+						{
+							gTabSettings.TabPageSettings_Enter(sender, e);
+							gTabGonfig.TabPageConfig_Enter(sender, e);
+							gTabUtils.TabPageUtils_Enter(sender, e);
+							gTabFileCommander.TabPageFileCommander_Enter(sender, e);
+						});
+						Logs.L_3(S.Action.INFO, "Get Info", true);
 					}
-					Logs.L_3(S.Action.INFO + "\r\n", stringBuilder.ToString());
-					gTabSettings.TabPageSettings_Enter(sender, e);
-					gTabGonfig.TabPageConfig_Enter(sender, e);
-					gTabUtils.TabPageUtils_Enter(sender, e);
-					gTabFileCommander.TabPageFileCommander_Enter(sender, e);
-					Logs.L_3(S.Action.INFO, "Get Info", true);
-					return;
-				}
-				catch (Exception e2)
+					catch (Exception e2)
+					{
+						Logs.E(S.Action.INFO, e2);
+					}
+				});
+				task.Start();
+				await task.ContinueWith(c =>
 				{
-					Logs.E(S.Action.INFO, e2);
-					return;
-				}
+					Global.WorkerBusy = false;
+				});
 			}
-			Global.LogLevelCurrent = LogLevel.L_4;
-			LogBase.Log_ToFile = false;
+			else
+			{
+				Global.LogLevelCurrent = LogLevel.L_4;
+				LogBase.Log_ToFile = false;
+			}
 		}
 
 		private void ToolStripDropDownButtonLng_Click(object sender, EventArgs e)
