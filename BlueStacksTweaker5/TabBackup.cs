@@ -279,7 +279,7 @@ namespace BlueStacksTweaker5
 
 		internal void ButtonOffAnimation_Click(object sender, EventArgs e)
 		{
-			bool flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global development_settings_enabled 1", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global window_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global transition_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 settings put global animator_duration_scale 0", Adb.Redirect.RedirectStandardError).Run());
+			bool flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " settings put global development_settings_enabled 1", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " settings put global window_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " settings put global transition_animation_scale 0", Adb.Redirect.RedirectStandardError).Run()) && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " settings put global animator_duration_scale 0", Adb.Redirect.RedirectStandardError).Run());
 			Logs.L_5(S.Action.DISABLE_ANIMATION, flag);
 		}
 	}

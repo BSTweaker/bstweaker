@@ -184,7 +184,7 @@ namespace bs2
 
 		public bool SendProp(string fileName)
 		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + fileName + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
+			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + fileName + "\" " + Global.anr + "/data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
 			Logs.L_4(S.Action.ADB, S.ADB.SET_PHONE, flag);
 			return flag;
 		}

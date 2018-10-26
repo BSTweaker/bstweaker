@@ -618,7 +618,7 @@ namespace bs
 				string text = null;
 				if (Adb.AdbConnected())
 				{
-					text = new Adb("shell \"echo \"\"\"select value from secure where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
+					text = new Adb("shell \"echo \"\"\"select value from secure where name = 'android_id';\"\"\" |" + Global.su0 + " sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
 				}
 				Logs.L_4(S.Action.ADB, S.ADB.GET_ANDROID_ID, text, !string.IsNullOrEmpty(text));
 				return text;
@@ -632,7 +632,7 @@ namespace bs
 					{
 						value = Utils.RandomHEX(16);
 					}
-					text = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |/system/xbin/bstk/su 0 sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
+					text = new Adb("shell \"echo \"\"\"update secure set value = '" + value + "' where name = 'android_id';\"\"\" |" + Global.su0 + " sqlite3 /data/data/com.android.providers.settings/databases/settings.db", Adb.Redirect.RedirectStandardOutput).Run();
 				}
 				Logs.L_4(S.Action.ADB, S.ADB.SET_ANDROID_ID, text, string.IsNullOrEmpty(text));
 			}
@@ -642,7 +642,7 @@ namespace bs
 		{
 			set
 			{
-				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Phones, value) + "\" /data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
+				bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Phones, value) + "\" " + Global.anr + "/data/.bluestacks.prop", Adb.Redirect.RedirectStandardError).Run().Contains("bytes") && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
 				Logs.L_4(S.Action.ADB, S.ADB.SET_PHONE, flag);
 				if (flag)
 				{
@@ -658,7 +658,7 @@ namespace bs
 				string result = string.Empty;
 				if (Adb.AdbConnected())
 				{
-					string[] array = new Adb("shell \" /system/xbin/bstk/su 0 cat /data/data/com.google.android.gms/shared_prefs/adid_settings.xml \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
+					string[] array = new Adb("shell \"" + Global.su0 + " cat /data/data/com.google.android.gms/shared_prefs/adid_settings.xml \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
 					foreach (string text in array)
 					{
 						string text2 = "<string name=\"adid_key\">";
@@ -676,7 +676,7 @@ namespace bs
 				bool flag = Adb.AdbConnected();
 				if (flag)
 				{
-					string value2 = new Adb("shell pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run();
+					string value2 = new Adb("shell " + Global.su0 + " pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run();
 					flag = string.IsNullOrEmpty(value2) | "Success".Equals(value2);
 				}
 				Logs.L_4(S.Action.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag);

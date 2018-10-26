@@ -43,7 +43,7 @@ namespace bs2
 		public void Chown(string owner, string group, bool recursive)
 		{
 			string text = (recursive ? "-R" : "");
-			new Adb("shell \"/system/xbin/bstk/su 0 busybox chown " + text + " " + owner + "." + group + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			new Adb("shell \"" + Global.su0 + " busybox chown " + text + " " + owner + "." + group + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 		}
 
 		public void Chown(string owner, string group)
@@ -53,20 +53,20 @@ namespace bs2
 
 		public void Chmod(string mode, bool recursive, bool dontSetExecute)
 		{
-			new Adb("shell \"/system/xbin/bstk/su 0 chmod " + mode + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			new Adb("shell \"" + Global.su0 + " chmod " + mode + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 			if (dontSetExecute)
 			{
 				string text = ((mode.Length == 4) ? mode.Substring(0, 1) : "");
 				text += mode.Substring(1).Replace("7", "6").Replace("5", "4")
 					.Replace("3", "2")
 					.Replace("1", "0");
-				new Adb("shell \"/system/xbin/bstk/su 0 find \\\"" + base.FullName + "\\\" -type d -exec chmod " + mode + " {} \\; \"", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell \"/system/xbin/bstk/su 0 find \\\"" + base.FullName + "\\\" -type f -exec chmod " + text + " {} \\; \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"" + Global.su0 + " find \\\"" + base.FullName + "\\\" -type d -exec chmod " + mode + " {} \\; \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"" + Global.su0 + " find \\\"" + base.FullName + "\\\" -type f -exec chmod " + text + " {} \\; \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			else
 			{
 				string text2 = (recursive ? "-R" : "");
-				new Adb("shell \"/system/xbin/bstk/su 0 busybox chmod " + text2 + " " + mode + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"" + Global.su0 + " busybox chmod " + text2 + " " + mode + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 		}
 
@@ -82,18 +82,18 @@ namespace bs2
 
 		public void RenameTo(string newFullName)
 		{
-			new Adb("shell \"/system/xbin/bstk/su 0 mv \\\"" + base.FullName + "\\\" \\\"" + newFullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			new Adb("shell \"" + Global.su0 + " mv \\\"" + base.FullName + "\\\" \\\"" + newFullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 		}
 
 		public override void Delete()
 		{
 			if (base.Type == FileInfoEx_FolderFile_Enums.Folder)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -rf \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardError).Run();
+				new Adb("shell \"" + Global.su0 + " rm -rf \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardError).Run();
 			}
 			else
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -f \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardError).Run();
+				new Adb("shell \"" + Global.su0 + " rm -f \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardError).Run();
 			}
 		}
 
@@ -106,7 +106,7 @@ namespace bs2
 		{
 			string fullName = base.FullName;
 			List<string> list = new List<string> { Name };
-			string[] array = new Adb("shell \"/system/xbin/bstk/su 0 du \\\"" + base.FullName + "\\\" | awk -F'\t' '{print $2}' \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
+			string[] array = new Adb("shell \"" + Global.su0 + " du \\\"" + base.FullName + "\\\" | awk -F'\t' '{print $2}' \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
 			foreach (string text in array)
 			{
 				if (!string.IsNullOrEmpty(text) && text.Length > base.FullName.Length)

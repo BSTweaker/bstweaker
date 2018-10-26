@@ -7,14 +7,14 @@ namespace bs
 	{
 		public static bool SendPress()
 		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell input press", Adb.Redirect.RedirectStandardOutput).Run());
+			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input press", Adb.Redirect.RedirectStandardOutput).Run());
 			Logs.L_3("Send press", flag);
 			return flag;
 		}
 
 		public static bool SendRoll(int X = 0, int Y = 0)
 		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell input roll " + X.ToString() + " " + Y.ToString(), Adb.Redirect.RedirectStandardOutput).Run());
+			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input roll " + X.ToString() + " " + Y.ToString(), Adb.Redirect.RedirectStandardOutput).Run());
 			Logs.L_3(string.Format("Send roll X:{0} Y:{1}", X, Y), flag);
 			return flag;
 		}
@@ -30,7 +30,7 @@ namespace bs
 				num = Y;
 				num2 = Global.X - X;
 			}
-			bool flag2 = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run());
+			bool flag2 = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run());
 			Logs.L_3(string.Format("Send tap X:{0} Y:{1} Inv:{2}", num, num2, flag), flag2);
 			return flag2;
 		}
@@ -40,7 +40,7 @@ namespace bs
 			int result = 0;
 			if (Adb.AdbConnected())
 			{
-				string input = new Adb("shell \"dumpsys input | grep 'SurfaceOrientation' | awk '{ print $2 }'\"", Adb.Redirect.RedirectStandardOutput).Run();
+				string input = new Adb("shell \"" + Global.su0 + " dumpsys input | grep 'SurfaceOrientation' | awk '{ print $2 }'\"", Adb.Redirect.RedirectStandardOutput).Run();
 				input = Regex.Replace(input, "[^\\d]", "", RegexOptions.Compiled);
 				if (input.Length > 1)
 				{
@@ -60,7 +60,7 @@ namespace bs
 				for (int i = 0; i < array.Length; i++)
 				{
 					string text = array[i];
-					if (!(flag = string.IsNullOrEmpty(new Adb("shell input text \"" + text + "\"", Adb.Redirect.RedirectStandardOutput).Run())))
+					if (!(flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input text \"" + text + "\"", Adb.Redirect.RedirectStandardOutput).Run())))
 					{
 						break;
 					}
@@ -79,7 +79,7 @@ namespace bs
 			bool flag = !CheckConnect || Adb.AdbConnected();
 			if (flag)
 			{
-				flag = string.IsNullOrEmpty(new Adb("shell input keyevent " + Keycode, Adb.Redirect.RedirectStandardOutput).Run());
+				flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input keyevent " + Keycode, Adb.Redirect.RedirectStandardOutput).Run());
 				if (Keycode != "SPACE")
 				{
 					Logs.L_3(string.Format("Send key:{0}", Keycode), flag);

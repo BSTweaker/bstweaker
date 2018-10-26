@@ -48,16 +48,16 @@ namespace bs
 			bool flag = Adb.AdbConnected();
 			if (Patch)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -f /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run();
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 440 /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 sqlite3 /data/data/com.bluestacks.gamepophome/databases/launcher.db 'DELETE from favorites;'\"", Adb.Redirect.RedirectStandardOutput).Run());
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -rf /data/data/com.bluestacks.gamepophome/shared_prefs/com.uncube.launcher3.pref.shortcut.xml \"", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell \"/system/xbin/bstk/su 0 killall -KILL com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"" + Global.su0 + " rm -f /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run();
+				flag &= string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " touch /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
+				flag &= string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 440 /data/data/com.bluestacks.gamepophome/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
+				flag &= string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " sqlite3 /data/data/com.bluestacks.gamepophome/databases/launcher.db 'DELETE from favorites;'\"", Adb.Redirect.RedirectStandardOutput).Run());
+				new Adb("shell \"" + Global.su0 + " rm -rf /data/data/com.bluestacks.gamepophome/shared_prefs/com.uncube.launcher3.pref.shortcut.xml \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"" + Global.su0 + " killall -KILL com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			else
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"" + Global.su0 + " pm clear com.bluestacks.gamepophome \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			Logs.L_5(S.Action.PREINSTALLED_SHORTCUTS, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
@@ -68,13 +68,13 @@ namespace bs
 			bool flag = Adb.AdbConnected();
 			if (Patch)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 rm -f /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run();
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 touch /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
-				flag &= string.IsNullOrEmpty(new Adb("shell \"/system/xbin/bstk/su 0 chmod 440 /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
+				new Adb("shell \"" + Global.su0 + " rm -f /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run();
+				flag &= string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " touch /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
+				flag &= string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 440 /data/data/com.bluestacks.home/files/APPS.json \"", Adb.Redirect.RedirectStandardOutput).Run());
 			}
 			else
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 pm clear com.bluestacks.home \"", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell \"" + Global.su0 + " pm clear com.bluestacks.home \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			Logs.L_5(S.Action.FRONTEND_BANNER, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
@@ -82,18 +82,18 @@ namespace bs
 
 		public static bool DisablePurchase(bool Patch)
 		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell am force-stop " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run());
-			new Adb("shell am force-stop " + S.APP.UncubeAccount, Adb.Redirect.RedirectStandardOutput).Run();
+			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " am force-stop " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run());
+			new Adb("shell " + Global.su0 + " am force-stop " + S.APP.UncubeAccount, Adb.Redirect.RedirectStandardOutput).Run();
 			if (Patch)
 			{
-				bool num = new Adb("shell /system/xbin/bstk/su -c pm block " + S.APP.UncubeAccount, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true");
-				bool flag2 = new Adb("shell /system/xbin/bstk/su -c pm block " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true");
+				bool num = new Adb("shell " + Global.su0 + " pm block " + S.APP.UncubeAccount, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true");
+				bool flag2 = new Adb("shell " + Global.su0 + " pm block " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true");
 				flag = num || flag2;
 			}
 			else
 			{
-				bool num2 = new Adb("shell /system/xbin/bstk/su -c pm unblock " + S.APP.UncubeAccount, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false");
-				bool flag3 = new Adb("shell /system/xbin/bstk/su -c pm unblock " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false");
+				bool num2 = new Adb("shell " + Global.su0 + " pm unblock " + S.APP.UncubeAccount, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false");
+				bool flag3 = new Adb("shell " + Global.su0 + " pm unblock " + S.APP.S2P, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false");
 				flag = num2 || flag3;
 			}
 			Logs.L_5(S.Action.WINDOW_OF_PURCHASE, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
@@ -102,8 +102,8 @@ namespace bs
 
 		public static bool GoogleSignin(bool Patch)
 		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell am force-stop " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run());
-			flag = (Patch ? ((!Global.BlueStacks3N) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm disable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: disabled"))) : ((!Global.BlueStacks3N) ? (flag & new Adb("shell /system/xbin/bstk/su 0 pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell /system/xbin/bstk/su 0 pm enable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: enabled"))));
+			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " am force-stop " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run());
+			flag = (Patch ? ((!Global.BlueStacks3N) ? (flag & new Adb("shell " + Global.su0 + " pm block " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: true")) : (flag & new Adb("shell " + Global.su0 + " pm disable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: disabled"))) : ((!Global.BlueStacks3N) ? (flag & new Adb("shell " + Global.su0 + " pm unblock " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new blocked state: false")) : (flag & new Adb("shell " + Global.su0 + " pm enable " + S.APP.SETUPWIZARD, Adb.Redirect.RedirectStandardOutput).Run().Contains("new state: enabled"))));
 			Logs.L_5(S.Action.GOOGLE_SIGN_IN, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
@@ -124,30 +124,30 @@ namespace bs
 					{
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 touch /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " touch /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 2000.2000 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " chown 2000.2000 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							string text = new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + "\" /system/xbin/su", Adb.Redirect.RedirectStandardError).Run();
+							string text = new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + "\" " + Global.anr + "/system/xbin/su", Adb.Redirect.RedirectStandardError).Run();
 							if (text.Contains("No such file or directory") | text.Contains("Operation not permitted"))
 							{
 								try
 								{
 									File.Copy(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86), Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86), true);
-									string text2 = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, P.FILE.SU_X86);
-									text = new Adb("shell \"/system/xbin/bstk/su 0 dd bs=" + Global.DDBlockSize + " if=" + text2 + " of=/system/xbin/su\"", Adb.Redirect.RedirectStandardOutput).Run();
+									string arg = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, P.FILE.SU_X86);
+									text = new Adb(string.Format("shell \"{0} dd bs={1} if={2} of=/system/xbin/su\"", Global.su0, Global.DDBlockSize, arg), Adb.Redirect.RedirectStandardOutput).Run();
 									if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86)))
 									{
 										File.Delete(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86));
@@ -164,15 +164,15 @@ namespace bs
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " chown 0.0 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
+							flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " chmod 06755 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 						}
 						if (flag)
 						{
-							flag = new Adb("shell ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("root");
+							flag = new Adb("shell " + Global.su0 + " ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("root");
 						}
 					}
 				}
@@ -180,24 +180,24 @@ namespace bs
 				{
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run());
+						flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run());
 					}
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run());
+						flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run());
 					}
-					new Adb("shell \"/system/xbin/bstk/su 0 rm -f /system/Check'\"", Adb.Redirect.RedirectStandardOutput).Run();
+					new Adb("shell \"" + Global.su0 + " rm -f /system/Check'\"", Adb.Redirect.RedirectStandardOutput).Run();
 					if (flag)
 					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -f /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
-					}
-					if (flag)
-					{
-						flag = string.IsNullOrEmpty(new Adb("shell /system/xbin/bstk/su 0 rm -f /system/bin/su", Adb.Redirect.RedirectStandardOutput).Run());
+						flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " rm -f /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run());
 					}
 					if (flag)
 					{
-						flag = new Adb("shell ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("such file");
+						flag = string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " rm -f /system/bin/su", Adb.Redirect.RedirectStandardOutput).Run());
+					}
+					if (flag)
+					{
+						flag = new Adb("shell " + Global.su0 + " ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("such file");
 					}
 				}
 			}
@@ -210,22 +210,22 @@ namespace bs
 			bool flag = Adb.AdbConnected();
 			if (flag)
 			{
-				new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 mkdir /system/bin/.ext", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 chown 0.0 /system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 chmod 06755 /system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 su --install", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 su --daemon&", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell /system/xbin/bstk/su 0 setenforce 0", Adb.Redirect.RedirectStandardOutput).Run();
-				flag = new Adb("shell ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("root");
+				new Adb("shell " + Global.su0 + " mount -o remount,rw /", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " mount -o remount,rw /system", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " mkdir /system/bin/.ext", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " dd if=/data/data/eu.chainfire.supersu/files/supersu.x86.pie.png of=/system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " chown 0.0 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " chmod 06755 /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " chown 0.0 /system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " chmod 06755 /system/xbin/daemonsu", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " chown 0.0 /system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " chmod 06755 /system/bin/.ext/.su", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " su --install", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " su --daemon&", Adb.Redirect.RedirectStandardOutput).Run();
+				new Adb("shell " + Global.su0 + " setenforce 0", Adb.Redirect.RedirectStandardOutput).Run();
+				flag = new Adb("shell " + Global.su0 + " ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("root");
 			}
 			Logs.L_5(S.Action.RootRepair, flag);
 			return flag;

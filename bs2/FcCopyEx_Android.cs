@@ -43,7 +43,7 @@ namespace bs2
 				List<string> subFolders = _from.GetSubFolders();
 				int result = 1;
 				int num = 0;
-				int.TryParse(new Adb("shell \"/system/xbin/bstk/su 0 find \\\"" + _from.FullName + "\\\" -type f | wc -l \"", Adb.Redirect.RedirectStandardOutput).Run(), out result);
+				int.TryParse(new Adb("shell \"" + Global.su0 + " find \\\"" + _from.FullName + "\\\" -type f | wc -l \"", Adb.Redirect.RedirectStandardOutput).Run(), out result);
 				foreach (string item in subFolders)
 				{
 					_token.ThrowIfCancellationRequested();
@@ -185,7 +185,7 @@ namespace bs2
 				{
 					eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
 				}
-				task = Task<string>.Factory.StartNew(() => new Adb(string.Format("shell \"/system/xbin/bstk/su 0 dd bs={0} if=\\\"{1}\\\" of=\\\"{2}\\\" \"", Global.DDBlockSize, _from.FullName, to.FullName), Adb.Redirect.RedirectStandardOutput).Run(), _token);
+				task = Task<string>.Factory.StartNew(() => new Adb(string.Format("shell \"{0} dd bs={1} if=\\\"{2}\\\" of=\\\"{3}\\\" \"", Global.su0, Global.DDBlockSize, _from.FullName, to.FullName), Adb.Redirect.RedirectStandardOutput).Run(), _token);
 				while (!task.IsCompleted)
 				{
 					_token.ThrowIfCancellationRequested();
@@ -226,8 +226,8 @@ namespace bs2
 			}
 			catch (OperationCanceledException)
 			{
-				new Adb("shell \"/system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-				new Adb("shell \"/system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				new Adb("shell \"" + Global.su0 + " kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				new Adb("shell \"" + Global.su0 + " kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 				if (task != null)
 				{
 					task.Wait();

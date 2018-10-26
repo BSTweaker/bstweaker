@@ -105,6 +105,10 @@ namespace bs
 				stringBuilder.Append(value).Append(":");
 			}
 			stringBuilder.Append(result);
+			if (!string.IsNullOrEmpty(Global.anr))
+			{
+				stringBuilder.Replace(Global.anr, "");
+			}
 			return stringBuilder.ToString();
 		}
 	}

@@ -7,7 +7,7 @@ namespace bs
 	{
 		public static bool SoftReboot()
 		{
-			bool flag = Adb.AdbConnected() && new Adb("shell /system/xbin/bstk/su 0 am restart", Adb.Redirect.RedirectStandardOutput).Run().Contains("Restart the system");
+			bool flag = Adb.AdbConnected() && new Adb("shell " + Global.su0 + " am restart", Adb.Redirect.RedirectStandardOutput).Run().Contains("Restart the system");
 			Logs.L_3(S.Action.Reboot, flag);
 			return flag;
 		}

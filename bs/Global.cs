@@ -35,6 +35,8 @@ namespace bs
 
 		private static string siteAddress;
 
+		public static bool BlueStacksAdbLocked { get; set; } = false;
+
 		private static LogLevel logLevelCurrent = LogLevel.L_4;
 
 		private static LogLevel logLevelMessage = LogLevel.L_5;
@@ -59,9 +61,27 @@ namespace bs
 
 		private static BindingSource bsDataSizeList = new BindingSource();
 
-		public static BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
-
 		public static bool Refactoring { get; set; }
+
+		public static string anr
+		{
+			get
+			{
+				if (BlueStacksAdbLocked)
+				{
+					return "/data/anr/../..";
+				}
+				return "";
+			}
+		}
+
+		public static string su0
+		{
+			get
+			{
+				return anr + "/system/xbin/bstk/su 0 ";
+			}
+		}
 
 		public static int AutoCheck
 		{
@@ -74,6 +94,8 @@ namespace bs
 				autoCheck = value;
 			}
 		}
+
+		public static BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
 
 		public static bool BlueStacks3 { get; set; }
 

@@ -587,7 +587,7 @@ namespace bs
 			for (int i = 0; i < array.Length; i++)
 			{
 				string text = array[i];
-				flag &= string.IsNullOrEmpty(new Adb("shell \"input text " + text + "\"", Adb.Redirect.RedirectStandardOutput).Run());
+				flag &= string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " input text " + text + "\"", Adb.Redirect.RedirectStandardOutput).Run());
 				if (i < array.Length - 1)
 				{
 					flag &= SendKey("SPACE");
@@ -610,14 +610,14 @@ namespace bs
 				num = Y;
 				num2 = new Resolution().Read().GuestWidth - X;
 			}
-			string text = new Adb("shell input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run();
+			string text = new Adb("shell " + Global.su0 + " input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run();
 			Logs.L_5(S.Action.SEND_TEXT, text, string.IsNullOrEmpty(text));
 			return string.IsNullOrEmpty(text);
 		}
 
 		public static bool SendKey(string Keycode)
 		{
-			return string.IsNullOrEmpty(new Adb("shell input keyevent " + Keycode, Adb.Redirect.RedirectStandardOutput).Run());
+			return string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input keyevent " + Keycode, Adb.Redirect.RedirectStandardOutput).Run());
 		}
 	}
 }

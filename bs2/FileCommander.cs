@@ -32,7 +32,7 @@ namespace bs2
 					for (int i = 0; i <= countOfIteration; i++)
 					{
 						string arg = partition + "/Tmp/zero_" + i + "_" + Utils.RandomHEX(4);
-						answer = new Adb(string.Format("shell \"/system/xbin/bstk/su 0 dd count=20 bs={0} if=/dev/zero of={1}\"", Global.DDBlockSize, arg), Adb.Redirect.RedirectStandardOutput).Run();
+						answer = new Adb(string.Format("shell \"{0} dd count=20 bs={1} if=/dev/zero of={2}\"", Global.su0, Global.DDBlockSize, arg), Adb.Redirect.RedirectStandardOutput).Run();
 						if (answer.Contains("No space"))
 						{
 							result = ReturnCode.OK;
@@ -77,8 +77,8 @@ namespace bs2
 			{
 				Logs.E(S.Action.COMPRESS, e2);
 			}
-			answer = new Adb("shell \"/system/xbin/bstk/su 0 kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-			answer = new Adb("shell \"/system/xbin/bstk/su 0 kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			answer = new Adb("shell \"" + Global.su0 + " kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			answer = new Adb("shell \"" + Global.su0 + " kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 			return result;
 		}
 
@@ -97,7 +97,7 @@ namespace bs2
 		public string CreateFolderBS(string FullFolderName)
 		{
 			bool flag = false;
-			string text = new Adb("shell \"/system/xbin/bstk/su 0 mkdir \\\"" + FullFolderName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			string text = new Adb("shell \"" + Global.su0 + " mkdir \\\"" + FullFolderName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 			flag = string.IsNullOrEmpty(text) || text.Contains("File exists");
 			Logs.L_5(S.Action.CREATE_FOLDER, FullFolderName, text, flag);
 			return text;
@@ -106,7 +106,7 @@ namespace bs2
 		internal long GetFileSizeInAndroid(string FileName)
 		{
 			long result = 0L;
-			string text = new Adb("shell \"/system/xbin/bstk/su 0 stat \\\"" + FileName + "\\\" | grep Size \"", Adb.Redirect.RedirectStandardOutput).Run();
+			string text = new Adb("shell \"" + Global.su0 + " stat \\\"" + FileName + "\\\" | grep Size \"", Adb.Redirect.RedirectStandardOutput).Run();
 			if (!text.Contains("No such file or directory"))
 			{
 				string pattern = "Size:[^0-9]{0,10}([0-9]{1,20}).*Blocks";
@@ -251,7 +251,7 @@ namespace bs2
 				}
 				else
 				{
-					string[] array = new Adb("shell \"/system/xbin/bstk/su 0 df \\\"" + pathRoot + "\\\" | awk '{print $4'} \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
+					string[] array = new Adb("shell \"" + Global.su0 + " df \\\"" + pathRoot + "\\\" | awk '{print $4'} \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
 					if (Global.BlueStacks3N)
 					{
 						if (array.Length >= 3)
@@ -283,7 +283,7 @@ namespace bs2
 				}
 				else
 				{
-					string[] array = new Adb("shell \"/system/xbin/bstk/su 0 df " + path + " | awk '{print $2'} \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
+					string[] array = new Adb("shell \"" + Global.su0 + " df " + path + " | awk '{print $2'} \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
 					if (Global.BlueStacks3N)
 					{
 						if (array.Length >= 3)
@@ -305,7 +305,8 @@ namespace bs2
 
 		public void RemountSystem()
 		{
-			new Adb("shell \"/system/xbin/bstk/su 0 mount -o remount,rw / & /system/xbin/bstk/su 0 mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run();
+			new Adb("shell \"" + Global.su0 + " mount -o remount,rw / \"", Adb.Redirect.RedirectStandardOutput).Run();
+			new Adb("shell \"" + Global.su0 + " mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run();
 		}
 	}
 }

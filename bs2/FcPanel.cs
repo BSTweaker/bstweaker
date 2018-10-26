@@ -83,7 +83,7 @@ namespace bs2
 		public List<FileInfoEx_Android> GetListDirectoryAndFileAndroid(string Folder)
 		{
 			List<FileInfoEx_Android> list = new List<FileInfoEx_Android>();
-			string text = new Adb("shell \"/system/xbin/bstk/su 0 ls -la \\\"" + Folder + "\\\" |  awk '{OFS=\"\"|\"\"\"\"; $1=$1}{print}'\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			string text = new Adb("shell \"" + Global.su0 + " ls -la \\\"" + Folder + "\\\" |  awk '{OFS=\"\"|\"\"\"\"; $1=$1}{print}'\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 			FileInfoEx_Android parentInfoAndroid = GetParentInfoAndroid(Folder);
 			string[] array = text.Split('\r', '\n');
 			foreach (string text2 in array)
@@ -179,7 +179,7 @@ namespace bs2
 			string owner = "0";
 			string text2 = "0";
 			string attr = "0755";
-			string[] array = new Adb("shell \"/system/xbin/bstk/su 0 stat \\\"" + text + "\\\" |  grep Access\"", Adb.Redirect.RedirectStandardOutput).Run().Split('|');
+			string[] array = new Adb("shell \"" + Global.su0 + " stat \\\"" + text + "\\\" |  grep Access\"", Adb.Redirect.RedirectStandardOutput).Run().Split('|');
 			if (array.Length != 0)
 			{
 				string pattern = "Uid:[^0-9]{0,10}([0-9]{1,5}).*Gid";
@@ -280,7 +280,7 @@ namespace bs2
 			list.Add(new Owner(9997, "everybody"));
 			list.Add(new Owner(9998, "misc"));
 			list.Add(new Owner(9999, "nobody"));
-			string[] array = new Adb("shell \" /system/xbin/bstk/su 0 cat /data/system/packages.list | awk '{OFS=\"\"|\"\"\"\"; print $1,$2}' \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
+			string[] array = new Adb("shell \"" + Global.su0 + " cat /data/system/packages.list | awk '{OFS=\"\"|\"\"\"\"; print $1,$2}' \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
 			foreach (string text in array)
 			{
 				if (text.Contains("|") && text.Split('|').Length >= 2)
