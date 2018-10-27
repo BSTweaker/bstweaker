@@ -35,6 +35,10 @@ namespace BlueStacksTweaker5
 			{
 				UnlockRoot((Instance)array[1]);
 			}
+			else if (array[0].ToString() == "Lock")
+			{
+				LockRoot((Instance)array[1]);
+			}
 			else
 			{
 				Helpers.Root(Convert.ToBoolean(array[0].ToString()));
@@ -114,6 +118,27 @@ namespace BlueStacksTweaker5
 				Logs.E("Unlock", e);
 			}
 			Logs.L_4("Unlock", flag);
+		}
+
+		public static void LockRoot(Instance instance)
+		{
+			bool flag = false;
+			Bs.ForceKillAll();
+			Global.tokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.tokenSource.Token;
+			try
+			{
+				new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium " + Path.Combine(Info.DataDir, "Android", "Root.vdi"), Redirect.RedirectStandardError, token).RunWithReturnCode();
+				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
+				Thread.Sleep(100);
+				new VBox(" closemedium \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\" --delete", Redirect.RedirectStandardError, token).RunWithReturnCode("100%");
+				flag = !File.Exists(Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi"));
+			}
+			catch (Exception e)
+			{
+				Logs.E("Lock", e);
+			}
+			Logs.L_4("Lock", flag);
 		}
 
 		internal async void buttonRootReconnect_Click(object sender, EventArgs e)

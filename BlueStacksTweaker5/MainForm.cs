@@ -149,7 +149,7 @@ namespace BlueStacksTweaker5
 			Logs.d(S.Action.DEBUG, "Stage 03");
 			if (!Global.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.31.56");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.31");
 			}
 			else
 			{
@@ -519,12 +519,7 @@ namespace BlueStacksTweaker5
 			gTabHelpers.ButtonPreinstalledShortcuts_Click(sender, e);
 		}
 
-		private void buttonRootOn_Click(object sender, EventArgs e)
-		{
-			gTabRoot.ButtonRoot_Click(sender, e);
-		}
-
-		private void buttonRootOff_Click(object sender, EventArgs e)
+		private void buttonRootOnOff_Click(object sender, EventArgs e)
 		{
 			gTabRoot.ButtonRoot_Click(sender, e);
 		}
@@ -1264,6 +1259,7 @@ namespace BlueStacksTweaker5
 					bool flag14 = Info.IsRootUnlocked == RootState.Unlocked;
 					buttonRootUnlock.Visible = !flag14;
 					buttonRootUnlock.Enabled = !IsBlueStacksRunning && !flag14;
+					buttonRootLock.Enabled = !IsBlueStacksRunning && flag14;
 					Button button10 = buttonRootOn;
 					enabled = buttonRootOff.Enabled = flag14 && IsBlueStacksRunning && Global.IsAdbConnected;
 					button10.Enabled = enabled;
