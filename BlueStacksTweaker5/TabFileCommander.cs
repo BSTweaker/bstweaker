@@ -34,11 +34,18 @@ namespace BlueStacksTweaker5
 			main = Main;
 			DataGridSettings(main.dataGridViewFCLeft, true);
 			DataGridSettings(main.dataGridViewFCRight, false);
-			string pathRoot = Path.GetPathRoot(P.DIR.BS.SharedFolder);
-			CurrentPathFCLeft = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.Folder, pathRoot);
-			CurrentPathFCRight = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, "/")
+			string text = Path.GetPathRoot(P.DIR.BS.SharedFolder);
+			string text2 = BSTweakerReg.ReadLastDirectoryLeft();
+			if (!string.IsNullOrEmpty(text2) && Directory.Exists(text2) && Path.GetPathRoot(text2) == text)
 			{
-				Parent = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, "/"),
+				text = text2;
+			}
+			string text3 = BSTweakerReg.ReadLastDirectoryRight();
+			string fullPath = ((string.IsNullOrEmpty(text3) | !text3.Contains("/")) ? "/" : text3);
+			CurrentPathFCLeft = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.Folder, text);
+			CurrentPathFCRight = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, fullPath)
+			{
+				Parent = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, fullPath),
 				Length = -1L
 			};
 			main.labelFCLeft.Text = CurrentPathFCLeft.FullName;

@@ -241,7 +241,7 @@ namespace bs
 
 			public static string Images { get; set; }
 
-			public static string Log { get; set; }
+			public static string Log { get; set; } = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 
 			public static string LocalData { get; set; }
 		}

@@ -245,10 +245,13 @@ namespace bs
 						File.Delete(text);
 					}
 					flag = text2.Contains("Success");
+					Logs.L_1(S.Action.ROOT, "Install SuperSu", text2, flag);
 				}
 				else
 				{
-					flag = new Adb("install -r \"" + FullPath, Adb.Redirect.RedirectStandardOutput).Run().Contains("Success");
+					string text3 = new Adb("install -r \"" + FullPath, Adb.Redirect.RedirectStandardOutput).Run();
+					flag = text3.Contains("Success");
+					Logs.L_1(S.Action.ROOT, "Install SuperSu", text3, flag);
 				}
 			}
 			Logs.L_5(S.Action.INSTALL_APP, PackageName, flag);

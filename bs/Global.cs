@@ -11,17 +11,17 @@ namespace bs
 {
 	public class Global
 	{
-		public static bool Debug = false;
+		public static bool Debug { get; set; } = false;
 
 		public static bool WorkerBusy = false;
 
 		public static CancellationTokenSource tokenSource = null;
 
-		public static Stopwatch stopwatchTotal = new Stopwatch();
-
 		public static int X;
 
 		public static int Y;
+
+		public static Stopwatch stopwatchTotal = new Stopwatch();
 
 		public static App appSuperSu = new App
 		{
@@ -31,15 +31,11 @@ namespace bs
 			FullPath = Path.Combine(P.DIR.Tweaker.Utils, "SuperSU_v2.79.apk")
 		};
 
-		private static int autoCheck = 2;
-
 		private static string siteAddress;
 
+		private static int autoCheck = 2;
+
 		public static bool BlueStacksAdbLocked { get; set; } = false;
-
-		private static LogLevel logLevelCurrent = LogLevel.L_4;
-
-		private static LogLevel logLevelMessage = LogLevel.L_5;
 
 		private static BackgroundWorker worker = new BackgroundWorker();
 
@@ -95,7 +91,7 @@ namespace bs
 			}
 		}
 
-		public static BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
+		public static LogLevel LogLevelCurrent { get; set; } = LogLevel.L_4;
 
 		public static bool BlueStacks3 { get; set; }
 
@@ -155,29 +151,9 @@ namespace bs
 
 		public static bool IsStopUpdate { get; set; }
 
-		public static LogLevel LogLevelCurrent
-		{
-			get
-			{
-				return logLevelCurrent;
-			}
-			set
-			{
-				logLevelCurrent = value;
-			}
-		}
+		public static LogLevel LogLevelMessage { get; set; } = LogLevel.L_5;
 
-		public static LogLevel LogLevelMessage
-		{
-			get
-			{
-				return logLevelMessage;
-			}
-			set
-			{
-				logLevelMessage = value;
-			}
-		}
+		public static BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
 
 		public static BindingSource BsServicesList
 		{

@@ -189,6 +189,7 @@ namespace BlueStacksTweaker5
 			this.buttonUtilsCompressFull = new System.Windows.Forms.Button();
 			this.labelStartBSForUseUtilsCompress = new System.Windows.Forms.Label();
 			this.tabPageHelpers = new System.Windows.Forms.TabPage();
+			this.pictureBox1 = new System.Windows.Forms.PictureBox();
 			this.label1 = new System.Windows.Forms.Label();
 			this.panelDisableWindow = new System.Windows.Forms.Panel();
 			this.buttonPreinstalledShortcutsRemove = new System.Windows.Forms.Button();
@@ -350,6 +351,7 @@ namespace BlueStacksTweaker5
 			this.groupBoxFactoryReset.SuspendLayout();
 			this.groupBoxCompress.SuspendLayout();
 			this.tabPageHelpers.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)this.pictureBox1).BeginInit();
 			this.panelDisableWindow.SuspendLayout();
 			this.groupBox10.SuspendLayout();
 			this.groupBoxHelpers.SuspendLayout();
@@ -400,7 +402,7 @@ namespace BlueStacksTweaker5
 			toolStripStatusLabel.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
 			this.statusStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
 			this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[6] { this.toolStripStatusLabelLog, this.toolStripStatusLabel1, toolStripStatusLabel, this.toolStripStatusLabel4PDA, this.toolStripStatusLabelBSTweaker, this.toolStripDropDownButtonLng });
-			this.statusStrip.Location = new System.Drawing.Point(0, 350);
+			this.statusStrip.Location = new System.Drawing.Point(0, 349);
 			this.statusStrip.Name = "statusStrip";
 			this.statusStrip.Size = new System.Drawing.Size(684, 22);
 			this.statusStrip.SizingGrip = false;
@@ -592,7 +594,7 @@ namespace BlueStacksTweaker5
 			this.panelBotttomInstance.Controls.Add(this.checkBoxWithChild);
 			this.panelBotttomInstance.Controls.Add(this.comboBoxInstance);
 			this.panelBotttomInstance.Controls.Add(this.checkBoxWriteToFile);
-			this.panelBotttomInstance.Location = new System.Drawing.Point(3, 321);
+			this.panelBotttomInstance.Location = new System.Drawing.Point(3, 320);
 			this.panelBotttomInstance.Name = "panelBotttomInstance";
 			this.panelBotttomInstance.Size = new System.Drawing.Size(676, 26);
 			this.panelBotttomInstance.TabIndex = 12;
@@ -1770,6 +1772,7 @@ namespace BlueStacksTweaker5
 			this.labelStartBSForUseUtilsCompress.Size = new System.Drawing.Size(124, 13);
 			this.labelStartBSForUseUtilsCompress.TabIndex = 6;
 			this.labelStartBSForUseUtilsCompress.Text = "Start BlueStacks for use!";
+			this.tabPageHelpers.Controls.Add(this.pictureBox1);
 			this.tabPageHelpers.Controls.Add(this.label1);
 			this.tabPageHelpers.Controls.Add(this.panelDisableWindow);
 			this.tabPageHelpers.Controls.Add(this.groupBox10);
@@ -1781,8 +1784,15 @@ namespace BlueStacksTweaker5
 			this.tabPageHelpers.TabIndex = 2;
 			this.tabPageHelpers.Text = "Helpers";
 			this.tabPageHelpers.UseVisualStyleBackColor = true;
+			this.pictureBox1.BackgroundImage = BlueStacksTweaker5.Properties.Resources.LookUp;
+			this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+			this.pictureBox1.Location = new System.Drawing.Point(165, 3);
+			this.pictureBox1.Name = "pictureBox1";
+			this.pictureBox1.Size = new System.Drawing.Size(48, 60);
+			this.pictureBox1.TabIndex = 16;
+			this.pictureBox1.TabStop = false;
 			this.label1.AutoSize = true;
-			this.label1.Location = new System.Drawing.Point(95, 50);
+			this.label1.Location = new System.Drawing.Point(124, 66);
 			this.label1.Name = "label1";
 			this.label1.Size = new System.Drawing.Size(121, 13);
 			this.label1.TabIndex = 15;
@@ -2887,7 +2897,7 @@ namespace BlueStacksTweaker5
 			this.tabPageMain.Location = new System.Drawing.Point(4, 22);
 			this.tabPageMain.Name = "tabPageMain";
 			this.tabPageMain.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageMain.Size = new System.Drawing.Size(672, 290);
+			this.tabPageMain.Size = new System.Drawing.Size(672, 289);
 			this.tabPageMain.TabIndex = 0;
 			this.tabPageMain.Text = "Main";
 			this.tabPageMain.UseVisualStyleBackColor = true;
@@ -2901,7 +2911,7 @@ namespace BlueStacksTweaker5
 			this.groupBoxStaticInfo.Controls.Add(this.dataGridViewStaticInfo);
 			this.groupBoxStaticInfo.Location = new System.Drawing.Point(6, 6);
 			this.groupBoxStaticInfo.Name = "groupBoxStaticInfo";
-			this.groupBoxStaticInfo.Size = new System.Drawing.Size(419, 275);
+			this.groupBoxStaticInfo.Size = new System.Drawing.Size(419, 274);
 			this.groupBoxStaticInfo.TabIndex = 4;
 			this.groupBoxStaticInfo.TabStop = false;
 			this.groupBoxStaticInfo.Text = "Info";
@@ -2948,7 +2958,7 @@ namespace BlueStacksTweaker5
 			this.labelNotSupport.Visible = false;
 			this.groupBoxDiskSize.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.groupBoxDiskSize.Controls.Add(this.dataGridViewDiskSize);
-			this.groupBoxDiskSize.Location = new System.Drawing.Point(3, 170);
+			this.groupBoxDiskSize.Location = new System.Drawing.Point(3, 169);
 			this.groupBoxDiskSize.Name = "groupBoxDiskSize";
 			this.groupBoxDiskSize.Size = new System.Drawing.Size(410, 99);
 			this.groupBoxDiskSize.TabIndex = 3;
@@ -2969,7 +2979,7 @@ namespace BlueStacksTweaker5
 			this.dataGridViewStaticInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			this.dataGridViewStaticInfo.Location = new System.Drawing.Point(3, 16);
 			this.dataGridViewStaticInfo.Name = "dataGridViewStaticInfo";
-			this.dataGridViewStaticInfo.Size = new System.Drawing.Size(413, 256);
+			this.dataGridViewStaticInfo.Size = new System.Drawing.Size(413, 255);
 			this.dataGridViewStaticInfo.TabIndex = 2;
 			this.groupBoxActions.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
 			this.groupBoxActions.Controls.Add(this.buttonForceKillBS);
@@ -3027,7 +3037,7 @@ namespace BlueStacksTweaker5
 			this.buttonStartBS.Click += new System.EventHandler(buttonStartBS_Click);
 			this.groupBoxServices.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 			this.groupBoxServices.Controls.Add(this.dataGridViewServices);
-			this.groupBoxServices.Location = new System.Drawing.Point(431, 176);
+			this.groupBoxServices.Location = new System.Drawing.Point(431, 175);
 			this.groupBoxServices.Name = "groupBoxServices";
 			this.groupBoxServices.Size = new System.Drawing.Size(234, 105);
 			this.groupBoxServices.TabIndex = 0;
@@ -3056,7 +3066,7 @@ namespace BlueStacksTweaker5
 			this.tabControlMain.Location = new System.Drawing.Point(3, 3);
 			this.tabControlMain.Name = "tabControlMain";
 			this.tabControlMain.SelectedIndex = 0;
-			this.tabControlMain.Size = new System.Drawing.Size(680, 316);
+			this.tabControlMain.Size = new System.Drawing.Size(680, 315);
 			this.tabControlMain.TabIndex = 0;
 			this.tabPageRoot.Controls.Add(this.groupBox9);
 			this.tabPageRoot.Location = new System.Drawing.Point(4, 22);
@@ -3068,7 +3078,7 @@ namespace BlueStacksTweaker5
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
-			base.ClientSize = new System.Drawing.Size(684, 372);
+			base.ClientSize = new System.Drawing.Size(684, 371);
 			base.Controls.Add(this.panelBotttomInstance);
 			base.Controls.Add(this.panelStatus);
 			base.Controls.Add(this.tabControlMain);
@@ -3079,6 +3089,7 @@ namespace BlueStacksTweaker5
 			base.Name = "MainForm";
 			base.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
 			this.Text = "Form";
+			base.FormClosing += new System.Windows.Forms.FormClosingEventHandler(MainForm_FormClosing);
 			base.Load += new System.EventHandler(MainForm_Load);
 			base.Shown += new System.EventHandler(MainForm_Shown);
 			base.Resize += new System.EventHandler(MainForm_Resize);
@@ -3132,6 +3143,7 @@ namespace BlueStacksTweaker5
 			this.groupBoxCompress.PerformLayout();
 			this.tabPageHelpers.ResumeLayout(false);
 			this.tabPageHelpers.PerformLayout();
+			((System.ComponentModel.ISupportInitialize)this.pictureBox1).EndInit();
 			this.panelDisableWindow.ResumeLayout(false);
 			this.groupBox10.ResumeLayout(false);
 			this.groupBox10.PerformLayout();
@@ -3731,5 +3743,7 @@ namespace BlueStacksTweaker5
 		private Label label2;
 
 		internal Button buttonRootLock;
+
+		private PictureBox pictureBox1;
 	}
 }

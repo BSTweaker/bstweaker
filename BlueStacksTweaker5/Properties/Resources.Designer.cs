@@ -107,6 +107,14 @@ namespace BlueStacksTweaker5.Properties
 			}
 		}
 
+		internal static Bitmap LookUp
+		{
+			get
+			{
+				return (Bitmap)ResourceManager.GetObject("LookUp", resourceCulture);
+			}
+		}
+
 		internal static Bitmap Off
 		{
 			get

@@ -22,25 +22,13 @@ namespace bs
 			NotConnected
 		}
 
-		private static bool realPhone = false;
-
-		private static string specificDevice;
+		private static string specificDevice = null;
 
 		private ProcessStartInfo psi;
 
 		private Redirect redirect;
 
-		public static bool RealPhone
-		{
-			get
-			{
-				return realPhone;
-			}
-			set
-			{
-				realPhone = value;
-			}
-		}
+		public static bool RealPhone { get; set; }
 
 		public static string SpecificDevice
 		{

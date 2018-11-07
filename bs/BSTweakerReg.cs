@@ -78,6 +78,22 @@ namespace bs
 			}
 		}
 
+		internal static BsRegistry.BsRegSummary LastDirectoryLeft
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "LastDirectoryLeft", RegistryValueKind.String);
+			}
+		}
+
+		internal static BsRegistry.BsRegSummary LastDirectoryRight
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "LastDirectoryRight", RegistryValueKind.String);
+			}
+		}
+
 		public static void WritePhone(string value)
 		{
 			BsRegistry.Write(Phone, value);
@@ -147,6 +163,26 @@ namespace bs
 		public static void WriteLastCheckUpdate(DateTime value)
 		{
 			BsRegistry.Write(LastCheckUpdate, value.ToString());
+		}
+
+		public static void WriteLastDirectoryLeft(string value)
+		{
+			BsRegistry.Write(LastDirectoryLeft, value);
+		}
+
+		public static string ReadLastDirectoryLeft()
+		{
+			return (string)BsRegistry.Read(LastDirectoryLeft);
+		}
+
+		public static void WriteLastDirectoryRight(string value)
+		{
+			BsRegistry.Write(LastDirectoryRight, value);
+		}
+
+		public static string ReadLastDirectoryRight()
+		{
+			return (string)BsRegistry.Read(LastDirectoryRight);
 		}
 	}
 }

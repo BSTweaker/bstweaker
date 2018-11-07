@@ -142,11 +142,11 @@ namespace BlueStacksTweaker5
 
 		private void Go()
 		{
-			Logs.d(S.Action.DEBUG, "Stage 01");
+			Logs.D(S.Action.DEBUG, "Stage 01");
 			InitializeComponent();
-			Logs.d(S.Action.DEBUG, "Stage 02");
+			Logs.D(S.Action.DEBUG, "Stage 02");
 			VisualStyle.Buttons(tabPageBackup);
-			Logs.d(S.Action.DEBUG, "Stage 03");
+			Logs.D(S.Action.DEBUG, "Stage 03");
 			if (!Global.Debug)
 			{
 				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.31");
@@ -168,7 +168,7 @@ namespace BlueStacksTweaker5
 				buttonFree.Visible = true;
 				button1.Visible = true;
 			}
-			Logs.d(S.Action.DEBUG, "Stage 05");
+			Logs.D(S.Action.DEBUG, "Stage 05");
 			Timer timer = new Timer();
 			timer.Enabled = true;
 			timer.Interval = 1000;
@@ -179,13 +179,13 @@ namespace BlueStacksTweaker5
 				Interval = 1000
 			};
 			timerAdb.Tick += TimerAdb_Tick;
-			Logs.d(S.Action.DEBUG, "Stage 06");
+			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = Info.Version;
 			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
-			Logs.d(S.Action.DEBUG, "Stage 07");
+			Logs.D(S.Action.DEBUG, "Stage 07");
 			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31");
 			if (version.StartsWith("4.31"))
 			{
@@ -207,11 +207,11 @@ namespace BlueStacksTweaker5
 			}
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
-			Logs.d(S.Action.DEBUG, "Stage 08");
+			Logs.D(S.Action.DEBUG, "Stage 08");
 			OnLoadInitialize(this, new EventArgs());
-			Logs.d(S.Action.DEBUG, "Stage 09");
+			Logs.D(S.Action.DEBUG, "Stage 09");
 			Language.Load(BSTweakerReg.ReadLanguage());
-			Logs.d(S.Action.DEBUG, "Stage 10");
+			Logs.D(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
 			if (Global.BlueStacks3N)
@@ -249,7 +249,7 @@ namespace BlueStacksTweaker5
 			}
 			string radioIndex = BSTweakerReg.ReadCheckUpdateTimer();
 			SetRadioIndex(radioIndex);
-			Logs.d(S.Action.DEBUG, "Stage END");
+			Logs.D(S.Action.DEBUG, "Stage END");
 		}
 
 		private void SetRadioIndex(string index)
@@ -265,27 +265,27 @@ namespace BlueStacksTweaker5
 
 		public void OnLoadInitialize(object sender, EventArgs e)
 		{
-			Logs.d(S.Action.DEBUG, "Stage 08/01");
+			Logs.D(S.Action.DEBUG, "Stage 08/01");
 			gTabMain = new TabMain(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/02");
+			Logs.D(S.Action.DEBUG, "Stage 08/02");
 			gTabSettings = new TabSettings(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/03");
+			Logs.D(S.Action.DEBUG, "Stage 08/03");
 			gTabGonfig = new TabConfig(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/04");
+			Logs.D(S.Action.DEBUG, "Stage 08/04");
 			gTabHelpers = new TabHelpers(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/05");
+			Logs.D(S.Action.DEBUG, "Stage 08/05");
 			gTabFileCommander = new TabFileCommander(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/06");
+			Logs.D(S.Action.DEBUG, "Stage 08/06");
 			gTabUtils = new TabUtils(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/07");
+			Logs.D(S.Action.DEBUG, "Stage 08/07");
 			gTabOem = new TabOem(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/08");
+			Logs.D(S.Action.DEBUG, "Stage 08/08");
 			gTabAbout = new TabAbout(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/09");
+			Logs.D(S.Action.DEBUG, "Stage 08/09");
 			gTabBackup = new TabBackup(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/10");
+			Logs.D(S.Action.DEBUG, "Stage 08/10");
 			gTabRoot = new TabRoot(this);
-			Logs.d(S.Action.DEBUG, "Stage 08/09");
+			Logs.D(S.Action.DEBUG, "Stage 08/09");
 			gFormFolderFileDialog = new FormFolderFileDialog();
 			gFormProgress = new FormProgress();
 			new Language(this);
@@ -621,7 +621,7 @@ namespace BlueStacksTweaker5
 		{
 			IsShown = true;
 			checkBoxWriteToFile.Checked = Global.Debug;
-			Logs.d("Form loaded. Time:", Global.stopwatchTotal.ElapsedMilliseconds, true);
+			Logs.D("Form loaded. Time:", Global.stopwatchTotal.ElapsedMilliseconds, true);
 			try
 			{
 				if (File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Offset)))
@@ -1149,6 +1149,99 @@ namespace BlueStacksTweaker5
 			}
 		}
 
+		private void comboBoxCountries_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			gTabSettings.comboBoxCountries_SelectedIndexChanged(sender, e);
+		}
+
+		private void comboBoxOperators_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			gTabSettings.comboBoxOperators_SelectedIndexChanged(sender, e);
+		}
+
+		private void labelPhoneDeviceModel_Click(object sender, EventArgs e)
+		{
+		}
+
+		private void buttonFree2_Click(object sender, EventArgs e)
+		{
+			BsLinkChecker();
+		}
+
+		private void BsLinkChecker()
+		{
+			string pattern = "http://cdn3.bluestacks.com/public/beta-1/BlueStacks_HD_AppPlayerICS_setup_0.{0}.{1}.{2}_REL.msi";
+			new List<Func<HttpWebResponse>>();
+			int minMajor = 8;
+			int minMinor = 12;
+			int minBuild = 3700;
+			new Task(() =>
+			{
+				for (int i = minMajor; i <= 70; i++)
+				{
+					for (int j = minMinor; j <= 13; j++)
+					{
+						for (int k = minBuild; k < 3710; k++)
+						{
+							string text = string.Format(pattern, i, j, k);
+							Console.WriteLine("Check {0}", text);
+							HttpWebResponse httpWebResponse = new Http(text).Check(10);
+							if (httpWebResponse != null)
+							{
+								Logs.L_4(text, httpWebResponse.StatusCode, true);
+								Logs.L_4(text, httpWebResponse.ContentLength, true);
+								Console.WriteLine("Found {0}", text);
+								Console.WriteLine("Found {0}", httpWebResponse.StatusCode);
+								if (httpWebResponse.StatusCode == HttpStatusCode.OK)
+								{
+									minBuild = k + 1;
+									minMinor = j + 1;
+									Logs.L_4("Found", text);
+								}
+							}
+						}
+					}
+				}
+				Console.WriteLine("Processing complete. ");
+				Logs.L_4("Processing complete. ", true);
+			}).Start();
+		}
+
+		private void statusStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+		{
+		}
+
+		private void toolStripStatusLabelBSTweaker_Click(object sender, EventArgs e)
+		{
+			Process.Start(S.Link.BSTweaker);
+		}
+
+		private void buttonRepairSuperSu_Click(object sender, EventArgs e)
+		{
+			gTabRoot.buttonRepairSuperSu_Click(sender, e);
+		}
+
+		private void buttonXposedPatch_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonXposedPatch_Click(sender, e);
+		}
+
+		private void buttonXposedUnPatch_Click(object sender, EventArgs e)
+		{
+			gTabHelpers.buttonXposedUnPatch_Click(sender, e);
+		}
+
+		private void buttonRootReconnect_Click(object sender, EventArgs e)
+		{
+			gTabRoot.buttonRootReconnect_Click(sender, e);
+		}
+
+		private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+		{
+			BSTweakerReg.WriteLastDirectoryLeft(gTabFileCommander.CurrentPathFCLeft.FullName);
+			BSTweakerReg.WriteLastDirectoryRight(gTabFileCommander.CurrentPathFCRight.FullName);
+		}
+
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
 			tabControlMain.Enabled = !Global.Worker.IsBusy && !Global.WorkerBusy;
@@ -1370,93 +1463,6 @@ namespace BlueStacksTweaker5
 
 		private void WorkerAdb_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
 		{
-		}
-
-		private void comboBoxCountries_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			gTabSettings.comboBoxCountries_SelectedIndexChanged(sender, e);
-		}
-
-		private void comboBoxOperators_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			gTabSettings.comboBoxOperators_SelectedIndexChanged(sender, e);
-		}
-
-		private void labelPhoneDeviceModel_Click(object sender, EventArgs e)
-		{
-		}
-
-		private void buttonFree2_Click(object sender, EventArgs e)
-		{
-			BsLinkChecker();
-		}
-
-		private void BsLinkChecker()
-		{
-			string pattern = "http://cdn3.bluestacks.com/public/beta-1/BlueStacks_HD_AppPlayerICS_setup_0.{0}.{1}.{2}_REL.msi";
-			new List<Func<HttpWebResponse>>();
-			int minMajor = 8;
-			int minMinor = 12;
-			int minBuild = 3700;
-			new Task(() =>
-			{
-				for (int i = minMajor; i <= 70; i++)
-				{
-					for (int j = minMinor; j <= 13; j++)
-					{
-						for (int k = minBuild; k < 3710; k++)
-						{
-							string text = string.Format(pattern, i, j, k);
-							Console.WriteLine("Check {0}", text);
-							HttpWebResponse httpWebResponse = new Http(text).Check(10);
-							if (httpWebResponse != null)
-							{
-								Logs.L_4(text, httpWebResponse.StatusCode, true);
-								Logs.L_4(text, httpWebResponse.ContentLength, true);
-								Console.WriteLine("Found {0}", text);
-								Console.WriteLine("Found {0}", httpWebResponse.StatusCode);
-								if (httpWebResponse.StatusCode == HttpStatusCode.OK)
-								{
-									minBuild = k + 1;
-									minMinor = j + 1;
-									Logs.L_4("Found", text);
-								}
-							}
-						}
-					}
-				}
-				Console.WriteLine("Processing complete. ");
-				Logs.L_4("Processing complete. ", true);
-			}).Start();
-		}
-
-		private void statusStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-		{
-		}
-
-		private void toolStripStatusLabelBSTweaker_Click(object sender, EventArgs e)
-		{
-			Process.Start(S.Link.BSTweaker);
-		}
-
-		private void buttonRepairSuperSu_Click(object sender, EventArgs e)
-		{
-			gTabRoot.buttonRepairSuperSu_Click(sender, e);
-		}
-
-		private void buttonXposedPatch_Click(object sender, EventArgs e)
-		{
-			gTabHelpers.buttonXposedPatch_Click(sender, e);
-		}
-
-		private void buttonXposedUnPatch_Click(object sender, EventArgs e)
-		{
-			gTabHelpers.buttonXposedUnPatch_Click(sender, e);
-		}
-
-		private void buttonRootReconnect_Click(object sender, EventArgs e)
-		{
-			gTabRoot.buttonRootReconnect_Click(sender, e);
 		}
 	}
 }

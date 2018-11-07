@@ -4,7 +4,7 @@ namespace bs
 {
 	public class Logs
 	{
-		public static void d(object action, object obj1, object obj2 = null, object obj3 = null)
+		public static void D(object action, object obj1, object obj2 = null, object obj3 = null)
 		{
 			if (Global.Debug)
 			{

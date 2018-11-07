@@ -19,11 +19,11 @@ namespace bs
 
 		protected LogLevel logLevel;
 
-		private static object thisLockStandartEvent = new object();
+		private static readonly object thisLockStandartEvent = new object();
 
-		private static object thisLockImportantEvent = new object();
+		private static readonly object thisLockImportantEvent = new object();
 
-		private static object thisLockToFileEvent = new object();
+		private static readonly object thisLockToFileEvent = new object();
 
 		public static event EventHandler<LogEventArgs> LogEvent_Standart;
 
