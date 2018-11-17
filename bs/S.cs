@@ -813,6 +813,14 @@ namespace bs
 				}
 			}
 
+			public static string GoToFolder
+			{
+				get
+				{
+					return "Go to Folder";
+				}
+			}
+
 			public static string FIND_PATTERN
 			{
 				get

@@ -195,7 +195,8 @@ namespace BlueStacksTweaker5
 				FillControl(main.toolStripMenuItemFCRenameRight, ref lng.MenuItems.Rename, Load);
 				FillControl(main.toolStripMenuItemFCChown, ref lng.MenuItems.ChangeOwner, Load);
 				FillControl(main.toolStripMenuItemFCChmod, ref lng.MenuItems.ChangePermissions, Load);
-				FillControl(main.toolStripMenuItemGoToFolder, ref lng.MenuItems.GoToFolder, Load);
+				FillControl(main.toolStripMenuItemFavouritesLeft, ref lng.MenuItems.GoToFolder, Load);
+				main.toolStripMenuItemFavouritesRight.Text = main.toolStripMenuItemFavouritesLeft.Text;
 				DataGridView[] array = new DataGridView[2] { main.dataGridViewFCRight, main.dataGridViewFCLeft };
 				for (int i = 0; i < array.Length; i++)
 				{

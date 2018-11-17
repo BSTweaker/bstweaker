@@ -23,6 +23,12 @@ namespace bs
 
 		public static Stopwatch stopwatchTotal = new Stopwatch();
 
+		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
+
+		private static string siteAddress;
+
+		public static List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
+
 		public static App appSuperSu = new App
 		{
 			PackageName = "eu.chainfire.supersu",
@@ -30,8 +36,6 @@ namespace bs
 			Name = "SuperSu",
 			FullPath = Path.Combine(P.DIR.Tweaker.Utils, "SuperSU_v2.79.apk")
 		};
-
-		private static string siteAddress;
 
 		private static int autoCheck = 2;
 
@@ -52,10 +56,6 @@ namespace bs
 		private static BackgroundWorker workerCycle = new BackgroundWorker();
 
 		private static long dDBlockSize = 16777216L;
-
-		private static BindingSource bsServicesList = new BindingSource();
-
-		private static BindingSource bsDataSizeList = new BindingSource();
 
 		public static bool Refactoring { get; set; }
 
@@ -78,6 +78,10 @@ namespace bs
 				return anr + "/system/xbin/bstk/su 0 ";
 			}
 		}
+
+		private static BindingSource bsServicesList = new BindingSource();
+
+		private static BindingSource bsDataSizeList = new BindingSource();
 
 		public static int AutoCheck
 		{

@@ -83,6 +83,22 @@ namespace BlueStacksTweaker5.Properties
 			}
 		}
 
+		internal static Bitmap FavouriteOff
+		{
+			get
+			{
+				return (Bitmap)ResourceManager.GetObject("FavouriteOff", resourceCulture);
+			}
+		}
+
+		internal static Bitmap FavouriteOn
+		{
+			get
+			{
+				return (Bitmap)ResourceManager.GetObject("FavouriteOn", resourceCulture);
+			}
+		}
+
 		internal static Bitmap Folder
 		{
 			get

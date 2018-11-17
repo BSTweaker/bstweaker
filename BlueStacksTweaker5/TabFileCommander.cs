@@ -7,6 +7,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BlueStacksTweaker5.Properties;
 using bs;
 using bs2;
 
@@ -48,6 +49,10 @@ namespace BlueStacksTweaker5
 				Parent = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, fullPath),
 				Length = -1L
 			};
+			main.labelFCLeft.TextChanged += LabelFCLeft_TextChanged;
+			main.labelFCRight.TextChanged += LabelFCRight_TextChanged;
+			FillFavouriteDirectoriesLeft();
+			FillFavouriteDirectoriesRight();
 			main.labelFCLeft.Text = CurrentPathFCLeft.FullName;
 			main.labelFCRight.Text = CurrentPathFCRight.FullName;
 			main.tabPageFileCommander.Enter += TabPageFileCommander_Enter;
@@ -55,6 +60,151 @@ namespace BlueStacksTweaker5
 			main.dataGridViewFCRight.CellDoubleClick += DataGridViewFC_CellDoubleClick;
 			main.dataGridViewFCLeft.Click += DataGridViewFC_Click;
 			main.dataGridViewFCRight.Click += DataGridViewFC_Click;
+			main.pictureBoxFavouriteLeft.Click += PictureBoxFavouriteLeft_Click;
+			main.pictureBoxFavouriteRight.Click += PictureBoxFavouriteRight_Click;
+		}
+
+		private void PictureBoxFavouriteRight_Click(object sender, EventArgs e)
+		{
+			if (Global.listFavouriteFoldersRight.IndexOf(CurrentPathFCRight.FullName) == -1)
+			{
+				Global.listFavouriteFoldersRight.Add(CurrentPathFCRight.FullName);
+			}
+			else
+			{
+				Global.listFavouriteFoldersRight.Remove(CurrentPathFCRight.FullName);
+			}
+			Global.listFavouriteFoldersRight.Sort();
+			BSTweakerReg.WriteFavouritesDirectoryRight(Global.listFavouriteFoldersRight);
+			FillFavouriteDirectoriesRight();
+			LabelFCRight_TextChanged(sender, e);
+		}
+
+		private void PictureBoxFavouriteLeft_Click(object sender, EventArgs e)
+		{
+			if (Global.listFavouriteFoldersLeft.IndexOf(CurrentPathFCLeft.FullName) == -1)
+			{
+				Global.listFavouriteFoldersLeft.Add(CurrentPathFCLeft.FullName);
+			}
+			else
+			{
+				Global.listFavouriteFoldersLeft.Remove(CurrentPathFCLeft.FullName);
+			}
+			Global.listFavouriteFoldersLeft.Sort();
+			BSTweakerReg.WriteFavouritesDirectoryLeft(Global.listFavouriteFoldersLeft);
+			FillFavouriteDirectoriesLeft();
+			LabelFCLeft_TextChanged(sender, e);
+		}
+
+		private void FillFavouriteDirectoriesRight()
+		{
+			Global.listFavouriteFoldersRight = BSTweakerReg.ReadFavouriteDirectoriesRight();
+			if (Global.listFavouriteFoldersRight.Count == 0)
+			{
+				Global.listFavouriteFoldersRight.Add("/");
+				Global.listFavouriteFoldersRight.Add("/data/app");
+				Global.listFavouriteFoldersRight.Add("/data/data");
+				Global.listFavouriteFoldersRight.Add("/storage/sdcard/Android/data");
+				Global.listFavouriteFoldersRight.Add("/storage/sdcard/Android/obb");
+			}
+			List<ToolStripMenuItem> list = new List<ToolStripMenuItem>();
+			foreach (string item in Global.listFavouriteFoldersRight)
+			{
+				list.Add(ToolStripMenuFavouitesCreator(item, toolStripMenuItemGoToFolderRight_Click));
+			}
+			main.toolStripMenuItemFavouritesRight.DropDownItems.Clear();
+			ToolStripItemCollection dropDownItems = main.toolStripMenuItemFavouritesRight.DropDownItems;
+			ToolStripItem[] toolStripItems = list.ToArray();
+			dropDownItems.AddRange(toolStripItems);
+		}
+
+		private void FillFavouriteDirectoriesLeft()
+		{
+			Global.listFavouriteFoldersLeft = BSTweakerReg.ReadFavouriteDirectoriesLeft();
+			if (Global.listFavouriteFoldersLeft.Count == 0)
+			{
+				Global.listFavouriteFoldersLeft.Add(Path.GetPathRoot(P.DIR.BS.SharedFolder));
+				string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+				if (Path.GetPathRoot(P.DIR.BS.SharedFolder) == Path.GetPathRoot(folderPath))
+				{
+					Global.listFavouriteFoldersLeft.Add(folderPath);
+					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.Personal));
+					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
+					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic));
+					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
+					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.Desktop));
+					Global.listFavouriteFoldersLeft.Add(KnownFolders.GetPath(KnownFolder.Downloads));
+				}
+			}
+			List<ToolStripMenuItem> list = new List<ToolStripMenuItem>();
+			foreach (string item in Global.listFavouriteFoldersLeft)
+			{
+				list.Add(ToolStripMenuFavouitesCreator(item, toolStripMenuItemGoToFolderLeft_Click));
+			}
+			main.toolStripMenuItemFavouritesLeft.DropDownItems.Clear();
+			ToolStripItemCollection dropDownItems = main.toolStripMenuItemFavouritesLeft.DropDownItems;
+			ToolStripItem[] toolStripItems = list.ToArray();
+			dropDownItems.AddRange(toolStripItems);
+		}
+
+		private ToolStripMenuItem ToolStripMenuFavouitesCreator(string input, EventHandler eventHandler)
+		{
+			ToolStripMenuItem toolStripMenuItem = new ToolStripMenuItem();
+			toolStripMenuItem.Name = "toolStripMenuItem" + Utils.RandomHEX(8);
+			toolStripMenuItem.Tag = input;
+			toolStripMenuItem.Text = input;
+			toolStripMenuItem.Click += eventHandler;
+			return toolStripMenuItem;
+		}
+
+		private void toolStripMenuItemGoToFolderLeft_Click(object sender, EventArgs e)
+		{
+			try
+			{
+				string text = (sender as ToolStripMenuItem).Tag.ToString();
+				if (Directory.Exists(text))
+				{
+					CurrentPathFCLeft = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.Folder, text);
+					FillFCLeft(sender, e);
+				}
+			}
+			catch (Exception e2)
+			{
+				Logs.E(S.Action.GoToFolder, e2);
+			}
+		}
+
+		private void toolStripMenuItemGoToFolderRight_Click(object sender, EventArgs e)
+		{
+			try
+			{
+				string text = (sender as ToolStripMenuItem).Tag.ToString();
+				if ((text == "/storage/sdcard/Android/data") | (text == "/storage/sdcard/Android/obb"))
+				{
+					new FileCommander().CreateFolderBS(text);
+				}
+				FcPanel fcPanel = new FcPanel();
+				CurrentPathFCRight = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, text)
+				{
+					Parent = fcPanel.GetParentInfoAndroid(text),
+					Length = -1L
+				};
+				FillFCRight(sender, e);
+			}
+			catch (Exception e2)
+			{
+				Logs.E(S.Action.GoToFolder, e2);
+			}
+		}
+
+		private void LabelFCLeft_TextChanged(object sender, EventArgs e)
+		{
+			main.pictureBoxFavouriteLeft.Image = ((Global.listFavouriteFoldersLeft.IndexOf(CurrentPathFCLeft.FullName) == -1) ? Resources.FavouriteOff : Resources.FavouriteOn);
+		}
+
+		private void LabelFCRight_TextChanged(object sender, EventArgs e)
+		{
+			main.pictureBoxFavouriteRight.Image = ((Global.listFavouriteFoldersRight.IndexOf(CurrentPathFCRight.FullName) == -1) ? Resources.FavouriteOff : Resources.FavouriteOn);
 		}
 
 		private void DataGridSettings(DataGridView dgv, bool IsWindows)
@@ -311,14 +461,6 @@ namespace BlueStacksTweaker5
 				FillFCRight(new object(), new EventArgs());
 				RestoreIndex(dataGridViewFCRight, rowIndex);
 			}
-		}
-
-		internal void FCGoToFolder(string FullFolderName)
-		{
-			new FileCommander().CreateFolderBS(FullFolderName);
-			FcPanel fcPanel = new FcPanel();
-			CurrentPathFCRight = fcPanel.GetParentInfoAndroid(FullFolderName);
-			FillFCRight(new object(), new EventArgs());
 		}
 
 		internal void FCRename()

@@ -149,7 +149,7 @@ namespace BlueStacksTweaker5
 			Logs.D(S.Action.DEBUG, "Stage 03");
 			if (!Global.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.31");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.32");
 			}
 			else
 			{
@@ -181,13 +181,13 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = Info.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31");
+			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Logs.D(S.Action.DEBUG, "Stage 07");
-			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31");
-			if (version.StartsWith("4.31"))
+			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32");
+			if (version.StartsWith("4.3"))
 			{
 				string[] array = version.Split('.');
 				if (array.Length > 2)
@@ -204,6 +204,7 @@ namespace BlueStacksTweaker5
 			{
 				labelNotSupport.Visible = true;
 				Global.BlueStacks4Pre = true;
+				Global.BlueStacksAdbLocked = true;
 			}
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
@@ -599,11 +600,6 @@ namespace BlueStacksTweaker5
 		private void buttonOpenFolderBS_Click(object sender, EventArgs e)
 		{
 			gTabUtils.buttonOpenFolderBS(sender, e);
-		}
-
-		private void toolStripMenuItemGoToFolder_Click(object sender, EventArgs e)
-		{
-			gTabFileCommander.FCGoToFolder((sender as ToolStripMenuItem).Tag.ToString());
 		}
 
 		private void MainForm_Load(object sender, EventArgs e)
@@ -1405,7 +1401,7 @@ namespace BlueStacksTweaker5
 				bool flag11 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.IsAdbConnected);
 				bool enabled = (button16.Enabled = flag11);
 				button15.Enabled = enabled;
-				toolStripMenuItemGoToFolder.Enabled = Global.IsAdbConnected;
+				toolStripMenuItemFavouritesRight.Enabled = Global.IsAdbConnected;
 				toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 				toolStripMenuItemFCDeleteRight.Enabled = Global.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
 				ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;

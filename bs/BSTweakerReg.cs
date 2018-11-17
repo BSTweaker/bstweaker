@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
 
@@ -94,6 +95,22 @@ namespace bs
 			}
 		}
 
+		internal static BsRegistry.BsRegSummary FavouriteDirectoriesRight
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "FavouriteDirectoriesRight", RegistryValueKind.MultiString);
+			}
+		}
+
+		internal static BsRegistry.BsRegSummary FavouriteDirectoriesLeft
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "FavouriteDirectoriesLeft", RegistryValueKind.MultiString);
+			}
+		}
+
 		public static void WritePhone(string value)
 		{
 			BsRegistry.Write(Phone, value);
@@ -147,6 +164,58 @@ namespace bs
 		public static void WriteCheckUpdateTimer(string value)
 		{
 			BsRegistry.Write(CheckUpdateTimer, value);
+		}
+
+		public static List<string> ReadFavouriteDirectoriesLeft()
+		{
+			List<string> list = new List<string>();
+			try
+			{
+				object obj = BsRegistry.Read(FavouriteDirectoriesLeft);
+				if (obj is string[])
+				{
+					for (int i = 0; i < (obj as string[]).Length; i++)
+					{
+						list.Add((obj as string[])[i]);
+					}
+				}
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.ReadRegistry, e);
+			}
+			return list;
+		}
+
+		public static List<string> ReadFavouriteDirectoriesRight()
+		{
+			List<string> list = new List<string>();
+			try
+			{
+				object obj = BsRegistry.Read(FavouriteDirectoriesRight);
+				if (obj is string[])
+				{
+					for (int i = 0; i < (obj as string[]).Length; i++)
+					{
+						list.Add((obj as string[])[i]);
+					}
+				}
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.ReadRegistry, e);
+			}
+			return list;
+		}
+
+		public static void WriteFavouritesDirectoryLeft(List<string> value)
+		{
+			BsRegistry.Write(FavouriteDirectoriesLeft, value.ToArray());
+		}
+
+		public static void WriteFavouritesDirectoryRight(List<string> value)
+		{
+			BsRegistry.Write(FavouriteDirectoriesRight, value.ToArray());
 		}
 
 		public static DateTime ReadLastCheckUpdate()

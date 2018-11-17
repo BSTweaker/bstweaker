@@ -61,11 +61,6 @@ namespace BlueStacksTweaker5
 			this.toolStripMenuItemFCChown = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripMenuItemFCChmod = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-			this.toolStripMenuItemGoToFolder = new System.Windows.Forms.ToolStripMenuItem();
-			this.toolStripMenuItemDataApp = new System.Windows.Forms.ToolStripMenuItem();
-			this.toolStripMenuItemDataData = new System.Windows.Forms.ToolStripMenuItem();
-			this.toolStripMenuItemSDCardAndroidData = new System.Windows.Forms.ToolStripMenuItem();
-			this.toolStripMenuItemSDcardAndroidObb = new System.Windows.Forms.ToolStripMenuItem();
 			this.contextMenuStripFCLeft = new System.Windows.Forms.ContextMenuStrip(this.components);
 			this.toolStripMenuItemFCMakeFolderLeft = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripMenuItemFCDeleteLeft = new System.Windows.Forms.ToolStripMenuItem();
@@ -114,6 +109,7 @@ namespace BlueStacksTweaker5
 			this.buttonBackupCreateNew = new System.Windows.Forms.Button();
 			this.tabPageFileCommander = new System.Windows.Forms.TabPage();
 			this.panelFCRight = new System.Windows.Forms.Panel();
+			this.pictureBoxFavouriteRight = new System.Windows.Forms.PictureBox();
 			this.labelDragAndDrop = new System.Windows.Forms.Label();
 			this.buttonShell = new System.Windows.Forms.Button();
 			this.labelFCFreeSpaceRight = new System.Windows.Forms.Label();
@@ -123,6 +119,7 @@ namespace BlueStacksTweaker5
 			this.dataGridViewFCRight = new System.Windows.Forms.DataGridView();
 			this.buttonFCUpRight = new System.Windows.Forms.Button();
 			this.panelFCLeft = new System.Windows.Forms.Panel();
+			this.pictureBoxFavouriteLeft = new System.Windows.Forms.PictureBox();
 			this.labelFCFreeSpaceLeft = new System.Windows.Forms.Label();
 			this.labelFCLeft = new System.Windows.Forms.Label();
 			this.dataGridViewFCLeft = new System.Windows.Forms.DataGridView();
@@ -315,6 +312,9 @@ namespace BlueStacksTweaker5
 			this.dataGridViewServices = new System.Windows.Forms.DataGridView();
 			this.tabControlMain = new System.Windows.Forms.TabControl();
 			this.tabPageRoot = new System.Windows.Forms.TabPage();
+			this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+			this.toolStripMenuItemFavouritesRight = new System.Windows.Forms.ToolStripMenuItem();
+			this.toolStripMenuItemFavouritesLeft = new System.Windows.Forms.ToolStripMenuItem();
 			System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
 			this.statusStrip.SuspendLayout();
 			this.panelStatus.SuspendLayout();
@@ -335,8 +335,10 @@ namespace BlueStacksTweaker5
 			this.panel1.SuspendLayout();
 			this.tabPageFileCommander.SuspendLayout();
 			this.panelFCRight.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)this.pictureBoxFavouriteRight).BeginInit();
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewFCRight).BeginInit();
 			this.panelFCLeft.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)this.pictureBoxFavouriteLeft).BeginInit();
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewFCLeft).BeginInit();
 			this.tabPageOem.SuspendLayout();
 			this.groupBox6.SuspendLayout();
@@ -402,7 +404,7 @@ namespace BlueStacksTweaker5
 			toolStripStatusLabel.Click += new System.EventHandler(toolStripStatusLabelXDA_Click);
 			this.statusStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
 			this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[6] { this.toolStripStatusLabelLog, this.toolStripStatusLabel1, toolStripStatusLabel, this.toolStripStatusLabel4PDA, this.toolStripStatusLabelBSTweaker, this.toolStripDropDownButtonLng });
-			this.statusStrip.Location = new System.Drawing.Point(0, 349);
+			this.statusStrip.Location = new System.Drawing.Point(0, 350);
 			this.statusStrip.Name = "statusStrip";
 			this.statusStrip.Size = new System.Drawing.Size(684, 22);
 			this.statusStrip.SizingGrip = false;
@@ -413,7 +415,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Font = new System.Drawing.Font("Segoe UI Light", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(443, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(442, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -438,7 +440,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelBSTweaker.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelBSTweaker.LinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Name = "toolStripStatusLabelBSTweaker";
-			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(72, 17);
+			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(73, 17);
 			this.toolStripStatusLabelBSTweaker.Text = "bstweaker.tk";
 			this.toolStripStatusLabelBSTweaker.VisitedLinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Click += new System.EventHandler(toolStripStatusLabelBSTweaker_Click);
@@ -520,9 +522,9 @@ namespace BlueStacksTweaker5
 			this.labelAdbStatus.TabIndex = 8;
 			this.labelAdbStatus.Text = "ADB";
 			this.contextMenuStripFCRight.ImageScalingSize = new System.Drawing.Size(20, 20);
-			this.contextMenuStripFCRight.Items.AddRange(new System.Windows.Forms.ToolStripItem[7] { this.toolStripMenuItemFCMakeFolderRight, this.toolStripMenuItemFCDeleteRight, this.toolStripMenuItemFCRenameRight, this.toolStripMenuItemFCChown, this.toolStripMenuItemFCChmod, this.toolStripSeparator1, this.toolStripMenuItemGoToFolder });
+			this.contextMenuStripFCRight.Items.AddRange(new System.Windows.Forms.ToolStripItem[7] { this.toolStripMenuItemFCMakeFolderRight, this.toolStripMenuItemFCDeleteRight, this.toolStripMenuItemFCRenameRight, this.toolStripMenuItemFCChown, this.toolStripMenuItemFCChmod, this.toolStripSeparator1, this.toolStripMenuItemFavouritesRight });
 			this.contextMenuStripFCRight.Name = "contextMenuStripFCLeft";
-			this.contextMenuStripFCRight.Size = new System.Drawing.Size(182, 142);
+			this.contextMenuStripFCRight.Size = new System.Drawing.Size(182, 164);
 			this.contextMenuStripFCRight.Tag = "Right";
 			this.contextMenuStripFCRight.Text = "Menu";
 			this.toolStripMenuItemFCMakeFolderRight.Name = "toolStripMenuItemFCMakeFolderRight";
@@ -547,34 +549,10 @@ namespace BlueStacksTweaker5
 			this.toolStripMenuItemFCChmod.Click += new System.EventHandler(toolStripMenuItemFCChmod_Click);
 			this.toolStripSeparator1.Name = "toolStripSeparator1";
 			this.toolStripSeparator1.Size = new System.Drawing.Size(178, 6);
-			this.toolStripMenuItemGoToFolder.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[4] { this.toolStripMenuItemDataApp, this.toolStripMenuItemDataData, this.toolStripMenuItemSDCardAndroidData, this.toolStripMenuItemSDcardAndroidObb });
-			this.toolStripMenuItemGoToFolder.Name = "toolStripMenuItemGoToFolder";
-			this.toolStripMenuItemGoToFolder.Size = new System.Drawing.Size(181, 22);
-			this.toolStripMenuItemGoToFolder.Text = "Go to Folder";
-			this.toolStripMenuItemDataApp.Name = "toolStripMenuItemDataApp";
-			this.toolStripMenuItemDataApp.Size = new System.Drawing.Size(190, 22);
-			this.toolStripMenuItemDataApp.Tag = "/data/app";
-			this.toolStripMenuItemDataApp.Text = "/data/app";
-			this.toolStripMenuItemDataApp.Click += new System.EventHandler(toolStripMenuItemGoToFolder_Click);
-			this.toolStripMenuItemDataData.Name = "toolStripMenuItemDataData";
-			this.toolStripMenuItemDataData.Size = new System.Drawing.Size(190, 22);
-			this.toolStripMenuItemDataData.Tag = "/data/data";
-			this.toolStripMenuItemDataData.Text = "/data/data";
-			this.toolStripMenuItemDataData.Click += new System.EventHandler(toolStripMenuItemGoToFolder_Click);
-			this.toolStripMenuItemSDCardAndroidData.Name = "toolStripMenuItemSDCardAndroidData";
-			this.toolStripMenuItemSDCardAndroidData.Size = new System.Drawing.Size(190, 22);
-			this.toolStripMenuItemSDCardAndroidData.Tag = "/storage/sdcard/Android/data";
-			this.toolStripMenuItemSDCardAndroidData.Text = "/sdcard/Android/data";
-			this.toolStripMenuItemSDCardAndroidData.Click += new System.EventHandler(toolStripMenuItemGoToFolder_Click);
-			this.toolStripMenuItemSDcardAndroidObb.Name = "toolStripMenuItemSDcardAndroidObb";
-			this.toolStripMenuItemSDcardAndroidObb.Size = new System.Drawing.Size(190, 22);
-			this.toolStripMenuItemSDcardAndroidObb.Tag = "/storage/sdcard/Android/obb";
-			this.toolStripMenuItemSDcardAndroidObb.Text = "/sdcard/Android/obb";
-			this.toolStripMenuItemSDcardAndroidObb.Click += new System.EventHandler(toolStripMenuItemGoToFolder_Click);
 			this.contextMenuStripFCLeft.ImageScalingSize = new System.Drawing.Size(20, 20);
-			this.contextMenuStripFCLeft.Items.AddRange(new System.Windows.Forms.ToolStripItem[2] { this.toolStripMenuItemFCMakeFolderLeft, this.toolStripMenuItemFCDeleteLeft });
+			this.contextMenuStripFCLeft.Items.AddRange(new System.Windows.Forms.ToolStripItem[4] { this.toolStripMenuItemFCMakeFolderLeft, this.toolStripMenuItemFCDeleteLeft, this.toolStripSeparator2, this.toolStripMenuItemFavouritesLeft });
 			this.contextMenuStripFCLeft.Name = "contextMenuStripFCLeft";
-			this.contextMenuStripFCLeft.Size = new System.Drawing.Size(145, 48);
+			this.contextMenuStripFCLeft.Size = new System.Drawing.Size(145, 76);
 			this.contextMenuStripFCLeft.Tag = "Left";
 			this.contextMenuStripFCLeft.Text = "Menu";
 			this.toolStripMenuItemFCMakeFolderLeft.Name = "toolStripMenuItemFCMakeFolderLeft";
@@ -610,7 +588,7 @@ namespace BlueStacksTweaker5
 			this.tabPageAbout.Location = new System.Drawing.Point(4, 22);
 			this.tabPageAbout.Name = "tabPageAbout";
 			this.tabPageAbout.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageAbout.Size = new System.Drawing.Size(672, 290);
+			this.tabPageAbout.Size = new System.Drawing.Size(672, 289);
 			this.tabPageAbout.TabIndex = 8;
 			this.tabPageAbout.Text = "About";
 			this.tabPageAbout.UseVisualStyleBackColor = true;
@@ -719,7 +697,7 @@ namespace BlueStacksTweaker5
 			this.tabPageBackup.Location = new System.Drawing.Point(4, 22);
 			this.tabPageBackup.Name = "tabPageBackup";
 			this.tabPageBackup.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageBackup.Size = new System.Drawing.Size(672, 290);
+			this.tabPageBackup.Size = new System.Drawing.Size(672, 289);
 			this.tabPageBackup.TabIndex = 6;
 			this.tabPageBackup.Text = "Backup";
 			this.tabPageBackup.UseVisualStyleBackColor = true;
@@ -956,11 +934,12 @@ namespace BlueStacksTweaker5
 			this.tabPageFileCommander.Location = new System.Drawing.Point(4, 22);
 			this.tabPageFileCommander.Name = "tabPageFileCommander";
 			this.tabPageFileCommander.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageFileCommander.Size = new System.Drawing.Size(672, 290);
+			this.tabPageFileCommander.Size = new System.Drawing.Size(672, 289);
 			this.tabPageFileCommander.TabIndex = 4;
 			this.tabPageFileCommander.Text = "FM";
 			this.tabPageFileCommander.UseVisualStyleBackColor = true;
 			this.panelFCRight.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+			this.panelFCRight.Controls.Add(this.pictureBoxFavouriteRight);
 			this.panelFCRight.Controls.Add(this.labelDragAndDrop);
 			this.panelFCRight.Controls.Add(this.buttonShell);
 			this.panelFCRight.Controls.Add(this.labelFCFreeSpaceRight);
@@ -973,6 +952,13 @@ namespace BlueStacksTweaker5
 			this.panelFCRight.Name = "panelFCRight";
 			this.panelFCRight.Size = new System.Drawing.Size(330, 284);
 			this.panelFCRight.TabIndex = 9;
+			this.pictureBoxFavouriteRight.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+			this.pictureBoxFavouriteRight.Image = BlueStacksTweaker5.Properties.Resources.FavouriteOff;
+			this.pictureBoxFavouriteRight.Location = new System.Drawing.Point(6, 248);
+			this.pictureBoxFavouriteRight.Name = "pictureBoxFavouriteRight";
+			this.pictureBoxFavouriteRight.Size = new System.Drawing.Size(16, 16);
+			this.pictureBoxFavouriteRight.TabIndex = 11;
+			this.pictureBoxFavouriteRight.TabStop = false;
 			this.labelDragAndDrop.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 			this.labelDragAndDrop.AutoSize = true;
 			this.labelDragAndDrop.Location = new System.Drawing.Point(141, 269);
@@ -1064,6 +1050,7 @@ namespace BlueStacksTweaker5
 			this.buttonFCUpRight.Click += new System.EventHandler(buttonFCUpRight_Click);
 			this.panelFCLeft.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.panelFCLeft.BackColor = System.Drawing.Color.Transparent;
+			this.panelFCLeft.Controls.Add(this.pictureBoxFavouriteLeft);
 			this.panelFCLeft.Controls.Add(this.labelFCFreeSpaceLeft);
 			this.panelFCLeft.Controls.Add(this.labelFCLeft);
 			this.panelFCLeft.Controls.Add(this.dataGridViewFCLeft);
@@ -1074,6 +1061,13 @@ namespace BlueStacksTweaker5
 			this.panelFCLeft.Name = "panelFCLeft";
 			this.panelFCLeft.Size = new System.Drawing.Size(330, 284);
 			this.panelFCLeft.TabIndex = 8;
+			this.pictureBoxFavouriteLeft.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+			this.pictureBoxFavouriteLeft.Image = BlueStacksTweaker5.Properties.Resources.FavouriteOff;
+			this.pictureBoxFavouriteLeft.Location = new System.Drawing.Point(3, 248);
+			this.pictureBoxFavouriteLeft.Name = "pictureBoxFavouriteLeft";
+			this.pictureBoxFavouriteLeft.Size = new System.Drawing.Size(16, 16);
+			this.pictureBoxFavouriteLeft.TabIndex = 11;
+			this.pictureBoxFavouriteLeft.TabStop = false;
 			this.labelFCFreeSpaceLeft.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.labelFCFreeSpaceLeft.AutoSize = true;
 			this.labelFCFreeSpaceLeft.Location = new System.Drawing.Point(3, 269);
@@ -1147,7 +1141,7 @@ namespace BlueStacksTweaker5
 			this.tabPageOem.Location = new System.Drawing.Point(4, 22);
 			this.tabPageOem.Name = "tabPageOem";
 			this.tabPageOem.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageOem.Size = new System.Drawing.Size(672, 290);
+			this.tabPageOem.Size = new System.Drawing.Size(672, 289);
 			this.tabPageOem.TabIndex = 7;
 			this.tabPageOem.Text = "Oem";
 			this.tabPageOem.UseVisualStyleBackColor = true;
@@ -1492,7 +1486,7 @@ namespace BlueStacksTweaker5
 			this.tabPageUtils.Location = new System.Drawing.Point(4, 22);
 			this.tabPageUtils.Name = "tabPageUtils";
 			this.tabPageUtils.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageUtils.Size = new System.Drawing.Size(672, 290);
+			this.tabPageUtils.Size = new System.Drawing.Size(672, 289);
 			this.tabPageUtils.TabIndex = 5;
 			this.tabPageUtils.Text = "Utils";
 			this.tabPageUtils.UseVisualStyleBackColor = true;
@@ -1780,7 +1774,7 @@ namespace BlueStacksTweaker5
 			this.tabPageHelpers.Location = new System.Drawing.Point(4, 22);
 			this.tabPageHelpers.Name = "tabPageHelpers";
 			this.tabPageHelpers.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageHelpers.Size = new System.Drawing.Size(672, 290);
+			this.tabPageHelpers.Size = new System.Drawing.Size(672, 289);
 			this.tabPageHelpers.TabIndex = 2;
 			this.tabPageHelpers.Text = "Helpers";
 			this.tabPageHelpers.UseVisualStyleBackColor = true;
@@ -2351,7 +2345,7 @@ namespace BlueStacksTweaker5
 			this.tabPageConfig.Location = new System.Drawing.Point(4, 22);
 			this.tabPageConfig.Name = "tabPageConfig";
 			this.tabPageConfig.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageConfig.Size = new System.Drawing.Size(672, 290);
+			this.tabPageConfig.Size = new System.Drawing.Size(672, 289);
 			this.tabPageConfig.TabIndex = 3;
 			this.tabPageConfig.Text = "Config";
 			this.tabPageConfig.UseVisualStyleBackColor = true;
@@ -2602,7 +2596,7 @@ namespace BlueStacksTweaker5
 			this.tabPageSettings.Location = new System.Drawing.Point(4, 22);
 			this.tabPageSettings.Name = "tabPageSettings";
 			this.tabPageSettings.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPageSettings.Size = new System.Drawing.Size(672, 290);
+			this.tabPageSettings.Size = new System.Drawing.Size(672, 289);
 			this.tabPageSettings.TabIndex = 1;
 			this.tabPageSettings.Text = "Settings";
 			this.tabPageSettings.UseVisualStyleBackColor = true;
@@ -3071,14 +3065,22 @@ namespace BlueStacksTweaker5
 			this.tabPageRoot.Controls.Add(this.groupBox9);
 			this.tabPageRoot.Location = new System.Drawing.Point(4, 22);
 			this.tabPageRoot.Name = "tabPageRoot";
-			this.tabPageRoot.Size = new System.Drawing.Size(672, 290);
+			this.tabPageRoot.Size = new System.Drawing.Size(672, 289);
 			this.tabPageRoot.TabIndex = 9;
 			this.tabPageRoot.Text = "Root";
 			this.tabPageRoot.UseVisualStyleBackColor = true;
+			this.toolStripSeparator2.Name = "toolStripSeparator2";
+			this.toolStripSeparator2.Size = new System.Drawing.Size(141, 6);
+			this.toolStripMenuItemFavouritesRight.Name = "toolStripMenuItemFavouritesRight";
+			this.toolStripMenuItemFavouritesRight.Size = new System.Drawing.Size(181, 22);
+			this.toolStripMenuItemFavouritesRight.Text = "Favourites";
+			this.toolStripMenuItemFavouritesLeft.Name = "toolStripMenuItemFavouritesLeft";
+			this.toolStripMenuItemFavouritesLeft.Size = new System.Drawing.Size(144, 22);
+			this.toolStripMenuItemFavouritesLeft.Text = "Favourites";
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
-			base.ClientSize = new System.Drawing.Size(684, 371);
+			base.ClientSize = new System.Drawing.Size(684, 372);
 			base.Controls.Add(this.panelBotttomInstance);
 			base.Controls.Add(this.panelStatus);
 			base.Controls.Add(this.tabControlMain);
@@ -3118,9 +3120,11 @@ namespace BlueStacksTweaker5
 			this.tabPageFileCommander.ResumeLayout(false);
 			this.panelFCRight.ResumeLayout(false);
 			this.panelFCRight.PerformLayout();
+			((System.ComponentModel.ISupportInitialize)this.pictureBoxFavouriteRight).EndInit();
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewFCRight).EndInit();
 			this.panelFCLeft.ResumeLayout(false);
 			this.panelFCLeft.PerformLayout();
+			((System.ComponentModel.ISupportInitialize)this.pictureBoxFavouriteLeft).EndInit();
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewFCLeft).EndInit();
 			this.tabPageOem.ResumeLayout(false);
 			this.groupBox6.ResumeLayout(false);
@@ -3233,16 +3237,6 @@ namespace BlueStacksTweaker5
 		internal ToolStripMenuItem toolStripMenuItemFCChmod;
 
 		private ToolStripSeparator toolStripSeparator1;
-
-		internal ToolStripMenuItem toolStripMenuItemGoToFolder;
-
-		internal ToolStripMenuItem toolStripMenuItemSDCardAndroidData;
-
-		internal ToolStripMenuItem toolStripMenuItemSDcardAndroidObb;
-
-		private ToolStripMenuItem toolStripMenuItemDataData;
-
-		private ToolStripMenuItem toolStripMenuItemDataApp;
 
 		private ToolStripStatusLabel toolStripStatusLabel4PDA;
 
@@ -3745,5 +3739,15 @@ namespace BlueStacksTweaker5
 		internal Button buttonRootLock;
 
 		private PictureBox pictureBox1;
+
+		internal PictureBox pictureBoxFavouriteLeft;
+
+		internal PictureBox pictureBoxFavouriteRight;
+
+		private ToolStripSeparator toolStripSeparator2;
+
+		internal ToolStripMenuItem toolStripMenuItemFavouritesRight;
+
+		internal ToolStripMenuItem toolStripMenuItemFavouritesLeft;
 	}
 }
