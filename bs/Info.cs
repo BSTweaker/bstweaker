@@ -754,6 +754,18 @@ namespace bs
 			}
 		}
 
+		public static string Token
+		{
+			get
+			{
+				return (string)BsRegistry.Read(BsRegistry.TOKEN, false);
+			}
+			set
+			{
+				BsRegistry.Write(BsRegistry.TOKEN, value);
+			}
+		}
+
 		public static List<BsDiskInfo> GetBsDiskInfoList()
 		{
 			List<BsDiskInfo> list = new List<BsDiskInfo>();

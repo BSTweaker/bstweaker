@@ -68,6 +68,10 @@ namespace BlueStacksTweaker5
 			if ((sender as CheckBox).Name.Replace("checkBox", string.Empty) == OemEnum.IsShowSigninScreen.ToString())
 			{
 				Info.GM.IsOneTimeSetupDone = Convert.ToInt32(!Convert.ToBoolean(main.checkBoxIsShowSigninScreen.Checked));
+				if (!main.checkBoxIsShowSigninScreen.Checked && string.IsNullOrEmpty(Info.Token))
+				{
+					Info.Token = "token";
+				}
 			}
 			else if ((sender as CheckBox).Name.Replace("checkBox", string.Empty) == OemEnum.IsOnlyStopButtonToBeAddedInContextMenuOFSysTray.ToString())
 			{

@@ -508,6 +508,14 @@ namespace bs
 			}
 		}
 
+		internal static BsRegSummary TOKEN
+		{
+			get
+			{
+				return new BsRegSummary(PATH_TO_BLUESTACKS_USER, "Token", RegistryValueKind.String);
+			}
+		}
+
 		internal static BsRegSummary GM_IS_UPGRADED
 		{
 			get
