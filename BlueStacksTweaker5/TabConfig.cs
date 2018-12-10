@@ -3,6 +3,7 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using bs;
+using bs2;
 using Microsoft.VisualBasic.FileIO;
 
 namespace BlueStacksTweaker5
@@ -536,6 +537,45 @@ namespace BlueStacksTweaker5
 				Logs.E(S.Action.LOAD_PROFILE, e2);
 			}
 			main.buttonProfileDelete.Enabled = enabled;
+		}
+
+		internal void buttonManualSettingsApply_Click(object sender, EventArgs e)
+		{
+			string text = main.maskedTextBoxIMEI.Text;
+			if (!string.IsNullOrEmpty(text))
+			{
+				new ManualSettings().IMEI = text;
+			}
+		}
+
+		internal void buttonManualSettingsRead_Click(object sender, EventArgs e)
+		{
+			string iMEI = new ManualSettings().IMEI;
+			main.maskedTextBoxIMEI.Text = iMEI;
+			Logs.L_4(S.Action.READ, "IMEI", iMEI, !string.IsNullOrEmpty(iMEI));
+		}
+
+		internal void buttonManualSettingsRandom_Click(object sender, EventArgs e)
+		{
+			main.maskedTextBoxIMEI.Text = new ManualSettings().RandomImei();
+		}
+
+		internal void buttonManualSettingsPatch_Click(object sender, EventArgs e)
+		{
+			string text = "framework." + Info.Version + ".jar";
+			if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, text)))
+			{
+				MessageBox.Show(Path.Combine(P.DIR.Tweaker.Utils, text) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+			}
+			else
+			{
+				new ManualSettings().FrameworkPatch(text);
+			}
+		}
+
+		internal void buttonManualSettingsUnPatch_Click(object sender, EventArgs e)
+		{
+			new ManualSettings().FrameworkUnPatch();
 		}
 	}
 }

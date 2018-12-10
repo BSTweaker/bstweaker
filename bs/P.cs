@@ -738,6 +738,14 @@ namespace bs
 					return "carrier.csv";
 				}
 			}
+
+			public static string ServicesJar
+			{
+				get
+				{
+					return string.Format("services.jar");
+				}
+			}
 		}
 	}
 }

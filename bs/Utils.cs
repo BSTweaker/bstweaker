@@ -109,6 +109,17 @@ namespace bs
 			return stringBuilder.ToString();
 		}
 
+		public static string Random09(int size)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			for (int i = 0; i < size; i++)
+			{
+				char value = Convert.ToChar(Rnd.Next(0, 10) + 48);
+				stringBuilder.Append(value);
+			}
+			return stringBuilder.ToString();
+		}
+
 		public static List<string> GetFiles(string CurrentPath, string Mask = "*.*")
 		{
 			List<string> list = new List<string>();
@@ -544,6 +555,10 @@ namespace bs
 		{
 			try
 			{
+				if (Global.BlueStacksAdbLocked)
+				{
+					new Adb("shell \"" + Global.su0 + " sed -i 's/getprop,bugreport/getprop,shell,bugreport/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				}
 				string text = string.Format("{0} {1} ", Adb.RealPhone ? "-d" : "-e", string.IsNullOrEmpty(Adb.SpecificDevice) ? "" : ("-s " + Adb.SpecificDevice));
 				new Cmd(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb, text + "shell").Run();
 			}

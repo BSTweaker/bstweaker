@@ -13,7 +13,7 @@ namespace bs2
 
 		public event EventHandler<VdiEventArgs> WorkCompleted;
 
-		public bool Decompress(VdiEnum vdi, FileInfo fileToDecompress, string outputFile, CancellationToken token)
+		public bool DecompressVdi(VdiEnum vdi, FileInfo fileToDecompress, string outputFile, CancellationToken token)
 		{
 			bool result = false;
 			try
@@ -32,7 +32,7 @@ namespace bs2
 							while (gZipStream.Read(buffer, 0, 4096) > 0 && !token.IsCancellationRequested)
 							{
 								fileStream.Write(buffer, 0, 4096);
-								if (stopwatch.ElapsedMilliseconds - num > 1000)
+								if (stopwatch.ElapsedMilliseconds - num > 50)
 								{
 									num = stopwatch.ElapsedMilliseconds;
 									this.ProgressChanged(this, new ProgressInfoEventArgs(vdi.ToString(), fileStream.Position, 0L));

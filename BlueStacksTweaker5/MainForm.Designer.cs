@@ -61,9 +61,12 @@ namespace BlueStacksTweaker5
 			this.toolStripMenuItemFCChown = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripMenuItemFCChmod = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+			this.toolStripMenuItemFavouritesRight = new System.Windows.Forms.ToolStripMenuItem();
 			this.contextMenuStripFCLeft = new System.Windows.Forms.ContextMenuStrip(this.components);
 			this.toolStripMenuItemFCMakeFolderLeft = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripMenuItemFCDeleteLeft = new System.Windows.Forms.ToolStripMenuItem();
+			this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+			this.toolStripMenuItemFavouritesLeft = new System.Windows.Forms.ToolStripMenuItem();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
 			this.buttonUpdateInstance = new System.Windows.Forms.Button();
 			this.tabPageAbout = new System.Windows.Forms.TabPage();
@@ -265,8 +268,6 @@ namespace BlueStacksTweaker5
 			this.labelStopBSForUseResolution = new System.Windows.Forms.Label();
 			this.tabPageSettings = new System.Windows.Forms.TabPage();
 			this.groupBox2 = new System.Windows.Forms.GroupBox();
-			this.buttonDataVdiPatchBuildProp = new System.Windows.Forms.Button();
-			this.numericUpDownStart = new System.Windows.Forms.NumericUpDown();
 			this.groupBox1 = new System.Windows.Forms.GroupBox();
 			this.labelGoogleAdvId = new System.Windows.Forms.Label();
 			this.buttonGoogleAdvIDRead = new System.Windows.Forms.Button();
@@ -286,7 +287,6 @@ namespace BlueStacksTweaker5
 			this.groupBoxGUID = new System.Windows.Forms.GroupBox();
 			this.buttonGUIDApply = new System.Windows.Forms.Button();
 			this.buttonUnpatchGUID = new System.Windows.Forms.Button();
-			this.buttonPatchFrontend = new System.Windows.Forms.Button();
 			this.buttonPatchGUID = new System.Windows.Forms.Button();
 			this.labelStopBSForUseGUID = new System.Windows.Forms.Label();
 			this.groupBoxGUIDCalculated = new System.Windows.Forms.GroupBox();
@@ -312,9 +312,16 @@ namespace BlueStacksTweaker5
 			this.dataGridViewServices = new System.Windows.Forms.DataGridView();
 			this.tabControlMain = new System.Windows.Forms.TabControl();
 			this.tabPageRoot = new System.Windows.Forms.TabPage();
-			this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-			this.toolStripMenuItemFavouritesRight = new System.Windows.Forms.ToolStripMenuItem();
-			this.toolStripMenuItemFavouritesLeft = new System.Windows.Forms.ToolStripMenuItem();
+			this.groupBoxExperimental = new System.Windows.Forms.GroupBox();
+			this.buttonManualSettingsPatch = new System.Windows.Forms.Button();
+			this.maskedTextBoxIMEI = new System.Windows.Forms.MaskedTextBox();
+			this.label5 = new System.Windows.Forms.Label();
+			this.buttonManualSettingsApply = new System.Windows.Forms.Button();
+			this.buttonManualSettingsRandom = new System.Windows.Forms.Button();
+			this.buttonManualSettingsUnPatch = new System.Windows.Forms.Button();
+			this.buttonManualSettingsRead = new System.Windows.Forms.Button();
+			this.labelStartBSForUseManualSettings = new System.Windows.Forms.Label();
+			this.panelManualSettings = new System.Windows.Forms.Panel();
 			System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
 			this.statusStrip.SuspendLayout();
 			this.panelStatus.SuspendLayout();
@@ -374,7 +381,6 @@ namespace BlueStacksTweaker5
 			((System.ComponentModel.ISupportInitialize)this.numericUpDownRAM).BeginInit();
 			this.tabPageSettings.SuspendLayout();
 			this.groupBox2.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)this.numericUpDownStart).BeginInit();
 			this.groupBox1.SuspendLayout();
 			this.groupBoxPhone.SuspendLayout();
 			this.groupBoxGUID.SuspendLayout();
@@ -390,6 +396,8 @@ namespace BlueStacksTweaker5
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewServices).BeginInit();
 			this.tabControlMain.SuspendLayout();
 			this.tabPageRoot.SuspendLayout();
+			this.groupBoxExperimental.SuspendLayout();
+			this.panelManualSettings.SuspendLayout();
 			base.SuspendLayout();
 			toolStripStatusLabel.ActiveLinkColor = System.Drawing.Color.Black;
 			toolStripStatusLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9f, System.Drawing.FontStyle.Bold);
@@ -524,7 +532,7 @@ namespace BlueStacksTweaker5
 			this.contextMenuStripFCRight.ImageScalingSize = new System.Drawing.Size(20, 20);
 			this.contextMenuStripFCRight.Items.AddRange(new System.Windows.Forms.ToolStripItem[7] { this.toolStripMenuItemFCMakeFolderRight, this.toolStripMenuItemFCDeleteRight, this.toolStripMenuItemFCRenameRight, this.toolStripMenuItemFCChown, this.toolStripMenuItemFCChmod, this.toolStripSeparator1, this.toolStripMenuItemFavouritesRight });
 			this.contextMenuStripFCRight.Name = "contextMenuStripFCLeft";
-			this.contextMenuStripFCRight.Size = new System.Drawing.Size(182, 164);
+			this.contextMenuStripFCRight.Size = new System.Drawing.Size(182, 142);
 			this.contextMenuStripFCRight.Tag = "Right";
 			this.contextMenuStripFCRight.Text = "Menu";
 			this.toolStripMenuItemFCMakeFolderRight.Name = "toolStripMenuItemFCMakeFolderRight";
@@ -549,6 +557,9 @@ namespace BlueStacksTweaker5
 			this.toolStripMenuItemFCChmod.Click += new System.EventHandler(toolStripMenuItemFCChmod_Click);
 			this.toolStripSeparator1.Name = "toolStripSeparator1";
 			this.toolStripSeparator1.Size = new System.Drawing.Size(178, 6);
+			this.toolStripMenuItemFavouritesRight.Name = "toolStripMenuItemFavouritesRight";
+			this.toolStripMenuItemFavouritesRight.Size = new System.Drawing.Size(181, 22);
+			this.toolStripMenuItemFavouritesRight.Text = "Favourites";
 			this.contextMenuStripFCLeft.ImageScalingSize = new System.Drawing.Size(20, 20);
 			this.contextMenuStripFCLeft.Items.AddRange(new System.Windows.Forms.ToolStripItem[4] { this.toolStripMenuItemFCMakeFolderLeft, this.toolStripMenuItemFCDeleteLeft, this.toolStripSeparator2, this.toolStripMenuItemFavouritesLeft });
 			this.contextMenuStripFCLeft.Name = "contextMenuStripFCLeft";
@@ -565,6 +576,11 @@ namespace BlueStacksTweaker5
 			this.toolStripMenuItemFCDeleteLeft.Text = "Delete file";
 			this.toolStripMenuItemFCDeleteLeft.Click += new System.EventHandler(toolStripMenuItemFCDelete_Click);
 			this.toolStripMenuItemFCDeleteLeft.TextChanged += new System.EventHandler(toolStripMenuItemFCDeleteLeft_TextChanged);
+			this.toolStripSeparator2.Name = "toolStripSeparator2";
+			this.toolStripSeparator2.Size = new System.Drawing.Size(141, 6);
+			this.toolStripMenuItemFavouritesLeft.Name = "toolStripMenuItemFavouritesLeft";
+			this.toolStripMenuItemFavouritesLeft.Size = new System.Drawing.Size(144, 22);
+			this.toolStripMenuItemFavouritesLeft.Text = "Favourites";
 			this.panelBotttomInstance.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.panelBotttomInstance.BackColor = System.Drawing.Color.White;
 			this.panelBotttomInstance.Controls.Add(this.buttonUpdateInstance);
@@ -2350,6 +2366,7 @@ namespace BlueStacksTweaker5
 			this.tabPageConfig.Text = "Config";
 			this.tabPageConfig.UseVisualStyleBackColor = true;
 			this.groupBoxConfig.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.groupBoxConfig.Controls.Add(this.groupBoxExperimental);
 			this.groupBoxConfig.Controls.Add(this.groupBoxProfiles);
 			this.groupBoxConfig.Controls.Add(this.buttonProfileDelete);
 			this.groupBoxConfig.Controls.Add(this.buttonProfileLoad);
@@ -2601,8 +2618,6 @@ namespace BlueStacksTweaker5
 			this.tabPageSettings.Text = "Settings";
 			this.tabPageSettings.UseVisualStyleBackColor = true;
 			this.groupBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.groupBox2.Controls.Add(this.buttonDataVdiPatchBuildProp);
-			this.groupBox2.Controls.Add(this.numericUpDownStart);
 			this.groupBox2.Controls.Add(this.groupBox1);
 			this.groupBox2.Controls.Add(this.labelStartBSForUsePhone);
 			this.groupBox2.Controls.Add(this.buttonHowToSettings);
@@ -2612,20 +2627,6 @@ namespace BlueStacksTweaker5
 			this.groupBox2.Size = new System.Drawing.Size(391, 275);
 			this.groupBox2.TabIndex = 4;
 			this.groupBox2.TabStop = false;
-			this.buttonDataVdiPatchBuildProp.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-			this.buttonDataVdiPatchBuildProp.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonDataVdiPatchBuildProp.Location = new System.Drawing.Point(254, 234);
-			this.buttonDataVdiPatchBuildProp.Name = "buttonDataVdiPatchBuildProp";
-			this.buttonDataVdiPatchBuildProp.Size = new System.Drawing.Size(43, 35);
-			this.buttonDataVdiPatchBuildProp.TabIndex = 11;
-			this.buttonDataVdiPatchBuildProp.Text = "Apply";
-			this.buttonDataVdiPatchBuildProp.UseVisualStyleBackColor = true;
-			this.buttonDataVdiPatchBuildProp.Click += new System.EventHandler(buttonDataVdiPatchBuildProp_Click);
-			this.numericUpDownStart.Location = new System.Drawing.Point(254, 219);
-			this.numericUpDownStart.Maximum = new decimal(new int[4] { -1, 2147483647, 0, 0 });
-			this.numericUpDownStart.Name = "numericUpDownStart";
-			this.numericUpDownStart.Size = new System.Drawing.Size(43, 20);
-			this.numericUpDownStart.TabIndex = 15;
 			this.groupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.groupBox1.Controls.Add(this.labelGoogleAdvId);
 			this.groupBox1.Controls.Add(this.buttonGoogleAdvIDRead);
@@ -2787,7 +2788,6 @@ namespace BlueStacksTweaker5
 			this.groupBoxGUID.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.groupBoxGUID.Controls.Add(this.buttonGUIDApply);
 			this.groupBoxGUID.Controls.Add(this.buttonUnpatchGUID);
-			this.groupBoxGUID.Controls.Add(this.buttonPatchFrontend);
 			this.groupBoxGUID.Controls.Add(this.buttonPatchGUID);
 			this.groupBoxGUID.Controls.Add(this.labelStopBSForUseGUID);
 			this.groupBoxGUID.Controls.Add(this.groupBoxGUIDCalculated);
@@ -2822,19 +2822,6 @@ namespace BlueStacksTweaker5
 			this.buttonUnpatchGUID.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonUnpatchGUID.UseVisualStyleBackColor = true;
 			this.buttonUnpatchGUID.Click += new System.EventHandler(buttonUnpatchGUID_Click);
-			this.buttonPatchFrontend.AutoSize = true;
-			this.buttonPatchFrontend.Enabled = false;
-			this.buttonPatchFrontend.Image = BlueStacksTweaker5.Properties.Resources.Apply;
-			this.buttonPatchFrontend.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPatchFrontend.Location = new System.Drawing.Point(90, 13);
-			this.buttonPatchFrontend.Name = "buttonPatchFrontend";
-			this.buttonPatchFrontend.Size = new System.Drawing.Size(75, 50);
-			this.buttonPatchFrontend.TabIndex = 5;
-			this.buttonPatchFrontend.Tag = "True";
-			this.buttonPatchFrontend.Text = "PatchLeg";
-			this.buttonPatchFrontend.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonPatchFrontend.UseVisualStyleBackColor = true;
-			this.buttonPatchFrontend.Click += new System.EventHandler(buttonPatchFrontend_Click);
 			this.buttonPatchGUID.AutoSize = true;
 			this.buttonPatchGUID.Image = BlueStacksTweaker5.Properties.Resources.Apply;
 			this.buttonPatchGUID.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -3069,14 +3056,108 @@ namespace BlueStacksTweaker5
 			this.tabPageRoot.TabIndex = 9;
 			this.tabPageRoot.Text = "Root";
 			this.tabPageRoot.UseVisualStyleBackColor = true;
-			this.toolStripSeparator2.Name = "toolStripSeparator2";
-			this.toolStripSeparator2.Size = new System.Drawing.Size(141, 6);
-			this.toolStripMenuItemFavouritesRight.Name = "toolStripMenuItemFavouritesRight";
-			this.toolStripMenuItemFavouritesRight.Size = new System.Drawing.Size(181, 22);
-			this.toolStripMenuItemFavouritesRight.Text = "Favourites";
-			this.toolStripMenuItemFavouritesLeft.Name = "toolStripMenuItemFavouritesLeft";
-			this.toolStripMenuItemFavouritesLeft.Size = new System.Drawing.Size(144, 22);
-			this.toolStripMenuItemFavouritesLeft.Text = "Favourites";
+			this.groupBoxExperimental.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.groupBoxExperimental.Controls.Add(this.panelManualSettings);
+			this.groupBoxExperimental.Controls.Add(this.labelStartBSForUseManualSettings);
+			this.groupBoxExperimental.Location = new System.Drawing.Point(244, 9);
+			this.groupBoxExperimental.Name = "groupBoxExperimental";
+			this.groupBoxExperimental.Size = new System.Drawing.Size(409, 206);
+			this.groupBoxExperimental.TabIndex = 19;
+			this.groupBoxExperimental.TabStop = false;
+			this.groupBoxExperimental.Text = "Experimental. Manual Settings";
+			this.groupBoxExperimental.Visible = false;
+			this.buttonManualSettingsPatch.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+			this.buttonManualSettingsPatch.AutoSize = true;
+			this.buttonManualSettingsPatch.Image = BlueStacksTweaker5.Properties.Resources.Apply;
+			this.buttonManualSettingsPatch.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonManualSettingsPatch.Location = new System.Drawing.Point(241, 6);
+			this.buttonManualSettingsPatch.Name = "buttonManualSettingsPatch";
+			this.buttonManualSettingsPatch.Size = new System.Drawing.Size(75, 50);
+			this.buttonManualSettingsPatch.TabIndex = 6;
+			this.buttonManualSettingsPatch.Tag = "True";
+			this.buttonManualSettingsPatch.Text = "Patch";
+			this.buttonManualSettingsPatch.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonManualSettingsPatch.UseVisualStyleBackColor = true;
+			this.buttonManualSettingsPatch.Click += new System.EventHandler(buttonManualSettingsPatch_Click);
+			this.maskedTextBoxIMEI.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.maskedTextBoxIMEI.Location = new System.Drawing.Point(45, 6);
+			this.maskedTextBoxIMEI.Mask = "000000000000000";
+			this.maskedTextBoxIMEI.Name = "maskedTextBoxIMEI";
+			this.maskedTextBoxIMEI.Size = new System.Drawing.Size(178, 20);
+			this.maskedTextBoxIMEI.TabIndex = 7;
+			this.maskedTextBoxIMEI.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+			this.label5.AutoSize = true;
+			this.label5.Location = new System.Drawing.Point(3, 9);
+			this.label5.Name = "label5";
+			this.label5.Size = new System.Drawing.Size(29, 13);
+			this.label5.TabIndex = 8;
+			this.label5.Text = "IMEI";
+			this.buttonManualSettingsApply.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+			this.buttonManualSettingsApply.Image = BlueStacksTweaker5.Properties.Resources.Apply;
+			this.buttonManualSettingsApply.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonManualSettingsApply.Location = new System.Drawing.Point(322, 116);
+			this.buttonManualSettingsApply.Name = "buttonManualSettingsApply";
+			this.buttonManualSettingsApply.Size = new System.Drawing.Size(75, 50);
+			this.buttonManualSettingsApply.TabIndex = 9;
+			this.buttonManualSettingsApply.Text = "Apply";
+			this.buttonManualSettingsApply.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonManualSettingsApply.UseVisualStyleBackColor = true;
+			this.buttonManualSettingsApply.Click += new System.EventHandler(buttonApplyManualSettings_Click);
+			this.buttonManualSettingsRandom.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+			this.buttonManualSettingsRandom.Image = BlueStacksTweaker5.Properties.Resources.Random;
+			this.buttonManualSettingsRandom.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonManualSettingsRandom.Location = new System.Drawing.Point(87, 116);
+			this.buttonManualSettingsRandom.Name = "buttonManualSettingsRandom";
+			this.buttonManualSettingsRandom.Size = new System.Drawing.Size(75, 50);
+			this.buttonManualSettingsRandom.TabIndex = 10;
+			this.buttonManualSettingsRandom.Text = "Random";
+			this.buttonManualSettingsRandom.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonManualSettingsRandom.UseVisualStyleBackColor = true;
+			this.buttonManualSettingsRandom.Click += new System.EventHandler(buttonManualSettingsRandom_Click);
+			this.buttonManualSettingsUnPatch.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+			this.buttonManualSettingsUnPatch.AutoSize = true;
+			this.buttonManualSettingsUnPatch.Image = BlueStacksTweaker5.Properties.Resources.Cancel;
+			this.buttonManualSettingsUnPatch.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonManualSettingsUnPatch.Location = new System.Drawing.Point(322, 6);
+			this.buttonManualSettingsUnPatch.Name = "buttonManualSettingsUnPatch";
+			this.buttonManualSettingsUnPatch.Size = new System.Drawing.Size(75, 50);
+			this.buttonManualSettingsUnPatch.TabIndex = 11;
+			this.buttonManualSettingsUnPatch.Tag = "False";
+			this.buttonManualSettingsUnPatch.Text = "UnPatch";
+			this.buttonManualSettingsUnPatch.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonManualSettingsUnPatch.UseVisualStyleBackColor = true;
+			this.buttonManualSettingsUnPatch.Click += new System.EventHandler(buttonManualSettingsUnPatch_Click);
+			this.buttonManualSettingsRead.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+			this.buttonManualSettingsRead.Image = BlueStacksTweaker5.Properties.Resources.Apply;
+			this.buttonManualSettingsRead.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonManualSettingsRead.Location = new System.Drawing.Point(3, 116);
+			this.buttonManualSettingsRead.Name = "buttonManualSettingsRead";
+			this.buttonManualSettingsRead.Size = new System.Drawing.Size(75, 50);
+			this.buttonManualSettingsRead.TabIndex = 12;
+			this.buttonManualSettingsRead.Text = "Read";
+			this.buttonManualSettingsRead.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonManualSettingsRead.UseVisualStyleBackColor = true;
+			this.buttonManualSettingsRead.Click += new System.EventHandler(buttonManualSettingsRead_Click);
+			this.labelStartBSForUseManualSettings.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+			this.labelStartBSForUseManualSettings.AutoSize = true;
+			this.labelStartBSForUseManualSettings.Location = new System.Drawing.Point(6, 188);
+			this.labelStartBSForUseManualSettings.Name = "labelStartBSForUseManualSettings";
+			this.labelStartBSForUseManualSettings.Size = new System.Drawing.Size(124, 13);
+			this.labelStartBSForUseManualSettings.TabIndex = 13;
+			this.labelStartBSForUseManualSettings.Text = "Start BlueStacks for use!";
+			this.panelManualSettings.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.panelManualSettings.Controls.Add(this.label5);
+			this.panelManualSettings.Controls.Add(this.buttonManualSettingsUnPatch);
+			this.panelManualSettings.Controls.Add(this.buttonManualSettingsApply);
+			this.panelManualSettings.Controls.Add(this.maskedTextBoxIMEI);
+			this.panelManualSettings.Controls.Add(this.buttonManualSettingsRandom);
+			this.panelManualSettings.Controls.Add(this.buttonManualSettingsPatch);
+			this.panelManualSettings.Controls.Add(this.buttonManualSettingsRead);
+			this.panelManualSettings.Enabled = false;
+			this.panelManualSettings.Location = new System.Drawing.Point(6, 16);
+			this.panelManualSettings.Name = "panelManualSettings";
+			this.panelManualSettings.Size = new System.Drawing.Size(400, 169);
+			this.panelManualSettings.TabIndex = 14;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
@@ -3175,7 +3256,6 @@ namespace BlueStacksTweaker5
 			this.tabPageSettings.ResumeLayout(false);
 			this.groupBox2.ResumeLayout(false);
 			this.groupBox2.PerformLayout();
-			((System.ComponentModel.ISupportInitialize)this.numericUpDownStart).EndInit();
 			this.groupBox1.ResumeLayout(false);
 			this.groupBox1.PerformLayout();
 			this.groupBoxPhone.ResumeLayout(false);
@@ -3194,6 +3274,10 @@ namespace BlueStacksTweaker5
 			((System.ComponentModel.ISupportInitialize)this.dataGridViewServices).EndInit();
 			this.tabControlMain.ResumeLayout(false);
 			this.tabPageRoot.ResumeLayout(false);
+			this.groupBoxExperimental.ResumeLayout(false);
+			this.groupBoxExperimental.PerformLayout();
+			this.panelManualSettings.ResumeLayout(false);
+			this.panelManualSettings.PerformLayout();
 			base.ResumeLayout(false);
 			base.PerformLayout();
 		}
@@ -3624,10 +3708,6 @@ namespace BlueStacksTweaker5
 
 		private GroupBox groupBox2;
 
-		public Button buttonDataVdiPatchBuildProp;
-
-		internal NumericUpDown numericUpDownStart;
-
 		private GroupBox groupBox1;
 
 		internal Label labelGoogleAdvId;
@@ -3665,8 +3745,6 @@ namespace BlueStacksTweaker5
 		public Button buttonGUIDApply;
 
 		public Button buttonUnpatchGUID;
-
-		public Button buttonPatchFrontend;
 
 		public Button buttonPatchGUID;
 
@@ -3749,5 +3827,25 @@ namespace BlueStacksTweaker5
 		internal ToolStripMenuItem toolStripMenuItemFavouritesRight;
 
 		internal ToolStripMenuItem toolStripMenuItemFavouritesLeft;
+
+		internal GroupBox groupBoxExperimental;
+
+		public MaskedTextBox maskedTextBoxIMEI;
+
+		public Button buttonManualSettingsPatch;
+
+		public Button buttonManualSettingsApply;
+
+		private Label label5;
+
+		public Button buttonManualSettingsUnPatch;
+
+		public Button buttonManualSettingsRandom;
+
+		public Button buttonManualSettingsRead;
+
+		private Panel panelManualSettings;
+
+		internal Label labelStartBSForUseManualSettings;
 	}
 }

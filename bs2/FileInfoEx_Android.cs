@@ -21,6 +21,11 @@ namespace bs2
 
 		public string Attr { get; private set; }
 
+		public bool IsExist()
+		{
+			return new Adb("shell \"" + Global.su0 + " stat \\\"" + base.FullName + "\\\" | grep Size \"", Adb.Redirect.RedirectStandardOutput).Run().Contains("Size");
+		}
+
 		public FileInfoEx_Android(FileInfoEx_FolderFile_Enums type, string fullPath, string owner, string group, string attr)
 		{
 			base.Type = type;

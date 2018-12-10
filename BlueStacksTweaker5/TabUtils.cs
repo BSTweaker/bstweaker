@@ -479,7 +479,7 @@ namespace BlueStacksTweaker5
 				gzVdi.WorkCompleted += GzVdi_WorkCompleted;
 				FileInfo inputFile = new FileInfo(Path.Combine(P.DIR.Tweaker.Vdi, path));
 				string outputFile = Path.Combine(P.DIR.Tweaker.Vdi, vdiEnum.ToString() + ".vdi");
-				Task<bool>.Factory.StartNew(() => gzVdi.Decompress(vdiEnum, inputFile, outputFile, token), token);
+				Task<bool>.Factory.StartNew(() => gzVdi.DecompressVdi(vdiEnum, inputFile, outputFile, token), token);
 				Global.WorkerBusy = true;
 			}
 		}

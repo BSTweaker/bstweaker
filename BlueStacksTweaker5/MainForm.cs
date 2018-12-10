@@ -22,8 +22,6 @@ namespace BlueStacksTweaker5
 {
 	public partial class MainForm : Form
 	{
-		private bool ANDREY;
-
 		public Timer timerAdb;
 
 		internal TabMain gTabMain;
@@ -155,12 +153,6 @@ namespace BlueStacksTweaker5
 			{
 				Text = string.Format("{0} ({1} {2})", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.ToString(), "Debug");
 			}
-			if (!ANDREY)
-			{
-				buttonDataVdiPatchBuildProp.Visible = false;
-				buttonPatchFrontend.Visible = false;
-				numericUpDownStart.Visible = false;
-			}
 			if (Global.Refactoring)
 			{
 				buttonFree2.Visible = true;
@@ -215,6 +207,10 @@ namespace BlueStacksTweaker5
 			Logs.D(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
+			if (Global.BlueStacks4Pre)
+			{
+				groupBoxExperimental.Visible = true;
+			}
 			if (Global.BlueStacks3N)
 			{
 				checkedListBoxCompress.Items.RemoveAt(2);
@@ -624,7 +620,6 @@ namespace BlueStacksTweaker5
 				{
 					long result = 0L;
 					long.TryParse(File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Offset)).Trim(), out result);
-					numericUpDownStart.Value = result;
 				}
 			}
 			catch
@@ -678,7 +673,7 @@ namespace BlueStacksTweaker5
 
 		private void buttonDataVdiPatchBuildProp_Click(object sender, EventArgs e)
 		{
-			BsGUID.DataVdiPatchBuildProp(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Build_prop), (long)numericUpDownStart.Value);
+			BsGUID.DataVdiPatchBuildProp(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Build_prop), 0L);
 		}
 
 		private void buttonDisableLogRotator_Click(object sender, EventArgs e)
@@ -1291,6 +1286,7 @@ namespace BlueStacksTweaker5
 			}
 			if (tabControlMain.SelectedTab == tabPageConfig)
 			{
+				panelManualSettings.Enabled = IsBlueStacksRunning && Global.IsAdbConnected;
 				Button button2 = buttonDPIApply;
 				button2.Enabled = buttonResolutionApply.Enabled = !IsBlueStacksRunning;
 				buttonRAMApply.Enabled = !IsBlueStacksRunning;
@@ -1302,6 +1298,7 @@ namespace BlueStacksTweaker5
 					buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? Lng.UPDATE_PROFILE : Lng.ENABLE_PROFILE);
 				}
 				labelStopBSForUseResolution.Visible = IsBlueStacksRunning;
+				labelStartBSForUseManualSettings.Visible = !Global.IsAdbConnected;
 			}
 			if (tabControlMain.SelectedTab == tabPageHelpers)
 			{
@@ -1459,6 +1456,31 @@ namespace BlueStacksTweaker5
 
 		private void WorkerAdb_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
 		{
+		}
+
+		private void buttonApplyManualSettings_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.buttonManualSettingsApply_Click(sender, e);
+		}
+
+		private void buttonManualSettingsRead_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.buttonManualSettingsRead_Click(sender, e);
+		}
+
+		private void buttonManualSettingsRandom_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.buttonManualSettingsRandom_Click(sender, e);
+		}
+
+		private void buttonManualSettingsPatch_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.buttonManualSettingsPatch_Click(sender, e);
+		}
+
+		private void buttonManualSettingsUnPatch_Click(object sender, EventArgs e)
+		{
+			gTabGonfig.buttonManualSettingsUnPatch_Click(sender, e);
 		}
 	}
 }
