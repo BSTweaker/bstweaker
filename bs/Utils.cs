@@ -98,6 +98,42 @@ namespace bs
 			}
 		}
 
+		public static string RandomImei()
+		{
+			List<string> list = new List<string>
+			{
+				"35", "01", "33", "44", "45", "49", "50", "51", "52", "53",
+				"54", "86", "91", "98", "99"
+			};
+			string text = Random09(15);
+			for (int i = 0; i < 1000; i++)
+			{
+				text = list[new Random().Next(list.Count)] + Random09(13);
+				if (checkIMEI(text))
+				{
+					break;
+				}
+			}
+			return text;
+		}
+
+		private static bool checkIMEI(string sourceIMEI)
+		{
+			int num = 0;
+			int num2 = 0;
+			for (int i = 0; i < sourceIMEI.Length - 1; i++)
+			{
+				if (i % 2 == 0)
+				{
+					num += Convert.ToInt32(sourceIMEI.Substring(i, 1));
+					continue;
+				}
+				num2 = Convert.ToInt32(sourceIMEI.Substring(i, 1)) * 2;
+				num += ((num2 < 10) ? num2 : (num2 / 10 + num2 % 10));
+			}
+			return ((num % 10 != 0) ? (10 - num % 10) : 0).ToString() == sourceIMEI.Substring(sourceIMEI.Length - 1, 1);
+		}
+
 		public static string RandomHEX(int size)
 		{
 			StringBuilder stringBuilder = new StringBuilder();

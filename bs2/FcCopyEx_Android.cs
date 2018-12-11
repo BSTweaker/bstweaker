@@ -214,7 +214,6 @@ namespace bs2
 					if ((text.Contains("bytes transferred") | text.Contains("copied")) && text.Contains(_from.Length.ToString()))
 					{
 						to.Chown(to.Owner, to.Group);
-						to.Chmod("644");
 						returnCode = ReturnCode.OK;
 						break;
 					}

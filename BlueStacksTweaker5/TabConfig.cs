@@ -542,22 +542,34 @@ namespace BlueStacksTweaker5
 		internal void buttonManualSettingsApply_Click(object sender, EventArgs e)
 		{
 			string text = main.maskedTextBoxIMEI.Text;
+			string text2 = main.maskedTextBoxAndroidId.Text;
 			if (!string.IsNullOrEmpty(text))
 			{
 				new ManualSettings().IMEI = text;
+			}
+			if (!string.IsNullOrEmpty(text2))
+			{
+				new ManualSettings().AndroidId = text2;
 			}
 		}
 
 		internal void buttonManualSettingsRead_Click(object sender, EventArgs e)
 		{
 			string iMEI = new ManualSettings().IMEI;
+			string androidId = new ManualSettings().AndroidId;
+			if (string.IsNullOrEmpty(iMEI))
+			{
+				iMEI = Info.GetIMEI(Info.Guid);
+			}
 			main.maskedTextBoxIMEI.Text = iMEI;
-			Logs.L_4(S.Action.READ, "IMEI", iMEI, !string.IsNullOrEmpty(iMEI));
+			main.maskedTextBoxAndroidId.Text = androidId;
+			Logs.L_4(S.Action.READ, !string.IsNullOrEmpty(iMEI));
 		}
 
 		internal void buttonManualSettingsRandom_Click(object sender, EventArgs e)
 		{
-			main.maskedTextBoxIMEI.Text = new ManualSettings().RandomImei();
+			main.maskedTextBoxIMEI.Text = Utils.RandomImei();
+			main.maskedTextBoxAndroidId.Text = Utils.RandomHEX(16);
 		}
 
 		internal void buttonManualSettingsPatch_Click(object sender, EventArgs e)
@@ -569,13 +581,13 @@ namespace BlueStacksTweaker5
 			}
 			else
 			{
-				new ManualSettings().FrameworkPatch(text);
+				ManualSettings.FrameworkPatch(text);
 			}
 		}
 
 		internal void buttonManualSettingsUnPatch_Click(object sender, EventArgs e)
 		{
-			new ManualSettings().FrameworkUnPatch();
+			ManualSettings.FrameworkUnPatch();
 		}
 	}
 }

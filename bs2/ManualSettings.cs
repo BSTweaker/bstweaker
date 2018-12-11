@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using bs;
@@ -12,66 +11,53 @@ namespace bs2
 		{
 			get
 			{
-				return new Adb("shell " + Global.su0 + " getprop bst.imei", Adb.Redirect.RedirectStandardOutput).Run();
+				return getProp("bst.imei");
 			}
 			set
 			{
-				string text = "";
-				string text2 = new Adb("shell \"" + Global.su0 + " cat /system/etc/init.sh | grep -c 'bst.imei'\"", Adb.Redirect.RedirectStandardOutput).Run();
-				new FileCommander().RemountSystem();
-				if (!(text2 == "0"))
-				{
-					if (!(text2 == "1"))
-					{
-					}
-					text = new Adb("shell \"" + Global.su0 + " sed -i 's/setprop bst.imei.*/setprop bst.imei " + value + "/g' /system/etc/init.sh\"", Adb.Redirect.RedirectStandardOutput).Run();
-				}
-				else
-				{
-					text = new Adb("shell \"" + Global.su0 + " sed -i '1s/^/setprop bst.imei " + value + "\n/' /system/etc/init.sh\"", Adb.Redirect.RedirectStandardOutput).Run();
-				}
-				text = new Adb("shell " + Global.su0 + " setprop bst.imei " + value, Adb.Redirect.RedirectStandardOutput).Run();
-				Logs.L_4(S.Action.SET, "IMEI", value, string.IsNullOrEmpty(text));
+				bool flag = setProp("setprop", "bst.imei", value);
+				Logs.L_4(S.Action.SET, "IMEI", value, flag);
 			}
 		}
 
-		public string RandomImei()
+		public string AndroidId
 		{
-			List<string> list = new List<string>
+			get
 			{
-				"35", "01", "33", "44", "45", "49", "50", "51", "52", "53",
-				"54", "86", "91", "98", "99"
-			};
-			string text = Utils.Random09(15);
-			for (int i = 0; i < 1000; i++)
-			{
-				text = list[new Random().Next(list.Count)] + Utils.Random09(13);
-				if (checkIMEI(text))
-				{
-					break;
-				}
+				return getProp("ro.bst.device.android_id");
 			}
-			return text;
+			set
+			{
+				bool flag = setProp("settings put secure", "android_id", value);
+				flag &= setProp("setprop", "ro.bst.device.android_id", value);
+				Logs.L_4(S.Action.SET, "Android Id", value, flag);
+			}
 		}
 
-		private bool checkIMEI(string source)
+		private string getProp(string propName)
 		{
-			int num = 0;
-			int num2 = 0;
-			for (int i = 0; i < source.Length - 1; i++)
-			{
-				if (i % 2 == 0)
-				{
-					num += Convert.ToInt32(source.Substring(i, 1));
-					continue;
-				}
-				num2 = Convert.ToInt32(source.Substring(i, 1)) * 2;
-				num += ((num2 < 10) ? num2 : (num2 / 10 + num2 % 10));
-			}
-			return ((num % 10 != 0) ? (10 - num % 10) : 0).ToString() == source.Substring(source.Length - 1, 1);
+			return new Adb("shell " + Global.su0 + " getprop " + propName, Adb.Redirect.RedirectStandardOutput).Run();
 		}
 
-		public bool FrameworkPatch(string sourceFileName)
+		private bool setProp(string cmd, string propName, string value)
+		{
+			string text = new Adb("shell \"" + Global.su0 + " cat /system/etc/init.sh | grep -c '" + propName + "'\"", Adb.Redirect.RedirectStandardOutput).Run();
+			new FileCommander().RemountSystem();
+			if (!(text == "0"))
+			{
+				if (!(text == "1"))
+				{
+				}
+				new Adb("shell \"" + Global.su0 + " sed -i 's/" + cmd + " " + propName + ".*/" + cmd + " " + propName + " " + value + "/g' /system/etc/init.sh\"", Adb.Redirect.RedirectStandardOutput).Run();
+			}
+			else
+			{
+				new Adb("shell \"" + Global.su0 + " sed -i '1s/^/" + cmd + " " + propName + " " + value + "\n/' /system/etc/init.sh\"", Adb.Redirect.RedirectStandardOutput).Run();
+			}
+			return string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " " + cmd + " " + propName + " " + value, Adb.Redirect.RedirectStandardOutput).Run());
+		}
+
+		public static bool FrameworkPatch(string sourceFileName)
 		{
 			bool flag = false;
 			if (Info.IsRootUnlocked == RootState.Unlocked)
@@ -104,7 +90,7 @@ namespace bs2
 			return flag;
 		}
 
-		public bool FrameworkUnPatch()
+		public static bool FrameworkUnPatch()
 		{
 			bool flag = false;
 			if (Info.IsRootUnlocked == RootState.Unlocked)
