@@ -75,11 +75,20 @@ namespace bs
 			{
 				if (File.Exists(Oem.PathToOemCfg))
 				{
-					XmlDocument xmlDocument = new XmlDocument();
-					xmlDocument.Load(Oem.PathToOemCfg);
-					XmlElement obj = (XmlElement)xmlDocument.GetElementsByTagName(Name.ToString())[0];
-					flag = obj != null;
-					if (obj == null && Name == OemEnum.IsShowSigninScreen.ToString())
+					string text = "";
+					using (StreamReader streamReader = new StreamReader(new FileStream(Oem.PathToOemCfg, FileMode.Open, FileAccess.Read)))
+					{
+						text = streamReader.ReadLine();
+					}
+					XmlElement xmlElement = null;
+					if (text.Contains("xml"))
+					{
+						XmlDocument xmlDocument = new XmlDocument();
+						xmlDocument.Load(Oem.PathToOemCfg);
+						xmlElement = (XmlElement)xmlDocument.GetElementsByTagName(Name.ToString())[0];
+						flag = xmlElement != null;
+					}
+					if (xmlElement == null && Name == OemEnum.IsShowSigninScreen.ToString())
 					{
 						flag = true;
 					}

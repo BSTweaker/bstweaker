@@ -235,7 +235,7 @@ namespace bs
 			bool flag = Adb.AdbConnected();
 			if (flag)
 			{
-				if (Global.BlueStacksAdbLocked)
+				if (Global.BlueStacksAdbLocked | Global.BlueStacksAdb35Locked)
 				{
 					File.Copy(FullPath, Path.Combine(P.DIR.BS.SharedFolder, Name), true);
 					string text = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, Name);

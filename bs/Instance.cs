@@ -22,7 +22,7 @@ namespace bs
 			int result = 5555;
 			int.TryParse(BsRegistry.Read(new BsRegistry.BsRegSummary(Path.Combine(BsRegistry.PATH_TO_GUEST, Name, "Config"), "BstAdbPort", RegistryValueKind.DWord)).ToString(), out result);
 			BstAdbPort = ((result == 0) ? 5555 : result);
-			BstEmulatorNameTcp = "localhost:" + BstAdbPort;
+			BstEmulatorNameTcp = "127.0.0.1:" + BstAdbPort;
 			BstEmulatorName = "emulator-" + (BstAdbPort - 1);
 			DisplayName = BsRegistry.Read(new BsRegistry.BsRegSummary(Path.Combine(BsRegistry.PATH_TO_GUEST, Name, "Config"), "DisplayName", RegistryValueKind.String)).ToString();
 		}

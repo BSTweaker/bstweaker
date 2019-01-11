@@ -41,6 +41,8 @@ namespace bs
 
 		public static bool BlueStacksAdbLocked { get; set; } = false;
 
+		public static bool BlueStacksAdb35Locked { get; set; } = false;
+
 		private static BackgroundWorker worker = new BackgroundWorker();
 
 		private static BackgroundWorker workerCheckUpdate = new BackgroundWorker();
@@ -54,8 +56,6 @@ namespace bs
 		private static BackgroundWorker workerCounter = new BackgroundWorker();
 
 		private static BackgroundWorker workerCycle = new BackgroundWorker();
-
-		private static long dDBlockSize = 16777216L;
 
 		public static bool Refactoring { get; set; }
 
@@ -79,9 +79,9 @@ namespace bs
 			}
 		}
 
-		private static BindingSource bsServicesList = new BindingSource();
+		private static long dDBlockSize = 16777216L;
 
-		private static BindingSource bsDataSizeList = new BindingSource();
+		private static BindingSource bsServicesList = new BindingSource();
 
 		public static int AutoCheck
 		{
@@ -94,6 +94,8 @@ namespace bs
 				autoCheck = value;
 			}
 		}
+
+		private static BindingSource bsDataSizeList = new BindingSource();
 
 		public static LogLevel LogLevelCurrent { get; set; } = LogLevel.L_4;
 

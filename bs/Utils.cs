@@ -595,6 +595,10 @@ namespace bs
 				{
 					new Adb("shell \"" + Global.su0 + " sed -i 's/getprop,bugreport/getprop,shell,bugreport/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 				}
+				if (Global.BlueStacksAdb35Locked)
+				{
+					new Adb("shell \"wget; " + Global.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				}
 				string text = string.Format("{0} {1} ", Adb.RealPhone ? "-d" : "-e", string.IsNullOrEmpty(Adb.SpecificDevice) ? "" : ("-s " + Adb.SpecificDevice));
 				new Cmd(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb, text + "shell").Run();
 			}

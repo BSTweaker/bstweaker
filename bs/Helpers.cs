@@ -115,6 +115,10 @@ namespace bs
 			{
 				if (Patch)
 				{
+					if (Global.BlueStacksAdb35Locked)
+					{
+						new Adb("shell \"wget; " + Global.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+					}
 					if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)))
 					{
 						flag = false;
@@ -351,14 +355,14 @@ namespace bs
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string text = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00");
-				Match match = regex.Match(input);
+				Match match = regex.Match(text);
 				if (match.Success)
 				{
 					string replacement = "7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
-					input = regex.Replace(input, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(input);
+					text = regex.Replace(text, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(text);
 					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
@@ -367,16 +371,28 @@ namespace bs
 				else
 				{
 					regex = new Regex("6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00");
-					match = regex.Match(input);
+					match = regex.Match(text);
 					if (match.Success)
 					{
 						string replacement2 = "6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
-						input = regex.Replace(input, replacement2, 1, match.Index);
-						byte[] array3 = Utils.StringToByteArray(input);
+						text = regex.Replace(text, replacement2, 1, match.Index);
+						byte[] array3 = Utils.StringToByteArray(text);
 						using (FileStream fileStream3 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
 						{
 							fileStream3.Write(array3, 0, array3.Length);
 						}
+					}
+				}
+				regex = new Regex("6C00610075006E006300680070006C0061007900");
+				match = regex.Match(text);
+				if (match.Success)
+				{
+					string replacement3 = "6D00610075006E006300680070006C0061007900";
+					text = regex.Replace(text, replacement3, 1, match.Index);
+					byte[] array4 = Utils.StringToByteArray(text);
+					using (FileStream fileStream4 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream4.Write(array4, 0, array4.Length);
 					}
 				}
 			}
@@ -399,14 +415,14 @@ namespace bs
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string text = BitConverter.ToString(array).Replace("-", "");
 				Regex regex = new Regex("7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00");
-				Match match = regex.Match(input);
+				Match match = regex.Match(text);
 				if (match.Success)
 				{
 					string replacement = "61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
-					input = regex.Replace(input, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(input);
+					text = regex.Replace(text, replacement, 1, match.Index);
+					byte[] array2 = Utils.StringToByteArray(text);
 					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
@@ -415,16 +431,28 @@ namespace bs
 				else
 				{
 					regex = new Regex("6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00");
-					match = regex.Match(input);
+					match = regex.Match(text);
 					if (match.Success)
 					{
 						string replacement2 = "6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
-						input = regex.Replace(input, replacement2, 1, match.Index);
-						byte[] array3 = Utils.StringToByteArray(input);
+						text = regex.Replace(text, replacement2, 1, match.Index);
+						byte[] array3 = Utils.StringToByteArray(text);
 						using (FileStream fileStream3 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
 						{
 							fileStream3.Write(array3, 0, array3.Length);
 						}
+					}
+				}
+				regex = new Regex("6D00610075006E006300680070006C0061007900");
+				match = regex.Match(text);
+				if (match.Success)
+				{
+					string replacement3 = "6C00610075006E006300680070006C0061007900";
+					text = regex.Replace(text, replacement3, 1, match.Index);
+					byte[] array4 = Utils.StringToByteArray(text);
+					using (FileStream fileStream4 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					{
+						fileStream4.Write(array4, 0, array4.Length);
 					}
 				}
 			}
