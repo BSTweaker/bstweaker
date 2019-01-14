@@ -185,7 +185,7 @@ namespace bs2
 				{
 					eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
 				}
-				task = Task<string>.Factory.StartNew(() => new Adb(string.Format("shell \"{0} dd bs={1} if=\\\"{2}\\\" of=\\\"{3}\\\" \"", Global.su0, Global.DDBlockSize, _from.FullName, to.FullName), Adb.Redirect.RedirectStandardOutput).Run(), _token);
+				task = Task<string>.Factory.StartNew(() => new Adb(string.Format("shell \"{0} dd bs={1} if=\\\"{2}\\\" of=\\\"{3}\\\" \"", Global.su0, Global.DDBlockSize, _from.FullName, to.FullName), Global.BlueStacksAdbNewRedirect ? Adb.Redirect.RedirectStandardError : Adb.Redirect.RedirectStandardOutput).Run(), _token);
 				while (!task.IsCompleted)
 				{
 					_token.ThrowIfCancellationRequested();

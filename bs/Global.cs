@@ -39,6 +39,8 @@ namespace bs
 
 		private static int autoCheck = 2;
 
+		public static bool BlueStacksAdbNewRedirect { get; set; } = false;
+
 		public static bool BlueStacksAdbLocked { get; set; } = false;
 
 		public static bool BlueStacksAdb35Locked { get; set; } = false;
@@ -54,8 +56,6 @@ namespace bs
 		private static BackgroundWorker workerScreen = new BackgroundWorker();
 
 		private static BackgroundWorker workerCounter = new BackgroundWorker();
-
-		private static BackgroundWorker workerCycle = new BackgroundWorker();
 
 		public static bool Refactoring { get; set; }
 
@@ -79,9 +79,9 @@ namespace bs
 			}
 		}
 
-		private static long dDBlockSize = 16777216L;
+		private static BackgroundWorker workerCycle = new BackgroundWorker();
 
-		private static BindingSource bsServicesList = new BindingSource();
+		private static long dDBlockSize = 16777216L;
 
 		public static int AutoCheck
 		{
@@ -94,6 +94,8 @@ namespace bs
 				autoCheck = value;
 			}
 		}
+
+		private static BindingSource bsServicesList = new BindingSource();
 
 		private static BindingSource bsDataSizeList = new BindingSource();
 

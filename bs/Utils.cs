@@ -594,6 +594,9 @@ namespace bs
 				if (Global.BlueStacksAdbLocked)
 				{
 					new Adb("shell \"" + Global.su0 + " sed -i 's/getprop,bugreport/getprop,shell,bugreport/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+					new Adb("shell " + Global.su0 + " mkdir -p /data/downloads/.tmp", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+					new Adb("shell " + Global.su0 + " touch /data/downloads/.tmp/.adbconnect", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+					new Adb("shell " + Global.su0 + " chown 1000.1000 /data/downloads/.tmp/.adbconnect", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 				}
 				if (Global.BlueStacksAdb35Locked)
 				{

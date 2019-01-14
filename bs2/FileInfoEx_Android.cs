@@ -94,11 +94,11 @@ namespace bs2
 		{
 			if (base.Type == FileInfoEx_FolderFile_Enums.Folder)
 			{
-				new Adb("shell \"" + Global.su0 + " rm -rf \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardError).Run();
+				new Adb("shell \"" + Global.su0 + " rm -rf \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 			else
 			{
-				new Adb("shell \"" + Global.su0 + " rm -f \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardError).Run();
+				new Adb("shell \"" + Global.su0 + " rm -f \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
 			}
 		}
 

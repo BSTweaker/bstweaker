@@ -195,6 +195,7 @@ namespace BlueStacksTweaker5
 			if (version.StartsWith("4.40"))
 			{
 				Global.BlueStacksAdbLocked = true;
+				Global.BlueStacksAdbNewRedirect = true;
 			}
 			if (version.StartsWith("2.60"))
 			{
@@ -205,6 +206,7 @@ namespace BlueStacksTweaker5
 				labelNotSupport.Visible = true;
 				Global.BlueStacks4Pre = true;
 				Global.BlueStacksAdbLocked = true;
+				Global.BlueStacksAdbNewRedirect = true;
 			}
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
