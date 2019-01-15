@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.OleDb;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading;
 using bs;
 
 namespace bs2
@@ -184,12 +185,12 @@ namespace bs2
 
 		public bool SendProp(string fileName)
 		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " touch /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 666 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run()) && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " cat /dev/null > /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
-			if (flag)
-			{
-				string text = new Adb("push \"" + fileName + "\" " + Global.anr + "/data/.bluestacks.prop", (!Global.BlueStacksAdbNewRedirect) ? Adb.Redirect.RedirectStandardError : Adb.Redirect.RedirectStandardOutput).Run();
-				flag = (text.Contains("100%") | text.Contains("bytes")) && string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " chmod 664 /data/.bluestacks.prop\"", Adb.Redirect.RedirectStandardOutput).Run());
-			}
+			FileInfoEx_Windows fileInfoEx_Windows = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, fileName);
+			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, "/data/.bluestacks.prop");
+			ReturnCode num = new FcCopyEx_Windows(fileInfoEx_Windows, CancellationToken.None).CopyFileToAndroidTo(fileInfoEx_Android);
+			fileInfoEx_Windows.Delete();
+			fileInfoEx_Android.Chmod("644");
+			bool flag = num == ReturnCode.OK;
 			Logs.L_4(S.Action.ADB, S.ADB.SET_PHONE, flag);
 			return flag;
 		}

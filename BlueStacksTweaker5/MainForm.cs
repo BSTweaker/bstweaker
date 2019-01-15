@@ -64,6 +64,7 @@ namespace BlueStacksTweaker5
 
 		public MainForm()
 		{
+			Global.stopwatchTotal.Start();
 			Global.Refactoring = false;
 			string myName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
@@ -95,7 +96,6 @@ namespace BlueStacksTweaker5
 			}
 			if (Global.Debug)
 			{
-				Global.stopwatchTotal.Start();
 				Global.LogLevelCurrent = LogLevel.L_0;
 				LogBase.Log_ToFile = true;
 			}
@@ -195,7 +195,6 @@ namespace BlueStacksTweaker5
 			if (version.StartsWith("4.40"))
 			{
 				Global.BlueStacksAdbLocked = true;
-				Global.BlueStacksAdbNewRedirect = true;
 			}
 			if (version.StartsWith("2.60"))
 			{
@@ -206,7 +205,6 @@ namespace BlueStacksTweaker5
 				labelNotSupport.Visible = true;
 				Global.BlueStacks4Pre = true;
 				Global.BlueStacksAdbLocked = true;
-				Global.BlueStacksAdbNewRedirect = true;
 			}
 			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Global.BsServicesList.DataSource = BsServices.GetBsServicesList();
@@ -623,7 +621,11 @@ namespace BlueStacksTweaker5
 		{
 			IsShown = true;
 			checkBoxWriteToFile.Checked = Global.Debug;
-			Logs.D("Form loaded. Time:", Global.stopwatchTotal.ElapsedMilliseconds, true);
+			Logs.L_4("Ready", Global.stopwatchTotal.ElapsedMilliseconds, true);
+			if (!Global.Debug)
+			{
+				Global.stopwatchTotal.Stop();
+			}
 			try
 			{
 				if (File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, P.FILE.Offset)))

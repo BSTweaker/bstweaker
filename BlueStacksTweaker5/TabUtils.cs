@@ -80,8 +80,10 @@ namespace BlueStacksTweaker5
 			foreach (FileInfoEx_Android item in new FcPanel().GetListDirectoryAndFileAndroid(fileInfoEx_Android.FullName))
 			{
 				item.Delete();
+				Logs.L_4(S.Action.DELETE, item.Name, true);
 			}
 			fileInfoEx_Android.Delete();
+			Logs.L_4(S.Action.DELETE, fileInfoEx_Android.Name, true);
 			Thread.Sleep(1000);
 			return result;
 		}

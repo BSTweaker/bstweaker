@@ -15,17 +15,17 @@ namespace bs
 
 		public static bool WorkerBusy = false;
 
-		public static CancellationTokenSource tokenSource = null;
-
 		public static int X;
 
 		public static int Y;
 
-		public static Stopwatch stopwatchTotal = new Stopwatch();
+		public static CancellationTokenSource tokenSource = null;
 
-		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
+		public static Stopwatch stopwatchTotal { get; set; } = new Stopwatch();
 
 		private static string siteAddress;
+
+		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
 
 		public static List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
 
@@ -38,8 +38,6 @@ namespace bs
 		};
 
 		private static int autoCheck = 2;
-
-		public static bool BlueStacksAdbNewRedirect { get; set; } = false;
 
 		public static bool BlueStacksAdbLocked { get; set; } = false;
 
@@ -58,6 +56,8 @@ namespace bs
 		private static BackgroundWorker workerCounter = new BackgroundWorker();
 
 		public static bool Refactoring { get; set; }
+
+		private static BackgroundWorker workerCycle = new BackgroundWorker();
 
 		public static string anr
 		{
@@ -79,9 +79,9 @@ namespace bs
 			}
 		}
 
-		private static BackgroundWorker workerCycle = new BackgroundWorker();
-
 		private static long dDBlockSize = 16777216L;
+
+		private static BindingSource bsServicesList = new BindingSource();
 
 		public static int AutoCheck
 		{
@@ -94,8 +94,6 @@ namespace bs
 				autoCheck = value;
 			}
 		}
-
-		private static BindingSource bsServicesList = new BindingSource();
 
 		private static BindingSource bsDataSizeList = new BindingSource();
 

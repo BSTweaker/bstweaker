@@ -32,7 +32,8 @@ namespace bs2
 					for (int i = 0; i <= countOfIteration; i++)
 					{
 						string arg = partition + "/Tmp/zero_" + i + "_" + Utils.RandomHEX(4);
-						answer = new Adb(string.Format("shell \"{0} dd count=20 bs={1} if=/dev/zero of={2}\"", Global.su0, Global.DDBlockSize, arg), Adb.Redirect.RedirectStandardOutput).Run();
+						string arguments = string.Format("shell \"{0} dd count=20 bs={1} if=/dev/zero of={2} 2>&1 \"", Global.su0, Global.DDBlockSize, arg);
+						answer = new Adb(arguments, Adb.Redirect.RedirectStandardOutput).Run();
 						if (answer.Contains("No space"))
 						{
 							result = ReturnCode.OK;
