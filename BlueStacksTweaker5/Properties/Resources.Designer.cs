@@ -8,9 +8,9 @@ using System.Runtime.CompilerServices;
 
 namespace BlueStacksTweaker5.Properties
 {
-	[CompilerGenerated]
-	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
 	[DebuggerNonUserCode]
+	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+	[CompilerGenerated]
 	internal class Resources
 	{
 		private static ResourceManager resourceMan;
@@ -72,6 +72,14 @@ namespace BlueStacksTweaker5.Properties
 			get
 			{
 				return ResourceManager.GetString("bluestacks_prop_default_7_1", resourceCulture);
+			}
+		}
+
+		internal static string bluestacks_x64_prop_default_7_1
+		{
+			get
+			{
+				return ResourceManager.GetString("bluestacks_x64_prop_default_7_1", resourceCulture);
 			}
 		}
 

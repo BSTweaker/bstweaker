@@ -68,6 +68,7 @@ namespace BlueStacksTweaker5
 			this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
 			this.toolStripMenuItemFavouritesLeft = new System.Windows.Forms.ToolStripMenuItem();
 			this.panelBotttomInstance = new System.Windows.Forms.Panel();
+			this.comboBoxOems = new System.Windows.Forms.ComboBox();
 			this.buttonUpdateInstance = new System.Windows.Forms.Button();
 			this.tabPageAbout = new System.Windows.Forms.TabPage();
 			this.groupBox7 = new System.Windows.Forms.GroupBox();
@@ -242,9 +243,11 @@ namespace BlueStacksTweaker5
 			this.groupBoxConfig = new System.Windows.Forms.GroupBox();
 			this.groupBoxExperimental = new System.Windows.Forms.GroupBox();
 			this.panelManualSettings = new System.Windows.Forms.Panel();
+			this.label6 = new System.Windows.Forms.Label();
 			this.label5 = new System.Windows.Forms.Label();
 			this.buttonManualSettingsUnPatch = new System.Windows.Forms.Button();
 			this.buttonManualSettingsApply = new System.Windows.Forms.Button();
+			this.maskedTextBoxAndroidId = new System.Windows.Forms.MaskedTextBox();
 			this.maskedTextBoxIMEI = new System.Windows.Forms.MaskedTextBox();
 			this.buttonManualSettingsRandom = new System.Windows.Forms.Button();
 			this.buttonManualSettingsPatch = new System.Windows.Forms.Button();
@@ -322,8 +325,7 @@ namespace BlueStacksTweaker5
 			this.dataGridViewServices = new System.Windows.Forms.DataGridView();
 			this.tabControlMain = new System.Windows.Forms.TabControl();
 			this.tabPageRoot = new System.Windows.Forms.TabPage();
-			this.maskedTextBoxAndroidId = new System.Windows.Forms.MaskedTextBox();
-			this.label6 = new System.Windows.Forms.Label();
+			this.labelNotSupported2 = new System.Windows.Forms.Label();
 			System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
 			this.statusStrip.SuspendLayout();
 			this.panelStatus.SuspendLayout();
@@ -425,7 +427,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Font = new System.Drawing.Font("Segoe UI Light", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(442, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(443, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -450,7 +452,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelBSTweaker.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelBSTweaker.LinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Name = "toolStripStatusLabelBSTweaker";
-			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(73, 17);
+			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(72, 17);
 			this.toolStripStatusLabelBSTweaker.Text = "bstweaker.tk";
 			this.toolStripStatusLabelBSTweaker.VisitedLinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Click += new System.EventHandler(toolStripStatusLabelBSTweaker_Click);
@@ -585,6 +587,7 @@ namespace BlueStacksTweaker5
 			this.toolStripMenuItemFavouritesLeft.Text = "Favourites";
 			this.panelBotttomInstance.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.panelBotttomInstance.BackColor = System.Drawing.Color.White;
+			this.panelBotttomInstance.Controls.Add(this.comboBoxOems);
 			this.panelBotttomInstance.Controls.Add(this.buttonUpdateInstance);
 			this.panelBotttomInstance.Controls.Add(this.labelInstance);
 			this.panelBotttomInstance.Controls.Add(this.checkBoxWithChild);
@@ -594,6 +597,15 @@ namespace BlueStacksTweaker5
 			this.panelBotttomInstance.Name = "panelBotttomInstance";
 			this.panelBotttomInstance.Size = new System.Drawing.Size(676, 26);
 			this.panelBotttomInstance.TabIndex = 12;
+			this.comboBoxOems.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+			this.comboBoxOems.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+			this.comboBoxOems.FormattingEnabled = true;
+			this.comboBoxOems.Location = new System.Drawing.Point(435, 2);
+			this.comboBoxOems.Name = "comboBoxOems";
+			this.comboBoxOems.Size = new System.Drawing.Size(151, 21);
+			this.comboBoxOems.TabIndex = 9;
+			this.comboBoxOems.SelectedIndexChanged += new System.EventHandler(comboBoxOems_SelectedIndexChanged);
+			this.comboBoxOems.SelectedValueChanged += new System.EventHandler(comboBoxOems_SelectedValueChanged);
 			this.buttonUpdateInstance.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 			this.buttonUpdateInstance.Image = BlueStacksTweaker5.Properties.Resources.Refresh22;
 			this.buttonUpdateInstance.Location = new System.Drawing.Point(201, 0);
@@ -1533,7 +1545,7 @@ namespace BlueStacksTweaker5
 			this.groupBox8.Controls.Add(this.checkBoxLogRotator);
 			this.groupBox8.Location = new System.Drawing.Point(6, 10);
 			this.groupBox8.Name = "groupBox8";
-			this.groupBox8.Size = new System.Drawing.Size(400, 92);
+			this.groupBox8.Size = new System.Drawing.Size(400, 88);
 			this.groupBox8.TabIndex = 20;
 			this.groupBox8.TabStop = false;
 			this.labelDisableLogRotatorSvc.AutoSize = true;
@@ -1609,12 +1621,12 @@ namespace BlueStacksTweaker5
 			this.groupBoxFactoryResetWipe.TabIndex = 19;
 			this.groupBoxFactoryResetWipe.TabStop = false;
 			this.groupBoxFactoryResetWipe.Text = "Full Reset && Resize Data + SDCard";
-			this.labelNotSupported.Location = new System.Drawing.Point(205, 37);
+			this.labelNotSupported.Location = new System.Drawing.Point(9, 19);
 			this.labelNotSupported.Name = "labelNotSupported";
 			this.labelNotSupported.Size = new System.Drawing.Size(172, 30);
 			this.labelNotSupported.TabIndex = 19;
 			this.labelNotSupported.Text = "It is not supported yet";
-			this.labelNotSupported.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			this.labelNotSupported.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.labelNotSupported.Visible = false;
 			this.comboBoxSDCardSizes.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.comboBoxSDCardSizes.FormattingEnabled = true;
@@ -1674,6 +1686,7 @@ namespace BlueStacksTweaker5
 			this.buttonWipeDataResize.UseVisualStyleBackColor = true;
 			this.buttonWipeDataResize.Click += new System.EventHandler(buttonWipeDataResize_Click);
 			this.groupBoxFactoryReset.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.groupBoxFactoryReset.Controls.Add(this.labelNotSupported2);
 			this.groupBoxFactoryReset.Controls.Add(this.checkBoxLockFactoryReset);
 			this.groupBoxFactoryReset.Controls.Add(this.labelStartBSForUseUtilsFactoryReset);
 			this.groupBoxFactoryReset.Controls.Add(this.buttonWipeSDCard);
@@ -2408,6 +2421,12 @@ namespace BlueStacksTweaker5
 			this.panelManualSettings.Name = "panelManualSettings";
 			this.panelManualSettings.Size = new System.Drawing.Size(400, 169);
 			this.panelManualSettings.TabIndex = 14;
+			this.label6.AutoSize = true;
+			this.label6.Location = new System.Drawing.Point(3, 35);
+			this.label6.Name = "label6";
+			this.label6.Size = new System.Drawing.Size(57, 13);
+			this.label6.TabIndex = 8;
+			this.label6.Text = "Android ID";
 			this.label5.AutoSize = true;
 			this.label5.Location = new System.Drawing.Point(3, 9);
 			this.label5.Name = "label5";
@@ -2438,6 +2457,13 @@ namespace BlueStacksTweaker5
 			this.buttonManualSettingsApply.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonManualSettingsApply.UseVisualStyleBackColor = true;
 			this.buttonManualSettingsApply.Click += new System.EventHandler(buttonApplyManualSettings_Click);
+			this.maskedTextBoxAndroidId.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+			this.maskedTextBoxAndroidId.Location = new System.Drawing.Point(66, 32);
+			this.maskedTextBoxAndroidId.Mask = "AAAAAAAAAAAAAAAA";
+			this.maskedTextBoxAndroidId.Name = "maskedTextBoxAndroidId";
+			this.maskedTextBoxAndroidId.Size = new System.Drawing.Size(157, 20);
+			this.maskedTextBoxAndroidId.TabIndex = 7;
+			this.maskedTextBoxAndroidId.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
 			this.maskedTextBoxIMEI.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.maskedTextBoxIMEI.Location = new System.Drawing.Point(66, 6);
 			this.maskedTextBoxIMEI.Mask = "000000000000000";
@@ -3036,9 +3062,9 @@ namespace BlueStacksTweaker5
 			this.button1.Click += new System.EventHandler(button1_Click_1);
 			this.labelNotSupport.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 204);
 			this.labelNotSupport.ForeColor = System.Drawing.Color.Red;
-			this.labelNotSupport.Location = new System.Drawing.Point(6, 119);
+			this.labelNotSupport.Location = new System.Drawing.Point(9, 143);
 			this.labelNotSupport.Name = "labelNotSupport";
-			this.labelNotSupport.Size = new System.Drawing.Size(404, 32);
+			this.labelNotSupport.Size = new System.Drawing.Size(404, 23);
 			this.labelNotSupport.TabIndex = 7;
 			this.labelNotSupport.Text = "This version {0} is not supported!!!";
 			this.labelNotSupport.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -3162,19 +3188,13 @@ namespace BlueStacksTweaker5
 			this.tabPageRoot.TabIndex = 9;
 			this.tabPageRoot.Text = "Root";
 			this.tabPageRoot.UseVisualStyleBackColor = true;
-			this.maskedTextBoxAndroidId.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.maskedTextBoxAndroidId.Location = new System.Drawing.Point(66, 32);
-			this.maskedTextBoxAndroidId.Mask = "AAAAAAAAAAAAAAAA";
-			this.maskedTextBoxAndroidId.Name = "maskedTextBoxAndroidId";
-			this.maskedTextBoxAndroidId.Size = new System.Drawing.Size(157, 20);
-			this.maskedTextBoxAndroidId.TabIndex = 7;
-			this.maskedTextBoxAndroidId.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-			this.label6.AutoSize = true;
-			this.label6.Location = new System.Drawing.Point(3, 35);
-			this.label6.Name = "label6";
-			this.label6.Size = new System.Drawing.Size(57, 13);
-			this.label6.TabIndex = 8;
-			this.label6.Text = "Android ID";
+			this.labelNotSupported2.Location = new System.Drawing.Point(9, 16);
+			this.labelNotSupported2.Name = "labelNotSupported2";
+			this.labelNotSupported2.Size = new System.Drawing.Size(172, 30);
+			this.labelNotSupported2.TabIndex = 20;
+			this.labelNotSupported2.Text = "It is not supported yet";
+			this.labelNotSupported2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.labelNotSupported2.Visible = false;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;
@@ -3868,5 +3888,9 @@ namespace BlueStacksTweaker5
 		private Label label6;
 
 		public MaskedTextBox maskedTextBoxAndroidId;
+
+		private ComboBox comboBoxOems;
+
+		internal Label labelNotSupported2;
 	}
 }

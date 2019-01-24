@@ -103,6 +103,8 @@ namespace bs
 
 		public static bool BlueStacks35 { get; set; }
 
+		public static bool BlueStacks64 { get; set; }
+
 		public static bool BlueStacks3N { get; set; }
 
 		public static bool BlueStacks4Pre { get; set; }

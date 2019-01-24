@@ -158,6 +158,10 @@ namespace BlueStacksTweaker5
 				}
 				CellPhone cellPhone = new CellPhone(main.comboBoxPhones.SelectedValue as CellPhone.Phone, main.comboBoxCountries.SelectedValue as CellPhone.Country, main.comboBoxOperators.SelectedValue as CellPhone.Operator);
 				string input = (Info.Version.StartsWith("4.") ? Resources.bluestacks_prop_default_7_1 : Resources.bluestacks_prop_default_4_4);
+				if (Global.BlueStacks64)
+				{
+					input = Resources.bluestacks_x64_prop_default_7_1;
+				}
 				new FileCommander().CreateTmp();
 				FileInfoEx_Windows file = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, Path.Combine(Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp), "bluestacks.prop"));
 				Global.WorkerBusy = true;

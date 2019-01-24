@@ -95,6 +95,14 @@ namespace bs
 			}
 		}
 
+		internal static BsRegistry.BsRegSummary BSTweakerOem
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "Oem", RegistryValueKind.String);
+			}
+		}
+
 		internal static BsRegistry.BsRegSummary FavouriteDirectoriesRight
 		{
 			get
@@ -109,6 +117,16 @@ namespace bs
 			{
 				return new BsRegistry.BsRegSummary(PathToBSTweaker, "FavouriteDirectoriesLeft", RegistryValueKind.MultiString);
 			}
+		}
+
+		public static void WriteOem(string value)
+		{
+			BsRegistry.Write(BSTweakerOem, value);
+		}
+
+		public static string ReadOem()
+		{
+			return (string)BsRegistry.Read(BSTweakerOem);
 		}
 
 		public static void WritePhone(string value)

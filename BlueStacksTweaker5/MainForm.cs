@@ -22,6 +22,34 @@ namespace BlueStacksTweaker5
 {
 	public partial class MainForm : Form
 	{
+		private class BsMulti
+		{
+			public string Name { get; set; }
+
+			public string Oem { get; set; }
+
+			public BsMulti(string name, string oem)
+			{
+				Name = name;
+				Oem = oem;
+			}
+
+			public override bool Equals(object obj)
+			{
+				BsMulti bsMulti = obj as BsMulti;
+				if (bsMulti != null)
+				{
+					return Oem == bsMulti.Oem;
+				}
+				return false;
+			}
+
+			public override int GetHashCode()
+			{
+				return 1796821220 + EqualityComparer<string>.Default.GetHashCode(Oem);
+			}
+		}
+
 		public Timer timerAdb;
 
 		internal TabMain gTabMain;
@@ -48,6 +76,10 @@ namespace BlueStacksTweaker5
 
 		public FormProgress gFormProgress;
 
+		private static List<BsMulti> bsMultis;
+
+		private Dictionary<string, string> Oems;
+
 		private Stopwatch sw = new Stopwatch();
 
 		public bool IsBlueStacksRunning;
@@ -66,22 +98,34 @@ namespace BlueStacksTweaker5
 		{
 			Global.stopwatchTotal.Start();
 			Global.Refactoring = false;
-			string myName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
+			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 			LogBase.LogEvent_Standart += LogBase_LogEvent_Standart;
-			Global.Debug = (myName.ToLower().Contains("debug") ? true : false);
-			BSTweakerReg.Oem = ((Func<string>)(() =>
+			Global.Debug = (fileName.ToLower().Contains("debug") ? true : false);
+			Oems = new Dictionary<string, string>
 			{
-				string text = "";
-				bool num = myName.ToLower().Contains("bgp_kk");
-				bool flag = BsRegistry.IsBsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks", "Version", RegistryValueKind.String));
-				bool flag2 = BsRegistry.IsBsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks_bgp_kk", "Version", RegistryValueKind.String));
-				if ((num && flag2) || (!flag && flag2))
+				{ "BlueStacks", "" },
+				{ "BlueStacks 3 KitKat", "_bgp_kk" },
+				{ "BlueStacks 64-bit", "_bgp64" }
+			};
+			bsMultis = new List<BsMulti>();
+			foreach (KeyValuePair<string, string> oem in Oems)
+			{
+				if (BsRegistry.IsBsExist(new BsRegistry.BsRegSummary("Software\\BlueStacks" + oem.Value, "Version", RegistryValueKind.String)))
 				{
-					text = "_bgp_kk";
+					bsMultis.Add(new BsMulti(oem.Key, oem.Value));
 				}
-				return Global.Refactoring ? "_bgp_kk" : text;
-			}))();
+			}
+			string text = BSTweakerReg.ReadOem();
+			int num = bsMultis.IndexOf(new BsMulti(text, text));
+			if (num != -1)
+			{
+				BSTweakerReg.Oem = bsMultis[num].Oem;
+			}
+			else if (bsMultis.Count > 0)
+			{
+				BSTweakerReg.Oem = bsMultis[0].Oem;
+			}
 			BSTweakerReg.BlueStacksReg = "BlueStacks" + BSTweakerReg.Oem;
 			BSTweakerReg.BlueStacksGPReg = "BlueStacksGP" + BSTweakerReg.Oem;
 			if (Global.Refactoring)
@@ -192,9 +236,19 @@ namespace BlueStacksTweaker5
 					}
 				}
 			}
+			if (BSTweakerReg.Oem == Oems["BlueStacks 64-bit"])
+			{
+				Global.BlueStacks64 = true;
+			}
 			if (version.StartsWith("4.40"))
 			{
 				Global.BlueStacksAdbLocked = true;
+				groupBoxFactoryResetWipe.Controls.Remove(labelStopBSForUseUtilsFactoryReset);
+				labelNotSupported.Visible = true;
+				comboBoxDataSizes.Visible = false;
+				buttonWipeDataResize.Visible = false;
+				labelHintFactoryReset.Visible = false;
+				checkBoxLockFactoryResetWipe.Visible = false;
 			}
 			if (version.StartsWith("2.60"))
 			{
@@ -214,6 +268,10 @@ namespace BlueStacksTweaker5
 			Language.Load(BSTweakerReg.ReadLanguage());
 			Logs.D(S.Action.DEBUG, "Stage 10");
 			toolStripDropDownButtonLng.Click += ToolStripDropDownButtonLng_Click;
+			comboBoxOems.DataSource = bsMultis;
+			comboBoxOems.DisplayMember = "Name";
+			comboBoxOems.ValueMember = "";
+			comboBoxOems.SelectedIndex = bsMultis.IndexOf(new BsMulti("", BSTweakerReg.Oem));
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
 			if (Global.BlueStacks4Pre)
 			{
@@ -231,6 +289,10 @@ namespace BlueStacksTweaker5
 				Button button = buttonXposedPatch;
 				label.Visible = button.Visible = buttonXposedUnPatch.Visible = true;
 				buttonRootReconnect.Visible = true;
+				labelNotSupported2.Visible = true;
+				buttonWipeData.Visible = false;
+				checkBoxLockFactoryReset.Visible = false;
+				groupBoxFactoryReset.Controls.Remove(labelStartBSForUseUtilsFactoryReset);
 			}
 			if (Global.BlueStacks35)
 			{
@@ -1385,8 +1447,14 @@ namespace BlueStacksTweaker5
 				Button button14 = buttonWipeData;
 				button14.Enabled = buttonWipeSDCard.Enabled = IsBlueStacksRunning && Global.IsAdbConnected && !checkBoxLockFactoryReset.Checked;
 				labelStartBSForUseUtilsCompress.Visible = !Global.IsAdbConnected;
-				labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
-				labelStopBSForUseUtilsFactoryReset.Visible = IsBlueStacksRunning;
+				if (labelStartBSForUseUtilsFactoryReset != null)
+				{
+					labelStartBSForUseUtilsFactoryReset.Visible = !Global.IsAdbConnected;
+				}
+				if (labelStopBSForUseUtilsFactoryReset != null)
+				{
+					labelStopBSForUseUtilsFactoryReset.Visible = IsBlueStacksRunning;
+				}
 				buttonWipeDataResize.Enabled = !IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxDataSizes.Items.Count > 0;
 				buttonWipeSDCardResize.Enabled = !IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxSDCardSizes.Items.Count > 0;
 			}
@@ -1495,6 +1563,19 @@ namespace BlueStacksTweaker5
 		private void buttonManualSettingsUnPatch_Click(object sender, EventArgs e)
 		{
 			gTabGonfig.buttonManualSettingsUnPatch_Click(sender, e);
+		}
+
+		private void comboBoxOems_SelectedValueChanged(object sender, EventArgs e)
+		{
+		}
+
+		private void comboBoxOems_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (IsShown && BSTweakerReg.Oem != (comboBoxOems.SelectedValue as BsMulti).Oem)
+			{
+				BSTweakerReg.WriteOem((comboBoxOems.SelectedValue as BsMulti).Oem);
+				Application.Restart();
+			}
 		}
 	}
 }

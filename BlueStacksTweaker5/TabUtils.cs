@@ -526,12 +526,10 @@ namespace BlueStacksTweaker5
 				List<FileInfo> filesInfo2 = Utils.GetFilesInfo(P.DIR.BS.Android, "*_fd.vdi");
 				List<FileInfo> filesInfo3 = Utils.GetFilesInfo(P.DIR.BS.Android, "*Data_*.vdi");
 				List<FileInfo> filesInfo4 = Utils.GetFilesInfo(P.DIR.BS.Android, "*SDCard_*.vdi");
-				List<FileInfo> filesInfo5 = Utils.GetFilesInfo(P.DIR.BS.Android, "*Root_*.vdi");
 				list.AddRange(filesInfo);
 				list.AddRange(filesInfo2);
 				list.AddRange(filesInfo3);
 				list.AddRange(filesInfo4);
-				list.AddRange(filesInfo5);
 				foreach (FileInfo item in list)
 				{
 					try
