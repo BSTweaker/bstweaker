@@ -178,6 +178,7 @@ namespace BlueStacksTweaker5
 			this.buttonWipeSDCardResize = new System.Windows.Forms.Button();
 			this.buttonWipeDataResize = new System.Windows.Forms.Button();
 			this.groupBoxFactoryReset = new System.Windows.Forms.GroupBox();
+			this.labelNotSupported2 = new System.Windows.Forms.Label();
 			this.checkBoxLockFactoryReset = new System.Windows.Forms.CheckBox();
 			this.labelStartBSForUseUtilsFactoryReset = new System.Windows.Forms.Label();
 			this.buttonWipeSDCard = new System.Windows.Forms.Button();
@@ -325,7 +326,6 @@ namespace BlueStacksTweaker5
 			this.dataGridViewServices = new System.Windows.Forms.DataGridView();
 			this.tabControlMain = new System.Windows.Forms.TabControl();
 			this.tabPageRoot = new System.Windows.Forms.TabPage();
-			this.labelNotSupported2 = new System.Windows.Forms.Label();
 			System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
 			this.statusStrip.SuspendLayout();
 			this.panelStatus.SuspendLayout();
@@ -427,7 +427,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Font = new System.Drawing.Font("Segoe UI Light", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(443, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(442, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -452,7 +452,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelBSTweaker.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelBSTweaker.LinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Name = "toolStripStatusLabelBSTweaker";
-			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(72, 17);
+			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(73, 17);
 			this.toolStripStatusLabelBSTweaker.Text = "bstweaker.tk";
 			this.toolStripStatusLabelBSTweaker.VisitedLinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Click += new System.EventHandler(toolStripStatusLabelBSTweaker_Click);
@@ -602,7 +602,7 @@ namespace BlueStacksTweaker5
 			this.comboBoxOems.FormattingEnabled = true;
 			this.comboBoxOems.Location = new System.Drawing.Point(435, 2);
 			this.comboBoxOems.Name = "comboBoxOems";
-			this.comboBoxOems.Size = new System.Drawing.Size(151, 21);
+			this.comboBoxOems.Size = new System.Drawing.Size(138, 21);
 			this.comboBoxOems.TabIndex = 9;
 			this.comboBoxOems.SelectedIndexChanged += new System.EventHandler(comboBoxOems_SelectedIndexChanged);
 			this.comboBoxOems.SelectedValueChanged += new System.EventHandler(comboBoxOems_SelectedValueChanged);
@@ -1697,6 +1697,13 @@ namespace BlueStacksTweaker5
 			this.groupBoxFactoryReset.TabIndex = 18;
 			this.groupBoxFactoryReset.TabStop = false;
 			this.groupBoxFactoryReset.Text = "Factory reset";
+			this.labelNotSupported2.Location = new System.Drawing.Point(9, 16);
+			this.labelNotSupported2.Name = "labelNotSupported2";
+			this.labelNotSupported2.Size = new System.Drawing.Size(172, 30);
+			this.labelNotSupported2.TabIndex = 20;
+			this.labelNotSupported2.Text = "It is not supported yet";
+			this.labelNotSupported2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			this.labelNotSupported2.Visible = false;
 			this.checkBoxLockFactoryReset.AutoSize = true;
 			this.checkBoxLockFactoryReset.Checked = true;
 			this.checkBoxLockFactoryReset.CheckState = System.Windows.Forms.CheckState.Checked;
@@ -3188,13 +3195,6 @@ namespace BlueStacksTweaker5
 			this.tabPageRoot.TabIndex = 9;
 			this.tabPageRoot.Text = "Root";
 			this.tabPageRoot.UseVisualStyleBackColor = true;
-			this.labelNotSupported2.Location = new System.Drawing.Point(9, 16);
-			this.labelNotSupported2.Name = "labelNotSupported2";
-			this.labelNotSupported2.Size = new System.Drawing.Size(172, 30);
-			this.labelNotSupported2.TabIndex = 20;
-			this.labelNotSupported2.Text = "It is not supported yet";
-			this.labelNotSupported2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.labelNotSupported2.Visible = false;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.Control;

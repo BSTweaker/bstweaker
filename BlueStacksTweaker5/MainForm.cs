@@ -106,7 +106,9 @@ namespace BlueStacksTweaker5
 			{
 				{ "BlueStacks", "" },
 				{ "BlueStacks 3 KitKat", "_bgp_kk" },
-				{ "BlueStacks 64-bit", "_bgp64" }
+				{ "BlueStacks 64-bit", "_bgp64" },
+				{ "BlueStacks MSI", "_msi2" },
+				{ "BlueStacks DMM", "_dmm" }
 			};
 			bsMultis = new List<BsMulti>();
 			foreach (KeyValuePair<string, string> oem in Oems)
@@ -222,7 +224,7 @@ namespace BlueStacksTweaker5
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Logs.D(S.Action.DEBUG, "Stage 07");
-			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40");
+			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40");
 			if (version.StartsWith("4.3"))
 			{
 				string[] array = version.Split('.');
