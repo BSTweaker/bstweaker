@@ -12,6 +12,8 @@ namespace bs
 
 		public int BstAdbPort { get; set; }
 
+		public int BstAndroidPort { get; set; }
+
 		public string BstEmulatorName { get; set; }
 
 		public string BstEmulatorNameTcp { get; set; }
@@ -22,6 +24,8 @@ namespace bs
 			int result = 5555;
 			int.TryParse(BsRegistry.Read(new BsRegistry.BsRegSummary(Path.Combine(BsRegistry.PATH_TO_GUEST, Name, "Config"), "BstAdbPort", RegistryValueKind.DWord)).ToString(), out result);
 			BstAdbPort = ((result == 0) ? 5555 : result);
+			int.TryParse(BsRegistry.Read(new BsRegistry.BsRegSummary(Path.Combine(BsRegistry.PATH_TO_GUEST, Name, "Config"), "BstAndroidPort", RegistryValueKind.DWord)).ToString(), out result);
+			BstAndroidPort = ((result == 0) ? 9999 : result);
 			BstEmulatorNameTcp = "127.0.0.1:" + BstAdbPort;
 			BstEmulatorName = "emulator-" + (BstAdbPort - 1);
 			DisplayName = BsRegistry.Read(new BsRegistry.BsRegSummary(Path.Combine(BsRegistry.PATH_TO_GUEST, Name, "Config"), "DisplayName", RegistryValueKind.String)).ToString();

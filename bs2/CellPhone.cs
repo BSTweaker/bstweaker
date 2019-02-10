@@ -189,7 +189,7 @@ namespace bs2
 			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, "/data/.bluestacks.prop");
 			ReturnCode num = new FcCopyEx_Windows(fileInfoEx_Windows, CancellationToken.None).CopyFileToAndroidTo(fileInfoEx_Android);
 			fileInfoEx_Windows.Delete();
-			fileInfoEx_Android.Chmod("644");
+			fileInfoEx_Android.Chmod("666");
 			bool flag = num == ReturnCode.OK;
 			Logs.L_4(S.Action.ADB, S.ADB.SET_PHONE, flag);
 			return flag;
