@@ -14,6 +14,10 @@ namespace BlueStacksTweaker5
 		[STAThread]
 		private static void Main()
 		{
+			if (!onlyInstance)
+			{
+				Thread.Sleep(1000);
+			}
 			if (onlyInstance)
 			{
 				string[] array = new string[2] { "bs", "bs2" };

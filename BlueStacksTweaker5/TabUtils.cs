@@ -300,7 +300,7 @@ namespace BlueStacksTweaker5
 					break;
 				}
 				Bs.FullStop();
-				Logs.L_1(S.Action.STOP, string.Format("Try to stop BS. Bs is stopped: {0}", flag = !Global.IsBlueStacksRunning));
+				Logs.L_1(S.Action.STOP, string.Format("Try to stop BS. Bs is stopped: {0}", flag = !Global.Instance.IsBlueStacksRunning));
 				if (flag)
 				{
 					break;
@@ -482,7 +482,7 @@ namespace BlueStacksTweaker5
 				FileInfo inputFile = new FileInfo(Path.Combine(P.DIR.Tweaker.Vdi, path));
 				string outputFile = Path.Combine(P.DIR.Tweaker.Vdi, vdiEnum.ToString() + ".vdi");
 				Task<bool>.Factory.StartNew(() => gzVdi.DecompressVdi(vdiEnum, inputFile, outputFile, token), token);
-				Global.WorkerBusy = true;
+				Global.Instance.WorkerBusy = true;
 			}
 		}
 
@@ -573,7 +573,7 @@ namespace BlueStacksTweaker5
 				}
 			}
 			Logs.L_4("Resize + Wipe " + e.vdiEnum.ToString(), "End", flag);
-			Global.WorkerBusy = false;
+			Global.Instance.WorkerBusy = false;
 		}
 
 		private bool CreateAndroidOrig()

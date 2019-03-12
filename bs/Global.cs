@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,9 +12,11 @@ namespace bs
 {
 	public class Global
 	{
-		public static bool Debug { get; set; } = false;
+		private static Global _global = null;
 
-		public static bool WorkerBusy = false;
+		private bool workerBusy;
+
+		public static bool Debug { get; set; } = false;
 
 		public static int X;
 
@@ -27,7 +30,73 @@ namespace bs
 
 		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
 
+		public static Global Instance
+		{
+			get
+			{
+				if (_global == null)
+				{
+					_global = new Global();
+				}
+				return _global;
+			}
+		}
+
+		public bool WorkerBusy
+		{
+			get
+			{
+				return workerBusy;
+			}
+			set
+			{
+				workerBusy = value;
+				this.EventDataChanged(this, new EventData());
+			}
+		}
+
+		public bool IsBlueStacksRunning
+		{
+			get
+			{
+				if (Refactoring)
+				{
+					Thread.Sleep(2500);
+				}
+				ListServices = BsServices.GetBsServicesList();
+				if (ListServices != null)
+				{
+					foreach (BsServices.bsService listService in ListServices)
+					{
+						if ((listService.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BstkDrv && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BlueStacksDrv && listService.StatusOfService == ServiceControllerStatus.Running))
+						{
+							return true;
+						}
+					}
+				}
+				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BlueStacks)).Length != 0)
+				{
+					return true;
+				}
+				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Bluestacks)).Length != 0)
+				{
+					return true;
+				}
+				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Hd_Player)).Length != 0)
+				{
+					return true;
+				}
+				return false;
+			}
+		}
+
+		public LogLevel LogLevelCurrent { get; set; } = LogLevel.L_4;
+
+		public LogLevel LogLevelMessage { get; set; } = LogLevel.L_5;
+
 		public static List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
+
+		public static bool Refactoring { get; set; }
 
 		public static App appSuperSu = new App
 		{
@@ -36,28 +105,6 @@ namespace bs
 			Name = "SuperSu",
 			FullPath = Path.Combine(P.DIR.Tweaker.Utils, "SuperSU_v2.79.apk")
 		};
-
-		private static int autoCheck = 2;
-
-		public static bool BlueStacksAdbLocked { get; set; } = false;
-
-		public static bool BlueStacksAdb35Locked { get; set; } = false;
-
-		private static BackgroundWorker worker = new BackgroundWorker();
-
-		private static BackgroundWorker workerCheckUpdate = new BackgroundWorker();
-
-		private static BackgroundWorker workerAdb = new BackgroundWorker();
-
-		private static BackgroundWorker workerFC = new BackgroundWorker();
-
-		private static BackgroundWorker workerScreen = new BackgroundWorker();
-
-		private static BackgroundWorker workerCounter = new BackgroundWorker();
-
-		public static bool Refactoring { get; set; }
-
-		private static BackgroundWorker workerCycle = new BackgroundWorker();
 
 		public static string anr
 		{
@@ -79,9 +126,9 @@ namespace bs
 			}
 		}
 
-		private static long dDBlockSize = 16777216L;
+		private static int autoCheck = 2;
 
-		private static BindingSource bsServicesList = new BindingSource();
+		public static bool BlueStacksAdbLocked { get; set; } = false;
 
 		public static int AutoCheck
 		{
@@ -95,9 +142,9 @@ namespace bs
 			}
 		}
 
-		private static BindingSource bsDataSizeList = new BindingSource();
+		public static bool BlueStacksAdb35Locked { get; set; } = false;
 
-		public static LogLevel LogLevelCurrent { get; set; } = LogLevel.L_4;
+		public static long DDBlockSize { get; set; } = 16777216L;
 
 		public static bool BlueStacks3 { get; set; }
 
@@ -139,17 +186,7 @@ namespace bs
 
 		public static ThemeState pThemeState { get; set; }
 
-		public static long DDBlockSize
-		{
-			get
-			{
-				return dDBlockSize;
-			}
-			set
-			{
-				dDBlockSize = value;
-			}
-		}
+		public static BindingSource BsServicesList { get; set; } = new BindingSource();
 
 		public static List<Child> ChildsRoot { get; set; }
 
@@ -159,95 +196,25 @@ namespace bs
 
 		public static bool IsStopUpdate { get; set; }
 
-		public static LogLevel LogLevelMessage { get; set; } = LogLevel.L_5;
+		public static BindingSource BsDataSizeList { get; set; } = new BindingSource();
+
+		public static BackgroundWorker WorkerCheckUpdate { get; set; } = new BackgroundWorker();
+
+		public static BackgroundWorker Worker { get; set; } = new BackgroundWorker();
 
 		public static BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
 
-		public static BindingSource BsServicesList
-		{
-			get
-			{
-				return bsServicesList;
-			}
-			set
-			{
-				bsServicesList = value;
-			}
-		}
+		public static BackgroundWorker WorkerAdb { get; set; } = new BackgroundWorker();
 
-		public static BindingSource BsDataSizeList
-		{
-			get
-			{
-				return bsDataSizeList;
-			}
-			set
-			{
-				bsDataSizeList = value;
-			}
-		}
+		public static BackgroundWorker WorkerFC { get; set; } = new BackgroundWorker();
 
-		public static BackgroundWorker WorkerCheckUpdate
-		{
-			get
-			{
-				return workerCheckUpdate;
-			}
-			set
-			{
-				workerCheckUpdate = value;
-			}
-		}
+		public static BackgroundWorker WorkerCounter { get; set; } = new BackgroundWorker();
 
-		public static BackgroundWorker Worker
-		{
-			get
-			{
-				return worker;
-			}
-			set
-			{
-				worker = value;
-			}
-		}
+		public static BackgroundWorker WorkerScreen { get; set; } = new BackgroundWorker();
+
+		public static BackgroundWorker WorkerCycle { get; set; } = new BackgroundWorker();
 
 		public static List<BsServices.bsService> ListServices = new List<BsServices.bsService>();
-
-		public static BackgroundWorker WorkerAdb
-		{
-			get
-			{
-				return workerAdb;
-			}
-			set
-			{
-				workerAdb = value;
-			}
-		}
-
-		public static BackgroundWorker WorkerFC
-		{
-			get
-			{
-				return workerFC;
-			}
-			set
-			{
-				workerFC = value;
-			}
-		}
-
-		public static BackgroundWorker WorkerCounter
-		{
-			get
-			{
-				return workerCounter;
-			}
-			set
-			{
-				workerCounter = value;
-			}
-		}
 
 		public static DataTable DtProfiles { get; set; }
 
@@ -255,69 +222,14 @@ namespace bs
 
 		public static List<App> BackupAppList { get; set; }
 
-		public static bool IsBlueStacksRunning
-		{
-			get
-			{
-				if (Refactoring)
-				{
-					Thread.Sleep(2500);
-				}
-				ListServices = BsServices.GetBsServicesList();
-				if (ListServices != null)
-				{
-					foreach (BsServices.bsService listService in ListServices)
-					{
-						if ((listService.NameOfService == BsServices.NameOfService.BstHdAndroidSvc && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BstHdPlusAndroidSvc && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BstkDrv && listService.StatusOfService == ServiceControllerStatus.Running) | (listService.NameOfService == BsServices.NameOfService.BlueStacksDrv && listService.StatusOfService == ServiceControllerStatus.Running))
-						{
-							return true;
-						}
-					}
-				}
-				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.BlueStacks)).Length != 0)
-				{
-					return true;
-				}
-				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Bluestacks)).Length != 0)
-				{
-					return true;
-				}
-				if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(P.FILE.EXE.Hd_Player)).Length != 0)
-				{
-					return true;
-				}
-				return false;
-			}
-		}
-
-		public static bool IsCompressionStageOK { get; set; }
-
 		public static bool IsAdbConnected { get; set; }
 
 		public static bool IsSystemGuidExist { get; set; }
 
-		public static BackgroundWorker WorkerScreen
-		{
-			get
-			{
-				return workerScreen;
-			}
-			set
-			{
-				workerScreen = value;
-			}
-		}
+		public event EventHandler<EventData> EventDataChanged;
 
-		public static BackgroundWorker WorkerCycle
+		private Global()
 		{
-			get
-			{
-				return workerCycle;
-			}
-			set
-			{
-				workerCycle = value;
-			}
 		}
 	}
 }

@@ -165,7 +165,7 @@ namespace BlueStacksTweaker5
 				}
 				new FileCommander().CreateTmp();
 				FileInfoEx_Windows file = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, Path.Combine(Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp), "bluestacks.prop"));
-				Global.WorkerBusy = true;
+				Global.Instance.WorkerBusy = true;
 				Task task = new Task(() =>
 				{
 					if (Global.BlueStacks4Pre)
@@ -187,7 +187,7 @@ namespace BlueStacksTweaker5
 				task.Start();
 				await task.ContinueWith(r =>
 				{
-					Global.WorkerBusy = false;
+					Global.Instance.WorkerBusy = false;
 				});
 			}
 			catch (Exception e2)

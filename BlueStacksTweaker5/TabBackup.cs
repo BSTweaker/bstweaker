@@ -63,7 +63,7 @@ namespace BlueStacksTweaker5
 
 		internal void CreateNewDevice(object sender, EventArgs e)
 		{
-			if (main.comboBoxPhones.Items.Count > 0 && Global.IsBlueStacksRunning)
+			if (main.comboBoxPhones.Items.Count > 0 && Global.Instance.IsBlueStacksRunning)
 			{
 				main.comboBoxPhones.SelectedIndex = Utils.Rnd.Next(main.comboBoxPhones.Items.Count);
 				main.gTabSettings.ButtonPhoneApply_Click(sender, e);

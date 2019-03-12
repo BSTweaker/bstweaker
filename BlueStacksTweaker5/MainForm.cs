@@ -101,6 +101,7 @@ namespace BlueStacksTweaker5
 			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 			LogBase.LogEvent_Standart += LogBase_LogEvent_Standart;
+			Global.Instance.EventDataChanged += Global_EventDataChanged;
 			Global.Debug = (fileName.ToLower().Contains("debug") ? true : false);
 			Oems = new Dictionary<string, string>
 			{
@@ -108,7 +109,8 @@ namespace BlueStacksTweaker5
 				{ "BlueStacks 3 KitKat", "_bgp_kk" },
 				{ "BlueStacks 64-bit", "_bgp64" },
 				{ "BlueStacks MSI", "_msi2" },
-				{ "BlueStacks DMM", "_dmm" }
+				{ "BlueStacks DMM", "_dmm" },
+				{ "BlueStacks CN", "_china_gmgr" }
 			};
 			bsMultis = new List<BsMulti>();
 			foreach (KeyValuePair<string, string> oem in Oems)
@@ -142,7 +144,7 @@ namespace BlueStacksTweaker5
 			}
 			if (Global.Debug)
 			{
-				Global.LogLevelCurrent = LogLevel.L_0;
+				Global.Instance.LogLevelCurrent = LogLevel.L_0;
 				LogBase.Log_ToFile = true;
 			}
 			if (Global.Debug)
@@ -219,12 +221,12 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = Info.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50");
+			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Logs.D(S.Action.DEBUG, "Stage 07");
-			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50");
+			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60");
 			if (version.StartsWith("4.3"))
 			{
 				string[] array = version.Split('.');
@@ -242,7 +244,13 @@ namespace BlueStacksTweaker5
 			{
 				Global.BlueStacks64 = true;
 			}
-			if (version.StartsWith("4.4") | version.StartsWith("4.5"))
+			if (BSTweakerReg.Oem == Oems["BlueStacks CN"])
+			{
+				tabControlMain.Controls.Remove(tabPageHelpers);
+				tabControlMain.Controls.Remove(tabPageRoot);
+				tabControlMain.Controls.Remove(tabPageOem);
+			}
+			if (version.StartsWith("4.4") | version.StartsWith("4.5") | version.StartsWith("4.6"))
 			{
 				Global.BlueStacksAdbLocked = true;
 				groupBoxFactoryResetWipe.Controls.Remove(labelStopBSForUseUtilsFactoryReset);
@@ -287,9 +295,6 @@ namespace BlueStacksTweaker5
 				buttonWipeSDCardResize.Visible = false;
 				tabControlMain.TabPages.Remove(tabPageBackup);
 				panelDisableWindow.Visible = false;
-				Label label = labelXposedPatch;
-				Button button = buttonXposedPatch;
-				label.Visible = button.Visible = buttonXposedUnPatch.Visible = true;
 				buttonRootReconnect.Visible = true;
 				labelNotSupported2.Visible = true;
 				buttonWipeData.Visible = false;
@@ -311,10 +316,16 @@ namespace BlueStacksTweaker5
 			if (Global.BlueStacks3)
 			{
 				dataGridViewProfiles.Visible = false;
-				Button button2 = buttonProfileLoad;
-				Button button3 = buttonProfileSaveUpdate;
-				Button button4 = buttonProfileCreate;
-				button2.Visible = button3.Visible = button4.Visible = buttonProfileDelete.Visible = false;
+				Button button = buttonProfileLoad;
+				Button button2 = buttonProfileSaveUpdate;
+				Button button3 = buttonProfileCreate;
+				button.Visible = button2.Visible = button3.Visible = buttonProfileDelete.Visible = false;
+			}
+			if (version.StartsWith("4.3"))
+			{
+				Label label = labelXposedPatch;
+				Button button4 = buttonXposedPatch;
+				label.Visible = button4.Visible = buttonXposedUnPatch.Visible = true;
 			}
 			string radioIndex = BSTweakerReg.ReadCheckUpdateTimer();
 			SetRadioIndex(radioIndex);
@@ -369,9 +380,9 @@ namespace BlueStacksTweaker5
 		{
 			if (checkBoxWriteToFile.Checked)
 			{
-				Global.LogLevelCurrent = LogLevel.L_0;
+				Global.Instance.LogLevelCurrent = LogLevel.L_0;
 				LogBase.Log_ToFile = true;
-				Global.WorkerBusy = true;
+				Global.Instance.WorkerBusy = true;
 				Task task = new Task(() =>
 				{
 					try
@@ -424,12 +435,12 @@ namespace BlueStacksTweaker5
 				task.Start();
 				await task.ContinueWith(c =>
 				{
-					Global.WorkerBusy = false;
+					Global.Instance.WorkerBusy = false;
 				});
 			}
 			else
 			{
-				Global.LogLevelCurrent = LogLevel.L_4;
+				Global.Instance.LogLevelCurrent = LogLevel.L_4;
 				LogBase.Log_ToFile = false;
 			}
 		}
@@ -997,7 +1008,7 @@ namespace BlueStacksTweaker5
 
 		private async void FillChildForVdi(bool IsNeedChild)
 		{
-			Global.WorkerBusy = true;
+			Global.Instance.WorkerBusy = true;
 			Task task = new Task(() =>
 			{
 				if (IsNeedChild)
@@ -1019,7 +1030,7 @@ namespace BlueStacksTweaker5
 			task.Start();
 			await task.ContinueWith(r =>
 			{
-				Global.WorkerBusy = false;
+				Global.Instance.WorkerBusy = false;
 				this.InvokeEx(() =>
 				{
 					if (tabControlMain.SelectedTab == tabPageUtils)
@@ -1309,9 +1320,16 @@ namespace BlueStacksTweaker5
 			BSTweakerReg.WriteLastDirectoryRight(gTabFileCommander.CurrentPathFCRight.FullName);
 		}
 
+		private void Global_EventDataChanged(object sender, EventData e)
+		{
+			this.InvokeEx(() =>
+			{
+				tabControlMain.Enabled = !Global.Instance.WorkerBusy;
+			});
+		}
+
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
-			tabControlMain.Enabled = !Global.Worker.IsBusy && !Global.WorkerBusy;
 			if (!Global.WorkerTimer.IsBusy)
 			{
 				Global.stopwatchTotal.Restart();
@@ -1328,7 +1346,7 @@ namespace BlueStacksTweaker5
 
 		private void WorkerTimer_DoWork(object sender, DoWorkEventArgs e)
 		{
-			IsBlueStacksRunning = Global.IsBlueStacksRunning;
+			IsBlueStacksRunning = Global.Instance.IsBlueStacksRunning;
 		}
 
 		private void WorkerTimer_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)

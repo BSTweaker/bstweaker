@@ -31,11 +31,11 @@ namespace bs
 
 		public override void Write()
 		{
-			if (logLevel >= Global.LogLevelMessage)
+			if (logLevel >= Global.Instance.LogLevelMessage)
 			{
 				SendImportantEvent();
 			}
-			if (logLevel >= Global.LogLevelCurrent)
+			if (logLevel >= Global.Instance.LogLevelCurrent)
 			{
 				SendStandartEvent();
 				WriteToFile(Path.Combine(P.DIR.Log, string.Format("{0}.{1}", DateTime.UtcNow.ToString("yyyyMMdd"), P.FILE.Logger)));

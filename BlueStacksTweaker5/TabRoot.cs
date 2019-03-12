@@ -143,7 +143,7 @@ namespace BlueStacksTweaker5
 
 		internal async void buttonRootReconnect_Click(object sender, EventArgs e)
 		{
-			Global.WorkerBusy = true;
+			Global.Instance.WorkerBusy = true;
 			Instance instance = main.comboBoxInstance.SelectedValue as Instance;
 			Task task = new Task(() =>
 			{
@@ -152,7 +152,7 @@ namespace BlueStacksTweaker5
 			task.Start();
 			await task.ContinueWith(c =>
 			{
-				Global.WorkerBusy = false;
+				Global.Instance.WorkerBusy = false;
 			});
 		}
 

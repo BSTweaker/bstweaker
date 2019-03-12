@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using bs;
 
@@ -30,6 +31,8 @@ namespace BlueStacksTweaker5
 					WorkerReportsProgress = true
 				};
 				Global.Worker.DoWork += MethodDoWork;
+				Global.Worker.RunWorkerCompleted += workerEnd;
+				Global.Instance.WorkerBusy = true;
 				Global.Worker.RunWorkerAsync(ArgumentForRunWorker);
 			}
 		}
@@ -44,9 +47,15 @@ namespace BlueStacksTweaker5
 					WorkerReportsProgress = true
 				};
 				Global.Worker.DoWork += MethodDoWork;
-				Global.Worker.RunWorkerCompleted += MethodRunWorkerCompleted;
+				Global.Worker.RunWorkerCompleted += (RunWorkerCompletedEventHandler)Delegate.Combine(MethodRunWorkerCompleted, new RunWorkerCompletedEventHandler(workerEnd));
+				Global.Instance.WorkerBusy = true;
 				Global.Worker.RunWorkerAsync(ArgumentForRunWorker);
 			}
+		}
+
+		public static void workerEnd(object sender, RunWorkerCompletedEventArgs e)
+		{
+			Global.Instance.WorkerBusy = false;
 		}
 	}
 }

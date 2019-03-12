@@ -75,7 +75,7 @@ namespace BlueStacksTweaker5
 
 		internal async void ButtonFullStopBS_Click(object sender, EventArgs e)
 		{
-			Global.WorkerBusy = true;
+			Global.Instance.WorkerBusy = true;
 			try
 			{
 				await Task<bool>.Factory.StartNew(() => Bs.FullStop());
@@ -84,12 +84,12 @@ namespace BlueStacksTweaker5
 			{
 				Logs.E(S.Action.FULL_STOP, e2);
 			}
-			Global.WorkerBusy = false;
+			Global.Instance.WorkerBusy = false;
 		}
 
 		internal async void ButtonForceKillBS_Click(object sender, EventArgs e)
 		{
-			Global.WorkerBusy = true;
+			Global.Instance.WorkerBusy = true;
 			try
 			{
 				await Task<bool>.Factory.StartNew(() => Bs.ForceKillAll());
@@ -98,7 +98,7 @@ namespace BlueStacksTweaker5
 			{
 				Logs.E(S.Action.FORCE_KILL, e2);
 			}
-			Global.WorkerBusy = false;
+			Global.Instance.WorkerBusy = false;
 		}
 	}
 }

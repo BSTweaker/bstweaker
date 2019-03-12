@@ -277,6 +277,8 @@ namespace bs
 
 			public class EXE
 			{
+				private static string _bluestacks;
+
 				public static string Cports
 				{
 					get
@@ -333,7 +335,18 @@ namespace bs
 				{
 					get
 					{
-						return "Bluestacks.exe";
+						if (_bluestacks == null)
+						{
+							if (File.Exists(Info.PartnerExePath))
+							{
+								_bluestacks = Path.GetFileName(Info.PartnerExePath);
+							}
+							else
+							{
+								_bluestacks = "Bluestacks.exe";
+							}
+						}
+						return _bluestacks;
 					}
 				}
 
