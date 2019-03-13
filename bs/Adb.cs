@@ -10,7 +10,8 @@ namespace bs
 		public enum Redirect
 		{
 			RedirectStandardOutput,
-			RedirectStandardError
+			RedirectStandardError,
+			Both
 		}
 
 		public enum State
@@ -69,7 +70,7 @@ namespace bs
 			try
 			{
 				Process process = Process.Start(psi);
-				string text = (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim());
+				string text = ((!redirect.Equals(Redirect.Both)) ? (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim()) : (process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim()));
 				if (!string.IsNullOrEmpty(text))
 				{
 					text = text.Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", "");

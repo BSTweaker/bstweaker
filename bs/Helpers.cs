@@ -201,7 +201,7 @@ namespace bs
 					}
 					if (flag)
 					{
-						flag = new Adb("shell " + Global.su0 + " ls -l /system/xbin/su", Adb.Redirect.RedirectStandardOutput).Run().Contains("such file");
+						flag = new Adb("shell " + Global.su0 + " ls -l /system/xbin/su", Adb.Redirect.Both).Run().Contains("such file");
 					}
 				}
 			}
