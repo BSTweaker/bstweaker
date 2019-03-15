@@ -12,7 +12,8 @@ namespace bs
 		public enum Redirect
 		{
 			RedirectStandardOutput,
-			RedirectStandardError
+			RedirectStandardError,
+			Both
 		}
 
 		private ProcessStartInfo psi;
@@ -38,7 +39,7 @@ namespace bs
 			try
 			{
 				Process process = Process.Start(psi);
-				string text = (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim());
+				string text = ((!redirect.Equals(Redirect.Both)) ? (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim()) : (process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim()));
 				if (!string.IsNullOrEmpty(text))
 				{
 					Logs.L_3(S.Action.VBOX, text);
@@ -108,7 +109,7 @@ namespace bs
 		public static List<Child> GetChildForVdi(string FullPathToVdi)
 		{
 			List<Child> list = new List<Child>();
-			string text = new VirtualBox("showhdinfo " + FullPathToVdi, Redirect.RedirectStandardOutput).Run();
+			string text = new VirtualBox("showhdinfo " + FullPathToVdi, Redirect.Both).Run();
 			Match match = new Regex("Child UUIDs:([\\s\\S]*)").Match(text);
 			if (match.Success)
 			{

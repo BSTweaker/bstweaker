@@ -195,7 +195,7 @@ namespace BlueStacksTweaker5
 			Logs.D(S.Action.DEBUG, "Stage 03");
 			if (!Global.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.50");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.60");
 			}
 			else
 			{
@@ -250,7 +250,7 @@ namespace BlueStacksTweaker5
 				tabControlMain.Controls.Remove(tabPageRoot);
 				tabControlMain.Controls.Remove(tabPageOem);
 			}
-			if (version.StartsWith("4.4") | version.StartsWith("4.5") | version.StartsWith("4.6"))
+			if (version.StartsWith("4.4") | version.StartsWith("4.5"))
 			{
 				Global.BlueStacksAdbLocked = true;
 				groupBoxFactoryResetWipe.Controls.Remove(labelStopBSForUseUtilsFactoryReset);
@@ -259,6 +259,10 @@ namespace BlueStacksTweaker5
 				buttonWipeDataResize.Visible = false;
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
+			}
+			if (version.StartsWith("4.6"))
+			{
+				Global.BlueStacksAdbLocked = true;
 			}
 			if (version.StartsWith("2.60"))
 			{

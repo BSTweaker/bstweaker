@@ -144,14 +144,14 @@ namespace bs
 						}
 						if (flag)
 						{
-							string text = new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + "\" " + Global.anr + "/system/xbin/su", Adb.Redirect.RedirectStandardError).Run();
+							string text = new Adb("push \"" + Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + "\" " + Global.anr + "/system/xbin/su", Adb.Redirect.Both).Run();
 							if (text.Contains("No such file or directory") | text.Contains("Operation not permitted"))
 							{
 								try
 								{
 									File.Copy(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86), Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86), true);
 									string arg = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, P.FILE.SU_X86);
-									text = new Adb(string.Format("shell \"{0} dd bs={1} if={2} of=/system/xbin/su\"", Global.su0, Global.DDBlockSize, arg), Adb.Redirect.RedirectStandardOutput).Run();
+									text = new Adb(string.Format("shell \"{0} dd bs={1} if={2} of=/system/xbin/su\"", Global.su0, Global.DDBlockSize, arg), Adb.Redirect.Both).Run();
 									if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86)))
 									{
 										File.Delete(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86));
@@ -161,7 +161,7 @@ namespace bs
 								{
 								}
 							}
-							if (text.Contains("bytes"))
+							if (text.Contains("bytes") || text.Contains("100%"))
 							{
 								flag = true;
 							}

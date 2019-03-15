@@ -2335,8 +2335,8 @@ namespace BlueStacksTweaker5
 			this.labelStopBSForUseRoot.Text = "Stop BlueStacks for use!";
 			this.labelStopBSForUseRoot.Visible = false;
 			this.buttonRootLock.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-			this.buttonRootLock.AutoSize = true;
 			this.buttonRootLock.Enabled = false;
+			this.buttonRootLock.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.buttonRootLock.Image = BlueStacksTweaker5.Properties.Resources.Apply;
 			this.buttonRootLock.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonRootLock.Location = new System.Drawing.Point(116, 19);
@@ -2350,8 +2350,8 @@ namespace BlueStacksTweaker5
 			this.buttonRootLock.UseVisualStyleBackColor = true;
 			this.buttonRootLock.Click += new System.EventHandler(buttonRootOnOff_Click);
 			this.buttonRootUnlock.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-			this.buttonRootUnlock.AutoSize = true;
 			this.buttonRootUnlock.Enabled = false;
+			this.buttonRootUnlock.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.buttonRootUnlock.Image = BlueStacksTweaker5.Properties.Resources.Apply;
 			this.buttonRootUnlock.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonRootUnlock.Location = new System.Drawing.Point(11, 19);

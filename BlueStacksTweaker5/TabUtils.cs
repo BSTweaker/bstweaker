@@ -624,13 +624,13 @@ namespace BlueStacksTweaker5
 
 		private bool SetHdUuidChild(string childFullPath, string childUuid)
 		{
-			new VirtualBox("internalcommands sethduuid \"" + childFullPath + "\" " + childUuid, VirtualBox.Redirect.RedirectStandardOutput).Run().Contains("UUID changed to: " + childUuid);
+			new VirtualBox("internalcommands sethduuid \"" + childFullPath + "\" " + childUuid, VirtualBox.Redirect.Both).Run().Contains("UUID changed to: " + childUuid);
 			return true;
 		}
 
 		private bool SetHdUuid(string vdiFullPath, string Uuid)
 		{
-			new VirtualBox("internalcommands sethduuid \"" + vdiFullPath + "\" " + Uuid, VirtualBox.Redirect.RedirectStandardOutput).Run().Contains("UUID changed to: " + Uuid);
+			new VirtualBox("internalcommands sethduuid \"" + vdiFullPath + "\" " + Uuid, VirtualBox.Redirect.Both).Run().Contains("UUID changed to: " + Uuid);
 			return true;
 		}
 	}
