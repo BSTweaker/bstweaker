@@ -46,7 +46,7 @@ namespace bs
 			string text = string.Empty;
 			try
 			{
-				if (Global.Refactoring)
+				if (Global.Instance.Refactoring)
 				{
 					Console.WriteLine(url);
 				}
@@ -65,7 +65,7 @@ namespace bs
 				requestStream.Write(bytes, 0, bytes.Length);
 				requestStream.Close();
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
-				if (Global.Refactoring)
+				if (Global.Instance.Refactoring)
 				{
 					Console.WriteLine(text);
 				}
@@ -83,10 +83,6 @@ namespace bs
 			string text = string.Empty;
 			try
 			{
-				if (UsePass)
-				{
-					arguments += string.Format("&{0}={1}", Sql.ParName.Guid, Global.SiteGuid);
-				}
 				url += arguments;
 				Logs.L_3("Url", url, true);
 				request = (HttpWebRequest)WebRequest.Create(url);
@@ -106,31 +102,6 @@ namespace bs
 				Logs.E(S.Action.HTTP_GET, url, e);
 			}
 			return text.Trim();
-		}
-
-		public HttpWebResponse Check(int TimeOut = 15)
-		{
-			HttpWebResponse result = null;
-			try
-			{
-				url += arguments;
-				request = (HttpWebRequest)WebRequest.Create(url);
-				request.Timeout = TimeOut * 1000;
-				request.AllowAutoRedirect = false;
-				request.Method = "GET";
-				request.ContentType = "text/html; charset=utf-8";
-				request.KeepAlive = true;
-				if (webProxy != null)
-				{
-					request.Proxy = webProxy;
-				}
-				result = (HttpWebResponse)request.GetResponse();
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.HTTP_GET, url, e);
-			}
-			return result;
 		}
 	}
 }

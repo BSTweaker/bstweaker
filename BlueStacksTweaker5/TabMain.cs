@@ -1,5 +1,4 @@
 using System;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using bs;
 
@@ -9,11 +8,22 @@ namespace BlueStacksTweaker5
 	{
 		private static MainForm main;
 
-		public TabMain(MainForm Main)
+		private static readonly Lazy<TabMain> _lazy = new Lazy<TabMain>(() => new TabMain());
+
+		public static TabMain Instance
 		{
-			main = Main;
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
+		private TabMain()
+		{
+			main = MainForm.MainFormThis;
 			main.DataGridViewSettings(main.dataGridViewServices);
-			main.dataGridViewServices.DataSource = Global.BsServicesList;
+			Global.BsServicesBindingList = new BindingListEx<BsService>(Global.BsServicesList);
+			main.dataGridViewServices.DataSource = Global.BsServicesBindingList;
 			main.dataGridViewServices.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				Name = "Name",
@@ -58,47 +68,47 @@ namespace BlueStacksTweaker5
 				FillWeight = 70f
 			});
 			main.dataGridViewStaticInfo.SelectionChanged += main.DataGridView_SelectionChanged;
-			main.comboBoxInstance.DataSource = Instance.GetList();
+			main.comboBoxInstance.DataSource = bs.Instance.GetList();
 			main.comboBoxInstance.DisplayMember = "Name";
 			main.comboBoxInstance.ValueMember = "";
 		}
 
-		internal void ButtonStartBS_Click(object sender, EventArgs e)
+		internal void TabPageMain_Enter(object sender, EventArgs e)
 		{
-			Bs.Start(BSTweakerReg.BlueStacksAndroid);
+			Global.Instance.UpdateEventDataStatus(sender);
+			main.LoadReady(GetType().Name, e);
 		}
 
-		internal void ButtonStopBS_Click(object sender, EventArgs e)
+		internal async void ButtonStartBS_Click(object sender, EventArgs e)
 		{
-			Bs.Stop();
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				Bs.Start(BSTweakerReg.BlueStacksAndroid);
+			});
+		}
+
+		internal async void ButtonStopBS_Click(object sender, EventArgs e)
+		{
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				Bs.Stop();
+			});
 		}
 
 		internal async void ButtonFullStopBS_Click(object sender, EventArgs e)
 		{
-			Global.Instance.WorkerBusy = true;
-			try
+			await UniversalMethods.WorkerAsync(() =>
 			{
-				await Task<bool>.Factory.StartNew(() => Bs.FullStop());
-			}
-			catch (Exception e2)
-			{
-				Logs.E(S.Action.FULL_STOP, e2);
-			}
-			Global.Instance.WorkerBusy = false;
+				Bs.FullStop();
+			});
 		}
 
 		internal async void ButtonForceKillBS_Click(object sender, EventArgs e)
 		{
-			Global.Instance.WorkerBusy = true;
-			try
+			await UniversalMethods.WorkerAsync(() =>
 			{
-				await Task<bool>.Factory.StartNew(() => Bs.ForceKillAll());
-			}
-			catch (Exception e2)
-			{
-				Logs.E(S.Action.FORCE_KILL, e2);
-			}
-			Global.Instance.WorkerBusy = false;
+				Bs.ForceKillAll();
+			});
 		}
 	}
 }

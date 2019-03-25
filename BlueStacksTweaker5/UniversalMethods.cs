@@ -1,11 +1,22 @@
 using System;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using bs;
 
 namespace BlueStacksTweaker5
 {
 	public static class UniversalMethods
 	{
+		public static Task WorkerAsync(Action action)
+		{
+			return Task.Factory.StartNew(() =>
+			{
+				Global.Instance.WorkerBusy = true;
+				action();
+				Global.Instance.WorkerBusy = false;
+			});
+		}
+
 		internal static void WorkerUpd(DoWorkEventHandler MethodDoWork, RunWorkerCompletedEventHandler MethodRunWorkerCompleted, object ArgumentForRunWorker)
 		{
 			if (!Global.WorkerCheckUpdate.IsBusy)

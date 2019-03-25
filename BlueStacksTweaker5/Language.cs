@@ -53,7 +53,6 @@ namespace BlueStacksTweaker5
 				FillControl(main.tabPageUtils, ref lng.Tabs.Utils, Load);
 				FillControl(main.tabPageOem, ref lng.Tabs.Oem, Load);
 				FillControl(main.tabPageFileCommander, ref lng.Tabs.FileManager, Load);
-				FillControl(main.tabPageBackup, ref lng.Tabs.Backup, Load);
 				FillControl(main.groupBoxActions, ref lng.GroupBoxes.Actions, Load);
 				FillControl(main.groupBoxStaticInfo, ref lng.GroupBoxes.Info, Load);
 				FillControl(main.groupBoxDiskSize, ref lng.GroupBoxes.DiskSize, Load);
@@ -65,25 +64,22 @@ namespace BlueStacksTweaker5
 				FillControl(main.groupBoxRAM, ref lng.GroupBoxes.RAM, Load);
 				FillControl(main.groupBoxCompress, ref lng.GroupBoxes.CompressData, Load);
 				FillControl(main.groupBoxProfiles, ref lng.GroupBoxes.Profiles, Load);
-				FillControl(main.groupBoxFactoryReset, ref lng.GroupBoxes.FactoryReset, Load);
 				FillControl(main.groupBoxFactoryResetWipe, ref lng.GroupBoxes.FactoryResetWipe, Load);
 				FillControl(main.groupBoxRadioAutoCheck, ref lng.GroupBoxes.Autocheck, Load);
 				FillControl(main.labelStartBSForUsePhone, ref lng.Labels.StartBSForUse, Load);
 				Label labelStartBSForUseRoot = main.labelStartBSForUseRoot;
 				Label labelStartBSForUseHelpers = main.labelStartBSForUseHelpers;
-				Label labelStartBSForUseUtilsCompress = main.labelStartBSForUseUtilsCompress;
-				string text = (main.labelStartBSForUseUtilsFactoryReset.Text = main.labelStartBSForUsePhone.Text);
-				string text3 = (labelStartBSForUseUtilsCompress.Text = text);
-				string text5 = (labelStartBSForUseHelpers.Text = text3);
-				labelStartBSForUseRoot.Text = text5;
+				string text = (main.labelStartBSForUseUtilsCompress.Text = main.labelStartBSForUsePhone.Text);
+				string text3 = (labelStartBSForUseHelpers.Text = text);
+				labelStartBSForUseRoot.Text = text3;
 				FillControl(main.labelStopBSForUseGUID, ref lng.Labels.StopBSForUse, Load);
-				Label labelStopBSPremium = main.labelStopBSPremium;
+				Label labelStopBSForUseHelpers = main.labelStopBSForUseHelpers;
 				Label labelStopBSForUseRoot = main.labelStopBSForUseRoot;
 				Label labelStopBSForUseResolution = main.labelStopBSForUseResolution;
-				text = main.labelStopBSForUseUtilsFactoryReset.Text = main.labelStopBSForUseGUID.Text;
-				text3 = labelStopBSForUseResolution.Text = text;
-				text5 = labelStopBSForUseRoot.Text = text3;
-				labelStopBSPremium.Text = text5;
+				string text5 = (main.labelStopBSForUseUtilsFactoryReset.Text = main.labelStopBSForUseGUID.Text);
+				text = labelStopBSForUseResolution.Text = text5;
+				text3 = labelStopBSForUseRoot.Text = text;
+				labelStopBSForUseHelpers.Text = text3;
 				FillControl(main.labelGuestResolution, ref lng.Labels.GuestResolution, Load);
 				FillControl(main.labelRootForBlueStacks, ref lng.Labels.RootForBlueStacks, Load);
 				FillControl(main.labelDisableWindowOfPurchase, ref lng.Labels.DisableWindowOfPurchase, Load);
@@ -102,7 +98,7 @@ namespace BlueStacksTweaker5
 				{
 					if (Load)
 					{
-						string LngText = string.Format(lng.Labels.NotSupport, "(" + Info.Version + ")");
+						string LngText = string.Format(lng.Labels.NotSupport, "(" + bRegistryManager.Instance.Version + ")");
 						FillControl(main.labelNotSupport, ref LngText, Load);
 					}
 				}
@@ -134,8 +130,6 @@ namespace BlueStacksTweaker5
 				FillControl(main.gFormFolderFileDialog.labelDialogExecute, ref lng.Labels.DialogExecute, Load);
 				FillControl(main.checkBoxWriteToFile, ref lng.CheckBoxes.EnableLog, Load);
 				FillControl(main.checkBoxWithChild, ref lng.CheckBoxes.InstanceChild, Load);
-				FillControl(main.checkBoxLockFactoryReset, ref lng.CheckBoxes.LockFactoryReset, Load);
-				main.checkBoxLockFactoryResetWipe.Text = main.checkBoxLockFactoryReset.Text;
 				FillControl(main.gFormFolderFileDialog.checkBoxDialogIncludeSubfolderOwner, ref lng.CheckBoxes.DialogIncudeSubfolders, Load);
 				FillControl(main.gFormFolderFileDialog.checkBoxDontSetExecuteChild, ref lng.CheckBoxes.DontSetExecuteChild, Load);
 				FillControl(main.buttonGUIDApply, ref lng.Buttons.Apply, Load);
@@ -143,10 +137,10 @@ namespace BlueStacksTweaker5
 				Button buttonUtilsCompressFull = main.buttonUtilsCompressFull;
 				Button buttonPhoneApply = main.buttonPhoneApply;
 				Button buttonRAMApply = main.buttonRAMApply;
-				text = buttonRAMApply.Text = main.buttonResolutionApply.Text = main.buttonGUIDApply.Text;
-				text3 = buttonPhoneApply.Text = text;
-				text5 = buttonUtilsCompressFull.Text = text3;
-				buttonDPIApply.Text = text5;
+				text5 = buttonRAMApply.Text = main.buttonResolutionApply.Text = main.buttonGUIDApply.Text;
+				text = buttonPhoneApply.Text = text5;
+				text3 = buttonUtilsCompressFull.Text = text;
+				buttonDPIApply.Text = text3;
 				FillControl(main.buttonRootUnlock, ref lng.Buttons.Unlock, Load);
 				FillControl(main.buttonInstallSuperSu, ref lng.Buttons.SuInstall, Load);
 				FillControl(main.buttonOpenSuperSu, ref lng.Buttons.SuOpen, Load);
@@ -155,29 +149,24 @@ namespace BlueStacksTweaker5
 				FillControl(main.buttonStopBS, ref lng.Buttons.StopBS, Load);
 				FillControl(main.buttonFullStopBS, ref lng.Buttons.FullStopBS, Load);
 				FillControl(main.buttonForceKillBS, ref lng.Buttons.ForceKillBS, Load);
-				FillControl(main.buttonWipeData, ref lng.Buttons.WipeData, Load);
-				FillControl(main.buttonWipeSDCard, ref lng.Buttons.WipeSDCard, Load);
 				FillControl(main.buttonWipeDataResize, ref lng.Buttons.WipeDataResize, Load);
 				FillControl(main.buttonWipeSDCardResize, ref lng.Buttons.WipeSDCardResize, Load);
 				FillControl(main.buttonHowToSettings, ref lng.Buttons.HowTo, Load);
 				Button buttonHowToConfig = main.buttonHowToConfig;
 				Button buttonHowToHelpers = main.buttonHowToHelpers;
 				Button buttonHowToUtils = main.buttonHowToUtils;
-				text = main.buttonHowToOem.Text = main.buttonHowToSettings.Text;
-				text3 = buttonHowToUtils.Text = text;
-				text5 = buttonHowToHelpers.Text = text3;
-				buttonHowToConfig.Text = text5;
+				text5 = main.buttonHowToOem.Text = main.buttonHowToSettings.Text;
+				text = buttonHowToUtils.Text = text5;
+				text3 = buttonHowToHelpers.Text = text;
+				buttonHowToConfig.Text = text3;
 				FillControl(main.buttonGoogleAdvIDRead, ref lng.Buttons.Read, Load);
 				FillControl(main.buttonGoogleAdvIDChange, ref lng.Buttons.Change, Load);
 				FillControl(main.buttonGUIDRandom, ref lng.Buttons.Random, Load);
 				FillControl(main.buttonOpenPhones, ref lng.Buttons.OpenFolder, Load);
 				FillControl(main.buttonOpenFolderBS, ref lng.Buttons.GoTo, Load);
-				FillControl(main.buttonRefreshPhones, ref lng.Buttons.Refresh, Load);
 				FillControl(main.buttonProfileLoad, ref lng.Buttons.ProfileLoad, Load);
 				FillControl(main.buttonProfileCreate, ref lng.Buttons.ProfileCreate, Load);
 				FillControl(main.buttonProfileDelete, ref lng.Buttons.ProfileDelete, Load);
-				FillControl(main.buttonBackupLoad, ref lng.Buttons.BackupLoad, Load);
-				FillControl(main.buttonBackupNewSave, ref lng.Buttons.BackupSave, Load);
 				FillControl(main.buttonClose, ref lng.Buttons.Close, Load);
 				FillControl(main.buttonFCUpLeft, ref lng.Buttons.UpFC, Load);
 				main.buttonFCUpRight.Text = main.buttonFCUpLeft.Text;
@@ -198,17 +187,19 @@ namespace BlueStacksTweaker5
 				FillControl(main.toolStripMenuItemFavouritesLeft, ref lng.MenuItems.GoToFolder, Load);
 				main.toolStripMenuItemFavouritesRight.Text = main.toolStripMenuItemFavouritesLeft.Text;
 				DataGridView[] array = new DataGridView[2] { main.dataGridViewFCRight, main.dataGridViewFCLeft };
-				for (int i = 0; i < array.Length; i++)
+				if (array != null)
 				{
-					FillControl(array[i].Columns["Name"], ref lng.Columns.Name, Load);
-					FillControl(array[i].Columns["SLength"], ref lng.Columns.SLength, Load);
+					for (int i = 0; i < array.Length; i++)
+					{
+						FillControl(array[i].Columns["Name"], ref lng.Columns.Name, Load);
+						FillControl(array[i].Columns["SLength"], ref lng.Columns.SLength, Load);
+					}
 				}
 				FillControl(main.dataGridViewFCRight.Columns["Attr"], ref lng.Columns.Attr, Load);
 				FillControl(main.dataGridViewFCRight.Columns["Owner"], ref lng.Columns.Owner, Load);
 				FillControl(main.dataGridViewFCRight.Columns["Group"], ref lng.Columns.Group, Load);
 				FillControl(main.dataGridViewProfiles.Columns[Profile.HeaderEnums.Active.ToString()], ref lng.Columns.ProfileActive, Load);
 				FillControl(main.dataGridViewProfiles.Columns[Profile.HeaderEnums.Name.ToString()], ref lng.Columns.ProfileName, Load);
-				FillControl(main.dataGridViewBackup.Columns[BackupDevice.HeaderEnums.Name.ToString()], ref lng.Columns.ProfileName, Load);
 				FillControl(main.dataGridViewProfiles.Columns[Profile.HeaderEnums.DataDir.ToString()], ref lng.Columns.ProfileDataDir, Load);
 				FillControl(main.radioButton1, ref lng.RadioButtons.Every1Day, Load);
 				FillControl(main.radioButton7, ref lng.RadioButtons.Every7Day, Load);
@@ -305,6 +296,10 @@ namespace BlueStacksTweaker5
 
 		private static void FillControl(DataGridViewColumn Column, ref string LngText, bool Load)
 		{
+			if (Column == null)
+			{
+				return;
+			}
 			if (Load)
 			{
 				if (!string.IsNullOrEmpty(LngText))

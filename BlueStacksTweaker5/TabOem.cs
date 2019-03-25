@@ -9,13 +9,22 @@ namespace BlueStacksTweaker5
 	{
 		private static MainForm main;
 
-		public TabOem(MainForm Main)
+		private static readonly Lazy<TabOem> _lazy = new Lazy<TabOem>(() => new TabOem());
+
+		public static TabOem Instance
 		{
-			main = Main;
-			main.tabPageOem.Enter += TabPageOem_Enter;
+			get
+			{
+				return _lazy.Value;
+			}
 		}
 
-		private void TabPageOem_Enter(object sender, EventArgs e)
+		private TabOem()
+		{
+			main = MainForm.MainFormThis;
+		}
+
+		public void TabPageOem_Enter(object sender, EventArgs e)
 		{
 			FillCheckBoxOnOff(main.checkBoxIsAddGoLiveButton, OemEnum.IsAddGoLiveButton);
 			FillCheckBoxOnOff(main.checkBoxIsAddChatButton, OemEnum.IsAddChatButton);
@@ -34,6 +43,8 @@ namespace BlueStacksTweaker5
 			FillCheckBoxOnOff(main.checkBoxIsFriendsEnabled, BstConfigEnum.IsFriendsEnabled);
 			FillCheckBoxOnOff(main.checkBoxIsWallpaperChangeAllowed, BstConfigEnum.IsWallpaperChangeAllowed);
 			FillCheckBoxOnOff(main.checkBoxAreWebTabsVisible, BstConfigEnum.AreWebTabsVisible);
+			Global.Instance.UpdateEventDataStatus(sender);
+			main.LoadReady(GetType().Name, e);
 		}
 
 		private void FillCheckBoxOnOff(CheckBox checkBox, OemEnum oemEnum)

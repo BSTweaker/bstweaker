@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 
 namespace bs
 {
@@ -28,6 +29,8 @@ namespace bs
 		private ProcessStartInfo psi;
 
 		private Redirect redirect;
+
+		private Process process;
 
 		public static bool RealPhone { get; set; }
 
@@ -60,16 +63,19 @@ namespace bs
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
 				RedirectStandardError = true,
-				UseShellExecute = false
+				UseShellExecute = false,
+				StandardOutputEncoding = Encoding.UTF8
 			};
 			this.redirect = redirect;
+			process = new Process();
+			process.StartInfo = psi;
 		}
 
 		public string Run(bool FullLog = false)
 		{
 			try
 			{
-				Process process = Process.Start(psi);
+				process.Start();
 				string text = ((!redirect.Equals(Redirect.Both)) ? (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim()) : (process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim()));
 				if (!string.IsNullOrEmpty(text))
 				{
@@ -77,7 +83,7 @@ namespace bs
 					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", "");
 					if (text != "device" && (!text.Contains("daemon") || FullLog))
 					{
-						Logs.L_3(S.Action.ADB + " Run", text.Trim());
+						Logs.L_3(S.Action.ADB, "Run", text.Trim(), true);
 					}
 				}
 				return text.Trim();
@@ -93,7 +99,7 @@ namespace bs
 		{
 			try
 			{
-				Process process = Process.Start(psi);
+				process.Start();
 				return (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim()).Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty).Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty).Trim();
 			}
 			catch (Exception e)
@@ -109,7 +115,7 @@ namespace bs
 			{
 				psi.RedirectStandardOutput = false;
 				psi.RedirectStandardError = false;
-				Process.Start(psi);
+				process.Start();
 				Logs.L_3(S.Action.ADB + " NoRead", psi.Arguments);
 			}
 			catch (Exception e)

@@ -6,7 +6,7 @@ namespace bs
 	{
 		public static void D(object action, object obj1, object obj2 = null, object obj3 = null)
 		{
-			if (Global.Debug)
+			if (Global.Instance.Debug)
 			{
 				Go(LogLevel.L_3, action, obj1, obj2, obj3);
 			}

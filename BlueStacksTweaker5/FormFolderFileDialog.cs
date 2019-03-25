@@ -38,8 +38,7 @@ namespace BlueStacksTweaker5
 				Convert.ToByte(checkBoxOtW.Checked),
 				Convert.ToByte(checkBoxOtE.Checked)
 			};
-			FileCommander fileCommander = new FileCommander();
-			labelOctalMode.Text = fileCommander.ConvertByteToOctal(modeByte);
+			labelOctalMode.Text = FileCommander.Instance.ConvertByteToOctal(modeByte);
 		}
 
 		private void checkBoxDialogIncludeSubfolderOwner_TextChanged(object sender, EventArgs e)

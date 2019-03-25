@@ -29,7 +29,8 @@ namespace bs
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
 				RedirectStandardError = true,
-				UseShellExecute = false
+				UseShellExecute = false,
+				StandardOutputEncoding = Encoding.UTF8
 			};
 			this.redirect = redirect;
 		}

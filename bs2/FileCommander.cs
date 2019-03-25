@@ -2,85 +2,24 @@ using System;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using bs;
 
 namespace bs2
 {
 	public class FileCommander
 	{
-		public event EventHandler<ProgressInfoFreeSpaceEventArgs> ZeroAdd_ProgressChanged;
+		private static readonly Lazy<FileCommander> _lazy = new Lazy<FileCommander>(() => new FileCommander());
 
-		public ReturnCode ZeroAdd(string partition, CancellationToken token)
+		public static FileCommander Instance
 		{
-			ReturnCode result = ReturnCode.Error;
-			if (partition == "/system")
+			get
 			{
-				RemountSystem();
+				return _lazy.Value;
 			}
-			CreateFolderBS(partition + "/Tmp");
-			long totalSpace = GetTotalSpace(false, partition);
-			int countOfIteration = (int)(totalSpace / (20 * Global.DDBlockSize));
-			Logs.L_3(S.Action.COMPRESS, "Iteration count for " + partition, countOfIteration);
-			Task<ReturnCode> task = null;
-			string answer;
-			try
-			{
-				task = new Task<ReturnCode>(() =>
-				{
-					for (int i = 0; i <= countOfIteration; i++)
-					{
-						string arg = partition + "/Tmp/zero_" + i + "_" + Utils.RandomHEX(4);
-						string arguments = string.Format("shell \"{0} dd count=20 bs={1} if=/dev/zero of={2} \"", Global.su0, Global.DDBlockSize, arg);
-						answer = new Adb(arguments, Adb.Redirect.Both).Run();
-						if (answer.Contains("No space"))
-						{
-							result = ReturnCode.OK;
-							break;
-						}
-						if (token.IsCancellationRequested)
-						{
-							break;
-						}
-					}
-					return result;
-				});
-				task.Start();
-				while (!task.IsCompleted)
-				{
-					token.ThrowIfCancellationRequested();
-					if (this.ZeroAdd_ProgressChanged != null)
-					{
-						ProgressInfoFreeSpaceEventArgs e = new ProgressInfoFreeSpaceEventArgs(GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, partition), totalSpace);
-						this.ZeroAdd_ProgressChanged(this, e);
-					}
-					for (int num = 0; num < 100; num++)
-					{
-						if (task.IsCompleted)
-						{
-							break;
-						}
-						Thread.Sleep(1);
-					}
-				}
-			}
-			catch (OperationCanceledException)
-			{
-				if (task != null)
-				{
-					task.Wait();
-					TaskStatus status = task.Status;
-				}
-				result = ReturnCode.Cancelled;
-			}
-			catch (Exception e2)
-			{
-				Logs.E(S.Action.COMPRESS, e2);
-			}
-			answer = new Adb("shell \"" + Global.su0 + " kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-			answer = new Adb("shell \"" + Global.su0 + " kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-			return result;
+		}
+
+		private FileCommander()
+		{
 		}
 
 		public void CreateFolderWin(string fullFolderName)

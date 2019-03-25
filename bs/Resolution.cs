@@ -7,46 +7,22 @@ namespace bs
 	{
 		public class XY
 		{
-			private int x;
+			public int X { get; set; }
 
-			private int y;
-
-			public int X
-			{
-				get
-				{
-					return x;
-				}
-				set
-				{
-					x = value;
-				}
-			}
-
-			public int Y
-			{
-				get
-				{
-					return y;
-				}
-				set
-				{
-					y = value;
-				}
-			}
+			public int Y { get; set; }
 
 			public string XYDisplay
 			{
 				get
 				{
-					return string.Format("{0}x{1}", X, Y);
+					return ToString();
 				}
 			}
 
 			public XY(int X, int Y)
 			{
-				x = X;
-				y = Y;
+				this.X = X;
+				this.Y = Y;
 			}
 
 			public new string ToString()
@@ -55,43 +31,15 @@ namespace bs
 			}
 		}
 
-		private int guestWidth;
+		public int GuestWidth { get; set; }
 
-		private int guestHeight;
-
-		private int windowWidth;
-
-		private int windowHeight;
-
-		public int GuestWidth
-		{
-			get
-			{
-				return guestWidth;
-			}
-			set
-			{
-				guestWidth = value;
-			}
-		}
-
-		public int GuestHeight
-		{
-			get
-			{
-				return guestHeight;
-			}
-			set
-			{
-				guestHeight = value;
-			}
-		}
+		public int GuestHeight { get; set; }
 
 		public static int DefaultGMWidth
 		{
 			get
 			{
-				int result = 0;
+				int result;
 				int.TryParse(BsRegistry.Read(BsRegistry.DEFAULT_GM_WIDTH).ToString(), out result);
 				return result;
 			}
@@ -101,7 +49,7 @@ namespace bs
 		{
 			get
 			{
-				int result = 0;
+				int result;
 				int.TryParse(BsRegistry.Read(BsRegistry.DEFAULT_GM_HEIGHT).ToString(), out result);
 				return result;
 			}
@@ -140,23 +88,15 @@ namespace bs
 		{
 		}
 
-		public Resolution(int GuestWidth, int GuestHeight, int WindowWidth, int WindowHeight)
-		{
-			guestWidth = GuestWidth;
-			guestHeight = GuestHeight;
-			windowWidth = WindowWidth;
-			windowHeight = WindowHeight;
-		}
-
 		public Resolution(int GuestWidth, int GuestHeight)
 		{
-			guestWidth = GuestWidth;
-			guestHeight = GuestHeight;
+			this.GuestWidth = GuestWidth;
+			this.GuestHeight = GuestHeight;
 		}
 
 		public bool Write()
 		{
-			return BsRegistry.Write(BsRegistry.GUEST_WIDTH, guestWidth) & BsRegistry.Write(BsRegistry.GUEST_HEIGHT, guestHeight);
+			return BsRegistry.Write(BsRegistry.GUEST_WIDTH, GuestWidth) & BsRegistry.Write(BsRegistry.GUEST_HEIGHT, GuestHeight);
 		}
 
 		public Resolution Read()
@@ -164,8 +104,8 @@ namespace bs
 			Resolution resolution = new Resolution(0, 0);
 			try
 			{
-				resolution.guestWidth = (int)BsRegistry.Read(BsRegistry.GUEST_WIDTH);
-				resolution.guestHeight = (int)BsRegistry.Read(BsRegistry.GUEST_HEIGHT);
+				resolution.GuestWidth = (int)BsRegistry.Read(BsRegistry.GUEST_WIDTH);
+				resolution.GuestHeight = (int)BsRegistry.Read(BsRegistry.GUEST_HEIGHT);
 			}
 			catch (Exception e)
 			{

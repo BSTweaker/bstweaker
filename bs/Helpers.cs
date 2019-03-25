@@ -151,7 +151,7 @@ namespace bs
 								{
 									File.Copy(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86), Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86), true);
 									string arg = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, P.FILE.SU_X86);
-									text = new Adb(string.Format("shell \"{0} dd bs={1} if={2} of=/system/xbin/su\"", Global.su0, Global.DDBlockSize, arg), Adb.Redirect.Both).Run();
+									text = new Adb(string.Format("shell \"{0} dd bs={1} if={2} of=/system/xbin/su\"", Global.su0, Global.Instance.DDBlockSize, arg), Adb.Redirect.Both).Run();
 									if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86)))
 									{
 										File.Delete(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86));
@@ -235,50 +235,46 @@ namespace bs
 			return flag;
 		}
 
-		public static PremiumState GetPremiumState()
+		public static PatternStateEnum GetPremiumState()
 		{
-			PremiumState premiumState = PremiumState.Error;
+			PatternStateEnum patternStateEnum = PatternStateEnum.Error;
 			try
 			{
-				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
-				byte[] array;
-				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(Global.BlueStacks4Pre ? Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common) : bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
-				premiumState = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, startat).Success ? PremiumState.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(input, startat).Success) ? PremiumState.PatternNotFound : PremiumState.NotPatched));
+				string text = Utils.ConvertByteToStringByte(ref input);
+				patternStateEnum = (new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(text.ToString(), startat).Success ? PatternStateEnum.Patched : ((!new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)").Match(text.ToString(), startat).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
 			}
 			catch (Exception e)
 			{
 				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.Action.FIND_PATTERN, premiumState, premiumState == PremiumState.Patched || premiumState == PremiumState.NotPatched);
-			return premiumState;
+			Logs.L_00(S.Action.FIND_PATTERN, patternStateEnum, patternStateEnum == PatternStateEnum.Patched || patternStateEnum == PatternStateEnum.NotPatched);
+			return patternStateEnum;
 		}
 
-		public static void PremiumPatchOn()
+		public static PatternStateEnum PremiumPatchOn()
 		{
-			bool flag = false;
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
-				byte[] array;
+				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(16)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(16)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
-				Match match = regex.Match(input, startat);
+				Match match = regex.Match(input2, startat);
 				List<Match> list = new List<Match>();
 				while (match.Success)
 				{
-					Logs.L_4("000", match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value);
 					list.Add(match);
 					match = match.NextMatch();
 				}
@@ -286,11 +282,11 @@ namespace bs
 				{
 					int index = (Global.BlueStacks4Pre ? (list.Count - 1) : 0);
 					string replacement = list[index].Groups[1].Value + "17" + list[index].Groups[3].Value + "17" + list[index].Groups[5].Value;
-					input = regex.Replace(input, replacement, 1, list[index].Index);
-					byte[] array2 = Utils.StringToByteArray(input);
+					input2 = regex.Replace(input2, replacement, 1, list[index].Index);
+					byte[] array = Utils.StringToByteArray(input2);
 					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 				Info.IsPremium = 1;
@@ -301,34 +297,34 @@ namespace bs
 			catch
 			{
 			}
-			flag = GetPremiumState() == PremiumState.Patched;
-			Logs.L_4(S.Action.Premium, S.Action.PATCH, flag);
+			PatternStateEnum premiumState = GetPremiumState();
+			Logs.L_4(S.Action.Premium, S.Action.PATCH, premiumState == PatternStateEnum.Patched);
+			return premiumState;
 		}
 
-		public static void PremiumPatchOff()
+		public static PatternStateEnum PremiumPatchOff()
 		{
-			bool flag = false;
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
-				byte[] array;
+				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("(027B.{8}72.{0,10}168C.{0,10}6F.{0,10}A5.{0,8}172E.{2})(17)(2A172A" + ".{0,10}027B.{8}72.{8}032D.{2})(17)(2B.{2}178C.{8}6F.{8}027B.{8}6F.{8}2A)");
-				Match match = regex.Match(input, startat);
+				Match match = regex.Match(input2, startat);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "16" + match.Groups[3].Value + "16" + match.Groups[5].Value;
-					input = regex.Replace(input, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(input);
+					input2 = regex.Replace(input2, replacement, 1, match.Index);
+					byte[] array = Utils.StringToByteArray(input2);
 					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 				Info.IsPremium = 0;
@@ -339,33 +335,33 @@ namespace bs
 			catch
 			{
 			}
-			flag = GetPremiumState() == PremiumState.NotPatched;
-			Logs.L_4(S.Action.Premium, S.Action.UNPATCH, flag);
+			PatternStateEnum premiumState = GetPremiumState();
+			Logs.L_4(S.Action.Premium, S.Action.UNPATCH, premiumState == PatternStateEnum.NotPatched);
+			return premiumState;
 		}
 
-		public static void PromoPatchOn()
+		public static PatternStateEnum PromoPatchOn()
 		{
-			bool flag = false;
 			try
 			{
 				PromoDisableAccessACL();
-				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string text = BitConverter.ToString(array).Replace("-", "");
+				string text = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00");
 				Match match = regex.Match(text);
 				if (match.Success)
 				{
 					string replacement = "7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
 					text = regex.Replace(text, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(text);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					byte[] array = Utils.StringToByteArray(text);
+					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 				else
@@ -376,10 +372,10 @@ namespace bs
 					{
 						string replacement2 = "6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 						text = regex.Replace(text, replacement2, 1, match.Index);
-						byte[] array3 = Utils.StringToByteArray(text);
-						using (FileStream fileStream3 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+						byte[] array2 = Utils.StringToByteArray(text);
+						using (FileStream fileStream3 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 						{
-							fileStream3.Write(array3, 0, array3.Length);
+							fileStream3.Write(array2, 0, array2.Length);
 						}
 					}
 				}
@@ -389,43 +385,43 @@ namespace bs
 				{
 					string replacement3 = "6D00610075006E006300680070006C0061007900";
 					text = regex.Replace(text, replacement3, 1, match.Index);
-					byte[] array4 = Utils.StringToByteArray(text);
-					using (FileStream fileStream4 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					byte[] array3 = Utils.StringToByteArray(text);
+					using (FileStream fileStream4 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
-						fileStream4.Write(array4, 0, array4.Length);
+						fileStream4.Write(array3, 0, array3.Length);
 					}
 				}
 			}
 			catch
 			{
 			}
-			flag = GetPromoState() == PromoState.Patched;
-			Logs.L_4(S.Action.Promo, S.Action.PATCH, flag);
+			PatternStateEnum promoState = GetPromoState();
+			Logs.L_4(S.Action.Promo, S.Action.PATCH, promoState == PatternStateEnum.Patched);
+			return promoState;
 		}
 
-		public static void PromoPatchOff()
+		public static PatternStateEnum PromoPatchOff()
 		{
-			bool flag = false;
 			try
 			{
 				PromoEnableAccessACL();
-				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string text = BitConverter.ToString(array).Replace("-", "");
+				string text = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00");
 				Match match = regex.Match(text);
 				if (match.Success)
 				{
 					string replacement = "61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
 					text = regex.Replace(text, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(text);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					byte[] array = Utils.StringToByteArray(text);
+					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 				else
@@ -436,10 +432,10 @@ namespace bs
 					{
 						string replacement2 = "6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 						text = regex.Replace(text, replacement2, 1, match.Index);
-						byte[] array3 = Utils.StringToByteArray(text);
-						using (FileStream fileStream3 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+						byte[] array2 = Utils.StringToByteArray(text);
+						using (FileStream fileStream3 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 						{
-							fileStream3.Write(array3, 0, array3.Length);
+							fileStream3.Write(array2, 0, array2.Length);
 						}
 					}
 				}
@@ -449,156 +445,156 @@ namespace bs
 				{
 					string replacement3 = "6C00610075006E006300680070006C0061007900";
 					text = regex.Replace(text, replacement3, 1, match.Index);
-					byte[] array4 = Utils.StringToByteArray(text);
-					using (FileStream fileStream4 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					byte[] array3 = Utils.StringToByteArray(text);
+					using (FileStream fileStream4 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
-						fileStream4.Write(array4, 0, array4.Length);
+						fileStream4.Write(array3, 0, array3.Length);
 					}
 				}
 			}
 			catch
 			{
 			}
-			flag = GetPromoState() == PromoState.NotPatched;
-			Logs.L_4(S.Action.Promo, S.Action.UNPATCH, flag);
+			PatternStateEnum promoState = GetPromoState();
+			Logs.L_4(S.Action.Promo, S.Action.UNPATCH, promoState == PatternStateEnum.NotPatched);
+			return promoState;
 		}
 
-		public static PromoState GetPromoState()
+		public static PatternStateEnum GetPromoState()
 		{
-			PromoState promoState = PromoState.Error;
+			PatternStateEnum patternStateEnum = PatternStateEnum.Error;
 			try
 			{
-				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				new Stopwatch().Start();
-				promoState = (new Regex("7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input).Success ? PromoState.Patched : ((!new Regex("61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input).Success) ? PromoState.PatternNotFound : PromoState.NotPatched));
+				patternStateEnum = (new Regex("7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input2).Success ? PatternStateEnum.Patched : ((!new Regex("61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00").Match(input2).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
 			}
 			catch (Exception e)
 			{
 				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.Action.FIND_PATTERN, promoState, promoState == PromoState.Patched || promoState == PromoState.NotPatched);
-			if (promoState == PromoState.PatternNotFound)
+			Logs.L_00(S.Action.FIND_PATTERN, patternStateEnum, patternStateEnum == PatternStateEnum.Patched || patternStateEnum == PatternStateEnum.NotPatched);
+			if (patternStateEnum == PatternStateEnum.PatternNotFound)
 			{
-				promoState = GetPromoState4();
+				patternStateEnum = GetPromoState4();
 			}
-			return promoState;
+			return patternStateEnum;
 		}
 
-		public static PromoState GetPromoState4()
+		public static PatternStateEnum GetPromoState4()
 		{
-			PromoState promoState = PromoState.Error;
+			PatternStateEnum patternStateEnum = PatternStateEnum.Error;
 			try
 			{
-				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				new Stopwatch().Start();
-				promoState = (new Regex("6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00").Match(input).Success ? PromoState.Patched : ((!new Regex("6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00").Match(input).Success) ? PromoState.PatternNotFound : PromoState.NotPatched));
+				patternStateEnum = (new Regex("6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00").Match(input2).Success ? PatternStateEnum.Patched : ((!new Regex("6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00").Match(input2).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
 			}
 			catch (Exception e)
 			{
 				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.Action.FIND_PATTERN, promoState, promoState == PromoState.Patched || promoState == PromoState.NotPatched);
-			return promoState;
+			Logs.L_00(S.Action.FIND_PATTERN, patternStateEnum, patternStateEnum == PatternStateEnum.Patched || patternStateEnum == PatternStateEnum.NotPatched);
+			return patternStateEnum;
 		}
 
-		public static void UpdaterPatchOn()
+		public static PatternStateEnum UpdaterPatchOn()
 		{
-			bool flag = false;
 			try
 			{
 				Info.DownloadedUpdateFile = string.Empty;
-				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("63006800650063006B005F007500700067007200610064006500");
-				Match match = regex.Match(input);
+				Match match = regex.Match(input2);
 				if (match.Success)
 				{
 					string replacement = "63006800650063006B002D007500700067007200610064006500";
-					input = regex.Replace(input, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(input);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					input2 = regex.Replace(input2, replacement, 1, match.Index);
+					byte[] array = Utils.StringToByteArray(input2);
+					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 			}
 			catch
 			{
 			}
-			flag = GetUpdaterState() == UpdaterState.Patched;
-			Logs.L_4(S.Action.Theme, S.Action.PATCH, flag);
+			PatternStateEnum updaterState = GetUpdaterState();
+			Logs.L_4(S.Action.Theme, S.Action.PATCH, updaterState == PatternStateEnum.Patched);
+			return updaterState;
 		}
 
-		public static void UpdaterPatchOff()
+		public static PatternStateEnum UpdaterPatchOff()
 		{
-			bool flag = false;
 			try
 			{
-				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("63006800650063006B002D007500700067007200610064006500");
-				Match match = regex.Match(input);
+				Match match = regex.Match(input2);
 				if (match.Success)
 				{
 					string replacement = "63006800650063006B005F007500700067007200610064006500";
-					input = regex.Replace(input, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(input);
-					using (FileStream fileStream2 = new FileStream(Info.PartnerExePath, FileMode.Create, FileAccess.Write))
+					input2 = regex.Replace(input2, replacement, 1, match.Index);
+					byte[] array = Utils.StringToByteArray(input2);
+					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 			}
 			catch
 			{
 			}
-			flag = GetUpdaterState() == UpdaterState.NotPatched;
-			Logs.L_4(S.Action.Theme, S.Action.UNPATCH, flag);
+			PatternStateEnum updaterState = GetUpdaterState();
+			Logs.L_4(S.Action.Theme, S.Action.UNPATCH, updaterState == PatternStateEnum.NotPatched);
+			return updaterState;
 		}
 
-		public static UpdaterState GetUpdaterState()
+		public static PatternStateEnum GetUpdaterState()
 		{
-			UpdaterState updaterState = UpdaterState.Error;
+			PatternStateEnum patternStateEnum = PatternStateEnum.Error;
 			try
 			{
-				byte[] array;
-				using (FileStream fileStream = new FileStream(Info.PartnerExePath, FileMode.Open, FileAccess.Read))
+				byte[] input;
+				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
-				new Stopwatch().Start();
-				updaterState = (new Regex("63006800650063006B002D007500700067007200610064006500").Match(input).Success ? UpdaterState.Patched : ((!new Regex("63006800650063006B005F007500700067007200610064006500").Match(input).Success) ? UpdaterState.PatternNotFound : UpdaterState.NotPatched));
+				string input2 = Utils.ConvertByteToStringByte(ref input);
+				patternStateEnum = (new Regex("63006800650063006B002D007500700067007200610064006500").Match(input2).Success ? PatternStateEnum.Patched : ((!new Regex("63006800650063006B005F007500700067007200610064006500").Match(input2).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
 			}
 			catch (Exception e)
 			{
 				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.Action.FIND_PATTERN, updaterState, updaterState == UpdaterState.Patched || updaterState == UpdaterState.NotPatched);
-			return updaterState;
+			Logs.L_00(S.Action.FIND_PATTERN, patternStateEnum, patternStateEnum == PatternStateEnum.Patched || patternStateEnum == PatternStateEnum.NotPatched);
+			return patternStateEnum;
 		}
 
 		public static void UpdaterDisable_2(bool Patch)
@@ -617,96 +613,96 @@ namespace bs
 			}
 		}
 
-		public static void ThemePatchOn()
+		public static PatternStateEnum ThemePatchOn()
 		{
-			bool flag = false;
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
-				byte[] array;
+				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8})2C.{2}17");
-				Match match = regex.Match(input);
+				Match match = regex.Match(input2);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "000017";
-					input = regex.Replace(input, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(input);
+					input2 = regex.Replace(input2, replacement, 1, match.Index);
+					byte[] array = Utils.StringToByteArray(input2);
 					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 			}
 			catch
 			{
 			}
-			flag = GetThemeState() == ThemeState.Patched;
-			Logs.L_4(S.Action.Theme, S.Action.PATCH, flag);
+			PatternStateEnum themeState = GetThemeState();
+			Logs.L_4(S.Action.Theme, S.Action.PATCH, themeState == PatternStateEnum.Patched);
+			return themeState;
 		}
 
-		public static void ThemePatchOff()
+		public static PatternStateEnum ThemePatchOff()
 		{
-			bool flag = false;
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
-				byte[] array;
+				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8})000017");
-				Match match = regex.Match(input);
+				Match match = regex.Match(input2);
 				if (match.Success)
 				{
 					string replacement = match.Groups[1].Value + "2C0417";
-					input = regex.Replace(input, replacement, 1, match.Index);
-					byte[] array2 = Utils.StringToByteArray(input);
+					input2 = regex.Replace(input2, replacement, 1, match.Index);
+					byte[] array = Utils.StringToByteArray(input2);
 					using (FileStream fileStream2 = new FileStream(text, FileMode.Create, FileAccess.Write))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 				}
 			}
 			catch
 			{
 			}
-			flag = GetThemeState() == ThemeState.NotPatched;
-			Logs.L_4(S.Action.Theme, S.Action.UNPATCH, flag);
+			PatternStateEnum themeState = GetThemeState();
+			Logs.L_4(S.Action.Theme, S.Action.UNPATCH, themeState == PatternStateEnum.NotPatched);
+			return themeState;
 		}
 
-		public static ThemeState GetThemeState()
+		public static PatternStateEnum GetThemeState()
 		{
-			ThemeState themeState = ThemeState.Error;
+			PatternStateEnum patternStateEnum = PatternStateEnum.Error;
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? Info.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
-				byte[] array;
+				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
-				themeState = (new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}000017").Match(input).Success ? ThemeState.Patched : ((!new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}2C.{2}17").Match(input).Success) ? ThemeState.PatternNotFound : ThemeState.NotPatched));
+				string input2 = Utils.ConvertByteToStringByte(ref input);
+				patternStateEnum = (new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}000017").Match(input2).Success ? PatternStateEnum.Patched : ((!new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}2C.{2}17").Match(input2).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
 			}
 			catch (Exception e)
 			{
 				Logs.E(S.Action.FIND_PATTERN, e);
 			}
-			Logs.L_00(S.Action.FIND_PATTERN, themeState, themeState == ThemeState.Patched || themeState == ThemeState.NotPatched);
-			return themeState;
+			Logs.L_00(S.Action.FIND_PATTERN, patternStateEnum, patternStateEnum == PatternStateEnum.Patched || patternStateEnum == PatternStateEnum.NotPatched);
+			return patternStateEnum;
 		}
 
 		public static bool PromoEnableAccessACL()

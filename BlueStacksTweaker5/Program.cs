@@ -14,30 +14,14 @@ namespace BlueStacksTweaker5
 		[STAThread]
 		private static void Main()
 		{
-			if (!onlyInstance)
-			{
-				Thread.Sleep(1000);
-			}
 			if (onlyInstance)
 			{
-				string[] array = new string[2] { "bs", "bs2" };
-				string[] array2 = new string[6] { "Microsoft.Threading.Tasks", "Microsoft.Threading.Tasks.Extensions", "Microsoft.Threading.Tasks.Extensions.Desktop", "System.IO", "System.Runtime", "System.Threading.Tasks" };
-				string[] array3 = array;
-				foreach (string text in array3)
+				string[] array = new string[8] { "bs", "bs2", "Microsoft.Threading.Tasks", "Microsoft.Threading.Tasks.Extensions", "Microsoft.Threading.Tasks.Extensions.Desktop", "System.IO", "System.Runtime", "System.Threading.Tasks" };
+				foreach (string text in array)
 				{
 					if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DLLs", text + ".dll")) && !File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, text + ".dll")))
 					{
 						MessageBox.Show("Please unpack all files from archive! (" + text + ".dll not found)");
-						Environment.Exit(1);
-						Application.Exit();
-					}
-				}
-				array3 = array2;
-				foreach (string text2 in array3)
-				{
-					if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DLLs", text2 + ".dll")) && !File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, text2 + ".dll")))
-					{
-						MessageBox.Show("Please unpack all files from archive! (" + text2 + ".dll not found)");
 						Environment.Exit(1);
 						Application.Exit();
 					}

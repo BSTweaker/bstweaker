@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace bs
 {
@@ -91,7 +92,7 @@ namespace bs
 			{
 				get
 				{
-					int result = 0;
+					int result;
 					int.TryParse(BsRegistry.Read(BsRegistry.GM_ONE_TIME_SETUP_DONE).ToString(), out result);
 					return result;
 				}
@@ -105,7 +106,7 @@ namespace bs
 			{
 				get
 				{
-					int result = 0;
+					int result;
 					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_FIRST_TIME_LAUNCH).ToString(), out result);
 					return result;
 				}
@@ -119,7 +120,7 @@ namespace bs
 			{
 				get
 				{
-					int result = 0;
+					int result;
 					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_PREMIUM).ToString(), out result);
 					return result;
 				}
@@ -133,7 +134,7 @@ namespace bs
 			{
 				get
 				{
-					int result = 0;
+					int result;
 					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_UPGRADED).ToString(), out result);
 					return result;
 				}
@@ -147,7 +148,7 @@ namespace bs
 			{
 				get
 				{
-					int result = 0;
+					int result;
 					int.TryParse(BsRegistry.Read(BsRegistry.GM_IS_USER_SIGNED_IN).ToString(), out result);
 					return result;
 				}
@@ -228,18 +229,6 @@ namespace bs
 			}
 		}
 
-		public static string PartnerExePath
-		{
-			get
-			{
-				return (string)BsRegistry.Read(BsRegistry.PARTNER_EXE_PATH);
-			}
-			set
-			{
-				BsRegistry.Write(BsRegistry.PARTNER_EXE_PATH, value);
-			}
-		}
-
 		public static bool IsSystemGuidExist
 		{
 			get
@@ -281,18 +270,6 @@ namespace bs
 			set
 			{
 				BsRegistry.Write(BsRegistry.USER_DEFINED_DIR, value);
-			}
-		}
-
-		public static string Version
-		{
-			get
-			{
-				return (string)BsRegistry.Read(BsRegistry.VERSION, false);
-			}
-			set
-			{
-				BsRegistry.Write(BsRegistry.VERSION, value);
 			}
 		}
 
@@ -476,7 +453,7 @@ namespace bs
 		{
 			get
 			{
-				int result = 4;
+				int result;
 				int.TryParse(BsRegistry.Read(BsRegistry.GL_RENDER_MODE).ToString(), out result);
 				return result;
 			}
@@ -526,6 +503,21 @@ namespace bs
 				bool flag = true;
 				if (Global.IsSystemGuidExist)
 				{
+					try
+					{
+						string base64GuidString = bRegistryManager.Instance.Base64GuidString;
+						if (!string.IsNullOrEmpty(base64GuidString))
+						{
+							string text = Base64Decode(base64GuidString);
+							text = ((!Regex.Match(text, "\\{.*\\}").Success) ? (text + "\n{" + value + "}") : Regex.Replace(text, "{[\\s|\\S]*}", "{" + value + "}"));
+							string base64GuidString2 = Base64Encode(text);
+							bRegistryManager.Instance.Base64GuidString = base64GuidString2;
+						}
+					}
+					catch (Exception e)
+					{
+						Logs.E(S.Action.GUID, e);
+					}
 					BsRegistry.Write(BsRegistry.SYSTEM_GUID, value);
 				}
 				else
@@ -537,9 +529,9 @@ namespace bs
 							streamWriter.WriteLine(value.ToString());
 						}
 					}
-					catch (Exception e)
+					catch (Exception e2)
 					{
-						Logs.E(S.Catch.WriteToFile, e);
+						Logs.E(S.Catch.WriteToFile, e2);
 						flag = false;
 					}
 				}
@@ -730,21 +722,11 @@ namespace bs
 			}
 		}
 
-		public static Gps GPS
-		{
-			set
-			{
-				BsRegistry.Write(BsRegistry.GPS_SOURCE, value.Source);
-				BsRegistry.Write(BsRegistry.GPS_LONGITUDE, value.Longitude);
-				BsRegistry.Write(BsRegistry.GPS_LATITUDE, value.Latitude);
-			}
-		}
-
 		public static int IsPremium
 		{
 			get
 			{
-				int result = 0;
+				int result;
 				int.TryParse(BsRegistry.Read(BsRegistry.IS_PREMIUM, false).ToString(), out result);
 				return result;
 			}
@@ -768,9 +750,11 @@ namespace bs
 
 		public static List<BsDiskInfo> GetBsDiskInfoList()
 		{
-			List<BsDiskInfo> list = new List<BsDiskInfo>();
-			list.Add(new BsDiskInfo(P.FILE.Root_vdi, RootSize + "Mb", RootVdi));
-			list.Add(new BsDiskInfo(P.FILE.Data_vdi, DataSize + "Mb", DataVdi));
+			List<BsDiskInfo> list = new List<BsDiskInfo>
+			{
+				new BsDiskInfo(P.FILE.Root_vdi, RootSize + "Mb", RootVdi),
+				new BsDiskInfo(P.FILE.Data_vdi, DataSize + "Mb", DataVdi)
+			};
 			if (!Global.BlueStacks3N)
 			{
 				list.Add(new BsDiskInfo(P.FILE.SDCard_vdi, SDCardSize + "Mb", SDCardVdi));
@@ -803,18 +787,80 @@ namespace bs
 		{
 			return new List<BsGUID>
 			{
-				new BsGUID(Lng.IMEI, GetIMEI(Guid)),
-				new BsGUID(Lng.ANDROID_ID, GetAndroidID(Guid)),
-				new BsGUID(Lng.WIFI_MAC, GetWiFiMAC(Guid))
+				new BsGUID(Lng.IMEI, Global.BlueStacksAdbLocked ? "Unknown" : GetIMEI(Guid)),
+				new BsGUID(Lng.ANDROID_ID, Global.BlueStacksAdbLocked ? "Unknown" : GetAndroidID(Guid)),
+				new BsGUID(Lng.WIFI_MAC, Global.BlueStacksAdbLocked ? "Unknown" : GetWiFiMAC(Guid))
 			};
 		}
 
-		public static List<Phone> GetPhoneList()
+		public static string Base64Decode(string base64EncodedData)
 		{
-			return Utils.GetPhoneList(P.DIR.Tweaker.Phones);
+			byte[] bytes = Convert.FromBase64String(base64EncodedData);
+			return Encoding.UTF8.GetString(bytes);
+		}
+
+		private static string GetHash(string s)
+		{
+			return GetHexString(new MD5CryptoServiceProvider().ComputeHash(new ASCIIEncoding().GetBytes(s)));
+		}
+
+		private static string GetHexString(byte[] bt)
+		{
+			string text = string.Empty;
+			for (int i = 0; i < bt.Length; i++)
+			{
+				byte num = bt[i];
+				int num2 = num & 0xF;
+				int num3 = (num >> 4) & 0xF;
+				text = ((num3 <= 9) ? (text + num3.ToString()) : (text + ((char)(num3 - 10 + 65)).ToString()));
+				text = ((num2 <= 9) ? (text + num2.ToString()) : (text + ((char)(num2 - 10 + 65)).ToString()));
+				switch (i)
+				{
+				case 3:
+				case 5:
+				case 7:
+				case 9:
+					text += "-";
+					break;
+				}
+			}
+			return text;
+		}
+
+		public static string Base64Encode(string plainText)
+		{
+			return Convert.ToBase64String(Encoding.UTF8.GetBytes(plainText));
 		}
 
 		public static string GetIMEI(string source)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			try
+			{
+				if (!string.IsNullOrEmpty(source))
+				{
+					string text = "";
+					byte[] array = MD5.Create().ComputeHash(Encoding.UTF8.GetBytes(source));
+					for (int i = 0; i < array.Length; i++)
+					{
+						int num = 0xFF & array[i];
+						if (i < 15)
+						{
+							stringBuilder.Append(Convert.ToByte(num % 10));
+						}
+						text += num.ToString("x2");
+					}
+				}
+				return stringBuilder.ToString();
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.GET, "IMEI Source:" + source + " Result:" + stringBuilder.ToString(), e);
+				return string.Empty;
+			}
+		}
+
+		public static string GetIMEI1(string source)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
 			try

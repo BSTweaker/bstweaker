@@ -16,16 +16,30 @@ namespace BlueStacksTweaker5
 	{
 		private static MainForm main;
 
-		public TabSettings(MainForm Main)
+		private static readonly Lazy<TabSettings> _lazy = new Lazy<TabSettings>(() =>
 		{
-			main = Main;
+			TabSettings tabSettings = new TabSettings();
+			tabSettings.Init();
+			return tabSettings;
+		});
+
+		public static TabSettings Instance
+		{
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
+		private TabSettings()
+		{
+			main = MainForm.MainFormThis;
 			main.comboBoxPhones.DisplayMember = "PhoneName";
 			main.comboBoxPhones.ValueMember = "";
 			main.comboBoxCountries.DisplayMember = "CountryName";
 			main.comboBoxCountries.ValueMember = "";
 			main.comboBoxOperators.DisplayMember = "OperatorName";
 			main.comboBoxOperators.ValueMember = "";
-			main.tabPageSettings.Enter += TabPageSettings_Enter;
 			main.maskedTextBoxGUID_Data.KeyPress += MaskedTextBoxGUID_Data_KeyPress;
 			main.DataGridViewSettings(main.dataGridViewGUID);
 			main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
@@ -44,95 +58,97 @@ namespace BlueStacksTweaker5
 			main.dataGridViewGUID.SelectionChanged += main.DataGridView_SelectionChanged;
 		}
 
-		internal void comboBoxCountries_SelectedIndexChanged(object sender, EventArgs e)
+		private void Init()
 		{
-			CellPhone.Country item = main.comboBoxCountries.SelectedValue as CellPhone.Country;
-			List<CellPhone.Operator> dataSource = CellPhone.GetListOperators().Where((CellPhone.Operator c) => c.CountryCode == item.CountryCode).ToList();
-			main.comboBoxOperators.DataSource = dataSource;
-		}
-
-		internal void comboBoxOperators_SelectedIndexChanged(object sender, EventArgs e)
-		{
-		}
-
-		internal void ButtonPatchGUID_Click(object sender, EventArgs e)
-		{
-			if (Convert.ToBoolean((sender as Button).Tag))
-			{
-				if (Global.IsSystemGuidExist)
-				{
-					BsGUID.HdCommonPatch();
-				}
-				else
-				{
-					BsGUID.HdPlusDevicesPatch();
-				}
-			}
-			else if (Global.IsSystemGuidExist)
-			{
-				BsGUID.HdCommonUnPatch();
-			}
-			else
-			{
-				BsGUID.HdPlusDevicesUnPatch();
-			}
-			main.maskedTextBoxGUID_Data.Text = Info.Guid;
-			main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
-			TabPageSettings_Enter(sender, e);
-		}
-
-		internal void ButtonGoogleAdvIDChange_Click(object sender, EventArgs e)
-		{
-			UniversalMethods.WorkerUniversal(WorkerForButtonGoogleAdvIDChange_DoWork, Worker_RunWorkerForButtonGoogleAdvIDChangeCompleted);
-		}
-
-		private void WorkerForButtonGoogleAdvIDChange_DoWork(object sender, DoWorkEventArgs e)
-		{
-			Info.GoogleAdvID = "Clean";
-		}
-
-		private void Worker_RunWorkerForButtonGoogleAdvIDChangeCompleted(object sender, RunWorkerCompletedEventArgs e)
-		{
-			ButtonGoogleAdvIDRead_Click(sender, e);
-		}
-
-		internal void ButtonGoogleAdvIDRead_Click(object sender, EventArgs e)
-		{
-			UniversalMethods.WorkerUniversal(WorkerForButtonReadGoogleAdvID_DoWork, Worker_RunWorkerForButtonReadGoogleAdvIDCompleted);
-		}
-
-		private void Worker_RunWorkerForButtonReadGoogleAdvIDCompleted(object sender, RunWorkerCompletedEventArgs e)
-		{
-			main.labelGoogleAdvId.Text = (string)e.Result;
-		}
-
-		private void WorkerForButtonReadGoogleAdvID_DoWork(object sender, DoWorkEventArgs e)
-		{
-			if (Global.IsAdbConnected)
-			{
-				e.Result = Info.GoogleAdvID;
-			}
-		}
-
-		internal void ButtonRefreshPhones_Click(object sender, EventArgs e)
-		{
-			main.maskedTextBoxGUID_Data.Text = Info.Guid;
-			main.comboBoxPhones.DataSource = CellPhone.GetListPhones().Where((CellPhone.Phone c) => (!Info.Version.StartsWith("4.")) ? (c.SDK == "19") : (c.SDK == "25")).ToList();
-			if ((main.comboBoxPhones.DataSource as List<CellPhone.Phone>).Count > 0)
+			main.comboBoxPhones.DataSource = CellPhone.GetListPhones().Where((SubPhone c) => (!bRegistryManager.Instance.Version.StartsWith("4.")) ? (c.SDK == "19") : (c.SDK == "25")).ToList();
+			if ((main.comboBoxPhones.DataSource as List<SubPhone>).Count > 0)
 			{
 				main.comboBoxPhones.SelectedItem = BSTweakerReg.ReadPhone();
 			}
 			main.comboBoxCountries.DataSource = CellPhone.GetListCountries();
-			if ((main.comboBoxCountries.DataSource as List<CellPhone.Country>).Count > 0)
+			if ((main.comboBoxCountries.DataSource as List<SubCountry>).Count > 0)
 			{
 				main.comboBoxCountries.SelectedItem = BSTweakerReg.ReadPhoneCountry();
-				CellPhone.Country item = main.comboBoxCountries.SelectedValue as CellPhone.Country;
-				main.comboBoxOperators.DataSource = CellPhone.GetListOperators().Where((CellPhone.Operator c) => c.CountryCode == item.CountryCode).ToList();
-				if ((main.comboBoxOperators.DataSource as List<CellPhone.Operator>).Count > 0)
+				SubCountry item = main.comboBoxCountries.SelectedValue as SubCountry;
+				main.comboBoxOperators.DataSource = CellPhone.GetListOperators().Where((SubOperator c) => c.CountryCode == item.CountryCode).ToList();
+				if ((main.comboBoxOperators.DataSource as List<SubOperator>).Count > 0)
 				{
 					main.comboBoxOperators.SelectedItem = BSTweakerReg.ReadPhoneOperator();
 				}
+				main.comboBoxCountries.SelectedIndexChanged += ComboBoxCountries_SelectedIndexChanged;
 			}
+		}
+
+		public async void TabPageSettings_Enter(object sender, EventArgs e)
+		{
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				main.InvokeEx(() =>
+				{
+					main.maskedTextBoxGUID_Data.Text = Info.Guid;
+					main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
+					if (Global.Instance.IsAdbConnected)
+					{
+						main.labelGoogleAdvId.Text = Info.GoogleAdvID;
+					}
+				});
+				Global.hHdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
+			});
+			main.LoadReady(GetType().Name, e);
+		}
+
+		internal async void ButtonGoogleAdvIDRead_Click(object sender, EventArgs e)
+		{
+			string id = "";
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				id = Info.GoogleAdvID;
+			});
+			main.labelGoogleAdvId.Text = id;
+		}
+
+		internal void ComboBoxCountries_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			SubCountry item = main.comboBoxCountries.SelectedValue as SubCountry;
+			List<SubOperator> dataSource = CellPhone.GetListOperators().Where((SubOperator c) => c.CountryCode == item.CountryCode).ToList();
+			main.comboBoxOperators.DataSource = dataSource;
+		}
+
+		internal async void ButtonPatchGUID_Click(object sender, EventArgs e)
+		{
+			bool onOff = Convert.ToBoolean((sender as Button).Tag);
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				if (onOff)
+				{
+					if (Global.IsSystemGuidExist)
+					{
+						BsGUID.HdCommonPatch();
+					}
+					else
+					{
+						BsGUID.HdPlusDevicesPatch();
+					}
+				}
+				else if (Global.IsSystemGuidExist)
+				{
+					BsGUID.HdCommonUnPatch();
+				}
+				else
+				{
+					BsGUID.HdPlusDevicesUnPatch();
+				}
+			});
+			TabPageSettings_Enter(sender, e);
+		}
+
+		internal async void ButtonGoogleAdvIDChange_Click(object sender, EventArgs e)
+		{
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				Info.GoogleAdvID = "Clean";
+			});
+			ButtonGoogleAdvIDRead_Click(sender, e);
 		}
 
 		internal void ButtonOpenPhones_Click(object sender, EventArgs e)
@@ -157,13 +173,13 @@ namespace BlueStacksTweaker5
 				{
 					return;
 				}
-				CellPhone cellPhone = new CellPhone(main.comboBoxPhones.SelectedValue as CellPhone.Phone, main.comboBoxCountries.SelectedValue as CellPhone.Country, main.comboBoxOperators.SelectedValue as CellPhone.Operator);
-				string input = (Info.Version.StartsWith("4.") ? Resources.bluestacks_prop_default_7_1 : Resources.bluestacks_prop_default_4_4);
+				CellPhone cellPhone = new CellPhone(main.comboBoxPhones.SelectedValue as SubPhone, main.comboBoxCountries.SelectedValue as SubCountry, main.comboBoxOperators.SelectedValue as SubOperator);
+				string input = (bRegistryManager.Instance.Version.StartsWith("4.") ? Resources.bluestacks_prop_default_7_1 : Resources.bluestacks_prop_default_4_4);
 				if (Global.BlueStacks64)
 				{
 					input = Resources.bluestacks_x64_prop_default_7_1;
 				}
-				new FileCommander().CreateTmp();
+				FileCommander.Instance.CreateTmp();
 				FileInfoEx_Windows file = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, Path.Combine(Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp), "bluestacks.prop"));
 				Global.Instance.WorkerBusy = true;
 				Task task = new Task(() =>
@@ -171,18 +187,18 @@ namespace BlueStacksTweaker5
 					if (Global.BlueStacks4Pre)
 					{
 						string url = string.Format("http://127.0.0.1:{0}/changePCode", curInstance.BstAndroidPort);
-						string arguments = string.Format("arg={{\"createcustomprofile\":\"true\",\"model\":\"{0}\",\"brand\":\"{1}\",\"manufacturer\":\"{2}\"}}", cellPhone.phone.ProductModel, cellPhone.phone.ProductBrand, cellPhone.phone.ProductManufacturer);
+						string arguments = string.Format("arg={{\"createcustomprofile\":\"true\",\"model\":\"{0}\",\"brand\":\"{1}\",\"manufacturer\":\"{2}\"}}", cellPhone.Phone.ProductModel, cellPhone.Phone.ProductBrand, cellPhone.Phone.ProductManufacturer);
 						new Http(url, arguments).Post();
 					}
 					result = cellPhone.CreateProp(input, file.FullName) && cellPhone.SendProp(file.FullName);
 					file.Delete();
 					if (result)
 					{
-						BSTweakerReg.WritePhone(cellPhone.phone.PhoneName);
-						BSTweakerReg.WritePhoneOperator(cellPhone.operatorr.OperatorCode);
-						BSTweakerReg.WritePhoneCountry(cellPhone.country.CountryCode);
+						BSTweakerReg.WritePhone(cellPhone.Phone.PhoneName);
+						BSTweakerReg.WritePhoneOperator(cellPhone.Operator.OperatorCode);
+						BSTweakerReg.WritePhoneCountry(cellPhone.Country.CountryCode);
 					}
-					Logs.L_4(S.Action.ChangePhone, cellPhone.phone.PhoneName, result);
+					Logs.L_4(S.Action.ChangePhone, cellPhone.Phone.PhoneName, result);
 				});
 				task.Start();
 				await task.ContinueWith(r =>
@@ -199,13 +215,6 @@ namespace BlueStacksTweaker5
 		private void WorkerForButtonPhoneApply_DoWork(object sender, DoWorkEventArgs e)
 		{
 			Info.Phone = (string)e.Argument;
-		}
-
-		public void TabPageSettings_Enter(object sender, EventArgs e)
-		{
-			ButtonRefreshPhones_Click(sender, e);
-			main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
-			Global.hHdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
 		}
 
 		internal void ButtonGUIDApply_Click(object sender, EventArgs e)

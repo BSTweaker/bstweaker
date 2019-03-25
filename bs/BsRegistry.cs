@@ -300,14 +300,6 @@ namespace bs
 			}
 		}
 
-		internal static BsRegSummary VERSION
-		{
-			get
-			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS, "Version", RegistryValueKind.String);
-			}
-		}
-
 		internal static BsRegSummary BOOT_PARAMETERS
 		{
 			get
@@ -353,14 +345,6 @@ namespace bs
 			get
 			{
 				return new BsRegSummary(PATH_TO_CONFIG, "GpsSource", RegistryValueKind.DWord);
-			}
-		}
-
-		internal static BsRegSummary PARTNER_EXE_PATH
-		{
-			get
-			{
-				return new BsRegSummary(PATH_TO_NEW_CONFIG, "PartnerExePath", RegistryValueKind.String);
 			}
 		}
 
@@ -690,12 +674,13 @@ namespace bs
 			}
 			if (NeedLog)
 			{
-				Logs.L_3(S.Action.READ, bsRegSummary.ToString(), obj, !string.IsNullOrEmpty(obj.ToString()));
+				object obj2 = ((obj is string[]) ? string.Join(",", obj as string[]) : obj);
+				Logs.L_3(S.Action.READ, bsRegSummary.ToString(), obj2, !string.IsNullOrEmpty(obj2.ToString()));
 			}
 			return obj;
 		}
 
-		public static bool IsBsExist(BsRegSummary bsRegSummary)
+		public static bool IsBsExist(BsRegSummary bsRegSummary, bool needLog)
 		{
 			bool flag = false;
 			bool flag2 = false;
@@ -736,7 +721,10 @@ namespace bs
 			catch
 			{
 			}
-			Logs.L_3(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
+			if (needLog)
+			{
+				Logs.L_3(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
+			}
 			return flag;
 		}
 
@@ -810,11 +798,14 @@ namespace bs
 				{
 					using (RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(bsRegSummary.RegPath, true))
 					{
-						if (!string.IsNullOrEmpty(registryKey.GetValue(bsRegSummary.RegParameter, "").ToString()))
+						if (registryKey != null)
 						{
-							registryKey.DeleteValue(bsRegSummary.RegParameter);
+							if (!string.IsNullOrEmpty(registryKey.GetValue(bsRegSummary.RegParameter, "").ToString()))
+							{
+								registryKey.DeleteValue(bsRegSummary.RegParameter);
+							}
+							registryKey.Close();
 						}
-						registryKey.Close();
 						flag = true;
 					}
 				}

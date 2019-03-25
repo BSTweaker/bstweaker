@@ -166,10 +166,7 @@ namespace bs
 					FileInfo[] files = new DirectoryInfo(CurrentPath).GetFiles(Mask);
 					foreach (FileInfo fileInfo in files)
 					{
-						if (fileInfo.Name != P.FILE.XML.DeviceList)
-						{
-							list.Add(fileInfo.Name);
-						}
+						list.Add(fileInfo.Name);
 					}
 				}
 			}
@@ -201,51 +198,6 @@ namespace bs
 			return list;
 		}
 
-		public static List<string> GetImages(string CurrentPath, string Mask = "*.png")
-		{
-			List<string> list = new List<string>();
-			try
-			{
-				if (Directory.Exists(CurrentPath))
-				{
-					FileInfo[] files = new DirectoryInfo(CurrentPath).GetFiles(Mask);
-					foreach (FileInfo fileInfo in files)
-					{
-						if (!fileInfo.Name.Contains("screen"))
-						{
-							list.Add(fileInfo.Name);
-						}
-					}
-				}
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.GET, CurrentPath, e);
-			}
-			return list;
-		}
-
-		public static List<Phone> GetPhoneList(string CurrentPath)
-		{
-			List<Phone> list = new List<Phone>();
-			try
-			{
-				if (Directory.Exists(CurrentPath))
-				{
-					FileInfo[] files = new DirectoryInfo(CurrentPath).GetFiles("*.*", SearchOption.AllDirectories);
-					foreach (FileInfo fileInfo in files)
-					{
-						list.Add(new Phone(fileInfo.Name, fileInfo.FullName));
-					}
-				}
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.GET, CurrentPath, e);
-			}
-			return list;
-		}
-
 		public static List<ProfilesInfo> GetProfilesInfoList(string CurrentPath)
 		{
 			List<ProfilesInfo> list = new List<ProfilesInfo>();
@@ -264,34 +216,6 @@ namespace bs
 							Name = profile.Name,
 							FullPathToProfile = fileInfo.FullName,
 							DataDir = profile.DataDir
-						};
-						list.Add(item);
-					}
-				}
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.GET, CurrentPath, e);
-			}
-			return list;
-		}
-
-		public static List<BackupDeviceInfo> GetBackupDeviceInfoList(string CurrentPath)
-		{
-			List<BackupDeviceInfo> list = new List<BackupDeviceInfo>();
-			try
-			{
-				if (Directory.Exists(CurrentPath))
-				{
-					FileInfo[] files = new DirectoryInfo(CurrentPath).GetFiles("*.xml", SearchOption.AllDirectories);
-					foreach (FileInfo fileInfo in files)
-					{
-						BackupDevice backupDevice = Serialize.LoadClass<BackupDevice>(fileInfo.FullName);
-						BackupDeviceInfo item = new BackupDeviceInfo
-						{
-							currentBackupDevice = backupDevice,
-							Name = backupDevice.Name,
-							FullPathToProfile = fileInfo.FullName
 						};
 						list.Add(item);
 					}
@@ -676,6 +600,16 @@ namespace bs
 		public static bool SendKey(string Keycode)
 		{
 			return string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input keyevent " + Keycode, Adb.Redirect.RedirectStandardOutput).Run());
+		}
+
+		public static string ConvertByteToStringByte(ref byte[] input)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			for (int i = 0; i < input.Length; i++)
+			{
+				stringBuilder.Append(input[i].ToString("X2"));
+			}
+			return stringBuilder.ToString();
 		}
 	}
 }

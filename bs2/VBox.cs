@@ -41,12 +41,12 @@ namespace bs2
 			return RunWithReturnCode("");
 		}
 
-		public ReturnCode RunWithReturnCode(string valueToMatch)
+		public ReturnCode RunWithReturnCode(params string[] valueToMatch)
 		{
-			return RunWithReturnCode("", false);
+			return RunWithReturnCode(false, valueToMatch);
 		}
 
-		public ReturnCode RunWithReturnCode(string valueToMatch, bool exactMatch)
+		public ReturnCode RunWithReturnCode(bool exactMatch, params string[] valueToMatch)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
 			ReturnCode returnCode;
@@ -55,33 +55,57 @@ namespace bs2
 				string empty = string.Empty;
 				_ps.Start();
 				StreamReader streamReader = (Redirect.RedirectStandardError.Equals(_redirect) ? _ps.StandardError : _ps.StandardOutput);
+				StreamReader streamReader2 = (Redirect.RedirectStandardError.Equals(_redirect) ? _ps.StandardOutput : _ps.StandardError);
 				EventHandler<ProgressInfoVboxEventArgs> eventHandler = this.Run_PercentChanged;
 				if (eventHandler != null)
 				{
 					eventHandler(this, new ProgressInfoVboxEventArgs(0));
 				}
-				while (!streamReader.EndOfStream)
+				if (this.Run_PercentChanged != null)
 				{
-					_token.ThrowIfCancellationRequested();
-					empty = ((char)streamReader.Read()).ToString();
-					stringBuilder.Append(empty);
-					if (this.Run_PercentChanged != null)
+					while (!streamReader.EndOfStream)
 					{
+						_token.ThrowIfCancellationRequested();
+						empty = ((char)streamReader.Read()).ToString();
+						stringBuilder.Append(empty);
 						int percentFromStringVB = GetPercentFromStringVB(stringBuilder.ToString());
 						this.Run_PercentChanged(this, new ProgressInfoVboxEventArgs(percentFromStringVB));
 					}
-					Thread.Sleep(1);
 				}
-				if (Global.Refactoring)
+				else
 				{
-					Console.WriteLine("Result: {0}", stringBuilder);
+					stringBuilder.AppendLine(streamReader.ReadToEnd());
 				}
+				stringBuilder.AppendLine(streamReader2.ReadToEnd());
 				EventHandler<ProgressInfoVboxEventArgs> eventHandler2 = this.Run_PercentChanged;
 				if (eventHandler2 != null)
 				{
 					eventHandler2(this, new ProgressInfoVboxEventArgs(100));
 				}
-				returnCode = ((!string.IsNullOrEmpty(valueToMatch) && ((!exactMatch) ? (!stringBuilder.ToString().Contains(valueToMatch)) : (!stringBuilder.ToString().Trim().Equals(valueToMatch)))) ? ReturnCode.Error : ReturnCode.OK);
+				if (valueToMatch != null && valueToMatch.Length == 1 && string.IsNullOrEmpty(valueToMatch[0]))
+				{
+					returnCode = ReturnCode.OK;
+				}
+				else
+				{
+					returnCode = ReturnCode.Error;
+					foreach (string value in valueToMatch)
+					{
+						if (exactMatch)
+						{
+							if (stringBuilder.ToString().Equals(value))
+							{
+								returnCode = ReturnCode.OK;
+								break;
+							}
+						}
+						else if (stringBuilder.ToString().Contains(value))
+						{
+							returnCode = ReturnCode.OK;
+							break;
+						}
+					}
+				}
 			}
 			catch (OperationCanceledException)
 			{

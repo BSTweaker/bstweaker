@@ -1,6 +1,6 @@
 namespace bs
 {
-	public enum ThemeState
+	public enum PatternStateEnum
 	{
 		Error,
 		PatternNotFound,

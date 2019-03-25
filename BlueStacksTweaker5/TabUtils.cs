@@ -29,14 +29,23 @@ namespace BlueStacksTweaker5
 
 		private static MainForm main;
 
-		public TabUtils(MainForm Main)
+		private static readonly Lazy<TabUtils> _lazy = new Lazy<TabUtils>(() => new TabUtils());
+
+		public static TabUtils Instance
 		{
-			main = Main;
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
+		private TabUtils()
+		{
+			main = MainForm.MainFormThis;
 			for (int i = 0; i < main.checkedListBoxCompress.Items.Count; i++)
 			{
 				main.checkedListBoxCompress.SetItemChecked(i, true);
 			}
-			main.tabPageUtils.Enter += TabPageUtils_Enter;
 			main.comboBoxSDCardSizes.DataSource = GetVdi(VdiEnum.SDCard);
 			main.comboBoxSDCardSizes.ValueMember = "FileName";
 			main.comboBoxSDCardSizes.DisplayMember = "Size";
@@ -45,39 +54,48 @@ namespace BlueStacksTweaker5
 			main.comboBoxDataSizes.ValueMember = "FileName";
 			main.comboBoxDataSizes.DisplayMember = "Size";
 			main.comboBoxDataSizes.SelectedValue = "Data032.vdi.gz";
+			main.listBoxCompressInfo.BackColor = main.BackColor;
+			main.checkedListBoxCompress.BackColor = main.BackColor;
 		}
 
-		internal void TabPageUtils_Enter(object sender, EventArgs e)
+		internal async void TabPageUtils_Enter(object sender, EventArgs e)
 		{
-			main.listBoxCompressInfo.Items.Clear();
-			main.listBoxCompressInfo.Visible = true;
-			main.listBoxCompressInfo.Items.Add(Lng.BEFORE);
-			foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
+			await UniversalMethods.WorkerAsync(() =>
 			{
-				main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
-			}
-			object selectedValue = main.comboBoxSDCardSizes.SelectedValue;
-			main.comboBoxSDCardSizes.DataSource = GetVdi(VdiEnum.SDCard);
-			if (selectedValue != null)
-			{
-				main.comboBoxSDCardSizes.SelectedValue = selectedValue;
-			}
-			object selectedValue2 = main.comboBoxDataSizes.SelectedValue;
-			main.comboBoxDataSizes.DataSource = GetVdi(VdiEnum.Data);
-			if (selectedValue2 != null)
-			{
-				main.comboBoxDataSizes.SelectedValue = selectedValue2;
-			}
-			SetStateLogLotator();
+				main.InvokeEx(() =>
+				{
+					main.listBoxCompressInfo.Items.Clear();
+					main.listBoxCompressInfo.Visible = true;
+					main.listBoxCompressInfo.Items.Add(Lng.BEFORE);
+					foreach (Info.BsDiskInfo bsDiskInfo in Info.GetBsDiskInfoList())
+					{
+						main.listBoxCompressInfo.Items.Add(bsDiskInfo.DiskName + ":  " + bsDiskInfo.DiskSize);
+					}
+					object selectedValue = main.comboBoxSDCardSizes.SelectedValue;
+					main.comboBoxSDCardSizes.DataSource = GetVdi(VdiEnum.SDCard);
+					if (selectedValue != null)
+					{
+						main.comboBoxSDCardSizes.SelectedValue = selectedValue;
+					}
+					object selectedValue2 = main.comboBoxDataSizes.SelectedValue;
+					main.comboBoxDataSizes.DataSource = GetVdi(VdiEnum.Data);
+					if (selectedValue2 != null)
+					{
+						main.comboBoxDataSizes.SelectedValue = selectedValue2;
+					}
+					SetStateLogLotator();
+				});
+			});
+			main.LoadReady(GetType().Name, e);
 		}
 
 		private ReturnCode ZeroAdd(string partition, CancellationToken token)
 		{
-			FileCommander fileCommander = new FileCommander();
-			fileCommander.ZeroAdd_ProgressChanged += Fc_ZeroAdd_ProgressChanged;
-			ReturnCode result = fileCommander.ZeroAdd(partition, token);
+			FcCopyEx_Android fcCopyEx_Android = new FcCopyEx_Android(null, token);
+			fcCopyEx_Android.ZeroAdd_ProgressChanged += Fc_ZeroAdd_ProgressChanged;
+			ReturnCode result = fcCopyEx_Android.ZeroAdd(partition, token);
 			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, partition + "/Tmp");
-			foreach (FileInfoEx_Android item in new FcPanel().GetListDirectoryAndFileAndroid(fileInfoEx_Android.FullName))
+			foreach (FileInfoEx_Android item in FcPanel.Instance.GetListDirectoryAndFileAndroid(fileInfoEx_Android.FullName))
 			{
 				item.Delete();
 				Logs.L_4(S.Action.DELETE, item.Name, true);
@@ -189,7 +207,7 @@ namespace BlueStacksTweaker5
 							main.gFormProgress.customProgressBarTotal.Value = 100 * currentIndex++ / listBsDiskInfo.Count;
 							Logs.L_1("Disk size before compression", item.DiskName + ":  " + item.DiskSize);
 							main.listBoxCompressInfo.Items.Add(item.DiskName + ":  " + item.DiskSize);
-							if (Global.Refactoring)
+							if (Global.Instance.Refactoring)
 							{
 								Thread.Sleep(1000);
 							}
@@ -215,7 +233,7 @@ namespace BlueStacksTweaker5
 							{
 								throw new ExceptionWithCode(result);
 							}
-							if (Global.Refactoring)
+							if (Global.Instance.Refactoring)
 							{
 								Thread.Sleep(1000);
 							}
@@ -241,7 +259,7 @@ namespace BlueStacksTweaker5
 						{
 							throw new ExceptionWithCode(result);
 						}
-						if (Global.Refactoring)
+						if (Global.Instance.Refactoring)
 						{
 							Thread.Sleep(1000);
 						}
@@ -300,6 +318,7 @@ namespace BlueStacksTweaker5
 					break;
 				}
 				Bs.FullStop();
+				Global.Instance.IsBlueStacksRunningUpdateStatus();
 				Logs.L_1(S.Action.STOP, string.Format("Try to stop BS. Bs is stopped: {0}", flag = !Global.Instance.IsBlueStacksRunning));
 				if (flag)
 				{
@@ -349,20 +368,20 @@ namespace BlueStacksTweaker5
 			}
 			try
 			{
-				byte[] array;
+				byte[] input;
 				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Open, FileAccess.Read))
 				{
-					array = new byte[fileStream.Length];
-					fileStream.Read(array, 0, (int)fileStream.Length);
+					input = new byte[fileStream.Length];
+					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
-				string input = BitConverter.ToString(array).Replace("-", "");
+				string input2 = Utils.ConvertByteToStringByte(ref input);
 				Regex regex = new Regex(pattern);
-				if (regex.Match(input).Success)
+				if (regex.Match(input2).Success)
 				{
-					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement, 1));
+					byte[] array = Utils.StringToByteArray(regex.Replace(input2, replacement, 1));
 					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Create, FileAccess.ReadWrite))
 					{
-						fileStream2.Write(array2, 0, array2.Length);
+						fileStream2.Write(array, 0, array.Length);
 					}
 					flag = true;
 				}
@@ -382,7 +401,7 @@ namespace BlueStacksTweaker5
 
 		private void SetStateLogLotator()
 		{
-			string text = BsServices.SdShow(BsServices.NameOfService.BstHdLogRotatorSvc);
+			string text = BsServices.SdShow(NameOfService.BstHdLogRotatorSvc);
 			if (text.Contains("CCLCSWRPWPDT"))
 			{
 				main.checkBoxLogRotator.Enabled = true;
@@ -403,7 +422,7 @@ namespace BlueStacksTweaker5
 		private bool CheckBoxLogRotator(bool OnOff)
 		{
 			bool flag = false;
-			string text = BsServices.SdShow(BsServices.NameOfService.BstHdLogRotatorSvc);
+			string text = BsServices.SdShow(NameOfService.BstHdLogRotatorSvc);
 			if (OnOff)
 			{
 				text = text.Replace("DCLCSWWPDT", "CCDCLCSWRPWPDT");
@@ -413,16 +432,16 @@ namespace BlueStacksTweaker5
 			{
 				string text2 = text.Replace("DCLCSWWPDT", "CCDCLCSWRPWPDT");
 				text2 = text.Replace("LCSWWPDT", "CCLCSWRPWPDT");
-				BsServices.SdSet(BsServices.NameOfService.BstHdLogRotatorSvc, text2);
+				BsServices.SdSet(NameOfService.BstHdLogRotatorSvc, text2);
 				text = text.Replace("CCDCLCSWRPWPDT", "DCLCSWWPDT");
 				text = text.Replace("CCLCSWRPWPDT", "LCSWWPDT");
 			}
 			string startType = (OnOff ? "auto" : "disabled");
-			BsServices.StopService(BsServices.NameOfService.BstHdLogRotatorSvc);
-			BsServices.ServiceStartType(BsServices.NameOfService.BstHdLogRotatorSvc, startType);
-			BsServices.SdSet(BsServices.NameOfService.BstHdLogRotatorSvc, text);
-			BsServices.ServiceStartType(BsServices.NameOfService.BstHdLogRotatorSvc, startType);
-			string text3 = BsServices.SdShow(BsServices.NameOfService.BstHdLogRotatorSvc);
+			BsServices.StopService(NameOfService.BstHdLogRotatorSvc);
+			BsServices.ServiceStartType(NameOfService.BstHdLogRotatorSvc, startType);
+			BsServices.SdSet(NameOfService.BstHdLogRotatorSvc, text);
+			BsServices.ServiceStartType(NameOfService.BstHdLogRotatorSvc, startType);
+			string text3 = BsServices.SdShow(NameOfService.BstHdLogRotatorSvc);
 			if (OnOff)
 			{
 				if (text3.Contains("CCLCSWRPWPDT"))
@@ -434,7 +453,7 @@ namespace BlueStacksTweaker5
 			{
 				flag = true;
 			}
-			Logs.L_5(OnOff ? S.Action.UNPATCH : S.Action.PATCH, BsServices.NameOfService.BstHdLogRotatorSvc.ToString(), flag);
+			Logs.L_5(OnOff ? S.Action.UNPATCH : S.Action.PATCH, NameOfService.BstHdLogRotatorSvc.ToString(), flag);
 			SetStateLogLotator();
 			return flag;
 		}
@@ -463,7 +482,7 @@ namespace BlueStacksTweaker5
 
 		private void WipeResize(VdiEnum vdiEnum)
 		{
-			if (Instance.GetList().Count > 1)
+			if (bs.Instance.GetList().Count > 1)
 			{
 				MessageBox.Show(Lng.REMOVE_INSTANCES, "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 				return;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace BlueStacksTweaker5
+namespace bs
 {
 	public class BindingListEx<T> : BindingList<T>
 	{
@@ -47,6 +47,24 @@ namespace BlueStacksTweaker5
 		public BindingListEx(List<T> elements)
 			: base((IList<T>)elements)
 		{
+		}
+
+		public void AddRange(IEnumerable<T> list)
+		{
+			if (list == null)
+			{
+				throw new ArgumentNullException("list");
+			}
+			foreach (T item in list)
+			{
+				Add(item);
+			}
+		}
+
+		public void Reload(IEnumerable<T> list)
+		{
+			Clear();
+			AddRange(list);
 		}
 
 		protected override void RemoveSortCore()

@@ -42,7 +42,7 @@ namespace bs2
 		private bool setProp(string cmd, string propName, string value)
 		{
 			string text = new Adb("shell \"" + Global.su0 + " cat /system/etc/init.sh | grep -c '" + propName + "'\"", Adb.Redirect.RedirectStandardOutput).Run();
-			new FileCommander().RemountSystem();
+			FileCommander.Instance.RemountSystem();
 			if (!(text == "0"))
 			{
 				if (!(text == "1"))
@@ -65,7 +65,7 @@ namespace bs2
 				try
 				{
 					ReturnCode returnCode = ReturnCode.OK;
-					new FileCommander().RemountSystem();
+					FileCommander.Instance.RemountSystem();
 					File.Copy(Path.Combine(P.DIR.Tweaker.Utils, sourceFileName), Path.Combine(P.DIR.BS.SharedFolder, P.FILE.ServicesJar), true);
 					FileInfoEx_Windows fileInfoEx_Windows = new FileInfoEx_Windows(FileInfoEx_FolderFile_Enums.File, Path.Combine(P.DIR.BS.SharedFolder, P.FILE.ServicesJar));
 					FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, "/system/framework/services.jar");
@@ -97,7 +97,7 @@ namespace bs2
 			{
 				try
 				{
-					new FileCommander().RemountSystem();
+					FileCommander.Instance.RemountSystem();
 					FileInfoEx_Android to = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, "/system/framework/services.jar");
 					FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, "/system/framework/services.jar.bak");
 					if (fileInfoEx_Android.IsExist() && (flag = new FcCopyEx_Android(fileInfoEx_Android, CancellationToken.None).CopyFileToAndroidTo(to) == ReturnCode.OK))

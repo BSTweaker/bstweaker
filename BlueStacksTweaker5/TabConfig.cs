@@ -17,15 +17,22 @@ namespace BlueStacksTweaker5
 
 		private static MainForm main;
 
-		public TabConfig(MainForm Main)
+		private static readonly Lazy<TabConfig> _lazy = new Lazy<TabConfig>(() => new TabConfig());
+
+		public static TabConfig Instance
 		{
-			main = Main;
-			main.tabPageConfig.Enter += TabPageConfig_Enter;
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
+		private TabConfig()
+		{
+			main = MainForm.MainFormThis;
 			main.comboBoxGuestResolution.DataSource = Resolution.ResolutionList(true);
 			main.comboBoxGuestResolution.DisplayMember = "XYDisplay";
 			main.comboBoxDPI.DataSource = DPI.GetList();
-			SetIndexDPI();
-			SetRAMValues();
 			main.comboBoxGuestResolution.SelectedValueChanged += ComboBoxResolution_SelectedValueChanged;
 			main.comboBoxDPI.SelectedValueChanged += ComboBoxDPI_SelectedValueChanged;
 			DataGridSettings(main.dataGridViewProfiles);
@@ -34,6 +41,28 @@ namespace BlueStacksTweaker5
 			main.dataGridViewProfiles.Click += DataGridViewProfiles_Click;
 			main.dataGridViewProfiles.CellValueChanged += DataGridViewProfiles_CellValueChanged;
 			main.dataGridViewProfiles.SelectionChanged += DataGridViewProfiles_SelectionChanged;
+		}
+
+		internal async void TabPageConfig_Enter(object sender, EventArgs e)
+		{
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				main.InvokeEx(() =>
+				{
+					Resolution resolution = new Resolution().Read();
+					main.numericUpDownGuestWidth.Value = resolution.GuestWidth;
+					main.numericUpDownGuestHeight.Value = resolution.GuestHeight;
+					SetIndexDPI();
+					SetRAMValues();
+					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
+					main.dataGridViewProfiles.DataSource = Global.DtProfiles;
+					if (Global.Instance.IsAdbConnected)
+					{
+						buttonManualSettingsRead_Click(sender, e);
+					}
+				});
+			});
+			main.LoadReady(GetType().Name, e);
 		}
 
 		private void FormSettings(FormFolderFileDialog form, FormMode formMode)
@@ -468,17 +497,6 @@ namespace BlueStacksTweaker5
 			}
 		}
 
-		internal void TabPageConfig_Enter(object sender, EventArgs e)
-		{
-			Resolution resolution = new Resolution().Read();
-			main.numericUpDownGuestWidth.Value = resolution.GuestWidth;
-			main.numericUpDownGuestHeight.Value = resolution.GuestHeight;
-			SetIndexDPI();
-			SetRAMValues();
-			Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
-			main.dataGridViewProfiles.DataSource = Global.DtProfiles;
-		}
-
 		internal void ButtonResolutionApply_Click(object sender, EventArgs e)
 		{
 			bool flag = new Resolution((int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value).Write();
@@ -574,10 +592,14 @@ namespace BlueStacksTweaker5
 
 		internal void buttonManualSettingsPatch_Click(object sender, EventArgs e)
 		{
-			string text = "framework." + Info.Version + ".jar";
+			string text = "framework." + bRegistryManager.Instance.Version + ".jar";
 			if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, text)))
 			{
 				MessageBox.Show(Path.Combine(P.DIR.Tweaker.Utils, text) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+			}
+			else if (Info.IsRootUnlocked != RootState.Unlocked)
+			{
+				MessageBox.Show("You do not have Root.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 			}
 			else
 			{

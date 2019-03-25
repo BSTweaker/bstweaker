@@ -26,13 +26,23 @@ namespace BlueStacksTweaker5
 
 		private static MainForm main;
 
+		private static readonly Lazy<TabFileCommander> _lazy = new Lazy<TabFileCommander>(() => new TabFileCommander());
+
 		public FileInfoEx_Windows CurrentPathFCLeft { get; set; }
 
 		public FileInfoEx_Android CurrentPathFCRight { get; set; }
 
-		public TabFileCommander(MainForm Main)
+		public static TabFileCommander Instance
 		{
-			main = Main;
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
+		private TabFileCommander()
+		{
+			main = MainForm.MainFormThis;
 			DataGridSettings(main.dataGridViewFCLeft, true);
 			DataGridSettings(main.dataGridViewFCRight, false);
 			string text = Path.GetPathRoot(P.DIR.BS.SharedFolder);
@@ -55,13 +65,33 @@ namespace BlueStacksTweaker5
 			FillFavouriteDirectoriesRight();
 			main.labelFCLeft.Text = CurrentPathFCLeft.FullName;
 			main.labelFCRight.Text = CurrentPathFCRight.FullName;
-			main.tabPageFileCommander.Enter += TabPageFileCommander_Enter;
 			main.dataGridViewFCLeft.CellDoubleClick += DataGridViewFC_CellDoubleClick;
 			main.dataGridViewFCRight.CellDoubleClick += DataGridViewFC_CellDoubleClick;
 			main.dataGridViewFCLeft.Click += DataGridViewFC_Click;
 			main.dataGridViewFCRight.Click += DataGridViewFC_Click;
 			main.pictureBoxFavouriteLeft.Click += PictureBoxFavouriteLeft_Click;
 			main.pictureBoxFavouriteRight.Click += PictureBoxFavouriteRight_Click;
+		}
+
+		internal async void TabPageFileCommander_Enter(object sender, EventArgs e)
+		{
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				main.InvokeEx(() =>
+				{
+					FillFCLeft(sender, e);
+					if (Global.Instance.IsAdbConnected)
+					{
+						FillFCRight(sender, e);
+					}
+				});
+			});
+			main.LoadReady(GetType().Name, e);
+		}
+
+		internal void ButtonShell_Click(object sender, EventArgs e)
+		{
+			Utils.Shell();
 		}
 
 		private void PictureBoxFavouriteRight_Click(object sender, EventArgs e)
@@ -181,12 +211,11 @@ namespace BlueStacksTweaker5
 				string text = (sender as ToolStripMenuItem).Tag.ToString();
 				if ((text == "/storage/sdcard/Android/data") | (text == "/storage/sdcard/Android/obb"))
 				{
-					new FileCommander().CreateFolderBS(text);
+					FileCommander.Instance.CreateFolderBS(text);
 				}
-				FcPanel fcPanel = new FcPanel();
 				CurrentPathFCRight = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.Folder, text)
 				{
-					Parent = fcPanel.GetParentInfoAndroid(text),
+					Parent = FcPanel.Instance.GetParentInfoAndroid(text),
 					Length = -1L
 				};
 				FillFCRight(sender, e);
@@ -283,16 +312,12 @@ namespace BlueStacksTweaker5
 			dgv.RowHeadersVisible = false;
 			dgv.MultiSelect = true;
 			dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+			dgv.BackgroundColor = main.BackColor;
+			dgv.DefaultCellStyle.BackColor = main.BackColor;
+			dgv.ColumnHeadersDefaultCellStyle.BackColor = main.BackColor;
+			dgv.ColumnHeadersDefaultCellStyle.BackColor = main.BackColor;
+			dgv.EnableHeadersVisualStyles = false;
 			dgv.ColumnHeaderMouseClick += Dgv_ColumnHeaderMouseClick;
-		}
-
-		internal void TabPageFileCommander_Enter(object sender, EventArgs e)
-		{
-			FillFCLeft(sender, e);
-			if (Global.IsAdbConnected)
-			{
-				FillFCRight(sender, e);
-			}
 		}
 
 		private void DataGridViewFC_Click(object sender, EventArgs e)
@@ -391,9 +416,8 @@ namespace BlueStacksTweaker5
 		{
 			FileInfoEx_Android fileInfoEx_Android = main.dataGridViewFCRight.CurrentRow.DataBoundItem as FileInfoEx_Android;
 			main.gFormFolderFileDialog.textBoxFolderFileName.Text = fileInfoEx_Android.Name;
-			FileCommander fileCommander = new FileCommander();
-			byte[] array = fileCommander.ConvertStringModeToCharArray(fileInfoEx_Android.Attr);
-			string text = fileCommander.ConvertByteToOctal(array);
+			byte[] array = FileCommander.Instance.ConvertStringModeToCharArray(fileInfoEx_Android.Attr);
+			string text = FileCommander.Instance.ConvertByteToOctal(array);
 			FormSettings(main.gFormFolderFileDialog, FormMode.Chmod);
 			CheckBox checkBoxDialogIncludeSubfolderPerm = main.gFormFolderFileDialog.checkBoxDialogIncludeSubfolderPerm;
 			checkBoxDialogIncludeSubfolderPerm.Visible = main.gFormFolderFileDialog.checkBoxDontSetExecuteChild.Visible = fileInfoEx_Android.Type == FileInfoEx_FolderFile_Enums.Folder;
@@ -428,9 +452,8 @@ namespace BlueStacksTweaker5
 		{
 			FileInfoEx_Android fileInfoEx_Android = main.dataGridViewFCRight.CurrentRow.DataBoundItem as FileInfoEx_Android;
 			main.gFormFolderFileDialog.textBoxFolderFileName.Text = fileInfoEx_Android.Name;
-			FcPanel fcPanel = new FcPanel();
-			List<Owner> listOwners = fcPanel.GetListOwners();
-			List<Owner> listOwners2 = fcPanel.GetListOwners();
+			List<Owner> listOwners = FcPanel.Instance.GetListOwners();
+			List<Owner> listOwners2 = FcPanel.Instance.GetListOwners();
 			main.gFormFolderFileDialog.comboBoxOwners.DataSource = listOwners;
 			main.gFormFolderFileDialog.comboBoxOwners.DisplayMember = "FullInfo";
 			main.gFormFolderFileDialog.comboBoxOwners.ValueMember = "";
@@ -502,7 +525,7 @@ namespace BlueStacksTweaker5
 		{
 			DataGridView dataGridViewFCLeft = main.dataGridViewFCLeft;
 			string fullFolderName = Path.Combine(CurrentPathFCLeft.FullName, FolderName);
-			new FileCommander().CreateFolderWin(fullFolderName);
+			FileCommander.Instance.CreateFolderWin(fullFolderName);
 			FillFCLeft(new object(), new EventArgs());
 			int num = FCRowIndex(dataGridViewFCLeft, FolderName);
 			if (num != -1)
@@ -515,7 +538,7 @@ namespace BlueStacksTweaker5
 		{
 			DataGridView dataGridViewFCRight = main.dataGridViewFCRight;
 			string fullFolderName = string.Format((CurrentPathFCRight.FullName == "/") ? "{0}{1}" : "{0}/{1}", CurrentPathFCRight.FullName, FolderName);
-			new FileCommander().CreateFolderBS(fullFolderName);
+			FileCommander.Instance.CreateFolderBS(fullFolderName);
 			FillFCRight(new object(), new EventArgs());
 			int num = FCRowIndex(dataGridViewFCRight, FolderName);
 			if (num != -1)
@@ -735,8 +758,7 @@ namespace BlueStacksTweaker5
 				{
 					folder = CurrentPathFCRight.FullName.Substring(0, CurrentPathFCRight.FullName.LastIndexOf("/", num));
 				}
-				FcPanel fcPanel = new FcPanel();
-				CurrentPathFCRight = fcPanel.GetParentInfoAndroid(folder);
+				CurrentPathFCRight = FcPanel.Instance.GetParentInfoAndroid(folder);
 				FillFCRight(sender, e);
 				int num2 = FCRowIndex(main.dataGridViewFCRight, name);
 				if (num2 != -1)
@@ -775,12 +797,11 @@ namespace BlueStacksTweaker5
 			}
 			if (Info.IsRootUnlocked == RootState.Unlocked)
 			{
-				new FileCommander().RemountSystem();
+				FileCommander.Instance.RemountSystem();
 			}
 			main.labelFCRight.Text = CurrentPathFCRight.FullName;
-			FileCommander fileCommander = new FileCommander();
-			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, fileCommander.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, CurrentPathFCRight.FullName));
-			List<FileInfoEx_Android> listDirectoryAndFileAndroid = new FcPanel().GetListDirectoryAndFileAndroid(CurrentPathFCRight.FullName);
+			main.labelFCFreeSpaceRight.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, CurrentPathFCRight.FullName));
+			List<FileInfoEx_Android> listDirectoryAndFileAndroid = FcPanel.Instance.GetListDirectoryAndFileAndroid(CurrentPathFCRight.FullName);
 			main.dataGridViewFCRight.DataSource = new BindingListEx<FileInfoEx_Android>(listDirectoryAndFileAndroid);
 			if (dataGridViewColumn != null && sortOrder != SortOrder.None)
 			{
@@ -799,10 +820,9 @@ namespace BlueStacksTweaker5
 				dataGridViewColumn = dataGridViewFCLeft.SortedColumn;
 				sortOrder = dataGridViewFCLeft.SortOrder;
 			}
-			FileCommander fileCommander = new FileCommander();
 			main.labelFCLeft.Text = CurrentPathFCLeft.FullName;
-			main.labelFCFreeSpaceLeft.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, fileCommander.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, CurrentPathFCLeft.FullName));
-			List<FileInfoEx_Windows> listDirectoryAndFileWin = new FcPanel().GetListDirectoryAndFileWin(CurrentPathFCLeft.FullName);
+			main.labelFCFreeSpaceLeft.Text = string.Format("{0}:{1:#,0}", Lng.FREE_SPACE, FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, CurrentPathFCLeft.FullName));
+			List<FileInfoEx_Windows> listDirectoryAndFileWin = FcPanel.Instance.GetListDirectoryAndFileWin(CurrentPathFCLeft.FullName);
 			main.dataGridViewFCLeft.DataSource = new BindingListEx<FileInfoEx_Windows>(listDirectoryAndFileWin);
 			if (dataGridViewColumn != null && sortOrder != SortOrder.None)
 			{

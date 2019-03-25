@@ -8,6 +8,20 @@ namespace bs2
 {
 	public class FcPanel
 	{
+		private static readonly Lazy<FcPanel> _lazy = new Lazy<FcPanel>(() => new FcPanel());
+
+		public static FcPanel Instance
+		{
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
+		private FcPanel()
+		{
+		}
+
 		public List<FileInfoEx_Windows> GetListDirectoryAndFileWin(string Folder)
 		{
 			List<FileInfoEx_Windows> list = new List<FileInfoEx_Windows>();
@@ -152,7 +166,7 @@ namespace bs2
 						ref string reference3 = ref array3[6];
 						reference3 = reference3 + " " + array3[n];
 					}
-					long result = 0L;
+					long result;
 					long.TryParse(array3[3], out result);
 					string fullPath2 = ((Folder == "/") ? (Folder + array3[6]) : (Folder + "/" + array3[6]));
 					string owner2 = array3[1];
@@ -161,7 +175,7 @@ namespace bs2
 					FileInfoEx_Android item2 = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath2, owner2, text5, attr2)
 					{
 						Parent = parentInfoAndroid,
-						Length = result
+						Length = 0L
 					};
 					list.Add(item2);
 				}

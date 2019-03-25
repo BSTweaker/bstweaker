@@ -13,6 +13,8 @@ namespace bs2
 
 		private CancellationToken _token;
 
+		public event EventHandler<ProgressInfoFreeSpaceEventArgs> ZeroAdd_ProgressChanged;
+
 		public event EventHandler<ProgressInfoTotalEventArgs> CopyFile_A_ProgressTotalChanged;
 
 		public event EventHandler<ProgressInfoEventArgs> CopyFile_A_ProgressChanged;
@@ -23,7 +25,7 @@ namespace bs2
 
 		public FcCopyEx_Android(FileInfoEx_Android from, CancellationToken token)
 		{
-			new FileCommander().CreateTmp();
+			FileCommander.Instance.CreateTmp();
 			_from = from;
 			_token = token;
 		}
@@ -38,7 +40,7 @@ namespace bs2
 			ReturnCode returnCode = ReturnCode.OK;
 			try
 			{
-				new FileCommander().CleanTmp();
+				FileCommander.Instance.CleanTmp();
 				FileInfoEx_Android fileInfoEx_Android = _from;
 				List<string> subFolders = _from.GetSubFolders();
 				int result = 1;
@@ -51,7 +53,7 @@ namespace bs2
 					string text2 = Path.Combine(to.FullName, text.Replace("/", "\\"));
 					string folder = string.Format("{0}/{1}", _from.FullName, text.Replace("//", "/"));
 					Directory.CreateDirectory(text2);
-					foreach (FileInfoEx_Android item2 in new FcPanel().GetListDirectoryAndFileAndroid(folder))
+					foreach (FileInfoEx_Android item2 in FcPanel.Instance.GetListDirectoryAndFileAndroid(folder))
 					{
 						_token.ThrowIfCancellationRequested();
 						FileInfoEx_Android fileInfoEx_Android2 = item2;
@@ -110,7 +112,7 @@ namespace bs2
 			ReturnCode returnCode = ReturnCode.Error;
 			try
 			{
-				if (_from.Length > new FileCommander().GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, to.GetPathRoot()))
+				if (_from.Length > FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, to.GetPathRoot()))
 				{
 					throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
 				}
@@ -185,13 +187,13 @@ namespace bs2
 				{
 					eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
 				}
-				task = Task<string>.Factory.StartNew(() => new Adb(string.Format("shell \"{0} dd bs={1} if=\\\"{2}\\\" of=\\\"{3}\\\" \"", Global.su0, Global.DDBlockSize, _from.FullName, to.FullName), Adb.Redirect.Both).Run(), _token);
+				task = Task<string>.Factory.StartNew(() => new Adb(string.Format("shell \"{0} dd bs={1} if=\\\"{2}\\\" of=\\\"{3}\\\" \"", Global.su0, Global.Instance.DDBlockSize, _from.FullName, to.FullName), Adb.Redirect.Both).Run(), _token);
 				while (!task.IsCompleted)
 				{
 					_token.ThrowIfCancellationRequested();
 					if (this.CopyFile_A_ProgressChanged != null)
 					{
-						long fileSizeInAndroid = new FileCommander().GetFileSizeInAndroid(to.FullName);
+						long fileSizeInAndroid = FileCommander.Instance.GetFileSizeInAndroid(to.FullName);
 						ProgressInfoEventArgs e = new ProgressInfoEventArgs(_from.Name, fileSizeInAndroid, _from.Length);
 						this.CopyFile_A_ProgressChanged(this, e);
 					}
@@ -244,6 +246,77 @@ namespace bs2
 				eventHandler2(this, new ReturnCodeEventArgs(returnCode));
 			}
 			return returnCode;
+		}
+
+		public ReturnCode ZeroAdd(string partition, CancellationToken token)
+		{
+			ReturnCode result = ReturnCode.Error;
+			if (partition == "/system")
+			{
+				FileCommander.Instance.RemountSystem();
+			}
+			FileCommander.Instance.CreateFolderBS(partition + "/Tmp");
+			long totalSpace = FileCommander.Instance.GetTotalSpace(false, partition);
+			int countOfIteration = (int)(totalSpace / (20 * Global.Instance.DDBlockSize));
+			Logs.L_3(S.Action.COMPRESS, "Iteration count for " + partition, countOfIteration);
+			Task<ReturnCode> task = null;
+			string answer;
+			try
+			{
+				task = new Task<ReturnCode>(() =>
+				{
+					for (int i = 0; i <= countOfIteration; i++)
+					{
+						string arg = partition + "/Tmp/zero_" + i + "_" + Utils.RandomHEX(4);
+						string arguments = string.Format("shell \"{0} dd count=20 bs={1} if=/dev/zero of={2} \"", Global.su0, Global.Instance.DDBlockSize, arg);
+						answer = new Adb(arguments, Adb.Redirect.Both).Run();
+						if (answer.Contains("No space"))
+						{
+							result = ReturnCode.OK;
+							break;
+						}
+						if (token.IsCancellationRequested)
+						{
+							break;
+						}
+					}
+					return result;
+				});
+				task.Start();
+				while (!task.IsCompleted)
+				{
+					token.ThrowIfCancellationRequested();
+					if (this.ZeroAdd_ProgressChanged != null)
+					{
+						ProgressInfoFreeSpaceEventArgs e = new ProgressInfoFreeSpaceEventArgs(FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, partition), totalSpace);
+						this.ZeroAdd_ProgressChanged(this, e);
+					}
+					for (int num = 0; num < 100; num++)
+					{
+						if (task.IsCompleted)
+						{
+							break;
+						}
+						Thread.Sleep(1);
+					}
+				}
+			}
+			catch (OperationCanceledException)
+			{
+				if (task != null)
+				{
+					task.Wait();
+					TaskStatus status = task.Status;
+				}
+				result = ReturnCode.Cancelled;
+			}
+			catch (Exception e2)
+			{
+				Logs.E(S.Action.COMPRESS, e2);
+			}
+			answer = new Adb("shell \"" + Global.su0 + " kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			answer = new Adb("shell \"" + Global.su0 + " kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			return result;
 		}
 	}
 }

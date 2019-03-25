@@ -21,7 +21,7 @@ namespace bs2
 
 		public FcCopyEx_Windows(FileInfoEx_Windows from, CancellationToken token)
 		{
-			new FileCommander().CreateTmp();
+			FileCommander.Instance.CreateTmp();
 			_from = from;
 			_token = token;
 		}
@@ -36,10 +36,10 @@ namespace bs2
 			ReturnCode returnCode = ReturnCode.OK;
 			try
 			{
-				new FileCommander().CleanTmp();
+				FileCommander.Instance.CleanTmp();
 				DirectoryInfo directoryInfo = new DirectoryInfo(_from.FullName);
 				string fullName = to.FullName;
-				if (new FileCommander().CreateFolderBS(fullName).Contains("Read-only"))
+				if (FileCommander.Instance.CreateFolderBS(fullName).Contains("Read-only"))
 				{
 					throw new ExceptionWithCode(ReturnCode.Read_Only_Filesystem);
 				}
@@ -48,7 +48,7 @@ namespace bs2
 				{
 					_token.ThrowIfCancellationRequested();
 					string fullFolderName = string.Format("{0}/{1}", fullName, directoryInfo2.FullName.Replace(directoryInfo.FullName, "")).Replace("\\", "/").Replace("//", "/");
-					if (new FileCommander().CreateFolderBS(fullFolderName).Contains("Read-only"))
+					if (FileCommander.Instance.CreateFolderBS(fullFolderName).Contains("Read-only"))
 					{
 						throw new ExceptionWithCode(ReturnCode.Read_Only_Filesystem);
 					}
@@ -130,7 +130,7 @@ namespace bs2
 			};
 			try
 			{
-				if (_from.Length > new FileCommander().GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, to.GetPathRoot()))
+				if (_from.Length > FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, to.GetPathRoot()))
 				{
 					throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
 				}

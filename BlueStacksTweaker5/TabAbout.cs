@@ -12,15 +12,26 @@ namespace BlueStacksTweaker5
 	{
 		private static MainForm main;
 
-		public TabAbout(MainForm Main)
+		private static readonly Lazy<TabAbout> _lazy = new Lazy<TabAbout>(() => new TabAbout());
+
+		public static TabAbout Instance
 		{
-			main = Main;
-			main.tabPageAbout.Enter += TabPageAbout_Enter;
+			get
+			{
+				return _lazy.Value;
+			}
 		}
 
-		private void TabPageAbout_Enter(object sender, EventArgs e)
+		private TabAbout()
+		{
+			main = MainForm.MainFormThis;
+		}
+
+		public void TabPageAbout_Enter(object sender, EventArgs e)
 		{
 			main.labelResultUpdate.Text = string.Empty;
+			Global.Instance.UpdateEventDataStatus(sender);
+			main.LoadReady(GetType().Name, e);
 		}
 
 		internal void ButtonCheckUpd_Click(int Pause)

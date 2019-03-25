@@ -53,6 +53,10 @@ namespace bs
 
 		private static object syncRoot;
 
+		private string version;
+
+		private string partnerExePath;
+
 		public static bRegistryManager Instance
 		{
 			get
@@ -117,11 +121,47 @@ namespace bs
 		{
 			get
 			{
-				return Read(ref mBaseKey, "Version", "");
+				if (version == null)
+				{
+					version = Read(ref mBaseKey, "Version", "");
+				}
+				return version;
+			}
+		}
+
+		public string PartnerExePath
+		{
+			get
+			{
+				if (partnerExePath == null)
+				{
+					partnerExePath = Read(ref mHostConfigKey, "PartnerExePath", "");
+				}
+				return partnerExePath;
+			}
+		}
+
+		public string Base64GuidString
+		{
+			get
+			{
+				return Read(ref mHostConfigKey, "Base64GuidString", "");
 			}
 			set
 			{
-				Write(ref mBaseKey, "Version", value);
+				Write(ref mHostConfigKey, "Base64GuidString", value);
+			}
+		}
+
+		public int IsIncludeMachineGUID
+		{
+			get
+			{
+				return Read(ref mHostConfigKey, "IsIncludeMachineGUID", 0);
+			}
+			set
+			{
+				Write(ref mHostConfigKey, "IsIncludeMachineGUID", value);
 			}
 		}
 

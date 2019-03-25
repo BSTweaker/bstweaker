@@ -133,35 +133,5 @@ namespace bs
 			}
 			return result;
 		}
-
-		public static void SaveListBackups(BindingSource listBackup)
-		{
-			SaveUniversal<BackupInfo>(listBackup, Path.Combine(P.DIR.Orders, P.FILE.XML.BackupList));
-		}
-
-		public static List<BackupInfo> LoadListBackups()
-		{
-			return LoadUniversal<BackupInfo>(Path.Combine(P.DIR.Orders, P.FILE.XML.BackupList));
-		}
-
-		public static void SaveListDevices(BindingSource listDevice, Order order)
-		{
-			SaveUniversal<DeviceInfo>(listDevice, Path.Combine(order.FolderDevice, P.FILE.XML.DeviceList));
-		}
-
-		public static List<DeviceInfo> LoadListDevices(Order order)
-		{
-			return LoadUniversal<DeviceInfo>(Path.Combine(order.FolderDevice, P.FILE.XML.DeviceList));
-		}
-
-		public static void SaveListOrders(BindingSource listOrder)
-		{
-			SaveUniversal<Order>(listOrder, Path.Combine(P.DIR.Orders, P.FILE.XML.OrderList));
-		}
-
-		public static List<Order> LoadListOrders()
-		{
-			return LoadUniversal<Order>(Path.Combine(P.DIR.Orders, P.FILE.XML.OrderList));
-		}
 	}
 }

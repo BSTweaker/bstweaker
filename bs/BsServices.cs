@@ -5,96 +5,70 @@ using System.ServiceProcess;
 
 namespace bs
 {
-	public static class BsServices
+	public class BsServices
 	{
-		public class bsService
-		{
-			private NameOfService nameOfService;
-
-			private ServiceControllerStatus statusOfService;
-
-			public NameOfService NameOfService
-			{
-				get
-				{
-					return nameOfService;
-				}
-				set
-				{
-					nameOfService = value;
-				}
-			}
-
-			public ServiceControllerStatus StatusOfService
-			{
-				get
-				{
-					return statusOfService;
-				}
-				set
-				{
-					statusOfService = value;
-				}
-			}
-
-			public bsService(NameOfService nameOfService)
-			{
-				this.nameOfService = nameOfService;
-				statusOfService = GetStatus(nameOfService);
-			}
-		}
-
-		public enum NameOfService
-		{
-			BlueStacksDrv,
-			BstHdAndroidSvc,
-			BstHdDrv,
-			BstHdPlusAndroidSvc,
-			BstkDrv,
-			BstHdLogRotatorSvc,
-			BstkDrvERROR
-		}
-
-		public enum NameOfService4
-		{
-			BstkDrv
-		}
-
 		private enum Controller
 		{
 			Service,
 			Device
 		}
 
+		private static BsServices _instance;
+
+		private List<BsService> BsServicesList;
+
 		private static int TIMEOUT = 10;
 
 		public static string UNKNOWN = "Unknown";
 
-		public static List<bsService> GetBsServicesList(int id = 0)
+		public static BsServices Instance
 		{
-			List<bsService> list = new List<bsService>();
+			get
+			{
+				if (_instance == null)
+				{
+					_instance = new BsServices();
+					_instance.Init();
+				}
+				return _instance;
+			}
+		}
+
+		private BsServices()
+		{
+		}
+
+		private void Init()
+		{
+			BsServicesList = new List<BsService>();
 			if (Global.BlueStacks3N)
 			{
-				if (new bsService(NameOfService.BstkDrv).StatusOfService != 0)
+				if (new BsService(NameOfService.BstkDrv).StatusOfService != 0)
 				{
-					list.Add(new bsService(NameOfService.BstkDrv));
+					BsServicesList.Add(new BsService(NameOfService.BstkDrv));
 				}
-				if (new bsService(NameOfService.BlueStacksDrv).StatusOfService != 0)
+				if (new BsService(NameOfService.BlueStacksDrv).StatusOfService != 0)
 				{
-					list.Add(new bsService(NameOfService.BlueStacksDrv));
+					BsServicesList.Add(new BsService(NameOfService.BlueStacksDrv));
 				}
+				return;
 			}
-			else
+			foreach (NameOfService value in Enum.GetValues(typeof(NameOfService)))
 			{
-				foreach (NameOfService value in Enum.GetValues(typeof(NameOfService)))
+				if (new BsService(value).StatusOfService != 0)
 				{
-					if (new bsService(value).StatusOfService != 0)
-					{
-						list.Add(new bsService(value));
-					}
+					BsServicesList.Add(new BsService(value));
 				}
 			}
-			return list;
+		}
+
+		public List<BsService> GetBsServicesList(int id = 0)
+		{
+			for (int i = 0; i < BsServicesList.Count; i++)
+			{
+				BsServicesList[i].StatusOfService = GetStatus(BsServicesList[i].NameOfService);
+			}
+			return BsServicesList;
 		}
 
 		public static void ServiceStartType(NameOfService nameOfService, string StartType)

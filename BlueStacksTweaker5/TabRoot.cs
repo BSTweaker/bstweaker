@@ -13,9 +13,25 @@ namespace BlueStacksTweaker5
 	{
 		private static MainForm main;
 
-		public TabRoot(MainForm Main)
+		private static readonly Lazy<TabRoot> _lazy = new Lazy<TabRoot>(() => new TabRoot());
+
+		public static TabRoot Instance
 		{
-			main = Main;
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
+		private TabRoot()
+		{
+			main = MainForm.MainFormThis;
+		}
+
+		public void TabPageRoot_Enter(object sender, EventArgs e)
+		{
+			Global.Instance.UpdateEventDataStatus(sender);
+			main.LoadReady(GetType().Name, e);
 		}
 
 		internal void ButtonRoot_Click(object sender, EventArgs e)
@@ -28,21 +44,30 @@ namespace BlueStacksTweaker5
 			});
 		}
 
+		internal async void ButtonRootLock_Click(object sender, EventArgs e)
+		{
+			Global.Instance.WorkerBusy = true;
+			Instance instance = main.comboBoxInstance.SelectedValue as Instance;
+			string act = (sender as Button).Tag.ToString();
+			await Task.Factory.StartNew(() =>
+			{
+				if (act == "Unlock")
+				{
+					UnlockRoot(instance);
+				}
+				else if (act == "Lock")
+				{
+					LockRoot(instance);
+				}
+			}).ContinueWith(c =>
+			{
+				Global.Instance.WorkerBusy = false;
+			});
+		}
+
 		private void WorkerForButtonRoot_DoWork(object sender, DoWorkEventArgs e)
 		{
-			object[] array = (object[])e.Argument;
-			if (array[0].ToString() == "Unlock")
-			{
-				UnlockRoot((Instance)array[1]);
-			}
-			else if (array[0].ToString() == "Lock")
-			{
-				LockRoot((Instance)array[1]);
-			}
-			else
-			{
-				Helpers.Root(Convert.ToBoolean(array[0].ToString()));
-			}
+			Helpers.Root(Convert.ToBoolean(((object[])e.Argument)[0].ToString()));
 		}
 
 		internal void buttonInstallSuperSu_Click(object sender, EventArgs e)
@@ -63,24 +88,28 @@ namespace BlueStacksTweaker5
 		public static void UnlockRoot(Instance instance)
 		{
 			bool flag = false;
-			Bs.ForceKillAll();
 			Global.tokenSource = new CancellationTokenSource();
 			CancellationToken token = Global.tokenSource.Token;
+			string args;
+			VBox vbox;
+			ReturnCode returnCode;
 			try
 			{
-				string arguments = "storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none";
+				args = "storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none";
 				string num = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
-				new VBox(arguments, Redirect.RedirectStandardError, token).RunWithReturnCode();
-				byte[] buffer = new byte[4096];
+				vbox = new VBox(args, Redirect.RedirectStandardError, token);
+				returnCode = vbox.RunWithReturnCode();
+				int bufSize = 4096;
+				byte[] buffer = new byte[bufSize];
 				Task task = new Task(() =>
 				{
 					using (FileStream fileStream = new FileStream(Path.Combine(Info.DataDir, "Android", "Root.vdi"), FileMode.Open, FileAccess.Read))
 					{
 						using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi"), FileMode.Create, FileAccess.Write))
 						{
-							while (fileStream.Read(buffer, 0, 4096) > 0)
+							while (fileStream.Read(buffer, 0, bufSize) > 0)
 							{
-								fileStream2.Write(buffer, 0, 4096);
+								fileStream2.Write(buffer, 0, bufSize);
 							}
 						}
 					}
@@ -107,10 +136,27 @@ namespace BlueStacksTweaker5
 					totalSizeCopy = new FileInfo(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi")).Length;
 				}
 				Logs.L_4(S.Action.Copy, "First stage is ready. Result", totalSizeCopy == totalSizeOriginal);
-				Thread.Sleep(1000);
 				Logs.L_4(S.Action.Copy, "Second stage. Please wait", true);
-				new VBox(" internalcommands sethduuid \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"", Redirect.RedirectStandardError, token).RunWithReturnCode();
-				new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"", Redirect.RedirectStandardError, token).RunWithReturnCode();
+				task = new Task(() =>
+				{
+					args = " internalcommands sethduuid \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"";
+					vbox = new VBox(args, Redirect.RedirectStandardError, token);
+					returnCode = vbox.RunWithReturnCode();
+				});
+				task.Start();
+				Task.Factory.StartNew(() =>
+				{
+					while (!task.IsCompleted)
+					{
+						Logs.L_4(S.Action.Copy, "Second stage. Please wait " + new string('.', new Random().Next(1, 5)), true);
+						Thread.Sleep(500);
+					}
+				});
+				task.Wait();
+				Logs.L_4(S.Action.Copy, "Third stage. Please wait", true);
+				args = "storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --mtype normal --medium  \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"";
+				vbox = new VBox(args, Redirect.RedirectStandardError, token);
+				returnCode = vbox.RunWithReturnCode();
 				flag = true;
 			}
 			catch (Exception e)
@@ -123,7 +169,6 @@ namespace BlueStacksTweaker5
 		public static void LockRoot(Instance instance)
 		{
 			bool flag = false;
-			Bs.ForceKillAll();
 			Global.tokenSource = new CancellationTokenSource();
 			CancellationToken token = Global.tokenSource.Token;
 			try

@@ -1,14 +1,14 @@
 using System;
 
-namespace bs
+namespace bs2
 {
 	public class Owner : IComparable
 	{
-		private int uID;
-
-		private string name;
-
 		private string u0_A;
+
+		public int UID { get; set; }
+
+		public string Name { get; set; }
 
 		public string FullInfo
 		{
@@ -18,39 +18,15 @@ namespace bs
 			}
 		}
 
-		public int UID
-		{
-			get
-			{
-				return uID;
-			}
-			set
-			{
-				uID = value;
-			}
-		}
-
-		public string Name
-		{
-			get
-			{
-				return name;
-			}
-			set
-			{
-				name = value;
-			}
-		}
-
 		public string U0_A
 		{
 			get
 			{
-				if (UID > 10000)
+				if (UID <= 10000)
 				{
-					return "u0_a" + (UID - 10000);
+					return Name;
 				}
-				return Name;
+				return "u0_a" + (UID - 10000);
 			}
 			set
 			{
@@ -58,14 +34,15 @@ namespace bs
 			}
 		}
 
-		public Owner()
+		public Owner(string U0_A)
 		{
+			u0_A = U0_A;
 		}
 
 		public Owner(int UID, string Name)
 		{
-			uID = UID;
-			name = Name;
+			this.UID = UID;
+			this.Name = Name;
 		}
 
 		public int CompareTo(object o)
@@ -76,11 +53,6 @@ namespace bs
 				return 0;
 			}
 			return UID.CompareTo(owner.UID);
-		}
-
-		public Owner(string U0_A)
-		{
-			u0_A = U0_A;
 		}
 
 		public bool IndexOf(Owner e)

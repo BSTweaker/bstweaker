@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading;
 
 namespace bs
 {
@@ -38,9 +39,9 @@ namespace bs
 			{
 				workingDirectory = Info.GM.InstallDir;
 			}
-			else if (File.Exists(Info.PartnerExePath))
+			else if (File.Exists(bRegistryManager.Instance.PartnerExePath))
 			{
-				workingDirectory = Path.GetDirectoryName(Info.PartnerExePath);
+				workingDirectory = Path.GetDirectoryName(bRegistryManager.Instance.PartnerExePath);
 			}
 			new Cmd(workingDirectory, P.FILE.EXE.Bluestacks, args).Run();
 		}
@@ -57,14 +58,23 @@ namespace bs
 
 		public static bool FullStop()
 		{
-			bool flag = true;
-			Stop();
-			foreach (BsServices.NameOfService value in Enum.GetValues(typeof(BsServices.NameOfService)))
+			bool flag = false;
+			try
 			{
-				if (BsServices.GetStatus(value) != 0)
+				flag = true;
+				Stop();
+				foreach (NameOfService value in Enum.GetValues(typeof(NameOfService)))
 				{
-					flag &= BsServices.StopService(value);
+					if (BsServices.GetStatus(value) != 0)
+					{
+						flag &= BsServices.StopService(value);
+					}
 				}
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.FULL_STOP, e);
+				flag = false;
 			}
 			Logs.L_4(S.Action.FULL_STOP, flag);
 			return flag;
@@ -72,19 +82,28 @@ namespace bs
 
 		public static bool ForceKillAll()
 		{
-			FullStop();
-			BsServices.StopService(BsServices.NameOfService.BstkDrv);
-			BsServices.StopService(BsServices.NameOfService.BstHdDrv);
-			BsServices.StopService(BsServices.NameOfService.BlueStacksDrv);
-			Cmd.KillProcess("HD-");
-			Cmd.KillProcess(P.FILE.EXE.BlueStacks);
-			Cmd.KillProcess(P.FILE.EXE.Bluestacks);
-			Cmd.KillProcess(P.FILE.EXE.BstkSvc);
-			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"HD-*\" /F");
-			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bstksvc.exe\" /F");
-			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bluestacks.exe\" /F");
-			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"Bluestacks.exe\" /F");
-			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"BluestacksGP.exe\" /F");
+			try
+			{
+				FullStop();
+				BsServices.StopService(NameOfService.BstkDrv);
+				BsServices.StopService(NameOfService.BstHdDrv);
+				BsServices.StopService(NameOfService.BlueStacksDrv);
+				Cmd.KillProcess("HD-");
+				Cmd.KillProcess(P.FILE.EXE.BlueStacks);
+				Cmd.KillProcess(P.FILE.EXE.Bluestacks);
+				Cmd.KillProcess(P.FILE.EXE.BstkSvc);
+				Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"HD-*\" /F");
+				Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bstksvc.exe\" /F");
+				Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"bluestacks.exe\" /F");
+				Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"Bluestacks.exe\" /F");
+				Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"BluestacksGP.exe\" /F");
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.FORCE_KILL, e);
+			}
+			Thread.Sleep(1000);
+			Global.Instance.IsBlueStacksRunningUpdateStatus();
 			bool flag = !Global.Instance.IsBlueStacksRunning;
 			Logs.L_4(S.Action.FORCE_KILL, flag);
 			return flag;
