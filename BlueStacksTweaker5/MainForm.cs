@@ -51,8 +51,8 @@ namespace BlueStacksTweaker5
 
 		public MainForm()
 		{
-			Global.Instance.Sw.Start();
 			MainFormThis = this;
+			Global.Instance.Sw.Start();
 			Global.Instance.Refactoring = false;
 			string fileName = Path.GetFileName(Process.GetCurrentProcess().MainModule.FileName);
 			P.DIR.Log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
@@ -121,25 +121,36 @@ namespace BlueStacksTweaker5
 
 		private void LogBase_LogEvent_Standart(object sender, LogEventArgs e)
 		{
-			this.InvokeEx(() =>
+			if (statusStrip != null)
 			{
-				if (toolStripStatusLabelLog != null)
+				Action action = () =>
 				{
-					toolStripStatusLabelLog.Text = e.Message;
-					if (e.Message.Contains("True"))
+					if (toolStripStatusLabelLog != null)
 					{
-						toolStripStatusLabelLog.ForeColor = Color.Green;
+						toolStripStatusLabelLog.Text = e.Message;
+						if (e.Message.Contains("True"))
+						{
+							toolStripStatusLabelLog.ForeColor = Color.Green;
+						}
+						else if (e.Message.Contains("False"))
+						{
+							toolStripStatusLabelLog.ForeColor = Color.Black;
+						}
+						else
+						{
+							toolStripStatusLabelLog.ForeColor = Color.Red;
+						}
 					}
-					else if (e.Message.Contains("False"))
-					{
-						toolStripStatusLabelLog.ForeColor = Color.Black;
-					}
-					else
-					{
-						toolStripStatusLabelLog.ForeColor = Color.Red;
-					}
+				};
+				if (base.InvokeRequired)
+				{
+					Task.Factory.StartNew(() => Invoke(action)).Wait(1);
 				}
-			});
+				else
+				{
+					action();
+				}
+			}
 		}
 
 		private void Go(object sender, EventArgs e)

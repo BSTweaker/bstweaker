@@ -671,7 +671,7 @@ namespace bs
 					string value2 = new Adb("shell " + Global.su0 + " pm clear com.google.android.gms", Adb.Redirect.RedirectStandardOutput).Run();
 					flag = string.IsNullOrEmpty(value2) | "Success".Equals(value2);
 				}
-				Logs.L_4(S.Action.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag);
+				Logs.L_3(S.Action.ADB, S.ADB.SET_GOOGLE_ADV_ID, flag);
 			}
 		}
 

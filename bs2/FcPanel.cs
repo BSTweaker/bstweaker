@@ -175,7 +175,7 @@ namespace bs2
 					FileInfoEx_Android item2 = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath2, owner2, text5, attr2)
 					{
 						Parent = parentInfoAndroid,
-						Length = 0L
+						Length = result
 					};
 					list.Add(item2);
 				}

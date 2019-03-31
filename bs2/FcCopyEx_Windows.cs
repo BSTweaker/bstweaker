@@ -139,15 +139,18 @@ namespace bs2
 					throw new ExceptionWithCode(ReturnCode.Link_Error);
 				}
 				FcCopyEx_Android fcCopyEx_Android = new FcCopyEx_Android(fileInfoEx_Android, _token);
-				fcCopyEx_Android.CopyFile_A_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
+				if (this.CopyFile_W_ProgressChanged != null)
 				{
-					progressInfo.FileName = _from.Name;
-					EventHandler<ProgressInfoEventArgs> eventHandler3 = this.CopyFile_W_ProgressChanged;
-					if (eventHandler3 != null)
+					fcCopyEx_Android.CopyFile_A_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
 					{
-						eventHandler3(sender, progressInfo);
-					}
-				};
+						progressInfo.FileName = _from.Name;
+						EventHandler<ProgressInfoEventArgs> eventHandler3 = this.CopyFile_W_ProgressChanged;
+						if (eventHandler3 != null)
+						{
+							eventHandler3(sender, progressInfo);
+						}
+					};
+				}
 				returnCode = fcCopyEx_Android.CopyFileToAndroidTo(to);
 			}
 			catch (ExceptionWithCode exceptionWithCode)

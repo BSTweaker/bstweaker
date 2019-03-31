@@ -6,7 +6,7 @@ using System.Text;
 
 namespace bs
 {
-	public class Adb
+	public class Adb : IDisposable
 	{
 		public enum Redirect
 		{
@@ -67,46 +67,53 @@ namespace bs
 				StandardOutputEncoding = Encoding.UTF8
 			};
 			this.redirect = redirect;
-			process = new Process();
-			process.StartInfo = psi;
+			process = new Process
+			{
+				StartInfo = psi
+			};
 		}
 
 		public string Run(bool FullLog = false)
 		{
+			string text = "";
 			try
 			{
 				process.Start();
-				string text = ((!redirect.Equals(Redirect.Both)) ? (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim()) : (process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim()));
+				text = ((!redirect.Equals(Redirect.Both)) ? (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim()) : (process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim()));
 				if (!string.IsNullOrEmpty(text))
 				{
 					text = text.Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", "");
 					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", "");
-					if (text != "device" && (!text.Contains("daemon") || FullLog))
+					if (text != "device")
 					{
-						Logs.L_3(S.Action.ADB, "Run", text.Trim(), true);
+						bool flag = !text.Contains("daemon") || FullLog;
 					}
 				}
-				return text.Trim();
 			}
 			catch (Exception e)
 			{
 				Logs.E(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
-				return string.Empty;
 			}
+			Dispose();
+			return text.Trim();
 		}
 
 		public string RunWOLog()
 		{
+			string text = "";
 			try
 			{
 				process.Start();
-				return (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim()).Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty).Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty).Trim();
+				text = (redirect.Equals(Redirect.RedirectStandardOutput) ? process.StandardOutput.ReadToEnd().Trim() : process.StandardError.ReadToEnd().Trim());
+				text = text.Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty);
+				text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", string.Empty);
 			}
 			catch (Exception e)
 			{
 				Logs.E(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
-				return string.Empty;
 			}
+			Dispose();
+			return text.Trim();
 		}
 
 		public void RunWORead()
@@ -122,6 +129,7 @@ namespace bs
 			{
 				Logs.E(S.Action.RUN, string.Format("{0} {1}", psi.FileName, psi.Arguments), e);
 			}
+			Dispose();
 		}
 
 		public static State AdbStatus()
@@ -218,6 +226,15 @@ namespace bs
 				text = text + "[" + PID[i].ToString() + "]";
 			}
 			return text;
+		}
+
+		public void Dispose()
+		{
+			Process obj = process;
+			if (obj != null)
+			{
+				obj.Dispose();
+			}
 		}
 	}
 }

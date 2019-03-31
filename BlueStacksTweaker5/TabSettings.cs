@@ -85,12 +85,12 @@ namespace BlueStacksTweaker5
 			{
 				main.InvokeEx(() =>
 				{
-					main.maskedTextBoxGUID_Data.Text = Info.Guid;
-					main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
 					if (Global.Instance.IsAdbConnected)
 					{
 						main.labelGoogleAdvId.Text = Info.GoogleAdvID;
 					}
+					main.maskedTextBoxGUID_Data.Text = Info.Guid;
+					main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
 				});
 				Global.hHdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
 			});

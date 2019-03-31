@@ -590,26 +590,31 @@ namespace BlueStacksTweaker5
 			main.maskedTextBoxAndroidId.Text = Utils.RandomHEX(16);
 		}
 
-		internal void buttonManualSettingsPatch_Click(object sender, EventArgs e)
+		internal async void buttonManualSettingsPatch_Click(object sender, EventArgs e)
 		{
-			string text = "framework." + bRegistryManager.Instance.Version + ".jar";
-			if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, text)))
+			string sourceFileName = "framework." + bRegistryManager.Instance.Version + ".jar";
+			if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, sourceFileName)))
 			{
-				MessageBox.Show(Path.Combine(P.DIR.Tweaker.Utils, text) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				MessageBox.Show(Path.Combine(P.DIR.Tweaker.Utils, sourceFileName) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				return;
 			}
-			else if (Info.IsRootUnlocked != RootState.Unlocked)
+			if (Info.IsRootUnlocked != RootState.Unlocked)
 			{
 				MessageBox.Show("You do not have Root.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				return;
 			}
-			else
+			await UniversalMethods.WorkerAsync(() =>
 			{
-				ManualSettings.FrameworkPatch(text);
-			}
+				ManualSettings.FrameworkPatch(sourceFileName);
+			});
 		}
 
-		internal void buttonManualSettingsUnPatch_Click(object sender, EventArgs e)
+		internal async void buttonManualSettingsUnPatch_Click(object sender, EventArgs e)
 		{
-			ManualSettings.FrameworkUnPatch();
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				ManualSettings.FrameworkUnPatch();
+			});
 		}
 	}
 }
