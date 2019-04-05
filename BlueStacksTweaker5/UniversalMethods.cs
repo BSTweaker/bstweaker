@@ -7,13 +7,18 @@ namespace BlueStacksTweaker5
 {
 	public static class UniversalMethods
 	{
+		private static object lockTask = new object();
+
 		public static Task WorkerAsync(Action action)
 		{
 			return Task.Factory.StartNew(() =>
 			{
-				Global.Instance.WorkerBusy = true;
-				action();
-				Global.Instance.WorkerBusy = false;
+				lock (lockTask)
+				{
+					Global.Instance.WorkerBusy = true;
+					action();
+					Global.Instance.WorkerBusy = false;
+				}
 			});
 		}
 

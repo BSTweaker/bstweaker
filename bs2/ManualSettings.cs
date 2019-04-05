@@ -57,7 +57,7 @@ namespace bs2
 			return string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " " + cmd + " " + propName + " " + value, Adb.Redirect.RedirectStandardOutput).Run());
 		}
 
-		public static bool FrameworkPatch(string sourceFileName)
+		public bool FrameworkPatch(string sourceFileName)
 		{
 			bool flag = false;
 			if (Info.IsRootUnlocked == RootState.Unlocked)

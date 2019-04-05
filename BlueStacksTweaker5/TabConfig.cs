@@ -605,7 +605,7 @@ namespace BlueStacksTweaker5
 			}
 			await UniversalMethods.WorkerAsync(() =>
 			{
-				ManualSettings.FrameworkPatch(sourceFileName);
+				new ManualSettings().FrameworkPatch(sourceFileName);
 			});
 		}
 

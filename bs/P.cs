@@ -622,6 +622,14 @@ namespace bs
 						return "bst_config";
 					}
 				}
+
+				public static string Game_config
+				{
+					get
+					{
+						return "game_config.json";
+					}
+				}
 			}
 
 			public static string Logger

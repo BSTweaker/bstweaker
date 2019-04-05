@@ -5,6 +5,7 @@ using System.IO;
 using System.Security.AccessControl;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using bs.Properties;
 
 namespace bs
 {
@@ -97,6 +98,46 @@ namespace bs
 				flag = num2 || flag3;
 			}
 			Logs.L_5(S.Action.WINDOW_OF_PURCHASE, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
+			return flag;
+		}
+
+		public static bool GamingEdition(bool patch)
+		{
+			bool flag = false;
+			if (patch)
+			{
+				try
+				{
+					if (!File.Exists(Path.Combine(bRegistryManager.Instance.InstallDir, "app_icon.ico")) || !File.Exists(Path.Combine(bRegistryManager.Instance.InstallDir, "BlueStacks.ico")))
+					{
+						File.Copy(Path.Combine(bRegistryManager.Instance.InstallDir, "BlueStacks.ico"), Path.Combine(bRegistryManager.Instance.InstallDir, "app_icon.ico"), true);
+					}
+					File.WriteAllBytes(Path.Combine(bRegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config), Resources.game_config);
+					bRegistryManager.Instance.InstallationType = "GamingEdition";
+					flag = true;
+				}
+				catch (Exception e)
+				{
+					Logs.E("GameEdition", e);
+				}
+			}
+			else
+			{
+				bRegistryManager.Instance.InstallationType = "FullEdition";
+				try
+				{
+					if (File.Exists(Path.Combine(bRegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config)))
+					{
+						File.Delete(Path.Combine(bRegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config));
+					}
+				}
+				catch (Exception e2)
+				{
+					Logs.E("GameEdition", e2);
+				}
+				flag = true;
+			}
+			Logs.L_5("GameEdition", patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
 

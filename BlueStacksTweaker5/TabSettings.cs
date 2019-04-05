@@ -165,7 +165,6 @@ namespace BlueStacksTweaker5
 
 		internal async void ButtonPhoneApply_Click(object sender, EventArgs e)
 		{
-			Instance curInstance = main.comboBoxInstance.SelectedValue as Instance;
 			bool result = false;
 			try
 			{
@@ -186,7 +185,7 @@ namespace BlueStacksTweaker5
 				{
 					if (Global.BlueStacks4Pre)
 					{
-						string url = string.Format("http://127.0.0.1:{0}/changePCode", curInstance.BstAndroidPort);
+						string url = string.Format("http://127.0.0.1:{0}/changePCode", Global.Instance.CurrentInstance.BstAndroidPort);
 						string arguments = string.Format("arg={{\"createcustomprofile\":\"true\",\"model\":\"{0}\",\"brand\":\"{1}\",\"manufacturer\":\"{2}\"}}", cellPhone.Phone.ProductModel, cellPhone.Phone.ProductBrand, cellPhone.Phone.ProductManufacturer);
 						new Http(url, arguments).Post();
 					}

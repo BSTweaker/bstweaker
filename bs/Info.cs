@@ -787,9 +787,9 @@ namespace bs
 		{
 			return new List<BsGUID>
 			{
-				new BsGUID(Lng.IMEI, Global.BlueStacksAdbLocked ? "Unknown" : GetIMEI(Guid)),
-				new BsGUID(Lng.ANDROID_ID, Global.BlueStacksAdbLocked ? "Unknown" : GetAndroidID(Guid)),
-				new BsGUID(Lng.WIFI_MAC, Global.BlueStacksAdbLocked ? "Unknown" : GetWiFiMAC(Guid))
+				new BsGUID(Lng.IMEI, Global.BlueStacksAdbLocked ? "" : GetIMEI(Guid)),
+				new BsGUID(Lng.ANDROID_ID, Global.BlueStacksAdbLocked ? "" : GetAndroidID(Guid)),
+				new BsGUID(Lng.WIFI_MAC, Global.BlueStacksAdbLocked ? "" : GetWiFiMAC(Guid))
 			};
 		}
 

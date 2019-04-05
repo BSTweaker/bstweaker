@@ -97,6 +97,8 @@ namespace bs
 			}
 		}
 
+		public Instance CurrentInstance { get; set; }
+
 		public LogLevel LogLevelCurrent { get; set; } = LogLevel.L_3;
 
 		public LogLevel LogLevelMessage { get; set; } = LogLevel.L_5;

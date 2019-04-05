@@ -78,7 +78,7 @@ namespace bs
 			return text.Trim();
 		}
 
-		public string Get(bool UsePass, int TimeOut = 15)
+		public string Get(int TimeOut = 15)
 		{
 			string text = string.Empty;
 			try
@@ -96,6 +96,10 @@ namespace bs
 					request.Proxy = webProxy;
 				}
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
+				if (Global.Instance.Refactoring)
+				{
+					Console.WriteLine(text);
+				}
 			}
 			catch (Exception e)
 			{

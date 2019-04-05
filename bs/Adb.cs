@@ -84,9 +84,9 @@ namespace bs
 				{
 					text = text.Replace("WARNING: linker: libvc1dec_sa.ca7.so has text relocations. This is wasting memory and is a security risk. Please fix.", "");
 					text = text.Replace("WARNING: linker: app_process has text relocations. This is wasting memory and is a security risk. Please fix.", "");
-					if (text != "device")
+					if (text != "device" && (!text.Contains("daemon") || FullLog))
 					{
-						bool flag = !text.Contains("daemon") || FullLog;
+						Logs.L_1(S.Action.ADB, "Run", text.Trim(), true);
 					}
 				}
 			}
@@ -235,6 +235,7 @@ namespace bs
 			{
 				obj.Dispose();
 			}
+			process = null;
 		}
 	}
 }

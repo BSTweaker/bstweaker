@@ -64,6 +64,15 @@ namespace BlueStacksTweaker5
 			});
 		}
 
+		internal async void ButtonGamingEdition_Click(object sender, EventArgs e)
+		{
+			bool onOff = Convert.ToBoolean((sender as Button).Tag);
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				Helpers.GamingEdition(onOff);
+			});
+		}
+
 		internal async void ButtonGoogleSignin_Click(object sender, EventArgs e)
 		{
 			bool onOff = Convert.ToBoolean((sender as Button).Tag);

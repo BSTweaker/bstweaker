@@ -33,6 +33,10 @@ namespace bs
 
 		private RegistryKey mGuestsKey;
 
+		private RegistryKey mClientKey;
+
+		private string mClientBaseKeyPath = "";
+
 		private RegistryKey mHostConfigKey;
 
 		private string mHostConfigKeyPath = "";
@@ -56,6 +60,8 @@ namespace bs
 		private string version;
 
 		private string partnerExePath;
+
+		private string clientInstallDir;
 
 		public static bRegistryManager Instance
 		{
@@ -141,6 +147,18 @@ namespace bs
 			}
 		}
 
+		public string ClientInstallDir
+		{
+			get
+			{
+				if (clientInstallDir == null)
+				{
+					clientInstallDir = Read(ref mClientKey, "ClientInstallDir", "");
+				}
+				return clientInstallDir;
+			}
+		}
+
 		public string Base64GuidString
 		{
 			get
@@ -165,6 +183,18 @@ namespace bs
 			}
 		}
 
+		public string InstallationType
+		{
+			get
+			{
+				return Read(ref mHostConfigKey, "InstallationType", "");
+			}
+			set
+			{
+				Write(ref mHostConfigKey, "InstallationType", value);
+			}
+		}
+
 		private bRegistryManager()
 		{
 		}
@@ -181,6 +211,7 @@ namespace bs
 			mBaseKeyPath = "Software\\BlueStacks" + BSTweakerReg.Oem;
 			mGMBaseKeyPath = mBaseKeyPath + "\\BlueStacksGameManager";
 			mHostConfigKeyPath = mBaseKeyPath + "\\Config";
+			mClientBaseKeyPath = mBaseKeyPath + "\\Client";
 			mCloudKeyPath = mBaseKeyPath + "Agent\\Cloud";
 			mGMConfigKeyPath = mBaseKeyPath + "\\BlueStacksGameManager\\Config";
 			mGMPreferencesKeyPath = mBaseKeyPath + "\\BlueStacksGameManager\\Preferences";
@@ -194,6 +225,7 @@ namespace bs
 			mUserKey = InitKey(mBaseKeyPath + "\\User");
 			mGMStatsKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Stats");
 			mHostConfigKey = InitKey(mBaseKeyPath + "\\Config");
+			mClientKey = InitKey(mBaseKeyPath + "\\Client");
 			mGuestsKey = InitKey(mBaseKeyPath + "\\Guests");
 			mLogRotatorKey = InitKey(mBaseKeyPath + "\\LogRotator");
 			mLogRotatorServiceKey = InitKey(mBaseKeyPath + "\\LogRotatorService");

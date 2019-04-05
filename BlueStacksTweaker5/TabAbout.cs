@@ -43,7 +43,7 @@ namespace BlueStacksTweaker5
 		private void WorkerForButtonCheckUpd_DoWork(object sender, DoWorkEventArgs e)
 		{
 			Thread.Sleep((int)e.Argument);
-			string result = new Http(S.Link.CheckUpdate).Get(false);
+			string result = new Http(S.Link.CheckUpdate).Get();
 			e.Result = result;
 		}
 

@@ -119,40 +119,6 @@ namespace BlueStacksTweaker5
 			Go("Go", null);
 		}
 
-		private void LogBase_LogEvent_Standart(object sender, LogEventArgs e)
-		{
-			if (statusStrip != null)
-			{
-				Action action = () =>
-				{
-					if (toolStripStatusLabelLog != null)
-					{
-						toolStripStatusLabelLog.Text = e.Message;
-						if (e.Message.Contains("True"))
-						{
-							toolStripStatusLabelLog.ForeColor = Color.Green;
-						}
-						else if (e.Message.Contains("False"))
-						{
-							toolStripStatusLabelLog.ForeColor = Color.Black;
-						}
-						else
-						{
-							toolStripStatusLabelLog.ForeColor = Color.Red;
-						}
-					}
-				};
-				if (base.InvokeRequired)
-				{
-					Task.Factory.StartNew(() => Invoke(action)).Wait(1);
-				}
-				else
-				{
-					action();
-				}
-			}
-		}
-
 		private void Go(object sender, EventArgs e)
 		{
 			Logs.D(S.Action.DEBUG, "Stage 01");
@@ -232,6 +198,9 @@ namespace BlueStacksTweaker5
 			if (version.StartsWith("4.6"))
 			{
 				Global.BlueStacksAdbLocked = true;
+				Label label = labelGamingEdition;
+				Button button = buttonGamingEditionOn;
+				label.Visible = button.Visible = buttonGamingEditionOff.Visible = true;
 			}
 			if (version.StartsWith("2.60"))
 			{
@@ -264,7 +233,6 @@ namespace BlueStacksTweaker5
 				checkedListBoxCompress.Items.RemoveAt(2);
 				comboBoxSDCardSizes.Visible = false;
 				buttonWipeSDCardResize.Visible = false;
-				panelDisableWindow.Visible = false;
 				buttonRootReconnect.Visible = true;
 			}
 			if (Global.BlueStacks35)
@@ -281,16 +249,16 @@ namespace BlueStacksTweaker5
 			if (Global.BlueStacks3)
 			{
 				dataGridViewProfiles.Visible = false;
-				Button button = buttonProfileLoad;
-				Button button2 = buttonProfileSaveUpdate;
-				Button button3 = buttonProfileCreate;
-				button.Visible = button2.Visible = button3.Visible = buttonProfileDelete.Visible = false;
+				Button button2 = buttonProfileLoad;
+				Button button3 = buttonProfileSaveUpdate;
+				Button button4 = buttonProfileCreate;
+				button2.Visible = button3.Visible = button4.Visible = buttonProfileDelete.Visible = false;
 			}
 			if (version.StartsWith("4.3"))
 			{
-				Label label = labelXposedPatch;
-				Button button4 = buttonXposedPatch;
-				label.Visible = button4.Visible = buttonXposedUnPatch.Visible = true;
+				Label label2 = labelXposedPatch;
+				Button button5 = buttonXposedPatch;
+				label2.Visible = button5.Visible = buttonXposedUnPatch.Visible = true;
 			}
 			string radioIndex = BSTweakerReg.ReadCheckUpdateTimer();
 			SetRadioIndex(radioIndex);
@@ -329,8 +297,7 @@ namespace BlueStacksTweaker5
 				Global.Instance.Debug = true;
 				Global.Instance.LogLevelCurrent = LogLevel.L_0;
 				LogBase.Log_ToFile = true;
-				Global.Instance.WorkerBusy = true;
-				Task task = new Task(() =>
+				await Task.Factory.StartNew(() =>
 				{
 					try
 					{
@@ -379,12 +346,7 @@ namespace BlueStacksTweaker5
 						Logs.E(S.Action.INFO, e2);
 					}
 				});
-				task.Start();
-				await task.ContinueWith(c =>
-				{
-					Global.Instance.WorkerBusy = false;
-					LoadEnd("Debug", e);
-				});
+				LoadEnd("Debug", e);
 			}
 			else
 			{
@@ -599,6 +561,9 @@ namespace BlueStacksTweaker5
 
 		private void button3_Click(object sender, EventArgs e)
 		{
+			string url = string.Format("http://127.0.0.1:{0}/", Global.Instance.CurrentInstance.BstAndroidPort);
+			string arguments = "ping";
+			new Http(url, arguments).Get();
 		}
 
 		private void Gz_WorkCompleted(bool obj)
@@ -628,9 +593,10 @@ namespace BlueStacksTweaker5
 
 		private void comboBoxInstance_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			Instance obj = comboBoxInstance.SelectedValue as Instance;
-			Adb.SpecificDevice = obj.BstEmulatorNameTcp;
-			BSTweakerReg.BlueStacksAndroid = obj.Name;
+			Instance instance = comboBoxInstance.SelectedValue as Instance;
+			Global.Instance.CurrentInstance = instance;
+			Adb.SpecificDevice = instance.BstEmulatorNameTcp;
+			BSTweakerReg.BlueStacksAndroid = instance.Name;
 			if (IsShown)
 			{
 				FillChildForVdi(checkBoxWithChild.Checked);
@@ -986,14 +952,9 @@ namespace BlueStacksTweaker5
 			TabConfig.Instance.ButtonProfileSaveUpdate_Click(sender, e);
 		}
 
-		private void buttonDisablePurchaseOn_Click(object sender, EventArgs e)
+		private void buttonGamingEdition_Click(object sender, EventArgs e)
 		{
-			TabHelpers.Instance.ButtonDisablePurchase_Click(sender, e);
-		}
-
-		private void buttonDisablePurchaseOff_Click(object sender, EventArgs e)
-		{
-			TabHelpers.Instance.ButtonDisablePurchase_Click(sender, e);
+			TabHelpers.Instance.ButtonGamingEdition_Click(sender, e);
 		}
 
 		private void buttonShell_Click(object sender, EventArgs e)
@@ -1197,163 +1158,160 @@ namespace BlueStacksTweaker5
 
 		private void Global_EventDataChanged(object sender, EventData e)
 		{
-			if (Global.Instance.Refactoring && sender.GetType() != typeof(BackgroundWorker))
+			if (Global.Instance.Refactoring)
 			{
-				Console.WriteLine(string.Concat("Event ", i++, " Sender:", sender, " ", DateTime.UtcNow));
+				Console.WriteLine(string.Concat("Event ", ++i, " Sender:", sender, " ", DateTime.UtcNow));
 			}
-			lock (lockEvent)
+			this.InvokeEx(() =>
 			{
-				this.InvokeEx(() =>
+				tabControlMain.Enabled = !Global.Instance.WorkerBusy;
+				labelBlueStacksRunning.Text = Lng.BS_RUNNING;
+				pictureBoxBlueStacksRunning.Image = (Global.Instance.IsBlueStacksRunning ? Resources.GreenSphere : Resources.RedSphere);
+				labelAdbStatus.Text = Lng.ADB_CONNECTED;
+				pictureBoxAdbStatus.Image = (Global.Instance.IsAdbConnected ? Resources.GreenSphere : Resources.RedSphere);
+				if (tabControlMain.SelectedTab == tabPageMain)
 				{
-					tabControlMain.Enabled = !Global.Instance.WorkerBusy;
-					labelBlueStacksRunning.Text = Lng.BS_RUNNING;
-					pictureBoxBlueStacksRunning.Image = (Global.Instance.IsBlueStacksRunning ? Resources.GreenSphere : Resources.RedSphere);
-					labelAdbStatus.Text = Lng.ADB_CONNECTED;
-					pictureBoxAdbStatus.Image = (Global.Instance.IsAdbConnected ? Resources.GreenSphere : Resources.RedSphere);
-					if (tabControlMain.SelectedTab == tabPageMain)
+					buttonStopBS.Enabled = Global.Instance.IsBlueStacksRunning;
+					buttonFullStopBS.Enabled = Global.Instance.IsBlueStacksRunning;
+				}
+				if (tabControlMain.SelectedTab == tabPageSettings)
+				{
+					buttonPatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.NotPatched;
+					buttonUnpatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
+					buttonGUIDRandom.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
+					buttonGUIDApply.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched && maskedTextBoxGUID_Data.MaskFull;
+					maskedTextBoxGUID_Data.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
+					buttonPhoneApply.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+					Button button = buttonGoogleAdvIDRead;
+					button.Enabled = buttonGoogleAdvIDChange.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+					labelStopBSForUseGUID.Visible = Global.Instance.IsBlueStacksRunning;
+					labelStartBSForUsePhone.Visible = !Global.Instance.IsAdbConnected;
+				}
+				if (tabControlMain.SelectedTab == tabPageConfig)
+				{
+					panelManualSettings.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+					Button button2 = buttonDPIApply;
+					button2.Enabled = buttonResolutionApply.Enabled = !Global.Instance.IsBlueStacksRunning;
+					buttonRAMApply.Enabled = !Global.Instance.IsBlueStacksRunning;
+					if (!Global.BlueStacks3)
 					{
-						buttonStopBS.Enabled = Global.Instance.IsBlueStacksRunning;
-						buttonFullStopBS.Enabled = Global.Instance.IsBlueStacksRunning;
+						dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
+						buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.Instance.IsBlueStacksRunning;
+						buttonProfileCreate.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.Instance.IsBlueStacksRunning;
+						buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? Lng.UPDATE_PROFILE : Lng.ENABLE_PROFILE);
 					}
-					if (tabControlMain.SelectedTab == tabPageSettings)
+					labelStopBSForUseResolution.Visible = Global.Instance.IsBlueStacksRunning;
+					labelStartBSForUseManualSettings.Visible = !Global.Instance.IsAdbConnected;
+				}
+				if (tabControlMain.SelectedTab == tabPageRoot)
+				{
+					bool enabled;
+					if (Global.BlueStacks35 | Global.BlueStacks3N)
 					{
-						buttonPatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.NotPatched;
-						buttonUnpatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
-						buttonGUIDRandom.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
-						buttonGUIDApply.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched && maskedTextBoxGUID_Data.MaskFull;
-						maskedTextBoxGUID_Data.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
-						buttonPhoneApply.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						Button button = buttonGoogleAdvIDRead;
-						button.Enabled = buttonGoogleAdvIDChange.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						labelStopBSForUseGUID.Visible = Global.Instance.IsBlueStacksRunning;
-						labelStartBSForUsePhone.Visible = !Global.Instance.IsAdbConnected;
+						bool flag3 = Info.IsRootUnlocked == RootState.Unlocked;
+						buttonRootUnlock.Visible = !flag3;
+						buttonRootUnlock.Enabled = !Global.Instance.IsBlueStacksRunning && !flag3;
+						buttonRootLock.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
+						Button button3 = buttonRootOn;
+						enabled = buttonRootOff.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+						button3.Enabled = enabled;
+						labelStopBSForUseRoot.Visible = Global.Instance.IsBlueStacksRunning && buttonRootUnlock.Visible;
+						buttonRootReconnect.Visible = Global.Instance.Debug;
+						buttonRootReconnect.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
 					}
-					if (tabControlMain.SelectedTab == tabPageConfig)
+					else
 					{
-						panelManualSettings.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						Button button2 = buttonDPIApply;
-						button2.Enabled = buttonResolutionApply.Enabled = !Global.Instance.IsBlueStacksRunning;
-						buttonRAMApply.Enabled = !Global.Instance.IsBlueStacksRunning;
-						if (!Global.BlueStacks3)
-						{
-							dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
-							buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.Instance.IsBlueStacksRunning;
-							buttonProfileCreate.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.Instance.IsBlueStacksRunning;
-							buttonProfileSaveUpdate.Text = ((dataGridViewProfiles.RowCount > 0) ? Lng.UPDATE_PROFILE : Lng.ENABLE_PROFILE);
-						}
-						labelStopBSForUseResolution.Visible = Global.Instance.IsBlueStacksRunning;
-						labelStartBSForUseManualSettings.Visible = !Global.Instance.IsAdbConnected;
+						buttonRootUnlock.Enabled = !Global.Instance.IsBlueStacksRunning;
+						Button button4 = buttonRootOn;
+						enabled = buttonRootOff.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+						button4.Enabled = enabled;
 					}
-					if (tabControlMain.SelectedTab == tabPageRoot)
+					buttonRepairSuperSu.Visible = Global.Instance.Debug;
+					Button button5 = buttonRepairSuperSu;
+					Button button6 = buttonInstallSuperSu;
+					enabled = button6.Enabled = buttonOpenSuperSu.Enabled = buttonRootOn.Enabled;
+					button5.Enabled = enabled;
+					labelStartBSForUseRoot.Visible = !Global.Instance.IsAdbConnected;
+				}
+				if (tabControlMain.SelectedTab == tabPageUtils)
+				{
+					buttonUtilsCompressFull.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
+					labelStartBSForUseUtilsCompress.Visible = !Global.Instance.IsAdbConnected;
+					if (labelStopBSForUseUtilsFactoryReset != null)
 					{
-						bool enabled;
-						if (Global.BlueStacks35 | Global.BlueStacks3N)
-						{
-							bool flag3 = Info.IsRootUnlocked == RootState.Unlocked;
-							buttonRootUnlock.Visible = !flag3;
-							buttonRootUnlock.Enabled = !Global.Instance.IsBlueStacksRunning && !flag3;
-							buttonRootLock.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
-							Button button3 = buttonRootOn;
-							enabled = buttonRootOff.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-							button3.Enabled = enabled;
-							labelStopBSForUseRoot.Visible = Global.Instance.IsBlueStacksRunning && buttonRootUnlock.Visible;
-							buttonRootReconnect.Visible = Global.Instance.Debug;
-							buttonRootReconnect.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
-						}
-						else
-						{
-							buttonRootUnlock.Enabled = !Global.Instance.IsBlueStacksRunning;
-							Button button4 = buttonRootOn;
-							enabled = buttonRootOff.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-							button4.Enabled = enabled;
-						}
-						buttonRepairSuperSu.Visible = Global.Instance.Debug;
-						Button button5 = buttonRepairSuperSu;
-						Button button6 = buttonInstallSuperSu;
-						enabled = button6.Enabled = buttonOpenSuperSu.Enabled = buttonRootOn.Enabled;
-						button5.Enabled = enabled;
-						labelStartBSForUseRoot.Visible = !Global.Instance.IsAdbConnected;
+						labelStopBSForUseUtilsFactoryReset.Visible = Global.Instance.IsBlueStacksRunning;
 					}
-					if (tabControlMain.SelectedTab == tabPageUtils)
+					buttonWipeDataResize.Enabled = !Global.Instance.IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxDataSizes.Items.Count > 0;
+					buttonWipeSDCardResize.Enabled = !Global.Instance.IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxSDCardSizes.Items.Count > 0;
+				}
+				if (tabControlMain.SelectedTab == tabPageHelpers)
+				{
+					if (Global.BlueStacks3)
 					{
-						buttonUtilsCompressFull.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && checkedListBoxCompress.CheckedIndices.Count > 0;
-						labelStartBSForUseUtilsCompress.Visible = !Global.Instance.IsAdbConnected;
-						if (labelStopBSForUseUtilsFactoryReset != null)
-						{
-							labelStopBSForUseUtilsFactoryReset.Visible = Global.Instance.IsBlueStacksRunning;
-						}
-						buttonWipeDataResize.Enabled = !Global.Instance.IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxDataSizes.Items.Count > 0;
-						buttonWipeSDCardResize.Enabled = !Global.Instance.IsBlueStacksRunning && !checkBoxLockFactoryResetWipe.Checked && comboBoxSDCardSizes.Items.Count > 0;
+						buttonPremiumPatchOn.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PremiumState == PatternStateEnum.NotPatched;
+						buttonPremiumPatchOff.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PremiumState == PatternStateEnum.Patched;
+						labelStopBSForUseHelpers.Visible = Global.Instance.IsBlueStacksRunning;
 					}
-					if (tabControlMain.SelectedTab == tabPageHelpers)
+					bool enabled;
+					if (Global.BlueStacks35 | Global.BlueStacks3N)
 					{
-						if (Global.BlueStacks3)
-						{
-							buttonPremiumPatchOn.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PremiumState == PatternStateEnum.NotPatched;
-							buttonPremiumPatchOff.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PremiumState == PatternStateEnum.Patched;
-							labelStopBSForUseHelpers.Visible = Global.Instance.IsBlueStacksRunning;
-						}
-						bool enabled;
-						if (Global.BlueStacks35 | Global.BlueStacks3N)
-						{
-							buttonPromoDisable.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PromoState == PatternStateEnum.NotPatched;
-							buttonPromoEnable.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PromoState == PatternStateEnum.Patched;
-							buttonDisableUpdaterPatch.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.UpdaterState == PatternStateEnum.NotPatched;
-							buttonDisableUpdaterUnPatch.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.UpdaterState == PatternStateEnum.Patched;
-							buttonThemePatchOn.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.ThemeState == PatternStateEnum.NotPatched;
-							buttonThemePatchOff.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.ThemeState == PatternStateEnum.Patched;
-						}
-						else
-						{
-							Button button7 = buttonDisableUpdaterUnPatch;
-							enabled = buttonDisableUpdaterPatch.Enabled = !Helpers.IsUpdaterDisabled_2;
-							button7.Enabled = !enabled;
-						}
-						Button button8 = buttonXposedPatch;
-						enabled = buttonXposedUnPatch.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						button8.Enabled = enabled;
-						Button button9 = buttonPreinstalledShortcutsRemove;
-						Button button10 = buttonPreinstalledShortcutsRestore;
-						Button button11 = buttonGoogleSigninRemove;
-						Button button12 = buttonGoogleSigninRestore;
-						Button button13 = buttonDisablePurchaseOn;
-						enabled = button10.Enabled = button11.Enabled = button12.Enabled = button13.Enabled = buttonDisablePurchaseOff.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						button9.Enabled = enabled;
-						labelStartBSForUseHelpers.Visible = !Global.Instance.IsAdbConnected;
+						buttonPromoDisable.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PromoState == PatternStateEnum.NotPatched;
+						buttonPromoEnable.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PromoState == PatternStateEnum.Patched;
+						buttonDisableUpdaterPatch.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.UpdaterState == PatternStateEnum.NotPatched;
+						buttonDisableUpdaterUnPatch.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.UpdaterState == PatternStateEnum.Patched;
+						buttonThemePatchOn.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.ThemeState == PatternStateEnum.NotPatched;
+						buttonThemePatchOff.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.ThemeState == PatternStateEnum.Patched;
 					}
-					if (tabControlMain.SelectedTab == tabPageFileCommander)
+					else
 					{
-						buttonShell.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						buttonFCCopyLeft.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
-						buttonFCCopyRight.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-						Button button14 = buttonFCUpRight;
-						Button button15 = buttonFCUpdateRight;
-						bool flag6 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.Instance.IsAdbConnected);
-						bool enabled = (button15.Enabled = flag6);
-						button14.Enabled = enabled;
-						toolStripMenuItemFavouritesRight.Enabled = Global.Instance.IsAdbConnected;
-						toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
-						toolStripMenuItemFCDeleteRight.Enabled = Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-						ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
-						ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
-						flag6 = toolStripMenuItemFCChmod.Enabled = Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-						enabled = toolStripMenuItem2.Enabled = flag6;
-						toolStripMenuItem.Enabled = enabled;
+						Button button7 = buttonDisableUpdaterUnPatch;
+						enabled = buttonDisableUpdaterPatch.Enabled = !Helpers.IsUpdaterDisabled_2;
+						button7.Enabled = !enabled;
 					}
-					if (tabControlMain.SelectedTab == tabPageOem)
+					Button button8 = buttonXposedPatch;
+					enabled = buttonXposedUnPatch.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+					button8.Enabled = enabled;
+					Button button9 = buttonGoogleSigninRemove;
+					enabled = buttonGoogleSigninRestore.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+					button9.Enabled = enabled;
+					labelStartBSForUseHelpers.Visible = !Global.Instance.IsAdbConnected;
+				}
+				if (tabControlMain.SelectedTab == tabPageFileCommander)
+				{
+					buttonShell.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+					buttonFCCopyLeft.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
+					buttonFCCopyRight.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+					Button button10 = buttonFCUpRight;
+					Button button11 = buttonFCUpdateRight;
+					bool flag6 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.Instance.IsAdbConnected);
+					bool enabled = (button11.Enabled = flag6);
+					button10.Enabled = enabled;
+					toolStripMenuItemFavouritesRight.Enabled = Global.Instance.IsAdbConnected;
+					toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
+					toolStripMenuItemFCDeleteRight.Enabled = Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+					ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
+					ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
+					flag6 = toolStripMenuItemFCChmod.Enabled = Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+					enabled = toolStripMenuItem2.Enabled = flag6;
+					toolStripMenuItem.Enabled = enabled;
+				}
+				if (tabControlMain.SelectedTab == tabPageOem)
+				{
+					if (Global.BlueStacks3 && checkBoxIsWallpaperChangeAllowed.Checked)
 					{
-						if (Global.BlueStacks3 && checkBoxIsWallpaperChangeAllowed.Checked)
-						{
-							checkBoxIsWallpaperTempHack.Enabled = true;
-							checkBoxIsWallpaperTempHack.Checked = Convert.ToBoolean(Info.IsPremium);
-						}
-						else
-						{
-							checkBoxIsWallpaperTempHack.Enabled = false;
-						}
+						checkBoxIsWallpaperTempHack.Enabled = true;
+						checkBoxIsWallpaperTempHack.Checked = Convert.ToBoolean(Info.IsPremium);
 					}
-				});
-			}
+					else
+					{
+						checkBoxIsWallpaperTempHack.Enabled = false;
+					}
+				}
+				if (Global.Instance.Refactoring)
+				{
+					Console.WriteLine(string.Concat("Event End", i, " Sender:", sender, " ", DateTime.UtcNow));
+				}
+			});
 		}
 
 		private void tabControlMain_SelectedIndexChanged(object sender, EventArgs e)
@@ -1403,6 +1361,41 @@ namespace BlueStacksTweaker5
 
 		public void LoadReady(object sender, EventArgs e)
 		{
+		}
+
+		private void LogBase_LogEvent_Standart(object sender, LogEventArgs e)
+		{
+			if (statusStrip == null)
+			{
+				return;
+			}
+			Action action = () =>
+			{
+				if (toolStripStatusLabelLog != null)
+				{
+					toolStripStatusLabelLog.Text = e.Message;
+					if (e.Message.Contains("True"))
+					{
+						toolStripStatusLabelLog.ForeColor = Color.Green;
+					}
+					else if (e.Message.Contains("False"))
+					{
+						toolStripStatusLabelLog.ForeColor = Color.Black;
+					}
+					else
+					{
+						toolStripStatusLabelLog.ForeColor = Color.Red;
+					}
+				}
+			};
+			if (base.InvokeRequired)
+			{
+				Invoke(action);
+			}
+			else
+			{
+				action();
+			}
 		}
 	}
 }
