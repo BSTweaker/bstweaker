@@ -96,7 +96,7 @@ namespace BlueStacksTweaker5
 				{
 					if (Load)
 					{
-						string LngText = string.Format(lng.Labels.NotSupport, "(" + bRegistryManager.Instance.Version + ")");
+						string LngText = string.Format(lng.Labels.NotSupport, "(" + RegistryManager.Instance.Version + ")");
 						FillControl(main.labelNotSupport, ref LngText, Load);
 					}
 				}

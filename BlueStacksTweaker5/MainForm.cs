@@ -80,20 +80,20 @@ namespace BlueStacksTweaker5
 			int num = bsMultis.IndexOf(new BsMulti(text, text));
 			if (num != -1)
 			{
-				BSTweakerReg.Oem = bsMultis[num].Oem;
+				RegistryManager.Oem = bsMultis[num].Oem;
 			}
 			else if (bsMultis.Count > 0)
 			{
-				BSTweakerReg.Oem = bsMultis[0].Oem;
+				RegistryManager.Oem = bsMultis[0].Oem;
 			}
-			BSTweakerReg.BlueStacksReg = "BlueStacks" + BSTweakerReg.Oem;
-			BSTweakerReg.BlueStacksGPReg = "BlueStacksGP" + BSTweakerReg.Oem;
+			BSTweakerReg.BlueStacksReg = "BlueStacks" + RegistryManager.Oem;
+			BSTweakerReg.BlueStacksGPReg = "BlueStacksGP" + RegistryManager.Oem;
 			string bluestack = P.FILE.EXE.Bluestacks;
 			if (Global.Instance.Refactoring)
 			{
 				Global.Instance.Debug = true;
 			}
-			if (!Global.Instance.Debug && string.IsNullOrEmpty(bRegistryManager.Instance.Version))
+			if (!Global.Instance.Debug && string.IsNullOrEmpty(RegistryManager.Instance.Version))
 			{
 				MessageBox.Show("BlueStacks not found (Registry)");
 				Application.Exit();
@@ -130,7 +130,7 @@ namespace BlueStacksTweaker5
 			}
 			if (!Global.Instance.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.60");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.70");
 			}
 			else
 			{
@@ -155,13 +155,13 @@ namespace BlueStacksTweaker5
 			};
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
-			string version = bRegistryManager.Instance.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60");
+			string version = RegistryManager.Instance.Version;
+			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Logs.D(S.Action.DEBUG, "Stage 07");
-			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60");
+			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70");
 			if (version.StartsWith("4.3"))
 			{
 				string[] array = version.Split('.');
@@ -175,11 +175,11 @@ namespace BlueStacksTweaker5
 					}
 				}
 			}
-			if (BSTweakerReg.Oem == Oems["BlueStacks 64-bit"])
+			if (RegistryManager.Oem == Oems["BlueStacks 64-bit"])
 			{
 				Global.BlueStacks64 = true;
 			}
-			if (BSTweakerReg.Oem == Oems["BlueStacks CN"])
+			if (RegistryManager.Oem == Oems["BlueStacks CN"])
 			{
 				tabControlMain.Controls.Remove(tabPageHelpers);
 				tabControlMain.Controls.Remove(tabPageRoot);
@@ -195,7 +195,7 @@ namespace BlueStacksTweaker5
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
 			}
-			if (version.StartsWith("4.6"))
+			if (version.StartsWith("4.6") | version.StartsWith("4.7"))
 			{
 				Global.BlueStacksAdbLocked = true;
 				Label label = labelGamingEdition;
@@ -222,7 +222,7 @@ namespace BlueStacksTweaker5
 			comboBoxOems.DataSource = bsMultis;
 			comboBoxOems.DisplayMember = "Name";
 			comboBoxOems.ValueMember = "";
-			comboBoxOems.SelectedIndex = bsMultis.IndexOf(new BsMulti("", BSTweakerReg.Oem));
+			comboBoxOems.SelectedIndex = bsMultis.IndexOf(new BsMulti("", RegistryManager.Oem));
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
 			if (Global.BlueStacks4Pre)
 			{
@@ -338,15 +338,15 @@ namespace BlueStacksTweaker5
 							TabConfig.Instance.TabPageConfig_Enter(sender, e);
 							TabUtils.Instance.TabPageUtils_Enter(sender, e);
 							TabFileCommander.Instance.TabPageFileCommander_Enter(sender, e);
+							LoadEnd("Debug", e);
 						});
-						Logs.L_3(S.Action.INFO, "Get Info", true);
 					}
 					catch (Exception e2)
 					{
 						Logs.E(S.Action.INFO, e2);
 					}
 				});
-				LoadEnd("Debug", e);
+				Logs.L_3(S.Action.INFO, "Get Info", true);
 			}
 			else
 			{
@@ -561,9 +561,10 @@ namespace BlueStacksTweaker5
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			string url = string.Format("http://127.0.0.1:{0}/", Global.Instance.CurrentInstance.BstAndroidPort);
-			string arguments = "ping";
-			new Http(url, arguments).Get();
+			string guid = Info.Guid;
+			Console.WriteLine(guid);
+			Console.WriteLine(Info.GetIMEI(guid));
+			Console.WriteLine(Info.GetSimSerialNumber(guid));
 		}
 
 		private void Gz_WorkCompleted(bool obj)
@@ -775,18 +776,6 @@ namespace BlueStacksTweaker5
 
 		private void buttonFree_Click(object sender, EventArgs e)
 		{
-			for (int i = 0; i < 100; i++)
-			{
-			}
-			using (FileStream fileStream = new FileStream("c:\\100\\1GB.txt", FileMode.Create))
-			{
-				byte[] buffer = new byte[1024];
-				new Random().NextBytes(buffer);
-				for (int j = 0; j < 1000000; j++)
-				{
-					fileStream.Write(buffer, 0, 1024);
-				}
-			}
 		}
 
 		private void labelPhoneDeviceModel_Click(object sender, EventArgs e)
@@ -819,7 +808,7 @@ namespace BlueStacksTweaker5
 
 		private void comboBoxOems_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			if (IsShown && BSTweakerReg.Oem != (comboBoxOems.SelectedValue as BsMulti).Oem)
+			if (IsShown && RegistryManager.Oem != (comboBoxOems.SelectedValue as BsMulti).Oem)
 			{
 				BSTweakerReg.WriteOem((comboBoxOems.SelectedValue as BsMulti).Oem);
 				RestartMeSmartly();
@@ -1356,11 +1345,12 @@ namespace BlueStacksTweaker5
 
 		public void LoadEnd(object sender, EventArgs e)
 		{
-			Logs.L_4("Ready", sender, Global.Instance.Sw.ElapsedMilliseconds, true);
+			Logs.L_3("Ready", sender, Global.Instance.Sw.ElapsedMilliseconds, true);
 		}
 
 		public void LoadReady(object sender, EventArgs e)
 		{
+			Logs.L_1("Ready", sender, true);
 		}
 
 		private void LogBase_LogEvent_Standart(object sender, LogEventArgs e)
@@ -1396,6 +1386,10 @@ namespace BlueStacksTweaker5
 			{
 				action();
 			}
+		}
+
+		private void button2_Click_1(object sender, EventArgs e)
+		{
 		}
 	}
 }

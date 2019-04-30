@@ -337,9 +337,9 @@ namespace bs
 					{
 						if (_bluestacks == null)
 						{
-							if (File.Exists(bRegistryManager.Instance.PartnerExePath))
+							if (File.Exists(RegistryManager.Instance.PartnerExePath))
 							{
-								_bluestacks = Path.GetFileName(bRegistryManager.Instance.PartnerExePath);
+								_bluestacks = Path.GetFileName(RegistryManager.Instance.PartnerExePath);
 							}
 							else
 							{

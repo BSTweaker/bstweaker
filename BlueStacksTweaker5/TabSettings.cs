@@ -58,25 +58,31 @@ namespace BlueStacksTweaker5
 			main.dataGridViewGUID.SelectionChanged += main.DataGridView_SelectionChanged;
 		}
 
-		private void Init()
+		private async void Init()
 		{
-			main.comboBoxPhones.DataSource = CellPhone.GetListPhones().Where((SubPhone c) => (!bRegistryManager.Instance.Version.StartsWith("4.")) ? (c.SDK == "19") : (c.SDK == "25")).ToList();
-			if ((main.comboBoxPhones.DataSource as List<SubPhone>).Count > 0)
+			await UniversalMethods.WorkerAsync(() =>
 			{
-				main.comboBoxPhones.SelectedItem = BSTweakerReg.ReadPhone();
-			}
-			main.comboBoxCountries.DataSource = CellPhone.GetListCountries();
-			if ((main.comboBoxCountries.DataSource as List<SubCountry>).Count > 0)
-			{
-				main.comboBoxCountries.SelectedItem = BSTweakerReg.ReadPhoneCountry();
-				SubCountry item = main.comboBoxCountries.SelectedValue as SubCountry;
-				main.comboBoxOperators.DataSource = CellPhone.GetListOperators().Where((SubOperator c) => c.CountryCode == item.CountryCode).ToList();
-				if ((main.comboBoxOperators.DataSource as List<SubOperator>).Count > 0)
+				main.InvokeEx(() =>
 				{
-					main.comboBoxOperators.SelectedItem = BSTweakerReg.ReadPhoneOperator();
-				}
-				main.comboBoxCountries.SelectedIndexChanged += ComboBoxCountries_SelectedIndexChanged;
-			}
+					main.comboBoxPhones.DataSource = CellPhone.GetListPhones().Where((SubPhone c) => (!RegistryManager.Instance.Version.StartsWith("4.")) ? (c.SDK == "19") : (c.SDK == "25")).ToList();
+					if ((main.comboBoxPhones.DataSource as List<SubPhone>).Count > 0)
+					{
+						main.comboBoxPhones.SelectedItem = BSTweakerReg.ReadPhone();
+					}
+					main.comboBoxCountries.DataSource = CellPhone.GetListCountries();
+					if ((main.comboBoxCountries.DataSource as List<SubCountry>).Count > 0)
+					{
+						main.comboBoxCountries.SelectedItem = BSTweakerReg.ReadPhoneCountry();
+						SubCountry item = main.comboBoxCountries.SelectedValue as SubCountry;
+						main.comboBoxOperators.DataSource = CellPhone.GetListOperators().Where((SubOperator c) => c.CountryCode == item.CountryCode).ToList();
+						if ((main.comboBoxOperators.DataSource as List<SubOperator>).Count > 0)
+						{
+							main.comboBoxOperators.SelectedItem = BSTweakerReg.ReadPhoneOperator();
+						}
+						main.comboBoxCountries.SelectedIndexChanged += ComboBoxCountries_SelectedIndexChanged;
+					}
+				});
+			});
 		}
 
 		public async void TabPageSettings_Enter(object sender, EventArgs e)
@@ -173,7 +179,7 @@ namespace BlueStacksTweaker5
 					return;
 				}
 				CellPhone cellPhone = new CellPhone(main.comboBoxPhones.SelectedValue as SubPhone, main.comboBoxCountries.SelectedValue as SubCountry, main.comboBoxOperators.SelectedValue as SubOperator);
-				string input = (bRegistryManager.Instance.Version.StartsWith("4.") ? Resources.bluestacks_prop_default_7_1 : Resources.bluestacks_prop_default_4_4);
+				string input = (RegistryManager.Instance.Version.StartsWith("4.") ? Resources.bluestacks_prop_default_7_1 : Resources.bluestacks_prop_default_4_4);
 				if (Global.BlueStacks64)
 				{
 					input = Resources.bluestacks_x64_prop_default_7_1;

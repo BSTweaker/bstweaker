@@ -53,22 +53,6 @@ namespace BlueStacksTweaker5
 			}
 		}
 
-		internal static void WorkerUniversal(DoWorkEventHandler MethodDoWork, RunWorkerCompletedEventHandler MethodRunWorkerCompleted, object ArgumentForRunWorker = null)
-		{
-			if (!Global.Worker.IsBusy)
-			{
-				Global.Worker = new BackgroundWorker
-				{
-					WorkerSupportsCancellation = true,
-					WorkerReportsProgress = true
-				};
-				Global.Worker.DoWork += MethodDoWork;
-				Global.Worker.RunWorkerCompleted += (RunWorkerCompletedEventHandler)Delegate.Combine(MethodRunWorkerCompleted, new RunWorkerCompletedEventHandler(workerEnd));
-				Global.Instance.WorkerBusy = true;
-				Global.Worker.RunWorkerAsync(ArgumentForRunWorker);
-			}
-		}
-
 		public static void workerEnd(object sender, RunWorkerCompletedEventArgs e)
 		{
 			Global.Instance.WorkerBusy = false;

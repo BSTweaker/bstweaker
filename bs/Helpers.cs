@@ -108,12 +108,12 @@ namespace bs
 			{
 				try
 				{
-					if (!File.Exists(Path.Combine(bRegistryManager.Instance.InstallDir, "app_icon.ico")) || !File.Exists(Path.Combine(bRegistryManager.Instance.InstallDir, "BlueStacks.ico")))
+					if (!File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, "app_icon.ico")) || !File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, "BlueStacks.ico")))
 					{
-						File.Copy(Path.Combine(bRegistryManager.Instance.InstallDir, "BlueStacks.ico"), Path.Combine(bRegistryManager.Instance.InstallDir, "app_icon.ico"), true);
+						File.Copy(Path.Combine(RegistryManager.Instance.InstallDir, "BlueStacks.ico"), Path.Combine(RegistryManager.Instance.InstallDir, "app_icon.ico"), true);
 					}
-					File.WriteAllBytes(Path.Combine(bRegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config), Resources.game_config);
-					bRegistryManager.Instance.InstallationType = "GamingEdition";
+					File.WriteAllBytes(Path.Combine(RegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config), Resources.game_config);
+					RegistryManager.Instance.InstallationType = "GamingEdition";
 					flag = true;
 				}
 				catch (Exception e)
@@ -123,12 +123,12 @@ namespace bs
 			}
 			else
 			{
-				bRegistryManager.Instance.InstallationType = "FullEdition";
+				RegistryManager.Instance.InstallationType = "FullEdition";
 				try
 				{
-					if (File.Exists(Path.Combine(bRegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config)))
+					if (File.Exists(Path.Combine(RegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config)))
 					{
-						File.Delete(Path.Combine(bRegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config));
+						File.Delete(Path.Combine(RegistryManager.Instance.ClientInstallDir, P.FILE.XML.Game_config));
 					}
 				}
 				catch (Exception e2)
@@ -282,7 +282,7 @@ namespace bs
 			try
 			{
 				byte[] input;
-				using (FileStream fileStream = new FileStream(Global.BlueStacks4Pre ? Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common) : bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Global.BlueStacks4Pre ? Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common) : RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -303,7 +303,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -348,7 +348,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -387,7 +387,7 @@ namespace bs
 			{
 				PromoDisableAccessACL();
 				byte[] input;
-				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -400,7 +400,7 @@ namespace bs
 					string replacement = "7A007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
 					text = regex.Replace(text, replacement, 1, match.Index);
 					byte[] array = Utils.StringToByteArray(text);
-					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array, 0, array.Length);
 					}
@@ -414,7 +414,7 @@ namespace bs
 						string replacement2 = "6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 						text = regex.Replace(text, replacement2, 1, match.Index);
 						byte[] array2 = Utils.StringToByteArray(text);
-						using (FileStream fileStream3 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+						using (FileStream fileStream3 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 						{
 							fileStream3.Write(array2, 0, array2.Length);
 						}
@@ -427,7 +427,7 @@ namespace bs
 					string replacement3 = "6D00610075006E006300680070006C0061007900";
 					text = regex.Replace(text, replacement3, 1, match.Index);
 					byte[] array3 = Utils.StringToByteArray(text);
-					using (FileStream fileStream4 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream4 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream4.Write(array3, 0, array3.Length);
 					}
@@ -447,7 +447,7 @@ namespace bs
 			{
 				PromoEnableAccessACL();
 				byte[] input;
-				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -460,7 +460,7 @@ namespace bs
 					string replacement = "61007000700073005F0041006E00640072006F00690064002E006A0073006F006E00";
 					text = regex.Replace(text, replacement, 1, match.Index);
 					byte[] array = Utils.StringToByteArray(text);
-					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array, 0, array.Length);
 					}
@@ -474,7 +474,7 @@ namespace bs
 						string replacement2 = "6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 						text = regex.Replace(text, replacement2, 1, match.Index);
 						byte[] array2 = Utils.StringToByteArray(text);
-						using (FileStream fileStream3 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+						using (FileStream fileStream3 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 						{
 							fileStream3.Write(array2, 0, array2.Length);
 						}
@@ -487,7 +487,7 @@ namespace bs
 					string replacement3 = "6C00610075006E006300680070006C0061007900";
 					text = regex.Replace(text, replacement3, 1, match.Index);
 					byte[] array3 = Utils.StringToByteArray(text);
-					using (FileStream fileStream4 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream4 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream4.Write(array3, 0, array3.Length);
 					}
@@ -507,7 +507,7 @@ namespace bs
 			try
 			{
 				byte[] input;
-				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -534,7 +534,7 @@ namespace bs
 			try
 			{
 				byte[] input;
-				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -557,7 +557,7 @@ namespace bs
 			{
 				Info.DownloadedUpdateFile = string.Empty;
 				byte[] input;
-				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -570,7 +570,7 @@ namespace bs
 					string replacement = "63006800650063006B002D007500700067007200610064006500";
 					input2 = regex.Replace(input2, replacement, 1, match.Index);
 					byte[] array = Utils.StringToByteArray(input2);
-					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array, 0, array.Length);
 					}
@@ -589,7 +589,7 @@ namespace bs
 			try
 			{
 				byte[] input;
-				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -602,7 +602,7 @@ namespace bs
 					string replacement = "63006800650063006B005F007500700067007200610064006500";
 					input2 = regex.Replace(input2, replacement, 1, match.Index);
 					byte[] array = Utils.StringToByteArray(input2);
-					using (FileStream fileStream2 = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
+					using (FileStream fileStream2 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
 					{
 						fileStream2.Write(array, 0, array.Length);
 					}
@@ -622,7 +622,7 @@ namespace bs
 			try
 			{
 				byte[] input;
-				using (FileStream fileStream = new FileStream(bRegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -659,7 +659,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -693,7 +693,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -728,7 +728,7 @@ namespace bs
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? bRegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{

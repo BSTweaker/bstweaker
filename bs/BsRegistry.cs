@@ -672,10 +672,10 @@ namespace bs
 					Logs.E(S.Action.READ, bsRegSummary.ToString(), e);
 				}
 			}
-			if (NeedLog)
+			if (bsRegSummary.RegPath != BSTweakerReg.PathToBSTweaker && NeedLog)
 			{
 				object obj2 = ((obj is string[]) ? string.Join(",", obj as string[]) : obj);
-				Logs.L_3(S.Action.READ, bsRegSummary.ToString(), obj2, !string.IsNullOrEmpty(obj2.ToString()));
+				Logs.L_1(S.Action.READ, bsRegSummary.ToString(), obj2, !string.IsNullOrEmpty(obj2.ToString()));
 			}
 			return obj;
 		}
@@ -723,7 +723,7 @@ namespace bs
 			}
 			if (needLog)
 			{
-				Logs.L_3(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
+				Logs.L_1(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
 			}
 			return flag;
 		}
@@ -752,7 +752,7 @@ namespace bs
 			catch
 			{
 			}
-			Logs.L_3(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
+			Logs.L_1(S.Action.READ, bsRegSummary.ToString(), flag, !string.IsNullOrEmpty(flag.ToString()));
 			return flag;
 		}
 
@@ -781,9 +781,9 @@ namespace bs
 				{
 					Logs.E(S.Action.WRITE, bsRegSummary.ToString(), e);
 				}
-				if (NeedLog)
+				if (bsRegSummary.RegPath != BSTweakerReg.PathToBSTweaker && NeedLog)
 				{
-					Logs.L_3(S.Action.WRITE, bsRegSummary.ToString(), value, flag);
+					Logs.L_1(S.Action.WRITE, bsRegSummary.ToString(), value, flag);
 				}
 			}
 			return flag;

@@ -505,13 +505,13 @@ namespace bs
 				{
 					try
 					{
-						string base64GuidString = bRegistryManager.Instance.Base64GuidString;
+						string base64GuidString = RegistryManager.Instance.Base64GuidString;
 						if (!string.IsNullOrEmpty(base64GuidString))
 						{
 							string text = Base64Decode(base64GuidString);
 							text = ((!Regex.Match(text, "\\{.*\\}").Success) ? (text + "\n{" + value + "}") : Regex.Replace(text, "{[\\s|\\S]*}", "{" + value + "}"));
 							string base64GuidString2 = Base64Encode(text);
-							bRegistryManager.Instance.Base64GuidString = base64GuidString2;
+							RegistryManager.Instance.Base64GuidString = base64GuidString2;
 						}
 					}
 					catch (Exception e)
@@ -785,12 +785,14 @@ namespace bs
 
 		public static List<BsGUID> GetBsGUIDInfoList()
 		{
-			return new List<BsGUID>
+			List<BsGUID> list = new List<BsGUID>();
+			if (!Global.BlueStacksAdbLocked)
 			{
-				new BsGUID(Lng.IMEI, Global.BlueStacksAdbLocked ? "" : GetIMEI(Guid)),
-				new BsGUID(Lng.ANDROID_ID, Global.BlueStacksAdbLocked ? "" : GetAndroidID(Guid)),
-				new BsGUID(Lng.WIFI_MAC, Global.BlueStacksAdbLocked ? "" : GetWiFiMAC(Guid))
-			};
+				list.Add(new BsGUID(Lng.IMEI, GetIMEI(Guid)));
+				list.Add(new BsGUID(Lng.ANDROID_ID, GetAndroidID(Guid)));
+				list.Add(new BsGUID(Lng.WIFI_MAC, GetWiFiMAC(Guid)));
+			}
+			return list;
 		}
 
 		public static string Base64Decode(string base64EncodedData)
@@ -844,11 +846,15 @@ namespace bs
 					for (int i = 0; i < array.Length; i++)
 					{
 						int num = 0xFF & array[i];
+						if (num <= 15)
+						{
+							text += "0";
+						}
 						if (i < 15)
 						{
 							stringBuilder.Append(Convert.ToByte(num % 10));
 						}
-						text += num.ToString("x2");
+						text += num.ToString("X2");
 					}
 				}
 				return stringBuilder.ToString();

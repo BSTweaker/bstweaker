@@ -85,7 +85,7 @@ namespace BlueStacksTweaker5
 			Helpers.RootRepair();
 		}
 
-		public static void UnlockRoot(Instance instance)
+		public void UnlockRoot(Instance instance)
 		{
 			bool flag = false;
 			Global.tokenSource = new CancellationTokenSource();
@@ -166,7 +166,7 @@ namespace BlueStacksTweaker5
 			Logs.L_4("Unlock", flag);
 		}
 
-		public static void LockRoot(Instance instance)
+		public void LockRoot(Instance instance)
 		{
 			bool flag = false;
 			Global.tokenSource = new CancellationTokenSource();
@@ -201,7 +201,7 @@ namespace BlueStacksTweaker5
 			});
 		}
 
-		public static void RootRconnect(Instance instance)
+		public void RootRconnect(Instance instance)
 		{
 			bool flag = false;
 			Bs.ForceKillAll();

@@ -592,7 +592,7 @@ namespace BlueStacksTweaker5
 
 		internal async void buttonManualSettingsPatch_Click(object sender, EventArgs e)
 		{
-			string sourceFileName = "framework." + bRegistryManager.Instance.Version + ".jar";
+			string sourceFileName = "framework." + RegistryManager.Instance.Version + ".jar";
 			if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, sourceFileName)))
 			{
 				MessageBox.Show(Path.Combine(P.DIR.Tweaker.Utils, sourceFileName) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);

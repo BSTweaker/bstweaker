@@ -143,7 +143,7 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				bRegistryManager.Instance.IsIncludeMachineGUID = 1;
+				RegistryManager.Instance.IsIncludeMachineGUID = 1;
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 				{
@@ -176,8 +176,8 @@ namespace bs
 			bool flag = false;
 			try
 			{
-				bRegistryManager.Instance.IsIncludeMachineGUID = 0;
-				bRegistryManager.Instance.Base64GuidString = "";
+				RegistryManager.Instance.IsIncludeMachineGUID = 0;
+				RegistryManager.Instance.Base64GuidString = "";
 				byte[] array;
 				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 				{

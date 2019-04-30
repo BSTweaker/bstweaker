@@ -41,7 +41,7 @@ namespace bs
 			{
 				new bBsStaticInfo(Lng.PROGRAM_DIR, Info.InstallDir),
 				new bBsStaticInfo(Lng.USERDATA_DIR, Info.DataDir),
-				new bBsStaticInfo(Lng.VERSION, bRegistryManager.Instance.Version),
+				new bBsStaticInfo(Lng.VERSION, RegistryManager.Instance.Version),
 				new bBsStaticInfo(Lng.CLIENT_VERSION, Info.ClientVersion)
 			};
 		}

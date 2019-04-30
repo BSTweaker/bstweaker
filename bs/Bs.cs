@@ -39,9 +39,9 @@ namespace bs
 			{
 				workingDirectory = Info.GM.InstallDir;
 			}
-			else if (File.Exists(bRegistryManager.Instance.PartnerExePath))
+			else if (File.Exists(RegistryManager.Instance.PartnerExePath))
 			{
-				workingDirectory = Path.GetDirectoryName(bRegistryManager.Instance.PartnerExePath);
+				workingDirectory = Path.GetDirectoryName(RegistryManager.Instance.PartnerExePath);
 			}
 			new Cmd(workingDirectory, P.FILE.EXE.Bluestacks, args).Run();
 		}

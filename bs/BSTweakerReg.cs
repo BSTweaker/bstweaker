@@ -7,8 +7,6 @@ namespace bs
 {
 	public static class BSTweakerReg
 	{
-		public static string Oem = "";
-
 		public static string BlueStacksAndroid = "Android";
 
 		public static string BlueStacksReg { get; set; }
@@ -23,7 +21,7 @@ namespace bs
 			}
 		}
 
-		private static string PathToBSTweaker
+		internal static string PathToBSTweaker
 		{
 			get
 			{
@@ -249,7 +247,7 @@ namespace bs
 
 		public static void WriteLastCheckUpdate(DateTime value)
 		{
-			BsRegistry.Write(LastCheckUpdate, value.ToString());
+			BsRegistry.Write(LastCheckUpdate, value.ToString(), false);
 		}
 
 		public static void WriteLastDirectoryLeft(string value)

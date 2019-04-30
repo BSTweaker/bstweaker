@@ -3,59 +3,59 @@ using Microsoft.Win32;
 
 namespace bs
 {
-	public class bRegistryManager
+	public class RegistryManager
 	{
-		private RegistryKey mAgentKey;
+		public static string Oem;
+
+		private int mAgentServerPort;
 
 		private RegistryKey mBaseKey;
 
-		private string mBaseKeyPath = "";
+		private string mBaseKeyPath;
 
-		private RegistryKey mCloudKey;
+		private RegistryKey mBTVFilterKey;
 
-		private string mCloudKeyPath = "";
+		private RegistryKey mBTVKey;
 
-		private RegistryKey mGMBaseKey;
+		private string mBTVKeyPath;
 
-		private string mGMBaseKeyPath = "";
-
-		private RegistryKey mGMConfigKey;
-
-		private string mGMConfigKeyPath = "";
-
-		private RegistryKey mGMFilterKey;
-
-		private RegistryKey mGMPreferencesKey;
-
-		private string mGMPreferencesKeyPath = "";
-
-		private RegistryKey mGMStatsKey;
-
-		private RegistryKey mGuestsKey;
+		private string mClientBaseKeyPath;
 
 		private RegistryKey mClientKey;
 
-		private string mClientBaseKeyPath = "";
+		private RegistryKey mGuestsKey;
+
+		private string mHost;
 
 		private RegistryKey mHostConfigKey;
 
-		private string mHostConfigKeyPath = "";
+		private string mHostConfigKeyPath;
 
-		private RegistryKey mLogRotatorKey;
+		private InstallationTypes mInstallationType;
 
-		private RegistryKey mLogRotatorServiceKey;
+		private bool mIsAdmin;
 
 		private RegistryKey mMonitorsKey;
 
-		private RegistryKey mUpdaterKey;
+		private int mPartnerServerPort;
 
-		private RegistryKey mUpdaterManifestKey;
+		public string mThemeName;
+
+		private static string mUPGRADE_TAG;
 
 		private RegistryKey mUserKey;
 
-		private static volatile bRegistryManager sInstance;
+		private string sCurrentEngine;
 
-		private static object syncRoot;
+		private string sInstallDir;
+
+		private static RegistryManager sInstance = null;
+
+		private static object sLock;
+
+		private string sVersion;
+
+		public const string UPGRADE_TAG_NEW = ".new";
 
 		private string version;
 
@@ -63,19 +63,19 @@ namespace bs
 
 		private string clientInstallDir;
 
-		public static bRegistryManager Instance
+		public static RegistryManager Instance
 		{
 			get
 			{
 				if (sInstance == null)
 				{
-					lock (syncRoot)
+					lock (sLock)
 					{
 						if (sInstance == null)
 						{
-							bRegistryManager obj = new bRegistryManager();
-							obj.Init();
-							sInstance = obj;
+							RegistryManager registryManager = new RegistryManager();
+							registryManager.Init();
+							sInstance = registryManager;
 						}
 					}
 				}
@@ -195,43 +195,43 @@ namespace bs
 			}
 		}
 
-		private bRegistryManager()
-		{
-		}
-
-		static bRegistryManager()
-		{
-			sInstance = null;
-			syncRoot = new object();
-			sInstance = null;
-		}
-
 		private void Init()
 		{
-			mBaseKeyPath = "Software\\BlueStacks" + BSTweakerReg.Oem;
-			mGMBaseKeyPath = mBaseKeyPath + "\\BlueStacksGameManager";
+			mBaseKeyPath = "Software\\BlueStacks" + Oem;
 			mHostConfigKeyPath = mBaseKeyPath + "\\Config";
 			mClientBaseKeyPath = mBaseKeyPath + "\\Client";
-			mCloudKeyPath = mBaseKeyPath + "Agent\\Cloud";
-			mGMConfigKeyPath = mBaseKeyPath + "\\BlueStacksGameManager\\Config";
-			mGMPreferencesKeyPath = mBaseKeyPath + "\\BlueStacksGameManager\\Preferences";
+			mBTVKeyPath = mBaseKeyPath + "\\BTV";
 			mBaseKey = InitKey(mBaseKeyPath);
-			mAgentKey = InitKey(mBaseKeyPath + "\\Agent");
-			mCloudKey = InitKey(mBaseKeyPath + "\\Agent\\Cloud");
-			mGMBaseKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager");
-			mGMConfigKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Config");
-			mGMFilterKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Filter");
-			mGMPreferencesKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Preferences");
-			mUserKey = InitKey(mBaseKeyPath + "\\User");
-			mGMStatsKey = InitKey(mBaseKeyPath + "\\BlueStacksGameManager\\Stats");
-			mHostConfigKey = InitKey(mBaseKeyPath + "\\Config");
+			mBTVKey = InitKey(mBaseKeyPath + "\\BTV");
+			mBTVFilterKey = InitKey(mBaseKeyPath + "\\BTV\\Filters");
 			mClientKey = InitKey(mBaseKeyPath + "\\Client");
+			mUserKey = InitKey(mBaseKeyPath + "\\User");
+			mHostConfigKey = InitKey(mBaseKeyPath + "\\Config");
 			mGuestsKey = InitKey(mBaseKeyPath + "\\Guests");
-			mLogRotatorKey = InitKey(mBaseKeyPath + "\\LogRotator");
-			mLogRotatorServiceKey = InitKey(mBaseKeyPath + "\\LogRotatorService");
 			mMonitorsKey = InitKey(mBaseKeyPath + "\\Monitors");
-			mUpdaterKey = InitKey(mBaseKeyPath + "\\Updater");
-			mUpdaterManifestKey = InitKey(mBaseKeyPath + "\\Updater\\Manifest");
+			if (mClientKey == null)
+			{
+				if (Utils.IsOs64Bit())
+				{
+					mClientKey = InitKey("Software\\Wow6432Node\\BlueStacksGP");
+				}
+				else
+				{
+					mClientKey = InitKey("Software\\BlueStacksGP");
+				}
+			}
+		}
+
+		private RegistryManager()
+		{
+		}
+
+		static RegistryManager()
+		{
+			Oem = "";
+			mUPGRADE_TAG = string.Empty;
+			sInstance = null;
+			sLock = new object();
 		}
 
 		private static RegistryKey InitKey(string keyName)

@@ -18,6 +18,9 @@ namespace bs
 		{
 			[DllImport("USER32.DLL")]
 			internal static extern bool SetForegroundWindow(IntPtr hWnd);
+
+			[DllImport("kernel32.dll", SetLastError = true)]
+			internal static extern bool IsWow64Process(IntPtr proc, ref bool isWow);
 		}
 
 		public sealed class JavaRnd
@@ -78,6 +81,22 @@ namespace bs
 				}
 				return Environment.GetFolderPath(Environment.SpecialFolder.System);
 			}
+		}
+
+		public static bool IsOs64Bit()
+		{
+			if (IntPtr.Size != 8 && (IntPtr.Size != 4 || !Is32BitProcessOn64BitProcessor()))
+			{
+				return false;
+			}
+			return true;
+		}
+
+		private static bool Is32BitProcessOn64BitProcessor()
+		{
+			bool isWow = false;
+			NativeMethods.IsWow64Process(Process.GetCurrentProcess().Handle, ref isWow);
+			return isWow;
 		}
 
 		public static void FirstInitializeForACChanger()
