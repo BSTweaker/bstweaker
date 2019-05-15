@@ -57,6 +57,10 @@ namespace bs
 
 		public const string UPGRADE_TAG_NEW = ".new";
 
+		private string dataDir;
+
+		private string installDir;
+
 		private string version;
 
 		private string partnerExePath;
@@ -91,10 +95,15 @@ namespace bs
 		{
 			get
 			{
-				return Read(ref mBaseKey, "DataDir", "");
+				if (dataDir == null)
+				{
+					dataDir = Read(ref mBaseKey, "DataDir", "");
+				}
+				return dataDir;
 			}
 			set
 			{
+				dataDir = value;
 				Write(ref mBaseKey, "DataDir", value);
 			}
 		}
@@ -103,11 +112,11 @@ namespace bs
 		{
 			get
 			{
-				return Read(ref mBaseKey, "InstallDir", "");
-			}
-			set
-			{
-				Write(ref mBaseKey, "InstallDir", value);
+				if (installDir == null)
+				{
+					installDir = Read(ref mBaseKey, "InstallDir", "");
+				}
+				return installDir;
 			}
 		}
 

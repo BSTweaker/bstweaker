@@ -48,12 +48,12 @@ namespace bs
 			get
 			{
 				HdUUIDState hdUUIDState = HdUUIDState.Error;
-				if (File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices)))
+				if (File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices)))
 				{
 					try
 					{
 						byte[] array;
-						using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
+						using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
 						{
 							array = new byte[fileStream.Length];
 							fileStream.Read(array, 0, (int)fileStream.Length);
@@ -76,12 +76,12 @@ namespace bs
 			get
 			{
 				HdUUIDState hdUUIDState = HdUUIDState.Error;
-				if (File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common)))
+				if (File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Common)))
 				{
 					try
 					{
 						byte[] array;
-						using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
+						using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 						{
 							array = new byte[fileStream.Length];
 							fileStream.Read(array, 0, (int)fileStream.Length);
@@ -111,7 +111,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -123,7 +123,7 @@ namespace bs
 				{
 					string replacement = "74797065" + match.Groups[1].Value + "20637370" + match.Groups[2].Value + "726F6475" + match.Groups[3].Value + "63745F67" + match.Groups[4].Value + "65745F55" + match.Groups[5].Value + "554944";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -145,7 +145,7 @@ namespace bs
 			{
 				RegistryManager.Instance.IsIncludeMachineGUID = 1;
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -156,7 +156,7 @@ namespace bs
 				{
 					string replacement = "530059005300540045004D005F0055005500490044";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -179,7 +179,7 @@ namespace bs
 				RegistryManager.Instance.IsIncludeMachineGUID = 0;
 				RegistryManager.Instance.Base64GuidString = "";
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -190,7 +190,7 @@ namespace bs
 				{
 					string replacement = "530059005300540045004D005F0047005500490044";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Common), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -211,7 +211,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -223,7 +223,7 @@ namespace bs
 				{
 					string replacement = "776D6963" + match.Groups[1].Value + "20637370" + match.Groups[2].Value + "726F6475" + match.Groups[3].Value + "63742067" + match.Groups[4].Value + "65742055" + match.Groups[5].Value + "554944";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}
@@ -244,7 +244,7 @@ namespace bs
 			try
 			{
 				byte[] array;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Open, FileAccess.Read))
 				{
 					array = new byte[fileStream.Length];
 					fileStream.Read(array, 0, (int)fileStream.Length);
@@ -256,7 +256,7 @@ namespace bs
 				{
 					string replacement = "74284704000A9C110A" + match.Groups[1].Value + "79284704000A9C110A" + match.Groups[2].Value + "70284704000A9C110A" + match.Groups[3].Value + "65284704000A9C110A" + match.Groups[4].Value + "5F284704000A9C110A" + match.Groups[5].Value + "5F284704000A9C110A";
 					byte[] array2 = Utils.StringToByteArray(regex.Replace(input, replacement, 1));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array2, 0, array2.Length);
 					}

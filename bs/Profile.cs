@@ -135,7 +135,7 @@ namespace bs
 			UUID = Info.Guid;
 			UserGUID = Info.UserGUID;
 			UserDefinedDir = Info.UserDefinedDir;
-			DataDir = Info.DataDir;
+			DataDir = RegistryManager.Instance.DataDir;
 			SharedFolder1 = Info.SharedFolder1;
 			SharedFolder3 = Info.SharedFolder3;
 			string text = BSTweakerReg.ReadPhone();
@@ -165,7 +165,7 @@ namespace bs
 				Info.Guid = UUID;
 				Info.UserGUID = UserGUID;
 				Info.UserDefinedDir = UserDefinedDir;
-				Info.DataDir = DataDir;
+				RegistryManager.Instance.DataDir = DataDir;
 				Info.LogDir = LogDir;
 				Info.Initrd = Initrd;
 				Info.Kernel = Kernel;

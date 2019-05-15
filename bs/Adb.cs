@@ -58,7 +58,7 @@ namespace bs
 		{
 			psi = new ProcessStartInfo
 			{
-				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb),
+				FileName = Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.Hd_Adb),
 				Arguments = string.Format("{0} {1} {2}", RealPhone ? "-d" : "-e", string.IsNullOrEmpty(SpecificDevice) ? "" : ("-s " + SpecificDevice), arguments),
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,

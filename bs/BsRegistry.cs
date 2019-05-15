@@ -9,53 +9,17 @@ namespace bs
 	{
 		public class BsRegSummary
 		{
-			private string regPath;
+			public string RegPath { get; set; }
 
-			private RegistryValueKind regKind;
+			public RegistryValueKind RegKind { get; set; }
 
-			private string regParameter;
-
-			public string RegPath
-			{
-				get
-				{
-					return regPath;
-				}
-				set
-				{
-					regPath = value;
-				}
-			}
-
-			public RegistryValueKind RegKind
-			{
-				get
-				{
-					return regKind;
-				}
-				set
-				{
-					regKind = value;
-				}
-			}
-
-			public string RegParameter
-			{
-				get
-				{
-					return regParameter;
-				}
-				set
-				{
-					regParameter = value;
-				}
-			}
+			public string RegParameter { get; set; }
 
 			public BsRegSummary(string regPath, string regParameter, RegistryValueKind regKind)
 			{
-				this.regPath = regPath;
-				this.regParameter = regParameter;
-				this.regKind = regKind;
+				RegPath = regPath;
+				RegParameter = regParameter;
+				RegKind = regKind;
 			}
 
 			public new string ToString()
@@ -257,22 +221,6 @@ namespace bs
 			get
 			{
 				return new BsRegSummary(Global.BlueStacks4Pre ? PATH_TO_BLUESTACKS : PATH_TO_BLUESTACKS_GP, "ClientVersion", RegistryValueKind.String);
-			}
-		}
-
-		internal static BsRegSummary INSTALL_DIR
-		{
-			get
-			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS, "InstallDir", RegistryValueKind.String);
-			}
-		}
-
-		internal static BsRegSummary DATA_DIR
-		{
-			get
-			{
-				return new BsRegSummary(PATH_TO_BLUESTACKS, "DataDir", RegistryValueKind.String);
 			}
 		}
 

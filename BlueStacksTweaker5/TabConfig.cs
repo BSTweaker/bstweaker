@@ -149,7 +149,7 @@ namespace BlueStacksTweaker5
 			bool flag = false;
 			try
 			{
-				DirectoryInfo directoryInfo = new DirectoryInfo(Info.DataDir);
+				DirectoryInfo directoryInfo = new DirectoryInfo(RegistryManager.Instance.DataDir);
 				Directory.CreateDirectory(NewDirectory);
 				FileSystem.CopyDirectory(directoryInfo.FullName, NewDirectory, UIOption.AllDialogs);
 				flag = true;
@@ -281,14 +281,14 @@ namespace BlueStacksTweaker5
 		private bool CreateAndroidOrig()
 		{
 			bool result = false;
-			string path = Path.Combine(P.DIR.BS.InstallDir, P.FILE.XML.Android_bstk_in);
+			string path = Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.XML.Android_bstk_in);
 			string empty = string.Empty;
 			if (File.Exists(path))
 			{
 				try
 				{
 					empty = File.ReadAllText(path);
-					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices));
+					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices));
 					empty = empty.Replace("@@BST_VM_MEMORY_SIZE@@", Info.RAM.ToString());
 					empty = empty.Replace("@@USER_PICTURES_FOLDER@@", string.Format("<SharedFolder name=\"Pictures\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder1));
 					empty = empty.Replace("@@USER_DOCUMENTS_FOLDER@@", string.Format("<SharedFolder name=\"Documents\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder3));
@@ -310,7 +310,7 @@ namespace BlueStacksTweaker5
 		{
 			bool flag = false;
 			string text = string.Empty;
-			string text2 = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr);
+			string text2 = Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.BstkVMMgr);
 			if (File.Exists(text2))
 			{
 				string arguments = "list vms";
@@ -335,7 +335,7 @@ namespace BlueStacksTweaker5
 		{
 			bool flag = false;
 			string text = string.Empty;
-			string text2 = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr);
+			string text2 = Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.BstkVMMgr);
 			if (File.Exists(text2))
 			{
 				string arguments = "list vms";

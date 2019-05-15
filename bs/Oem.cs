@@ -16,12 +16,12 @@ namespace bs
 
 		public Oem()
 		{
-			PathToOemCfg = Path.Combine(Info.DataDir, P.FILE.XML.Oem);
+			PathToOemCfg = Path.Combine(RegistryManager.Instance.DataDir, P.FILE.XML.Oem);
 		}
 
 		public Oem(string Name, bool AutoLoad = false)
 		{
-			PathToOemCfg = Path.Combine(Info.DataDir, P.FILE.XML.Oem);
+			PathToOemCfg = Path.Combine(RegistryManager.Instance.DataDir, P.FILE.XML.Oem);
 			this.Name = Name;
 			if (AutoLoad)
 			{

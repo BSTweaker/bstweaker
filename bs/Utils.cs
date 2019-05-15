@@ -546,7 +546,7 @@ namespace bs
 					new Adb("shell \"wget; " + Global.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
 				}
 				string text = string.Format("{0} {1} ", Adb.RealPhone ? "-d" : "-e", string.IsNullOrEmpty(Adb.SpecificDevice) ? "" : ("-s " + Adb.SpecificDevice));
-				new Cmd(P.DIR.BS.InstallDir, P.FILE.EXE.Hd_Adb, text + "shell").Run();
+				new Cmd(RegistryManager.Instance.InstallDir, P.FILE.EXE.Hd_Adb, text + "shell").Run();
 			}
 			catch (Exception e)
 			{

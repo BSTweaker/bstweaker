@@ -39,8 +39,8 @@ namespace bs
 		{
 			return new List<bBsStaticInfo>
 			{
-				new bBsStaticInfo(Lng.PROGRAM_DIR, Info.InstallDir),
-				new bBsStaticInfo(Lng.USERDATA_DIR, Info.DataDir),
+				new bBsStaticInfo(Lng.PROGRAM_DIR, RegistryManager.Instance.InstallDir),
+				new bBsStaticInfo(Lng.USERDATA_DIR, RegistryManager.Instance.DataDir),
 				new bBsStaticInfo(Lng.VERSION, RegistryManager.Instance.Version),
 				new bBsStaticInfo(Lng.CLIENT_VERSION, Info.ClientVersion)
 			};

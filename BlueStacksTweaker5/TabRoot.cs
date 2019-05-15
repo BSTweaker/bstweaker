@@ -103,7 +103,7 @@ namespace BlueStacksTweaker5
 				byte[] buffer = new byte[bufSize];
 				Task task = new Task(() =>
 				{
-					using (FileStream fileStream = new FileStream(Path.Combine(Info.DataDir, "Android", "Root.vdi"), FileMode.Open, FileAccess.Read))
+					using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.DataDir, "Android", "Root.vdi"), FileMode.Open, FileAccess.Read))
 					{
 						using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi"), FileMode.Create, FileAccess.Write))
 						{
@@ -116,7 +116,7 @@ namespace BlueStacksTweaker5
 				});
 				task.Start();
 				long totalSizeCopy = 0L;
-				long totalSizeOriginal = new FileInfo(Path.Combine(Info.DataDir, "Android", "Root.vdi")).Length;
+				long totalSizeOriginal = new FileInfo(Path.Combine(RegistryManager.Instance.DataDir, "Android", "Root.vdi")).Length;
 				Task.Factory.StartNew(() =>
 				{
 					while (!task.IsCompleted)
@@ -173,7 +173,7 @@ namespace BlueStacksTweaker5
 			CancellationToken token = Global.tokenSource.Token;
 			try
 			{
-				new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium " + Path.Combine(Info.DataDir, "Android", "Root.vdi"), Redirect.RedirectStandardError, token).RunWithReturnCode();
+				new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium " + Path.Combine(RegistryManager.Instance.DataDir, "Android", "Root.vdi"), Redirect.RedirectStandardError, token).RunWithReturnCode();
 				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
 				Thread.Sleep(100);
 				new VBox(" closemedium \"" + Path.Combine(P.DIR.BS.Android, "Root" + text + ".vdi") + "\" --delete", Redirect.RedirectStandardError, token).RunWithReturnCode("100%");

@@ -22,7 +22,7 @@ namespace bs
 
 		public static void Start(string args = null)
 		{
-			string workingDirectory = Info.InstallDir;
+			string workingDirectory = RegistryManager.Instance.InstallDir;
 			if (args.Equals("Android"))
 			{
 				args = null;
@@ -31,9 +31,9 @@ namespace bs
 			{
 				args = "-vmname " + args;
 			}
-			if (File.Exists(Path.Combine(Info.InstallDir, P.FILE.EXE.Bluestacks)))
+			if (File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.Bluestacks)))
 			{
-				workingDirectory = Info.InstallDir;
+				workingDirectory = RegistryManager.Instance.InstallDir;
 			}
 			else if (File.Exists(Path.Combine(Info.GM.InstallDir, P.FILE.EXE.Bluestacks)))
 			{

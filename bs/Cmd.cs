@@ -26,7 +26,7 @@ namespace bs
 		{
 			psi = new ProcessStartInfo
 			{
-				WorkingDirectory = Info.InstallDir,
+				WorkingDirectory = RegistryManager.Instance.InstallDir,
 				FileName = fileName,
 				Arguments = arguments,
 				CreateNoWindow = false,
@@ -41,7 +41,7 @@ namespace bs
 		{
 			psi = new ProcessStartInfo
 			{
-				WorkingDirectory = Info.InstallDir,
+				WorkingDirectory = RegistryManager.Instance.InstallDir,
 				FileName = fileName,
 				Arguments = arguments,
 				CreateNoWindow = false,
@@ -56,7 +56,7 @@ namespace bs
 		{
 			psi = new ProcessStartInfo
 			{
-				WorkingDirectory = Info.InstallDir,
+				WorkingDirectory = RegistryManager.Instance.InstallDir,
 				FileName = fileName,
 				CreateNoWindow = false,
 				RedirectStandardOutput = false,

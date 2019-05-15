@@ -166,9 +166,9 @@ namespace BlueStacksTweaker5
 
 		internal async void buttonUtilsCompressFull(object sender, EventArgs e)
 		{
-			if (!File.Exists(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr)))
+			if (!File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.BstkVMMgr)))
 			{
-				MessageBox.Show(Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+				MessageBox.Show(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.BstkVMMgr) + " is not exist.", "Critical warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
 				return;
 			}
 			main.gFormProgress = new FormProgress();
@@ -345,7 +345,7 @@ namespace BlueStacksTweaker5
 
 		internal void buttonOpenFolderBS(object sender, EventArgs e)
 		{
-			string dataDir = Info.DataDir;
+			string dataDir = RegistryManager.Instance.DataDir;
 			if (Directory.Exists(dataDir))
 			{
 				Process.Start(dataDir);
@@ -369,7 +369,7 @@ namespace BlueStacksTweaker5
 			try
 			{
 				byte[] input;
-				using (FileStream fileStream = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -379,7 +379,7 @@ namespace BlueStacksTweaker5
 				if (regex.Match(input2).Success)
 				{
 					byte[] array = Utils.StringToByteArray(regex.Replace(input2, replacement, 1));
-					using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Create, FileAccess.ReadWrite))
+					using (FileStream fileStream2 = new FileStream(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Frontend_UserControl), FileMode.Create, FileAccess.ReadWrite))
 					{
 						fileStream2.Write(array, 0, array.Length);
 					}
@@ -584,7 +584,7 @@ namespace BlueStacksTweaker5
 						flag = SetHdUuid(text, "6efd17fd-926c-4337-b9c7-63b2003c4ae4");
 					}
 				}
-				new VirtualBox("registervm \"" + Path.Combine(Info.DataDir, "Android", "Android.bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
+				new VirtualBox("registervm \"" + Path.Combine(RegistryManager.Instance.DataDir, "Android", "Android.bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 				if (Global.BlueStacks4Pre)
 				{
 					new VirtualBox("createmedium --filename  \"" + Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_0.vdi") + "\" --diffparent \"" + text + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
@@ -598,14 +598,14 @@ namespace BlueStacksTweaker5
 		private bool CreateAndroidOrig()
 		{
 			bool result = false;
-			string path = Path.Combine(P.DIR.BS.InstallDir, P.FILE.XML.Android_bstk_in);
+			string path = Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.XML.Android_bstk_in);
 			string empty = string.Empty;
 			if (File.Exists(path))
 			{
 				try
 				{
 					empty = File.ReadAllText(path);
-					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(P.DIR.BS.InstallDir, P.FILE.DLL.Hd_Plus_Devices));
+					empty = empty.Replace("@@HD_PLUS_DEVICES_DLL_PATH@@", Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.DLL.Hd_Plus_Devices));
 					empty = empty.Replace("@@BST_VM_MEMORY_SIZE@@", Info.RAM.ToString());
 					empty = empty.Replace("@@USER_PICTURES_FOLDER@@", string.Format("<SharedFolder name=\"Pictures\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder1));
 					empty = empty.Replace("@@USER_DOCUMENTS_FOLDER@@", string.Format("<SharedFolder name=\"Documents\" hostPath=\"{0}\" writable=\"true\" autoMount=\"false\" />", Info.SharedFolder3));

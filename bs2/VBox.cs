@@ -24,7 +24,7 @@ namespace bs2
 			_ps = new Process();
 			_psi = new ProcessStartInfo
 			{
-				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr),
+				FileName = Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.BstkVMMgr),
 				Arguments = arguments,
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,

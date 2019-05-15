@@ -81,27 +81,11 @@ namespace bs
 
 			public static class BS
 			{
-				public static string DataDir
-				{
-					get
-					{
-						return Info.DataDir;
-					}
-				}
-
-				public static string InstallDir
-				{
-					get
-					{
-						return Info.InstallDir;
-					}
-				}
-
 				public static string Android
 				{
 					get
 					{
-						return Path.Combine(Info.DataDir, BSTweakerReg.BlueStacksAndroid);
+						return Path.Combine(RegistryManager.Instance.DataDir, BSTweakerReg.BlueStacksAndroid);
 					}
 				}
 
@@ -109,23 +93,7 @@ namespace bs
 				{
 					get
 					{
-						return Path.Combine(Info.DataDir, "UserData", "SharedFolder");
-					}
-				}
-
-				public static string UserDefinedDir
-				{
-					get
-					{
-						return Info.UserDefinedDir;
-					}
-				}
-
-				public static string BsProfiles
-				{
-					get
-					{
-						return Path.Combine(Info.UserDefinedDir, "BS_PROFILES");
+						return Path.Combine(RegistryManager.Instance.DataDir, "UserData", "SharedFolder");
 					}
 				}
 			}

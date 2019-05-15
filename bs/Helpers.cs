@@ -108,7 +108,7 @@ namespace bs
 			{
 				try
 				{
-					if (!File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, "app_icon.ico")) || !File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, "BlueStacks.ico")))
+					if (!File.Exists(Path.Combine(RegistryManager.Instance.InstallDir, "app_icon.ico")))
 					{
 						File.Copy(Path.Combine(RegistryManager.Instance.InstallDir, "BlueStacks.ico"), Path.Combine(RegistryManager.Instance.InstallDir, "app_icon.ico"), true);
 					}

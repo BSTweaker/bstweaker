@@ -193,18 +193,6 @@ namespace bs
 			}
 		}
 
-		public static string InstallDir
-		{
-			get
-			{
-				return (string)BsRegistry.Read(BsRegistry.INSTALL_DIR, false);
-			}
-			set
-			{
-				BsRegistry.Write(BsRegistry.INSTALL_DIR, value);
-			}
-		}
-
 		public static string ClientInstallDir
 		{
 			get
@@ -234,18 +222,6 @@ namespace bs
 			get
 			{
 				return !string.IsNullOrEmpty((string)BsRegistry.Read(BsRegistry.SYSTEM_GUID));
-			}
-		}
-
-		public static string DataDir
-		{
-			get
-			{
-				return (string)BsRegistry.Read(BsRegistry.DATA_DIR, false);
-			}
-			set
-			{
-				BsRegistry.Write(BsRegistry.DATA_DIR, value);
 			}
 		}
 

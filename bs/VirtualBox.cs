@@ -24,7 +24,7 @@ namespace bs
 		{
 			psi = new ProcessStartInfo
 			{
-				FileName = Path.Combine(P.DIR.BS.InstallDir, P.FILE.EXE.BstkVMMgr),
+				FileName = Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.BstkVMMgr),
 				Arguments = arguments,
 				CreateNoWindow = true,
 				RedirectStandardOutput = true,
