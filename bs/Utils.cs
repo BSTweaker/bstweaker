@@ -21,6 +21,9 @@ namespace bs
 
 			[DllImport("kernel32.dll", SetLastError = true)]
 			internal static extern bool IsWow64Process(IntPtr proc, ref bool isWow);
+
+			[DllImport("Kernel32.dll", CharSet = CharSet.Unicode)]
+			internal static extern bool CreateHardLink(string lpFileName, string lpExistingFileName, IntPtr lpSecurityAttributes);
 		}
 
 		public sealed class JavaRnd
@@ -81,6 +84,11 @@ namespace bs
 				}
 				return Environment.GetFolderPath(Environment.SpecialFolder.System);
 			}
+		}
+
+		public static bool CreateHardLink(string fileName, string existingFileName)
+		{
+			return NativeMethods.CreateHardLink(fileName, existingFileName, IntPtr.Zero);
 		}
 
 		public static bool IsOs64Bit()
@@ -471,9 +479,10 @@ namespace bs
 					process.StartInfo.RedirectStandardOutput = true;
 					process.StartInfo.RedirectStandardError = true;
 					process.StartInfo.UseShellExecute = false;
-					process.StartInfo.StandardOutputEncoding = Encoding.GetEncoding(866);
+					process.StartInfo.StandardOutputEncoding = Encoding.UTF8;
+					process.StartInfo.StandardErrorEncoding = Encoding.UTF8;
 					process.Start();
-					result = process.StandardOutput.ReadToEnd().Trim();
+					result = process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim();
 				}
 			}
 			catch (Exception e)

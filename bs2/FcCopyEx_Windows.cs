@@ -134,7 +134,10 @@ namespace bs2
 				{
 					throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
 				}
-				if (!Utils.ProcessStartWithRedirectStandardOutput("cmd", string.Format("/C MKLINK /H \"{0}\" \"{1}\"", fileInfoEx_Windows.FullName, _from.FullName)).Contains("<<===>>") | !File.Exists(fileInfoEx_Windows.FullName))
+				using (new FileStream(_from.FullName, FileMode.Open, FileAccess.Read))
+				{
+				}
+				if (!Utils.CreateHardLink(fileInfoEx_Windows.FullName, _from.FullName) | !File.Exists(fileInfoEx_Windows.FullName))
 				{
 					throw new ExceptionWithCode(ReturnCode.Link_Error);
 				}
