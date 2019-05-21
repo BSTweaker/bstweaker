@@ -10,7 +10,9 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\bs\bs.csproj" />
+    <Reference Include="Ionic.Zip" HintPath="..\files\DLLs\Ionic.Zip.dll" />
     <Reference Include="System" />
+    <Reference Include="System.Core" />
     <Reference Include="System.Data" />
   </ItemGroup>
   <ItemGroup>

@@ -7,9 +7,9 @@ using System.Runtime.CompilerServices;
 
 namespace bs2.Properties
 {
-	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
-	[CompilerGenerated]
 	[DebuggerNonUserCode]
+	[CompilerGenerated]
+	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
 	internal class Resources
 	{
 		private static ResourceManager resourceMan;

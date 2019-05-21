@@ -70,9 +70,12 @@ namespace BlueStacksTweaker5
 			Helpers.Root(Convert.ToBoolean(((object[])e.Argument)[0].ToString()));
 		}
 
-		internal void buttonInstallSuperSu_Click(object sender, EventArgs e)
+		internal async void buttonInstallSuperSu_Click(object sender, EventArgs e)
 		{
-			Global.appSuperSu.Install();
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				Global.appSuperSu.Install();
+			});
 		}
 
 		internal void buttonOpenSuperSu_Click(object sender, EventArgs e)
@@ -80,9 +83,12 @@ namespace BlueStacksTweaker5
 			Global.appSuperSu.Open();
 		}
 
-		internal void buttonRepairSuperSu_Click(object sender, EventArgs e)
+		internal async void ButtonSuperSuUpdateBinary_Click(object sender, EventArgs e)
 		{
-			Helpers.RootRepair();
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				new SuperSu().SuperSuUpdateBinary();
+			});
 		}
 
 		public void UnlockRoot(Instance instance)

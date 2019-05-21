@@ -437,6 +437,14 @@ namespace bs
 				}
 			}
 
+			public static string Decompress
+			{
+				get
+				{
+					return "Decompress";
+				}
+			}
+
 			public static string Test
 			{
 				get
@@ -874,6 +882,14 @@ namespace bs
 				get
 				{
 					return "Root";
+				}
+			}
+
+			public static string SuUpdateBinary
+			{
+				get
+				{
+					return "Update Su Binary";
 				}
 			}
 

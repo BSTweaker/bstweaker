@@ -197,8 +197,7 @@ namespace BlueStacksTweaker5
 			this.buttonRootOn = new System.Windows.Forms.Button();
 			this.buttonInstallSuperSu = new System.Windows.Forms.Button();
 			this.buttonRootOff = new System.Windows.Forms.Button();
-			this.buttonRepairSuperSu = new System.Windows.Forms.Button();
-			this.buttonOpenSuperSu = new System.Windows.Forms.Button();
+			this.buttonSuperSuUpdateBinary = new System.Windows.Forms.Button();
 			this.groupBox11 = new System.Windows.Forms.GroupBox();
 			this.label2 = new System.Windows.Forms.Label();
 			this.labelStopBSForUseRoot = new System.Windows.Forms.Label();
@@ -397,7 +396,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Font = new System.Drawing.Font("Segoe UI Light", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(442, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(443, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -422,7 +421,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelBSTweaker.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelBSTweaker.LinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Name = "toolStripStatusLabelBSTweaker";
-			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(73, 17);
+			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(72, 17);
 			this.toolStripStatusLabelBSTweaker.Text = "bstweaker.tk";
 			this.toolStripStatusLabelBSTweaker.VisitedLinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Click += new System.EventHandler(toolStripStatusLabelBSTweaker_Click);
@@ -1895,8 +1894,7 @@ namespace BlueStacksTweaker5
 			this.groupBox12.Controls.Add(this.buttonRootOn);
 			this.groupBox12.Controls.Add(this.buttonInstallSuperSu);
 			this.groupBox12.Controls.Add(this.buttonRootOff);
-			this.groupBox12.Controls.Add(this.buttonRepairSuperSu);
-			this.groupBox12.Controls.Add(this.buttonOpenSuperSu);
+			this.groupBox12.Controls.Add(this.buttonSuperSuUpdateBinary);
 			this.groupBox12.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.groupBox12.Location = new System.Drawing.Point(336, 53);
 			this.groupBox12.Name = "groupBox12";
@@ -1953,11 +1951,11 @@ namespace BlueStacksTweaker5
 			this.buttonInstallSuperSu.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			this.buttonInstallSuperSu.Location = new System.Drawing.Point(135, 66);
 			this.buttonInstallSuperSu.Name = "buttonInstallSuperSu";
-			this.buttonInstallSuperSu.Size = new System.Drawing.Size(91, 41);
+			this.buttonInstallSuperSu.Size = new System.Drawing.Size(188, 41);
 			this.buttonInstallSuperSu.TabIndex = 13;
 			this.buttonInstallSuperSu.Tag = "";
 			this.buttonInstallSuperSu.Text = "Install SuperSu";
-			this.buttonInstallSuperSu.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+			this.buttonInstallSuperSu.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.buttonInstallSuperSu.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonInstallSuperSu.UseVisualStyleBackColor = true;
 			this.buttonInstallSuperSu.Click += new System.EventHandler(buttonInstallSuperSu_Click);
@@ -1976,36 +1974,22 @@ namespace BlueStacksTweaker5
 			this.buttonRootOff.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonRootOff.UseVisualStyleBackColor = true;
 			this.buttonRootOff.Click += new System.EventHandler(buttonRootOnOff_Click);
-			this.buttonRepairSuperSu.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-			this.buttonRepairSuperSu.Enabled = false;
-			this.buttonRepairSuperSu.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.buttonRepairSuperSu.Image = BlueStacksTweaker5.Properties.Resources.Shell;
-			this.buttonRepairSuperSu.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonRepairSuperSu.Location = new System.Drawing.Point(135, 130);
-			this.buttonRepairSuperSu.Name = "buttonRepairSuperSu";
-			this.buttonRepairSuperSu.Size = new System.Drawing.Size(91, 38);
-			this.buttonRepairSuperSu.TabIndex = 13;
-			this.buttonRepairSuperSu.Tag = "";
-			this.buttonRepairSuperSu.Text = "Repair SuperSu";
-			this.buttonRepairSuperSu.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonRepairSuperSu.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonRepairSuperSu.UseVisualStyleBackColor = true;
-			this.buttonRepairSuperSu.Click += new System.EventHandler(buttonRepairSuperSu_Click);
-			this.buttonOpenSuperSu.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-			this.buttonOpenSuperSu.Enabled = false;
-			this.buttonOpenSuperSu.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.buttonOpenSuperSu.Image = BlueStacksTweaker5.Properties.Resources.Shell;
-			this.buttonOpenSuperSu.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonOpenSuperSu.Location = new System.Drawing.Point(232, 66);
-			this.buttonOpenSuperSu.Name = "buttonOpenSuperSu";
-			this.buttonOpenSuperSu.Size = new System.Drawing.Size(91, 41);
-			this.buttonOpenSuperSu.TabIndex = 12;
-			this.buttonOpenSuperSu.Tag = "";
-			this.buttonOpenSuperSu.Text = "Open SuperSu";
-			this.buttonOpenSuperSu.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonOpenSuperSu.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonOpenSuperSu.UseVisualStyleBackColor = true;
-			this.buttonOpenSuperSu.Click += new System.EventHandler(buttonOpenSuperSu_Click);
+			this.buttonSuperSuUpdateBinary.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+			this.buttonSuperSuUpdateBinary.Enabled = false;
+			this.buttonSuperSuUpdateBinary.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
+			this.buttonSuperSuUpdateBinary.Image = BlueStacksTweaker5.Properties.Resources.Shell;
+			this.buttonSuperSuUpdateBinary.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+			this.buttonSuperSuUpdateBinary.Location = new System.Drawing.Point(135, 113);
+			this.buttonSuperSuUpdateBinary.Name = "buttonSuperSuUpdateBinary";
+			this.buttonSuperSuUpdateBinary.Size = new System.Drawing.Size(188, 38);
+			this.buttonSuperSuUpdateBinary.TabIndex = 13;
+			this.buttonSuperSuUpdateBinary.Tag = "";
+			this.buttonSuperSuUpdateBinary.Text = "Update Su Binary (2.79)";
+			this.buttonSuperSuUpdateBinary.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+			this.buttonSuperSuUpdateBinary.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+			this.buttonSuperSuUpdateBinary.UseVisualStyleBackColor = true;
+			this.buttonSuperSuUpdateBinary.Visible = false;
+			this.buttonSuperSuUpdateBinary.Click += new System.EventHandler(buttonSuperSuUpdateBinary_Click);
 			this.groupBox11.Controls.Add(this.label2);
 			this.groupBox11.Controls.Add(this.labelStopBSForUseRoot);
 			this.groupBox11.Controls.Add(this.buttonRootLock);
@@ -3320,11 +3304,9 @@ namespace BlueStacksTweaker5
 
 		private GroupBox groupBox9;
 
-		internal Button buttonRepairSuperSu;
+		internal Button buttonSuperSuUpdateBinary;
 
 		internal Button buttonInstallSuperSu;
-
-		internal Button buttonOpenSuperSu;
 
 		internal Button buttonRootUnlock;
 

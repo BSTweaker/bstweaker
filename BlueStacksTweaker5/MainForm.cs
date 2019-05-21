@@ -981,9 +981,9 @@ namespace BlueStacksTweaker5
 			TabRoot.Instance.buttonOpenSuperSu_Click(sender, e);
 		}
 
-		private void buttonRepairSuperSu_Click(object sender, EventArgs e)
+		private void buttonSuperSuUpdateBinary_Click(object sender, EventArgs e)
 		{
-			TabRoot.Instance.buttonRepairSuperSu_Click(sender, e);
+			TabRoot.Instance.ButtonSuperSuUpdateBinary_Click(sender, e);
 		}
 
 		private void buttonRootReconnect_Click(object sender, EventArgs e)
@@ -1194,7 +1194,6 @@ namespace BlueStacksTweaker5
 				}
 				if (tabControlMain.SelectedTab == tabPageRoot)
 				{
-					bool enabled;
 					if (Global.BlueStacks35 | Global.BlueStacks3N)
 					{
 						bool flag3 = Info.IsRootUnlocked == RootState.Unlocked;
@@ -1202,8 +1201,9 @@ namespace BlueStacksTweaker5
 						buttonRootUnlock.Enabled = !Global.Instance.IsBlueStacksRunning && !flag3;
 						buttonRootLock.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
 						Button button3 = buttonRootOn;
-						enabled = buttonRootOff.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						button3.Enabled = enabled;
+						button3.Enabled = buttonRootOff.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
+						buttonSuperSuUpdateBinary.Visible = Global.BlueStacks3N && !Global.BlueStacks64;
+						buttonSuperSuUpdateBinary.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
 						labelStopBSForUseRoot.Visible = Global.Instance.IsBlueStacksRunning && buttonRootUnlock.Visible;
 						buttonRootReconnect.Visible = Global.Instance.Debug;
 						buttonRootReconnect.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
@@ -1212,14 +1212,9 @@ namespace BlueStacksTweaker5
 					{
 						buttonRootUnlock.Enabled = !Global.Instance.IsBlueStacksRunning;
 						Button button4 = buttonRootOn;
-						enabled = buttonRootOff.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						button4.Enabled = enabled;
+						button4.Enabled = buttonRootOff.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
 					}
-					buttonRepairSuperSu.Visible = Global.Instance.Debug;
-					Button button5 = buttonRepairSuperSu;
-					Button button6 = buttonInstallSuperSu;
-					enabled = button6.Enabled = buttonOpenSuperSu.Enabled = buttonRootOn.Enabled;
-					button5.Enabled = enabled;
+					buttonInstallSuperSu.Enabled = buttonRootOn.Enabled;
 					labelStartBSForUseRoot.Visible = !Global.Instance.IsAdbConnected;
 				}
 				if (tabControlMain.SelectedTab == tabPageUtils)
@@ -1253,16 +1248,16 @@ namespace BlueStacksTweaker5
 					}
 					else
 					{
-						Button button7 = buttonDisableUpdaterUnPatch;
+						Button button5 = buttonDisableUpdaterUnPatch;
 						enabled = buttonDisableUpdaterPatch.Enabled = !Helpers.IsUpdaterDisabled_2;
-						button7.Enabled = !enabled;
+						button5.Enabled = !enabled;
 					}
-					Button button8 = buttonXposedPatch;
+					Button button6 = buttonXposedPatch;
 					enabled = buttonXposedUnPatch.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-					button8.Enabled = enabled;
-					Button button9 = buttonGoogleSigninRemove;
+					button6.Enabled = enabled;
+					Button button7 = buttonGoogleSigninRemove;
 					enabled = buttonGoogleSigninRestore.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-					button9.Enabled = enabled;
+					button7.Enabled = enabled;
 					labelStartBSForUseHelpers.Visible = !Global.Instance.IsAdbConnected;
 				}
 				if (tabControlMain.SelectedTab == tabPageFileCommander)
@@ -1270,18 +1265,18 @@ namespace BlueStacksTweaker5
 					buttonShell.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
 					buttonFCCopyLeft.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && dataGridViewFCLeft.RowCount > 0;
 					buttonFCCopyRight.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-					Button button10 = buttonFCUpRight;
-					Button button11 = buttonFCUpdateRight;
-					bool flag6 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.Instance.IsAdbConnected);
-					bool enabled = (button11.Enabled = flag6);
-					button10.Enabled = enabled;
+					Button button8 = buttonFCUpRight;
+					Button button9 = buttonFCUpdateRight;
+					bool flag9 = (toolStripMenuItemFCMakeFolderRight.Enabled = Global.Instance.IsAdbConnected);
+					bool enabled = (button9.Enabled = flag9);
+					button8.Enabled = enabled;
 					toolStripMenuItemFavouritesRight.Enabled = Global.Instance.IsAdbConnected;
 					toolStripMenuItemFCDeleteLeft.Enabled = dataGridViewFCLeft.RowCount > 0;
 					toolStripMenuItemFCDeleteRight.Enabled = Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
 					ToolStripMenuItem toolStripMenuItem = toolStripMenuItemFCRenameRight;
 					ToolStripMenuItem toolStripMenuItem2 = toolStripMenuItemFCChown;
-					flag6 = toolStripMenuItemFCChmod.Enabled = Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
-					enabled = toolStripMenuItem2.Enabled = flag6;
+					flag9 = toolStripMenuItemFCChmod.Enabled = Global.Instance.IsAdbConnected && dataGridViewFCRight.RowCount > 0;
+					enabled = toolStripMenuItem2.Enabled = flag9;
 					toolStripMenuItem.Enabled = enabled;
 				}
 				if (tabControlMain.SelectedTab == tabPageOem)

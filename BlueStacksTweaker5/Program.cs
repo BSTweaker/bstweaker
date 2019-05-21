@@ -16,7 +16,7 @@ namespace BlueStacksTweaker5
 		{
 			if (onlyInstance)
 			{
-				string[] array = new string[8] { "bs", "bs2", "Microsoft.Threading.Tasks", "Microsoft.Threading.Tasks.Extensions", "Microsoft.Threading.Tasks.Extensions.Desktop", "System.IO", "System.Runtime", "System.Threading.Tasks" };
+				string[] array = new string[9] { "bs", "bs2", "Ionic.Zip", "Microsoft.Threading.Tasks", "Microsoft.Threading.Tasks.Extensions", "Microsoft.Threading.Tasks.Extensions.Desktop", "System.IO", "System.Runtime", "System.Threading.Tasks" };
 				foreach (string text in array)
 				{
 					if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DLLs", text + ".dll")) && !File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, text + ".dll")))
