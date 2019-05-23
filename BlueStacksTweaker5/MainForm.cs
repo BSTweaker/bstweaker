@@ -1202,7 +1202,7 @@ namespace BlueStacksTweaker5
 						buttonRootLock.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
 						Button button3 = buttonRootOn;
 						button3.Enabled = buttonRootOff.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						buttonSuperSuUpdateBinary.Visible = Global.BlueStacks3N && !Global.BlueStacks64;
+						buttonSuperSuUpdateBinary.Visible = !Global.BlueStacks64;
 						buttonSuperSuUpdateBinary.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
 						labelStopBSForUseRoot.Visible = Global.Instance.IsBlueStacksRunning && buttonRootUnlock.Visible;
 						buttonRootReconnect.Visible = Global.Instance.Debug;

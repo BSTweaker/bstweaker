@@ -30,6 +30,8 @@ namespace bs2
 
 		public string SYSTEMLIB { get; private set; } = "/system/lib";
 
+		public string MKSH { get; private set; } = "/system/bin/sh";
+
 		private List<string> ChattrList
 		{
 			get
@@ -162,9 +164,10 @@ namespace bs2
 			{
 				throw new Exception("Link error." + text);
 			}
+			ch_con_ext(fileTo, null);
 		}
 
-		public void set_perm(int uid, int grp, string perm, string file)
+		public void set_perm(int uid, int grp, string perm, string file, string context)
 		{
 			string text = exec(string.Format("chown {0}.{1} {2}", uid, grp, file));
 			if (text.Contains("No such file"))
@@ -176,9 +179,10 @@ namespace bs2
 			{
 				throw new Exception("Permission error." + text);
 			}
+			ch_con_ext(file, context);
 		}
 
-		public void cp_perm(int uid, int grp, string perm, string fileSource, string fileTo)
+		public void cp_perm(int uid, int grp, string perm, string fileSource, string fileTo, string context = null)
 		{
 			exec("rm " + fileTo + " 2>/dev/null");
 			string text = exec("cp " + fileSource + " " + fileTo);
@@ -186,7 +190,16 @@ namespace bs2
 			{
 				throw new Exception("Copy error." + text);
 			}
-			set_perm(uid, grp, perm, fileTo);
+			set_perm(uid, grp, perm, fileTo, context);
+		}
+
+		public void ch_con_ext(string file, string context)
+		{
+			if (string.IsNullOrEmpty(context))
+			{
+				context = "u:object_r:system_file:s0";
+			}
+			exec("chcon " + context + " " + file);
 		}
 
 		public void UnlockAdb()
@@ -256,10 +269,15 @@ namespace bs2
 				{
 					mkdir("/system/bin/.ext");
 				}
-				set_perm(0, 0, "0777", "/system/bin/.ext");
+				set_perm(0, 0, "0777", "/system/bin/.ext", null);
 				cp_perm(0, 0, SUMOD, BIN + "/su", "/system/bin/.ext/.su");
 				cp_perm(0, 0, SUMOD, BIN + "/su", "/system/xbin/su");
 				cp_perm(0, 0, "0755", BIN + "/su", "/system/xbin/daemonsu");
+				if (SUGOTE)
+				{
+					cp_perm(0, 0, "0755", BIN + "/su", "/system/xbin/sugote", "u:object_r:zygote_exec:s0");
+					cp_perm(0, 0, "0755", MKSH ?? "", "/system/xbin/sugote-mksh");
+				}
 				if (SUPOLICY)
 				{
 					cp_perm(0, 0, "0755", BIN + "/supolicy", "/system/xbin/supolicy");
