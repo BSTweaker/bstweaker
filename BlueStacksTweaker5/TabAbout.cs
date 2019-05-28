@@ -59,7 +59,6 @@ namespace BlueStacksTweaker5
 					FormNewVersion formNewVersion = new FormNewVersion();
 					Label labelResultUpdate = main.labelResultUpdate;
 					labelResultUpdate.Text = formNewVersion.labelNewVersion.Text = Lng.NEW_VERSION;
-					formNewVersion.buttonGoTo.Text = main.buttonOpenFolderBS.Text;
 					formNewVersion.buttonClose.Text = main.buttonClose.Text;
 					formNewVersion.Text = "BSTweaker. " + Lng.NEW_VERSION;
 					formNewVersion.ShowDialog();

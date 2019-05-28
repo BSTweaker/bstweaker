@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using bs;
 
 namespace bs2
 {
@@ -23,7 +22,7 @@ namespace bs2
 
 		public bool IsExist()
 		{
-			return new Adb("shell \"" + Global.su0 + " stat \\\"" + base.FullName + "\\\" | grep Size \"", Adb.Redirect.RedirectStandardOutput).Run().Contains("Size");
+			return AdbTcp.Instance.SendMessage("stat \"" + base.FullName + "\" | grep Size", false).Contains("Size");
 		}
 
 		public FileInfoEx_Android(FileInfoEx_FolderFile_Enums type, string fullPath, string owner, string group, string attr)
@@ -48,7 +47,7 @@ namespace bs2
 		public void Chown(string owner, string group, bool recursive)
 		{
 			string text = (recursive ? "-R" : "");
-			new Adb("shell \"" + Global.su0 + " busybox chown " + text + " " + owner + "." + group + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			AdbTcp.Instance.SendMessage("busybox chown " + text + " " + owner + "." + group + " \"" + base.FullName + "\"", false);
 		}
 
 		public void Chown(string owner, string group)
@@ -58,20 +57,20 @@ namespace bs2
 
 		public void Chmod(string mode, bool recursive, bool dontSetExecute)
 		{
-			new Adb("shell \"" + Global.su0 + " chmod " + mode + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			AdbTcp.Instance.SendMessage("chmod " + mode + " \"" + base.FullName + "\"", false);
 			if (dontSetExecute)
 			{
 				string text = ((mode.Length == 4) ? mode.Substring(0, 1) : "");
 				text += mode.Substring(1).Replace("7", "6").Replace("5", "4")
 					.Replace("3", "2")
 					.Replace("1", "0");
-				new Adb("shell \"" + Global.su0 + " find \\\"" + base.FullName + "\\\" -type d -exec chmod " + mode + " {} \\; \"", Adb.Redirect.RedirectStandardOutput).Run();
-				new Adb("shell \"" + Global.su0 + " find \\\"" + base.FullName + "\\\" -type f -exec chmod " + text + " {} \\; \"", Adb.Redirect.RedirectStandardOutput).Run();
+				AdbTcp.Instance.SendMessage("find \"" + base.FullName + "\" -type d -exec chmod " + mode + " {} \\;");
+				AdbTcp.Instance.SendMessage("find \"" + base.FullName + "\" -type f -exec chmod " + text + " {} \\;");
 			}
 			else
 			{
 				string text2 = (recursive ? "-R" : "");
-				new Adb("shell \"" + Global.su0 + " busybox chmod " + text2 + " " + mode + " \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+				AdbTcp.Instance.SendMessage("busybox chmod " + text2 + " " + mode + " \"" + base.FullName + "\"");
 			}
 		}
 
@@ -87,18 +86,18 @@ namespace bs2
 
 		public void RenameTo(string newFullName)
 		{
-			new Adb("shell \"" + Global.su0 + " mv \\\"" + base.FullName + "\\\" \\\"" + newFullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			AdbTcp.Instance.SendMessage("mv \"" + base.FullName + "\" \"" + newFullName + "\"", false);
 		}
 
 		public override void Delete()
 		{
 			if (base.Type == FileInfoEx_FolderFile_Enums.Folder)
 			{
-				new Adb("shell \"" + Global.su0 + " rm -rf \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+				AdbTcp.Instance.SendMessage("rm -rf \"" + base.FullName + "\"", false);
 			}
 			else
 			{
-				new Adb("shell \"" + Global.su0 + " rm -f \\\"" + base.FullName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+				AdbTcp.Instance.SendMessage("rm -f \"" + base.FullName + "\"", false);
 			}
 		}
 
@@ -111,7 +110,7 @@ namespace bs2
 		{
 			string fullName = base.FullName;
 			List<string> list = new List<string> { Name };
-			string[] array = new Adb("shell \"" + Global.su0 + " du \\\"" + base.FullName + "\\\" | awk -F'\t' '{print $2}' \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
+			string[] array = AdbTcp.Instance.SendMessage("du \"" + base.FullName + "\" | awk -F'\t' '{print $2}'").Split('\r', '\n');
 			foreach (string text in array)
 			{
 				if (!string.IsNullOrEmpty(text) && text.Length > base.FullName.Length)

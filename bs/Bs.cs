@@ -6,20 +6,6 @@ namespace bs
 {
 	public class Bs
 	{
-		public static bool SoftReboot()
-		{
-			bool flag = Adb.AdbConnected() && new Adb("shell " + Global.su0 + " am restart", Adb.Redirect.RedirectStandardOutput).Run().Contains("Restart the system");
-			Logs.L_3(S.Action.Reboot, flag);
-			return flag;
-		}
-
-		public static bool HardReboot()
-		{
-			bool flag = Adb.AdbConnected() && string.IsNullOrEmpty(new Adb("reboot", Adb.Redirect.RedirectStandardOutput).Run());
-			Logs.L_3(S.Action.Reboot, flag);
-			return flag;
-		}
-
 		public static void Start(string args = null)
 		{
 			string workingDirectory = RegistryManager.Instance.InstallDir;

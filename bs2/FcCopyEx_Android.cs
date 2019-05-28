@@ -45,7 +45,7 @@ namespace bs2
 				List<string> subFolders = _from.GetSubFolders();
 				int result = 1;
 				int num = 0;
-				int.TryParse(new Adb("shell \"" + Global.su0 + " find \\\"" + _from.FullName + "\\\" -type f | wc -l \"", Adb.Redirect.RedirectStandardOutput).Run(), out result);
+				int.TryParse(AdbTcp.Instance.SendMessage("find \"" + _from.FullName + "\" -type f | wc -l"), out result);
 				foreach (string item in subFolders)
 				{
 					_token.ThrowIfCancellationRequested();
@@ -109,62 +109,66 @@ namespace bs2
 
 		public ReturnCode CopyFileToWindowsTo(FileInfoEx_Windows to)
 		{
-			ReturnCode returnCode = ReturnCode.Error;
-			try
+			ReturnCode returnCode = ReturnCode.OK;
+			if (_from.Length != FileCommander.Instance.GetFileSizeInWindows(to.FullName))
 			{
-				if (_from.Length > FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, to.GetPathRoot()))
+				try
 				{
-					throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
-				}
-				EventHandler<ProgressInfoEventArgs> eventHandler = this.CopyFile_A_ProgressChanged;
-				if (eventHandler != null)
-				{
-					eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
-				}
-				string text = ".tmp." + Utils.RandomHEX(6);
-				string fullName = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, text);
-				FileInfoEx_Windows fileInfoEx_Windows = new FileInfoEx_Windows(to.Type, fullName);
-				string fullPath = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, text);
-				FileInfoEx_Android to2 = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath)
-				{
-					Length = _from.Length
-				};
-				FcCopyEx_Android fcCopyEx_Android = new FcCopyEx_Android(_from, _token);
-				fcCopyEx_Android.CopyFile_A_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
-				{
-					progressInfo.FileName = _from.Name;
-					EventHandler<ProgressInfoEventArgs> eventHandler3 = this.CopyFile_A_ProgressChanged;
-					if (eventHandler3 != null)
+					returnCode = ReturnCode.Error;
+					if (_from.Length > FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Windows, to.GetPathRoot()))
 					{
-						eventHandler3(sender, progressInfo);
+						throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
 					}
-				};
-				returnCode = fcCopyEx_Android.CopyFileToAndroidTo(to2);
-				if (returnCode == ReturnCode.OK)
-				{
-					try
+					EventHandler<ProgressInfoEventArgs> eventHandler = this.CopyFile_A_ProgressChanged;
+					if (eventHandler != null)
 					{
-						if (File.Exists(fileInfoEx_Windows.FullName))
+						eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
+					}
+					string text = ".tmp." + Utils.RandomHEX(6);
+					string fullName = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, text);
+					FileInfoEx_Windows fileInfoEx_Windows = new FileInfoEx_Windows(to.Type, fullName);
+					string fullPath = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, text);
+					FileInfoEx_Android to2 = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath)
+					{
+						Length = _from.Length
+					};
+					FcCopyEx_Android fcCopyEx_Android = new FcCopyEx_Android(_from, _token);
+					fcCopyEx_Android.CopyFile_A_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
+					{
+						progressInfo.FileName = _from.Name;
+						EventHandler<ProgressInfoEventArgs> eventHandler3 = this.CopyFile_A_ProgressChanged;
+						if (eventHandler3 != null)
 						{
-							to.Delete();
-							File.Move(fileInfoEx_Windows.FullName, to.FullName);
+							eventHandler3(sender, progressInfo);
+						}
+					};
+					returnCode = fcCopyEx_Android.CopyFileToAndroidTo(to2);
+					if (returnCode == ReturnCode.OK)
+					{
+						try
+						{
+							if (File.Exists(fileInfoEx_Windows.FullName))
+							{
+								to.Delete();
+								File.Move(fileInfoEx_Windows.FullName, to.FullName);
+							}
+						}
+						catch (Exception e)
+						{
+							returnCode = ReturnCode.Error;
+							Logs.E(S.Action.MOVE, e);
 						}
 					}
-					catch (Exception e)
-					{
-						returnCode = ReturnCode.Error;
-						Logs.E(S.Action.MOVE, e);
-					}
+					fileInfoEx_Windows.Delete();
 				}
-				fileInfoEx_Windows.Delete();
-			}
-			catch (ExceptionWithCode exceptionWithCode)
-			{
-				returnCode = exceptionWithCode.ErrorCode;
-			}
-			catch (Exception e2)
-			{
-				Logs.E(S.Action.Copy, e2);
+				catch (ExceptionWithCode exceptionWithCode)
+				{
+					returnCode = exceptionWithCode.ErrorCode;
+				}
+				catch (Exception e2)
+				{
+					Logs.E(S.Action.Copy, e2);
+				}
 			}
 			Logs.L_5(S.Action.COPY, _from.Name, returnCode, returnCode == ReturnCode.OK);
 			EventHandler<ReturnCodeEventArgs> eventHandler2 = this.CopyFile_A_WorkCompleted;
@@ -187,7 +191,7 @@ namespace bs2
 				{
 					eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
 				}
-				task = Task<string>.Factory.StartNew(() => new Adb(string.Format("shell \"{0} dd bs={1} if=\\\"{2}\\\" of=\\\"{3}\\\" \"", Global.su0, Global.Instance.DDBlockSize, _from.FullName, to.FullName), Adb.Redirect.Both).Run(), _token);
+				task = Task<string>.Factory.StartNew(() => AdbTcp.Instance.SendMessage(string.Format("dd bs={0} if=\"{1}\" of=\"{2}\"", Global.Instance.DDBlockSize, _from.FullName, to.FullName)), _token);
 				while (!task.IsCompleted)
 				{
 					_token.ThrowIfCancellationRequested();
@@ -227,8 +231,8 @@ namespace bs2
 			}
 			catch (OperationCanceledException)
 			{
-				new Adb("shell \"" + Global.su0 + " kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-				new Adb("shell \"" + Global.su0 + " kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+				AdbTcp.Instance.SendMessage("kill -USR1 $(pgrep '^dd$')", false);
+				AdbTcp.Instance.SendMessage("kill -KILL $(pgrep '^dd$')", false);
 				if (task != null)
 				{
 					task.Wait();
@@ -268,8 +272,7 @@ namespace bs2
 					for (int i = 0; i <= countOfIteration; i++)
 					{
 						string arg = partition + "/Tmp/zero_" + i + "_" + Utils.RandomHEX(4);
-						string arguments = string.Format("shell \"{0} dd count=20 bs={1} if=/dev/zero of={2} \"", Global.su0, Global.Instance.DDBlockSize, arg);
-						answer = new Adb(arguments, Adb.Redirect.Both).Run();
+						answer = AdbTcp.Instance.SendMessage(string.Format("dd count=20 bs={0} if=/dev/zero of={1}", Global.Instance.DDBlockSize, arg));
 						if (answer.Contains("No space"))
 						{
 							result = ReturnCode.OK;
@@ -314,8 +317,8 @@ namespace bs2
 			{
 				Logs.E(S.Action.COMPRESS, e2);
 			}
-			answer = new Adb("shell \"" + Global.su0 + " kill -USR1 $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-			answer = new Adb("shell \"" + Global.su0 + " kill -KILL $(pgrep '^dd$') \"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
+			answer = AdbTcp.Instance.SendMessage("kill -USR1 $(pgrep '^dd$')", false);
+			answer = AdbTcp.Instance.SendMessage("kill -KILL $(pgrep '^dd$')", false);
 			return result;
 		}
 	}

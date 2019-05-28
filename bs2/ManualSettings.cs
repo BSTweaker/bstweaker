@@ -7,6 +7,16 @@ namespace bs2
 {
 	public class ManualSettings
 	{
+		private static readonly Lazy<ManualSettings> _lazy = new Lazy<ManualSettings>(() => new ManualSettings());
+
+		public static ManualSettings Instance
+		{
+			get
+			{
+				return _lazy.Value;
+			}
+		}
+
 		public string IMEI
 		{
 			get
@@ -34,27 +44,31 @@ namespace bs2
 			}
 		}
 
+		private ManualSettings()
+		{
+		}
+
 		private string getProp(string propName)
 		{
-			return new Adb("shell " + Global.su0 + " getprop " + propName, Adb.Redirect.RedirectStandardOutput).Run();
+			return AdbTcp.Instance.SendMessage("getprop " + propName);
 		}
 
 		private bool setProp(string cmd, string propName, string value)
 		{
-			string text = new Adb("shell \"" + Global.su0 + " cat /system/etc/init.sh | grep -c '" + propName + "'\"", Adb.Redirect.RedirectStandardOutput).Run();
+			string text = AdbTcp.Instance.SendMessage("cat /system/etc/init.sh | grep -c '" + propName + "'");
 			FileCommander.Instance.RemountSystem();
 			if (!(text == "0"))
 			{
 				if (!(text == "1"))
 				{
 				}
-				new Adb("shell \"" + Global.su0 + " sed -i 's/" + cmd + " " + propName + ".*/" + cmd + " " + propName + " " + value + "/g' /system/etc/init.sh\"", Adb.Redirect.RedirectStandardOutput).Run();
+				AdbTcp.Instance.SendMessage("sed -i 's/" + cmd + " " + propName + ".*/" + cmd + " " + propName + " " + value + "/g' /system/etc/init.sh");
 			}
 			else
 			{
-				new Adb("shell \"" + Global.su0 + " sed -i '1s/^/" + cmd + " " + propName + " " + value + "\n/' /system/etc/init.sh\"", Adb.Redirect.RedirectStandardOutput).Run();
+				AdbTcp.Instance.SendMessage("sed -i '1s/^/" + cmd + " " + propName + " " + value + "\n/' /system/etc/init.sh");
 			}
-			return string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " " + cmd + " " + propName + " " + value, Adb.Redirect.RedirectStandardOutput).Run());
+			return string.IsNullOrEmpty(AdbTcp.Instance.SendMessage(cmd + " " + propName + " " + value));
 		}
 
 		public bool FrameworkPatch(string sourceFileName)

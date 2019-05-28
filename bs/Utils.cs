@@ -539,30 +539,6 @@ namespace bs
 			return result;
 		}
 
-		public static void Shell()
-		{
-			try
-			{
-				if (Global.BlueStacksAdbLocked)
-				{
-					new Adb("shell \"" + Global.su0 + " sed -i 's/getprop,bugreport/getprop,shell,bugreport/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-					new Adb("shell " + Global.su0 + " mkdir -p /data/downloads/.tmp", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-					new Adb("shell " + Global.su0 + " touch /data/downloads/.tmp/.adbconnect", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-					new Adb("shell " + Global.su0 + " chown 1000.1000 /data/downloads/.tmp/.adbconnect", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-				}
-				if (Global.BlueStacksAdb35Locked)
-				{
-					new Adb("shell \"wget; " + Global.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd\"", Adb.Redirect.RedirectStandardOutput).RunWOLog();
-				}
-				string text = string.Format("{0} {1} ", Adb.RealPhone ? "-d" : "-e", string.IsNullOrEmpty(Adb.SpecificDevice) ? "" : ("-s " + Adb.SpecificDevice));
-				new Cmd(RegistryManager.Instance.InstallDir, P.FILE.EXE.Hd_Adb, text + "shell").Run();
-			}
-			catch (Exception e)
-			{
-				Logs.E("Shell", e);
-			}
-		}
-
 		public static byte[] StringToByteArray(string hex)
 		{
 			return Enumerable.Range(0, hex.Length).Where((int x) => x % 2 == 0).Select((int x) => Convert.ToByte(hex.Substring(x, 2), 16))
@@ -587,47 +563,6 @@ namespace bs
 				dataTable.Rows.Add(dataRow);
 			}
 			return dataTable;
-		}
-
-		public static bool SendText(string Text)
-		{
-			Text = Text.Replace("&", "\\&");
-			bool flag = true;
-			string[] array = Text.Split(' ', '\t');
-			for (int i = 0; i < array.Length; i++)
-			{
-				string text = array[i];
-				flag &= string.IsNullOrEmpty(new Adb("shell \"" + Global.su0 + " input text " + text + "\"", Adb.Redirect.RedirectStandardOutput).Run());
-				if (i < array.Length - 1)
-				{
-					flag &= SendKey("SPACE");
-				}
-				if (!flag)
-				{
-					break;
-				}
-			}
-			Logs.L_5(S.Action.SEND_TEXT, Text, flag);
-			return flag;
-		}
-
-		public static bool SendTap(int X, int Y, bool Invert)
-		{
-			int num = X;
-			int num2 = Y;
-			if (Invert)
-			{
-				num = Y;
-				num2 = new Resolution().Read().GuestWidth - X;
-			}
-			string text = new Adb("shell " + Global.su0 + " input tap " + num.ToString() + " " + num2.ToString(), Adb.Redirect.RedirectStandardOutput).Run();
-			Logs.L_5(S.Action.SEND_TEXT, text, string.IsNullOrEmpty(text));
-			return string.IsNullOrEmpty(text);
-		}
-
-		public static bool SendKey(string Keycode)
-		{
-			return string.IsNullOrEmpty(new Adb("shell " + Global.su0 + " input keyevent " + Keycode, Adb.Redirect.RedirectStandardOutput).Run());
 		}
 
 		public static string ConvertByteToStringByte(ref byte[] input)

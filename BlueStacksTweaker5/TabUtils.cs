@@ -58,7 +58,7 @@ namespace BlueStacksTweaker5
 			main.checkedListBoxCompress.BackColor = main.BackColor;
 		}
 
-		internal async void TabPageUtils_Enter(object sender, EventArgs e)
+		internal async Task TabPageUtils_Enter(object sender, EventArgs e)
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
@@ -460,13 +460,13 @@ namespace BlueStacksTweaker5
 
 		internal void buttonWipeData_Click(object sender, EventArgs e)
 		{
-			bool flag = new Adb("shell " + Global.su0 + " wipe data", Adb.Redirect.RedirectStandardOutput).RunWOLog().Contains("Done");
+			bool flag = AdbTcp.Instance.SendMessage("wipe data").Contains("Done");
 			Logs.L_4("Wipe Data", flag);
 		}
 
 		internal void buttonWipeSDCard_Click(object sender, EventArgs e)
 		{
-			bool flag = new Adb("shell " + Global.su0 + " newfs_msdos -F 32 -O android -c 8 /dev/block/vold/8:33", Adb.Redirect.RedirectStandardOutput).RunWOLog().Contains("4096");
+			bool flag = AdbTcp.Instance.SendMessage("newfs_msdos -F 32 -O android -c 8 /dev/block/vold/8:33").Contains("4096");
 			Logs.L_4("Wipe SDCard", flag);
 		}
 

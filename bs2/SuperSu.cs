@@ -95,7 +95,7 @@ namespace bs2
 		public SuperSu()
 		{
 			int result;
-			int.TryParse(new Adb("shell \"" + Global.su0 + " cat /system/build.prop | grep \"ro.build.version.sdk=\" | sed 's/ro.build.version.sdk=//'\"", Adb.Redirect.Both).Run(), out result);
+			int.TryParse(AdbTcp.Instance.SendMessage("cat /system/build.prop | grep \"ro.build.version.sdk=\" | sed 's/ro.build.version.sdk=//'"), out result);
 			API = result;
 			if (API >= 17)
 			{
@@ -122,12 +122,12 @@ namespace bs2
 
 		public string exec(string cmd)
 		{
-			return new Adb("shell \"" + Global.su0 + " " + cmd + "\"", Adb.Redirect.Both).Run();
+			return AdbTcp.Instance.SendMessage(cmd);
 		}
 
 		public string exec_nosu(string cmd)
 		{
-			return new Adb("shell \"" + cmd + "\"", Adb.Redirect.Both).Run();
+			return AdbTcp.Instance.SendMessageNoRoot(cmd);
 		}
 
 		public void RemoveOldFiles()
@@ -202,18 +202,11 @@ namespace bs2
 			exec("chcon " + context + " " + file);
 		}
 
-		public void UnlockAdb()
+		public void remount()
 		{
-			if (Global.BlueStacksAdbLocked)
+			if (exec("mount -o remount,rw /system").Contains("read-only"))
 			{
-				exec("sed -i 's/getprop,bugreport/getprop,shell,bugreport/' /data/downloads/.adbcmd");
-				exec("mkdir -p /data/downloads/.tmp");
-				exec("touch /data/downloads/.tmp/.adbconnect");
-				exec("chown 1000.1000 /data/downloads/.tmp/.adbconnect");
-			}
-			if (Global.BlueStacksAdb35Locked)
-			{
-				new Adb("shell \"wget; " + Global.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd\"", Adb.Redirect.Both).RunWOLog();
+				throw new Exception("read-only");
 			}
 		}
 
@@ -224,22 +217,22 @@ namespace bs2
 			try
 			{
 				Logs.L_5(S.Action.SuUpdateBinary, "Please wait", true);
-				if (!Adb.AdbConnected())
+				if (!AdbTcp.Instance.AdbConnected)
 				{
 					throw new Exception("adb connect");
 				}
-				UnlockAdb();
+				FileCommander.Instance.UnlockAdb();
 				if (API == 0)
 				{
 					throw new Exception("API");
 				}
-				if (exec("dumpsys package " + Global.appSuperSu.PackageName + " | grep versionName") != "versionName=2.79")
+				if (exec("dumpsys package " + Glob.Instance.AppSuperSu.PackageName + " | grep versionName") != "versionName=2.79")
 				{
 					throw new Exception("SuperSu 2.79 is not installed");
 				}
-				exec("pm clear " + Global.appSuperSu.PackageName);
+				exec("pm clear " + Glob.Instance.AppSuperSu.PackageName);
 				Logs.L_5(S.Action.SuUpdateBinary, "Please wait. Unzip files", true);
-				new Zip().ExtractDictionary(Global.appSuperSu.FullPath, Path.Combine(P.DIR.BS.SharedFolder, "tmpsu"), filesAssets);
+				new Zip().ExtractDictionary(Glob.Instance.AppSuperSu.FullPath, Path.Combine(P.DIR.BS.SharedFolder, "tmpsu"), filesAssets);
 				using (StreamWriter streamWriter = new StreamWriter(new FileStream(Path.Combine(P.DIR.BS.SharedFolder, "tmpsu", ".installed_su_daemon"), FileMode.Create, FileAccess.Write)))
 				{
 					streamWriter.WriteLine("1");
@@ -257,11 +250,7 @@ namespace bs2
 				{
 					Directory.Delete(Path.Combine(P.DIR.BS.SharedFolder, "tmpsu"), true);
 				}
-				text = exec("mount -o remount,rw /system");
-				if (text.Contains("read-only"))
-				{
-					throw new Exception("read-only");
-				}
+				remount();
 				Logs.L_5(S.Action.SuUpdateBinary, "Please wait. Remove old files", true);
 				RemoveOldFiles();
 				Logs.L_5(S.Action.SuUpdateBinary, "Please wait. Copy files", true);
@@ -325,6 +314,64 @@ namespace bs2
 				text = "Success";
 			}
 			Logs.L_5(S.Action.SuUpdateBinary, text, flag);
+			return flag;
+		}
+
+		public bool RootOn()
+		{
+			bool flag = false;
+			string text = "";
+			try
+			{
+				FileCommander.Instance.UnlockAdb();
+				if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)))
+				{
+					throw new Exception(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + " is not exist.");
+				}
+				remount();
+				File.Copy(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86), Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86), true);
+				string arg = string.Format("{0}/{1}", P.DIR.ANDROID_DIR.BstSharedFolder, P.FILE.SU_X86);
+				text = exec(string.Format("dd bs={0} if={1} of=/system/xbin/su", Global.Instance.DDBlockSize, arg));
+				if (File.Exists(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86)))
+				{
+					File.Delete(Path.Combine(P.DIR.BS.SharedFolder, P.FILE.SU_X86));
+				}
+				set_perm(0, 0, "06755", "/system/xbin/su", null);
+				text = exec_nosu("/system/xbin/su -c 'ls -l /system/xbin/su'");
+				flag = text.Contains("root");
+				if (flag)
+				{
+					text = "Success";
+				}
+			}
+			catch (Exception ex)
+			{
+				text = ex.Message;
+			}
+			Logs.L_5(S.Action.ROOT, S.Action.PATCH, text, flag);
+			return flag;
+		}
+
+		public bool RootOff()
+		{
+			bool flag = false;
+			string obj = "";
+			try
+			{
+				FileCommander.Instance.UnlockAdb();
+				remount();
+				exec("rm -f /system/xbin/su");
+				flag = !is_exists("/system/xbin/su");
+				if (flag)
+				{
+					obj = "Success";
+				}
+			}
+			catch (Exception ex)
+			{
+				obj = ex.Message;
+			}
+			Logs.L_5(S.Action.ROOT, S.Action.UNPATCH, obj, flag);
 			return flag;
 		}
 	}

@@ -15,11 +15,15 @@ namespace bs2
 			get
 			{
 				int num = (int)((Length > 0) ? (TransferredBytes * 100 / Length) : 0);
-				if (num <= 100)
+				if (num < 0)
 				{
-					return num;
+					num = 0;
 				}
-				return 100;
+				if (num > 100)
+				{
+					num = 100;
+				}
+				return num;
 			}
 		}
 

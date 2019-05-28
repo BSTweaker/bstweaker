@@ -73,7 +73,7 @@ namespace BlueStacksTweaker5
 			main.pictureBoxFavouriteRight.Click += PictureBoxFavouriteRight_Click;
 		}
 
-		internal async void TabPageFileCommander_Enter(object sender, EventArgs e)
+		internal async Task TabPageFileCommander_Enter(object sender, EventArgs e)
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
@@ -91,7 +91,7 @@ namespace BlueStacksTweaker5
 
 		internal void ButtonShell_Click(object sender, EventArgs e)
 		{
-			Utils.Shell();
+			FileCommander.Instance.Shell();
 		}
 
 		private void PictureBoxFavouriteRight_Click(object sender, EventArgs e)
@@ -326,31 +326,36 @@ namespace BlueStacksTweaker5
 			int num = 0;
 		}
 
-		private void DataGridViewFC_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+		private async void DataGridViewFC_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
 		{
-			DataGridView dataGridView = sender as DataGridView;
-			if (dataGridView.CurrentRow == null)
+			await UniversalMethods.WorkerAsync(() =>
 			{
-				return;
-			}
-			FileInfoEx fileInfoEx = dataGridView.CurrentRow.DataBoundItem as FileInfoEx;
-			if (fileInfoEx is FileInfoEx_Windows)
-			{
-				if (fileInfoEx.Type == FileInfoEx_FolderFile_Enums.Folder)
+				main.InvokeEx(() =>
 				{
-					CurrentPathFCLeft = (FileInfoEx_Windows)fileInfoEx;
-					FillFCLeft(sender, e);
-				}
-				else
-				{
-					new Cmd(fileInfoEx.FullName).Run();
-				}
-			}
-			if (fileInfoEx is FileInfoEx_Android && fileInfoEx.Type == FileInfoEx_FolderFile_Enums.Folder)
-			{
-				CurrentPathFCRight = (FileInfoEx_Android)fileInfoEx;
-				FillFCRight(sender, e);
-			}
+					DataGridView dataGridView = sender as DataGridView;
+					if (dataGridView.CurrentRow != null)
+					{
+						FileInfoEx fileInfoEx = dataGridView.CurrentRow.DataBoundItem as FileInfoEx;
+						if (fileInfoEx is FileInfoEx_Windows)
+						{
+							if (fileInfoEx.Type == FileInfoEx_FolderFile_Enums.Folder)
+							{
+								CurrentPathFCLeft = (FileInfoEx_Windows)fileInfoEx;
+								FillFCLeft(sender, e);
+							}
+							else
+							{
+								new Cmd(fileInfoEx.FullName).Run();
+							}
+						}
+						if (fileInfoEx is FileInfoEx_Android && fileInfoEx.Type == FileInfoEx_FolderFile_Enums.Folder)
+						{
+							CurrentPathFCRight = (FileInfoEx_Android)fileInfoEx;
+							FillFCRight(sender, e);
+						}
+					}
+				});
+			});
 		}
 
 		private void Dgv_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
@@ -519,6 +524,7 @@ namespace BlueStacksTweaker5
 					FCCreateFolderRight(main.gFormFolderFileDialog.textBoxFolderFileName.Text);
 				}
 			}
+			Global.Instance.UpdateEventDataStatus(this);
 		}
 
 		private void FCCreateFolderLeft(string FolderName)
@@ -584,6 +590,7 @@ namespace BlueStacksTweaker5
 				FillFCRight(new object(), new EventArgs());
 			}
 			RestoreIndex(dataGridView, rowIndex);
+			Global.Instance.UpdateEventDataStatus(this);
 		}
 
 		internal async void FCCopyRight(List<FileInfoEx_Android> listFileinfo)
@@ -633,24 +640,24 @@ namespace BlueStacksTweaker5
 					Logs.E(S.Action.Copy, e);
 				}
 			}
-			if (task == null)
+			if (task != null)
 			{
-				return;
-			}
-			await task.ContinueWith(r =>
-			{
-				main.InvokeEx(() =>
+				await task.ContinueWith(r =>
 				{
-					main.gFormProgress.Close();
-					DataGridView dataGridViewFCLeft = main.dataGridViewFCLeft;
-					FillFCLeft(new object(), new EventArgs());
-					int num = FCRowIndex(dataGridViewFCLeft, selectionFileName);
-					if (num != -1)
+					main.InvokeEx(() =>
 					{
-						dataGridViewFCLeft.CurrentCell = dataGridViewFCLeft.Rows[num].Cells["Name"];
-					}
+						main.gFormProgress.Close();
+						DataGridView dataGridViewFCLeft = main.dataGridViewFCLeft;
+						FillFCLeft(new object(), new EventArgs());
+						int num = FCRowIndex(dataGridViewFCLeft, selectionFileName);
+						if (num != -1)
+						{
+							dataGridViewFCLeft.CurrentCell = dataGridViewFCLeft.Rows[num].Cells["Name"];
+						}
+					});
 				});
-			});
+			}
+			Global.Instance.UpdateEventDataStatus(this);
 		}
 
 		internal async void FCCopyLeft(List<FileInfoEx_Windows> listFileinfo)
@@ -666,6 +673,7 @@ namespace BlueStacksTweaker5
 			CancellationToken token = Global.tokenSource.Token;
 			Task<ReturnCode> task = null;
 			string selectionFileName = "";
+			Global.Instance.Sw.Restart();
 			foreach (FileInfoEx_Windows item in listFileinfo)
 			{
 				if (token.IsCancellationRequested)
@@ -700,24 +708,25 @@ namespace BlueStacksTweaker5
 					Logs.E(S.Action.Copy, e);
 				}
 			}
-			if (task == null)
+			if (task != null)
 			{
-				return;
-			}
-			await task.ContinueWith(r =>
-			{
-				main.InvokeEx(() =>
+				await task.ContinueWith(r =>
 				{
-					main.gFormProgress.Close();
-					DataGridView dataGridViewFCRight = main.dataGridViewFCRight;
-					FillFCRight(new object(), new EventArgs());
-					int num = FCRowIndex(dataGridViewFCRight, selectionFileName);
-					if (num != -1)
+					main.InvokeEx(() =>
 					{
-						dataGridViewFCRight.CurrentCell = dataGridViewFCRight.Rows[num].Cells["Name"];
-					}
+						Console.WriteLine("Total time: " + Global.Instance.Sw.ElapsedMilliseconds);
+						main.gFormProgress.Close();
+						DataGridView dataGridViewFCRight = main.dataGridViewFCRight;
+						FillFCRight(new object(), new EventArgs());
+						int num = FCRowIndex(dataGridViewFCRight, selectionFileName);
+						if (num != -1)
+						{
+							dataGridViewFCRight.CurrentCell = dataGridViewFCRight.Rows[num].Cells["Name"];
+						}
+					});
 				});
-			});
+			}
+			Global.Instance.UpdateEventDataStatus(this);
 		}
 
 		private void FcCopy_CopyFile_ProgressTotalChanged(object sender, ProgressInfoTotalEventArgs progressInfo)
@@ -747,41 +756,55 @@ namespace BlueStacksTweaker5
 			});
 		}
 
-		internal void FCUpRight(object sender, EventArgs e)
+		internal async void FCUpRight(object sender, EventArgs e)
 		{
-			if (CurrentPathFCRight.FullName != "/")
+			if (CurrentPathFCRight.FullName == "/")
 			{
-				string name = new DirectoryInfo(CurrentPathFCRight.FullName).Name;
-				int num = CurrentPathFCRight.FullName.LastIndexOf("/");
-				string folder = "/";
-				if (num != 0)
-				{
-					folder = CurrentPathFCRight.FullName.Substring(0, CurrentPathFCRight.FullName.LastIndexOf("/", num));
-				}
-				CurrentPathFCRight = FcPanel.Instance.GetParentInfoAndroid(folder);
-				FillFCRight(sender, e);
-				int num2 = FCRowIndex(main.dataGridViewFCRight, name);
-				if (num2 != -1)
-				{
-					main.dataGridViewFCRight.CurrentCell = main.dataGridViewFCRight.Rows[num2].Cells["Name"];
-				}
+				return;
 			}
+			string currentDir = new DirectoryInfo(CurrentPathFCRight.FullName).Name;
+			int lastIndex = CurrentPathFCRight.FullName.LastIndexOf("/");
+			string upDir = "/";
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				main.InvokeEx(() =>
+				{
+					if (lastIndex != 0)
+					{
+						upDir = CurrentPathFCRight.FullName.Substring(0, CurrentPathFCRight.FullName.LastIndexOf("/", lastIndex));
+					}
+					CurrentPathFCRight = FcPanel.Instance.GetParentInfoAndroid(upDir);
+					FillFCRight(sender, e);
+					int num = FCRowIndex(main.dataGridViewFCRight, currentDir);
+					if (num != -1)
+					{
+						main.dataGridViewFCRight.CurrentCell = main.dataGridViewFCRight.Rows[num].Cells["Name"];
+					}
+				});
+			});
 		}
 
-		internal void FCUpLeft(object sender, EventArgs e)
+		internal async void FCUpLeft(object sender, EventArgs e)
 		{
-			string name = new DirectoryInfo(CurrentPathFCLeft.FullName).Name;
+			string currentDir = new DirectoryInfo(CurrentPathFCLeft.FullName).Name;
 			DirectoryInfo parent = Directory.GetParent(CurrentPathFCLeft.FullName);
-			if (parent != null)
+			if (parent == null)
 			{
-				CurrentPathFCLeft.FullName = parent.ToString();
-				FillFCLeft(sender, e);
-				int num = FCRowIndex(main.dataGridViewFCLeft, name);
-				if (num != -1)
-				{
-					main.dataGridViewFCLeft.CurrentCell = main.dataGridViewFCLeft.Rows[num].Cells["Name"];
-				}
+				return;
 			}
+			CurrentPathFCLeft.FullName = parent.ToString();
+			await UniversalMethods.WorkerAsync(() =>
+			{
+				main.InvokeEx(() =>
+				{
+					FillFCLeft(sender, e);
+					int num = FCRowIndex(main.dataGridViewFCLeft, currentDir);
+					if (num != -1)
+					{
+						main.dataGridViewFCLeft.CurrentCell = main.dataGridViewFCLeft.Rows[num].Cells["Name"];
+					}
+				});
+			});
 		}
 
 		internal void FillFCRight(object sender, EventArgs e)

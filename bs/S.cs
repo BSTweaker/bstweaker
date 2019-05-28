@@ -405,6 +405,14 @@ namespace bs
 				}
 			}
 
+			public static string FileSize
+			{
+				get
+				{
+					return "File Size";
+				}
+			}
+
 			public static string DoubleCheck
 			{
 				get
@@ -677,6 +685,14 @@ namespace bs
 				}
 			}
 
+			public static string ChangeGoogleAdv
+			{
+				get
+				{
+					return "Change google adv id";
+				}
+			}
+
 			public static string READ
 			{
 				get
@@ -754,6 +770,22 @@ namespace bs
 				get
 				{
 					return "Adb";
+				}
+			}
+
+			public static string AdbTcp
+			{
+				get
+				{
+					return "AdbTcp";
+				}
+			}
+
+			public static string AdbTcpConnect
+			{
+				get
+				{
+					return "AdbTcp connect";
 				}
 			}
 
@@ -1459,11 +1491,27 @@ namespace bs
 				}
 			}
 
-			public static string SETUPWIZARD
+			public static string Setupwizard
 			{
 				get
 				{
 					return "com.google.android.setupwizard";
+				}
+			}
+
+			public static string Home
+			{
+				get
+				{
+					return "com.bluestacks.home";
+				}
+			}
+
+			public static string Gamepophome
+			{
+				get
+				{
+					return "com.bluestacks.gamepophome";
 				}
 			}
 		}

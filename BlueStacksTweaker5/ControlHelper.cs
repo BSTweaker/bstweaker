@@ -9,7 +9,10 @@ namespace BlueStacksTweaker5
 		{
 			if (control.InvokeRequired)
 			{
-				control.Invoke(action);
+				if (control != null)
+				{
+					control.Invoke(action);
+				}
 			}
 			else
 			{

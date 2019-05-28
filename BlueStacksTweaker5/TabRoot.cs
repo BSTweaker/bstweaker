@@ -1,5 +1,4 @@
 using System;
-using System.ComponentModel;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -34,13 +33,20 @@ namespace BlueStacksTweaker5
 			main.LoadReady(GetType().Name, e);
 		}
 
-		internal void ButtonRoot_Click(object sender, EventArgs e)
+		internal async void ButtonRoot_Click(object sender, EventArgs e)
 		{
-			Instance instance = main.comboBoxInstance.SelectedValue as Instance;
-			UniversalMethods.WorkerUniversal(WorkerForButtonRoot_DoWork, new object[2]
+			bool onOff = Convert.ToBoolean((sender as Button).Tag);
+			await UniversalMethods.WorkerAsync(() =>
 			{
-				(sender as Button).Tag,
-				instance
+				SuperSu superSu = new SuperSu();
+				if (onOff)
+				{
+					superSu.RootOn();
+				}
+				else
+				{
+					superSu.RootOff();
+				}
 			});
 		}
 
@@ -65,22 +71,17 @@ namespace BlueStacksTweaker5
 			});
 		}
 
-		private void WorkerForButtonRoot_DoWork(object sender, DoWorkEventArgs e)
-		{
-			Helpers.Root(Convert.ToBoolean(((object[])e.Argument)[0].ToString()));
-		}
-
 		internal async void buttonInstallSuperSu_Click(object sender, EventArgs e)
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
-				Global.appSuperSu.Install();
+				Glob.Instance.AppSuperSu.Install();
 			});
 		}
 
 		internal void buttonOpenSuperSu_Click(object sender, EventArgs e)
 		{
-			Global.appSuperSu.Open();
+			Glob.Instance.AppSuperSu.Open();
 		}
 
 		internal async void ButtonSuperSuUpdateBinary_Click(object sender, EventArgs e)

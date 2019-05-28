@@ -16,6 +16,8 @@ namespace bs
 
 		private bool workerBusy;
 
+		private bool workerSummaryInfoBusy;
+
 		private bool isAdbConnected;
 
 		private bool isBlueStacksRunning;
@@ -27,8 +29,6 @@ namespace bs
 		public static int Y;
 
 		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
-
-		public static List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
 
 		public static Global Instance
 		{
@@ -54,6 +54,19 @@ namespace bs
 			{
 				workerBusy = value;
 				UpdateEventDataStatus("WorkerBusy" + WorkerBusy.ToString());
+			}
+		}
+
+		public bool WorkerSummaryInfoBusy
+		{
+			get
+			{
+				return workerSummaryInfoBusy;
+			}
+			set
+			{
+				workerSummaryInfoBusy = value;
+				UpdateEventDataStatus("WorkerSummaryInfoBusy" + WorkerSummaryInfoBusy.ToString());
 			}
 		}
 
@@ -129,13 +142,7 @@ namespace bs
 			}
 		}
 
-		public static App appSuperSu = new App
-		{
-			PackageName = "eu.chainfire.supersu",
-			ActivityName = ".MainActivity",
-			Name = "SuperSu",
-			FullPath = Path.Combine(P.DIR.Tweaker.Utils, "SuperSU_v2.79.apk")
-		};
+		public static List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
 
 		private static int autoCheck = 2;
 

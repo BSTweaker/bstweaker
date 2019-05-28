@@ -22,6 +22,35 @@ namespace bs2
 		{
 		}
 
+		public void Shell()
+		{
+			try
+			{
+				UnlockAdb();
+				string text = "-e -s " + AdbTcp.Instance.Device;
+				new Cmd(RegistryManager.Instance.InstallDir, P.FILE.EXE.Hd_Adb, text + " shell").Run();
+			}
+			catch (Exception e)
+			{
+				Logs.E("Shell", e);
+			}
+		}
+
+		public void UnlockAdb()
+		{
+			if (Global.BlueStacksAdbLocked)
+			{
+				AdbTcp.Instance.SendMessage("sed -i 's/getprop,bugreport/getprop,shell,bugreport/' /data/downloads/.adbcmd", false);
+				AdbTcp.Instance.SendMessage("mkdir -p /data/downloads/.tmp", false);
+				AdbTcp.Instance.SendMessage("touch /data/downloads/.tmp/.adbconnect", false);
+				AdbTcp.Instance.SendMessage("chown 1000.1000 /data/downloads/.tmp/.adbconnect", false);
+			}
+			if (Global.BlueStacksAdb35Locked)
+			{
+				AdbTcp.Instance.SendMessageNoRoot("wget; " + Global.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd");
+			}
+		}
+
 		public void CreateFolderWin(string fullFolderName)
 		{
 			try
@@ -37,16 +66,33 @@ namespace bs2
 		public string CreateFolderBS(string FullFolderName)
 		{
 			bool flag = false;
-			string text = new Adb("shell \"" + Global.su0 + " mkdir \\\"" + FullFolderName + "\\\" \"", Adb.Redirect.RedirectStandardOutput).Run();
+			string text = AdbTcp.Instance.SendMessage("mkdir -p \"" + FullFolderName + "\" 2>/dev/null", false);
 			flag = string.IsNullOrEmpty(text) || text.Contains("File exists");
 			Logs.L_5(S.Action.CREATE_FOLDER, FullFolderName, text, flag);
 			return text;
 		}
 
+		internal long GetFileSizeInWindows(string fullFileName)
+		{
+			long result = -1L;
+			try
+			{
+				if (File.Exists(fullFileName))
+				{
+					result = new FileInfo(fullFileName).Length;
+				}
+			}
+			catch (Exception e)
+			{
+				Logs.E(S.Action.FileSize, e);
+			}
+			return result;
+		}
+
 		internal long GetFileSizeInAndroid(string FileName)
 		{
-			long result = 0L;
-			string text = new Adb("shell \"" + Global.su0 + " stat \\\"" + FileName + "\\\" | grep Size \"", Adb.Redirect.RedirectStandardOutput).Run();
+			long result = -1L;
+			string text = AdbTcp.Instance.SendMessage("stat \"" + FileName + "\" | grep Size", false);
 			if (!text.Contains("No such file or directory"))
 			{
 				string pattern = "Size:[^0-9]{0,10}([0-9]{1,20}).*Blocks";
@@ -180,30 +226,21 @@ namespace bs2
 			return array2;
 		}
 
-		public long GetFreeSpace(FileInfoEx_WindowsAndroid_Enums windAndr, string pathRoot)
+		public long GetFreeSpace(FileInfoEx_WindowsAndroid_Enums windAndr, string path)
 		{
 			long num = 0L;
 			try
 			{
 				if (FileInfoEx_WindowsAndroid_Enums.Windows.Equals(windAndr))
 				{
-					num = new DriveInfo(pathRoot).AvailableFreeSpace;
+					num = new DriveInfo(path).AvailableFreeSpace;
 				}
 				else
 				{
-					string[] array = new Adb("shell \"" + Global.su0 + " df \\\"" + pathRoot + "\\\" | awk '{print $4'} \"", Adb.Redirect.RedirectStandardOutput).RunWOLog().Split('\r', '\n');
-					if (Global.BlueStacks3N)
-					{
-						if (array.Length >= 3)
-						{
-							num = ConvertKMGToBytes(array[2]);
-						}
-					}
-					else if (array.Length >= 4)
-					{
-						num = ConvertKMGToBytes(array[3]);
-					}
-					Logs.L_1("Free space", string.Format("{0}MB", num / 1024 / 1024));
+					string text = (Global.BlueStacks3N ? " | awk '{print $4'}" : (" | sed 's/" + path.Replace("/", "\\/") + "//' | awk '{print $3'}"));
+					string value = AdbTcp.Instance.SendMessage("df \"" + path + "\" | tail -n +2 " + text);
+					num = ConvertKMGToBytes(value);
+					Logs.L_0("Free space", string.Format("{0}MB", num / 1024 / 1024), true);
 				}
 			}
 			catch
@@ -223,18 +260,9 @@ namespace bs2
 				}
 				else
 				{
-					string[] array = new Adb("shell \"" + Global.su0 + " df " + path + " | awk '{print $2'} \"", Adb.Redirect.RedirectStandardOutput).Run().Split('\r', '\n');
-					if (Global.BlueStacks3N)
-					{
-						if (array.Length >= 3)
-						{
-							result = ConvertKMGToBytes(array[2]);
-						}
-					}
-					else if (array.Length >= 4)
-					{
-						result = ConvertKMGToBytes(array[3]);
-					}
+					string text = (Global.BlueStacks3N ? " | awk '{print $2'}" : (" | sed 's/" + path.Replace("/", "\\/") + "//' | awk '{print $1'}"));
+					string value = AdbTcp.Instance.SendMessage("df \"" + path + "\" | tail -n +2 " + text);
+					result = ConvertKMGToBytes(value);
 				}
 			}
 			catch
@@ -245,8 +273,8 @@ namespace bs2
 
 		public void RemountSystem()
 		{
-			new Adb("shell \"" + Global.su0 + " mount -o remount,rw / \"", Adb.Redirect.RedirectStandardOutput).Run();
-			new Adb("shell \"" + Global.su0 + " mount -o remount,rw /system \"", Adb.Redirect.RedirectStandardOutput).Run();
+			AdbTcp.Instance.SendMessage("mount -o remount,rw /");
+			AdbTcp.Instance.SendMessage("mount -o remount,rw /system");
 		}
 	}
 }

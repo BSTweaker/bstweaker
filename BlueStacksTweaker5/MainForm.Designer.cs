@@ -153,8 +153,6 @@ namespace BlueStacksTweaker5
 			this.buttonFindPatchMyAppsOnly = new System.Windows.Forms.Button();
 			this.checkBoxLogRotator = new System.Windows.Forms.CheckBox();
 			this.groupBoxCompress = new System.Windows.Forms.GroupBox();
-			this.buttonOpenFolderBS = new System.Windows.Forms.Button();
-			this.labelCopyRecommend = new System.Windows.Forms.Label();
 			this.listBoxCompressInfo = new System.Windows.Forms.ListBox();
 			this.checkedListBoxCompress = new System.Windows.Forms.CheckedListBox();
 			this.buttonUtilsCompressFull = new System.Windows.Forms.Button();
@@ -203,7 +201,6 @@ namespace BlueStacksTweaker5
 			this.labelStopBSForUseRoot = new System.Windows.Forms.Label();
 			this.buttonRootLock = new System.Windows.Forms.Button();
 			this.buttonRootUnlock = new System.Windows.Forms.Button();
-			this.buttonRootReconnect = new System.Windows.Forms.Button();
 			this.labelRootForBlueStacks = new System.Windows.Forms.Label();
 			this.tabPageConfig = new System.Windows.Forms.TabPage();
 			this.groupBoxConfig = new System.Windows.Forms.GroupBox();
@@ -396,7 +393,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Font = new System.Drawing.Font("Segoe UI Light", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(443, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(442, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -421,7 +418,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelBSTweaker.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelBSTweaker.LinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Name = "toolStripStatusLabelBSTweaker";
-			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(72, 17);
+			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(73, 17);
 			this.toolStripStatusLabelBSTweaker.Text = "bstweaker.tk";
 			this.toolStripStatusLabelBSTweaker.VisitedLinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Click += new System.EventHandler(toolStripStatusLabelBSTweaker_Click);
@@ -1458,8 +1455,6 @@ namespace BlueStacksTweaker5
 			this.checkBoxLogRotator.UseVisualStyleBackColor = false;
 			this.checkBoxLogRotator.CheckedChanged += new System.EventHandler(checkBoxOnOff_CheckedChanged);
 			this.checkBoxLogRotator.Click += new System.EventHandler(checkBoxLogRotator_Click);
-			this.groupBoxCompress.Controls.Add(this.buttonOpenFolderBS);
-			this.groupBoxCompress.Controls.Add(this.labelCopyRecommend);
 			this.groupBoxCompress.Controls.Add(this.listBoxCompressInfo);
 			this.groupBoxCompress.Controls.Add(this.checkedListBoxCompress);
 			this.groupBoxCompress.Controls.Add(this.buttonUtilsCompressFull);
@@ -1472,28 +1467,12 @@ namespace BlueStacksTweaker5
 			this.groupBoxCompress.TabIndex = 4;
 			this.groupBoxCompress.TabStop = false;
 			this.groupBoxCompress.Text = "Compress data";
-			this.buttonOpenFolderBS.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-			this.buttonOpenFolderBS.Image = BlueStacksTweaker5.Properties.Resources.Folder;
-			this.buttonOpenFolderBS.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonOpenFolderBS.Location = new System.Drawing.Point(178, 76);
-			this.buttonOpenFolderBS.Name = "buttonOpenFolderBS";
-			this.buttonOpenFolderBS.Size = new System.Drawing.Size(75, 50);
-			this.buttonOpenFolderBS.TabIndex = 10;
-			this.buttonOpenFolderBS.Text = "Go To";
-			this.buttonOpenFolderBS.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonOpenFolderBS.UseVisualStyleBackColor = true;
-			this.buttonOpenFolderBS.Click += new System.EventHandler(buttonOpenFolderBS_Click);
-			this.labelCopyRecommend.Location = new System.Drawing.Point(9, 76);
-			this.labelCopyRecommend.Name = "labelCopyRecommend";
-			this.labelCopyRecommend.Size = new System.Drawing.Size(121, 61);
-			this.labelCopyRecommend.TabIndex = 9;
-			this.labelCopyRecommend.Text = "Before start is recommended to make a copy of the folder \"Android\"";
 			this.listBoxCompressInfo.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.listBoxCompressInfo.FormattingEnabled = true;
 			this.listBoxCompressInfo.HorizontalScrollbar = true;
-			this.listBoxCompressInfo.Location = new System.Drawing.Point(6, 140);
+			this.listBoxCompressInfo.Location = new System.Drawing.Point(6, 75);
 			this.listBoxCompressInfo.Name = "listBoxCompressInfo";
-			this.listBoxCompressInfo.Size = new System.Drawing.Size(247, 82);
+			this.listBoxCompressInfo.Size = new System.Drawing.Size(247, 147);
 			this.listBoxCompressInfo.TabIndex = 8;
 			this.listBoxCompressInfo.Visible = false;
 			this.checkedListBoxCompress.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
@@ -1994,7 +1973,6 @@ namespace BlueStacksTweaker5
 			this.groupBox11.Controls.Add(this.labelStopBSForUseRoot);
 			this.groupBox11.Controls.Add(this.buttonRootLock);
 			this.groupBox11.Controls.Add(this.buttonRootUnlock);
-			this.groupBox11.Controls.Add(this.buttonRootReconnect);
 			this.groupBox11.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.groupBox11.Location = new System.Drawing.Point(3, 53);
 			this.groupBox11.Name = "groupBox11";
@@ -2047,20 +2025,6 @@ namespace BlueStacksTweaker5
 			this.buttonRootUnlock.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
 			this.buttonRootUnlock.UseVisualStyleBackColor = true;
 			this.buttonRootUnlock.Click += new System.EventHandler(buttonRootLockOnOff_Click);
-			this.buttonRootReconnect.Enabled = false;
-			this.buttonRootReconnect.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.buttonRootReconnect.Image = BlueStacksTweaker5.Properties.Resources.Shell;
-			this.buttonRootReconnect.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonRootReconnect.Location = new System.Drawing.Point(11, 130);
-			this.buttonRootReconnect.Name = "buttonRootReconnect";
-			this.buttonRootReconnect.Size = new System.Drawing.Size(91, 38);
-			this.buttonRootReconnect.TabIndex = 13;
-			this.buttonRootReconnect.Tag = "";
-			this.buttonRootReconnect.Text = "Reconnect Root_0.vdi";
-			this.buttonRootReconnect.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonRootReconnect.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonRootReconnect.UseVisualStyleBackColor = true;
-			this.buttonRootReconnect.Click += new System.EventHandler(buttonRootReconnect_Click);
 			this.tableLayoutPanel5.SetColumnSpan(this.labelRootForBlueStacks, 2);
 			this.labelRootForBlueStacks.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.labelRootForBlueStacks.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
@@ -3246,10 +3210,6 @@ namespace BlueStacksTweaker5
 
 		internal GroupBox groupBoxCompress;
 
-		public Button buttonOpenFolderBS;
-
-		internal Label labelCopyRecommend;
-
 		internal ListBox listBoxCompressInfo;
 
 		internal CheckedListBox checkedListBoxCompress;
@@ -3469,8 +3429,6 @@ namespace BlueStacksTweaker5
 		public DataGridView dataGridViewServices;
 
 		internal TabControl tabControlMain;
-
-		internal Button buttonRootReconnect;
 
 		private GroupBox groupBox11;
 

@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using bs;
 using bs2;
@@ -43,7 +44,7 @@ namespace BlueStacksTweaker5
 			main.dataGridViewProfiles.SelectionChanged += DataGridViewProfiles_SelectionChanged;
 		}
 
-		internal async void TabPageConfig_Enter(object sender, EventArgs e)
+		internal async Task TabPageConfig_Enter(object sender, EventArgs e)
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
@@ -87,9 +88,9 @@ namespace BlueStacksTweaker5
 			buttonDialogOk.Top = form.buttonDialogCancel.Top = form.Size.Height - 70;
 		}
 
-		internal void ButtonProfileCreate_Click(object sender, EventArgs e)
+		internal async void ButtonProfileCreate_Click(object sender, EventArgs e)
 		{
-			bool flag = false;
+			bool result = false;
 			try
 			{
 				if (!Bs.ForceKillAll())
@@ -132,15 +133,15 @@ namespace BlueStacksTweaker5
 					Directory.CreateDirectory(P.DIR.Tweaker.Profiles);
 					profile.DataDir = Path.Combine(Info.UserDefinedDir, text2);
 					Serialize.SaveClass<Profile>(profile, fileName);
-					TabPageConfig_Enter(sender, e);
-					flag = true;
+					await TabPageConfig_Enter(sender, e);
+					result = true;
 				}
 			}
 			catch (Exception e2)
 			{
 				Logs.E(S.Action.CREATE_PROFILE, e2);
 			}
-			Logs.L_4(S.Action.CREATE_PROFILE, flag);
+			Logs.L_4(S.Action.CREATE_PROFILE, result);
 			DataGridViewProfiles_SelectionChanged(sender, e);
 		}
 
@@ -503,7 +504,7 @@ namespace BlueStacksTweaker5
 			Logs.L_4(S.Action.RESOLUTION, string.Format("{0}x{1}", (int)main.numericUpDownGuestWidth.Value, (int)main.numericUpDownGuestHeight.Value), flag);
 		}
 
-		internal void ButtonProfileDelete_Click(object sender, EventArgs e)
+		internal async void ButtonProfileDelete_Click(object sender, EventArgs e)
 		{
 			bool flag = false;
 			try
@@ -531,7 +532,7 @@ namespace BlueStacksTweaker5
 			Logs.L_5(S.Action.DELETE_PROFILE, flag);
 			if (flag)
 			{
-				TabPageConfig_Enter(sender, e);
+				await TabPageConfig_Enter(sender, e);
 			}
 		}
 
@@ -563,18 +564,18 @@ namespace BlueStacksTweaker5
 			string text2 = main.maskedTextBoxAndroidId.Text;
 			if (!string.IsNullOrEmpty(text))
 			{
-				new ManualSettings().IMEI = text;
+				ManualSettings.Instance.IMEI = text;
 			}
 			if (!string.IsNullOrEmpty(text2))
 			{
-				new ManualSettings().AndroidId = text2;
+				ManualSettings.Instance.AndroidId = text2;
 			}
 		}
 
 		internal void buttonManualSettingsRead_Click(object sender, EventArgs e)
 		{
-			string iMEI = new ManualSettings().IMEI;
-			string androidId = new ManualSettings().AndroidId;
+			string iMEI = ManualSettings.Instance.IMEI;
+			string androidId = ManualSettings.Instance.AndroidId;
 			if (string.IsNullOrEmpty(iMEI))
 			{
 				iMEI = Info.GetIMEI(Info.Guid);
@@ -605,7 +606,7 @@ namespace BlueStacksTweaker5
 			}
 			await UniversalMethods.WorkerAsync(() =>
 			{
-				new ManualSettings().FrameworkPatch(sourceFileName);
+				ManualSettings.Instance.FrameworkPatch(sourceFileName);
 			});
 		}
 

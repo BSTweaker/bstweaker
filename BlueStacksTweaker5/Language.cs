@@ -84,7 +84,6 @@ namespace BlueStacksTweaker5
 				FillControl(main.labelRootForBlueStacks, ref lng.Labels.RootForBlueStacks, Load);
 				FillControl(main.labelDisableAutoupdater, ref lng.Labels.DisableUpdater, Load);
 				FillControl(main.labelDPI, ref lng.Labels.DPI, Load);
-				FillControl(main.labelCopyRecommend, ref lng.Labels.CopyRecommend, Load);
 				FillControl(main.labelDisableLogRotatorSvc, ref lng.Labels.DisableLogRotatorSvc, Load);
 				FillControl(main.labelRemoveAppCenter, ref lng.Labels.RemoveAppCenter, Load);
 				FillControl(main.labelAreWebTabsVisible, ref lng.Labels.AppCenter, Load);
@@ -161,7 +160,6 @@ namespace BlueStacksTweaker5
 				FillControl(main.buttonGoogleAdvIDChange, ref lng.Buttons.Change, Load);
 				FillControl(main.buttonGUIDRandom, ref lng.Buttons.Random, Load);
 				FillControl(main.buttonOpenPhones, ref lng.Buttons.OpenFolder, Load);
-				FillControl(main.buttonOpenFolderBS, ref lng.Buttons.GoTo, Load);
 				FillControl(main.buttonProfileLoad, ref lng.Buttons.ProfileLoad, Load);
 				FillControl(main.buttonProfileCreate, ref lng.Buttons.ProfileCreate, Load);
 				FillControl(main.buttonProfileDelete, ref lng.Buttons.ProfileDelete, Load);

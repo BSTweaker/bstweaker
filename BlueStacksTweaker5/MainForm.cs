@@ -130,7 +130,7 @@ namespace BlueStacksTweaker5
 			}
 			if (!Global.Instance.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.80");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.90");
 			}
 			else
 			{
@@ -156,12 +156,12 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = RegistryManager.Instance.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80");
+			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
 			Logs.D(S.Action.DEBUG, "Stage 07");
-			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | version.StartsWith("4.20.") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80");
+			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | Global.BlueStacks4Pre;
 			if (version.StartsWith("4.3"))
 			{
 				string[] array = version.Split('.');
@@ -195,7 +195,7 @@ namespace BlueStacksTweaker5
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
 			}
-			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8"))
+			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9"))
 			{
 				Global.BlueStacksAdbLocked = true;
 				Label label = labelGamingEdition;
@@ -233,7 +233,6 @@ namespace BlueStacksTweaker5
 				checkedListBoxCompress.Items.RemoveAt(2);
 				comboBoxSDCardSizes.Visible = false;
 				buttonWipeSDCardResize.Visible = false;
-				buttonRootReconnect.Visible = true;
 			}
 			if (Global.BlueStacks35)
 			{
@@ -244,7 +243,6 @@ namespace BlueStacksTweaker5
 				panelOem3.Visible = true;
 				checkBoxIsWallpaperChangeAllowed.Left = 163;
 				checkBoxIsWallpaperTempHack.Left = 163;
-				buttonRootReconnect.Visible = true;
 			}
 			if (Global.BlueStacks3)
 			{
@@ -297,6 +295,7 @@ namespace BlueStacksTweaker5
 				Global.Instance.Debug = true;
 				Global.Instance.LogLevelCurrent = LogLevel.L_0;
 				LogBase.Log_ToFile = true;
+				Global.Instance.WorkerSummaryInfoBusy = true;
 				await Task.Factory.StartNew(() =>
 				{
 					try
@@ -332,21 +331,22 @@ namespace BlueStacksTweaker5
 							stringBuilder.AppendLine(bsStaticInfo.ToString());
 						}
 						Logs.L_3(S.Action.INFO + "\r\n", stringBuilder.ToString());
-						this.InvokeEx(() =>
+						this.InvokeEx(async () =>
 						{
-							TabSettings.Instance.TabPageSettings_Enter(sender, e);
-							TabConfig.Instance.TabPageConfig_Enter(sender, e);
-							TabUtils.Instance.TabPageUtils_Enter(sender, e);
-							TabFileCommander.Instance.TabPageFileCommander_Enter(sender, e);
-							LoadEnd("Debug", e);
+							await TabSettings.Instance.TabPageSettings_Enter(sender, e);
+							await TabConfig.Instance.TabPageConfig_Enter(sender, e);
+							await TabUtils.Instance.TabPageUtils_Enter(sender, e);
+							await TabFileCommander.Instance.TabPageFileCommander_Enter(sender, e);
+							Global.Instance.WorkerSummaryInfoBusy = false;
+							Logs.L_3(S.Action.INFO, "Get Info", true);
 						});
 					}
 					catch (Exception e2)
 					{
 						Logs.E(S.Action.INFO, e2);
+						Global.Instance.WorkerSummaryInfoBusy = false;
 					}
 				});
-				Logs.L_3(S.Action.INFO, "Get Info", true);
 			}
 			else
 			{
@@ -438,7 +438,6 @@ namespace BlueStacksTweaker5
 			{
 				Global.Instance.Sw.Stop();
 			}
-			LoadEnd(null, e);
 		}
 
 		private void buttonPatchFrontend_Click(object sender, EventArgs e)
@@ -561,10 +560,21 @@ namespace BlueStacksTweaker5
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			string guid = Info.Guid;
-			Console.WriteLine(guid);
-			Console.WriteLine(Info.GetIMEI(guid));
-			Console.WriteLine(Info.GetSimSerialNumber(guid));
+			Stopwatch sw = new Stopwatch();
+			StringBuilder sb = new StringBuilder();
+			string answer = "";
+			string[] cmds = new string[2] { "input text Привет", "input text Hello" };
+			((Action<bool>)(s1 =>
+			{
+				sw.Restart();
+				sb.Clear();
+				for (int i = 0; i < cmds.Length; i++)
+				{
+					answer = AdbTcp.Instance.SendMessage(cmds[i % cmds.Length]).Replace("OKAY", "");
+					sb.Append(answer);
+				}
+				Console.WriteLine(sb.Length + " " + sw.ElapsedMilliseconds + " " + sb.ToString());
+			}))(true);
 		}
 
 		private void Gz_WorkCompleted(bool obj)
@@ -596,7 +606,7 @@ namespace BlueStacksTweaker5
 		{
 			Instance instance = comboBoxInstance.SelectedValue as Instance;
 			Global.Instance.CurrentInstance = instance;
-			Adb.SpecificDevice = instance.BstEmulatorNameTcp;
+			AdbTcp.Instance.Device = instance.BstEmulatorNameTcp;
 			BSTweakerReg.BlueStacksAndroid = instance.Name;
 			if (IsShown)
 			{
@@ -629,11 +639,11 @@ namespace BlueStacksTweaker5
 			await task.ContinueWith(r =>
 			{
 				Global.Instance.WorkerBusy = false;
-				this.InvokeEx(() =>
+				this.InvokeEx(async () =>
 				{
 					if (tabControlMain.SelectedTab == tabPageUtils)
 					{
-						TabUtils.Instance.TabPageUtils_Enter(new object(), new EventArgs());
+						await TabUtils.Instance.TabPageUtils_Enter(new object(), new EventArgs());
 					}
 				});
 			});
@@ -1125,19 +1135,14 @@ namespace BlueStacksTweaker5
 
 		private void WorkerAdb_DoWork(object sender, DoWorkEventArgs e)
 		{
-			if (Global.Instance.IsAdbConnected = Adb.AdbStatus() == Adb.State.Connected)
+			AdbTcp.AdbState adbState = AdbTcp.Instance.GetState();
+			Global.Instance.IsAdbConnected = adbState == AdbTcp.AdbState.device;
+			if (!Global.Instance.IsAdbConnected)
 			{
-				return;
-			}
-			if (Adb.SpecificDevice == "emulator-5554")
-			{
-				Adb.KillAdb();
-				return;
-			}
-			Adb.ConnectTcp();
-			if (!(Global.Instance.IsAdbConnected = Adb.AdbStatus() == Adb.State.Connected))
-			{
-				Adb.KillAdb();
+				AdbTcp.Instance.Kill_Server();
+				AdbTcp.Instance.Start_ADB_Server(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.Hd_Adb));
+				AdbTcp.Instance.Devices();
+				AdbTcp.Instance.Connect(AdbTcp.Instance.Device);
 			}
 		}
 
@@ -1153,7 +1158,7 @@ namespace BlueStacksTweaker5
 			}
 			this.InvokeEx(() =>
 			{
-				tabControlMain.Enabled = !Global.Instance.WorkerBusy;
+				tabControlMain.Enabled = !Global.Instance.WorkerBusy && !Global.Instance.WorkerSummaryInfoBusy;
 				labelBlueStacksRunning.Text = Lng.BS_RUNNING;
 				pictureBoxBlueStacksRunning.Image = (Global.Instance.IsBlueStacksRunning ? Resources.GreenSphere : Resources.RedSphere);
 				labelAdbStatus.Text = Lng.ADB_CONNECTED;
@@ -1205,8 +1210,6 @@ namespace BlueStacksTweaker5
 						buttonSuperSuUpdateBinary.Visible = !Global.BlueStacks64;
 						buttonSuperSuUpdateBinary.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
 						labelStopBSForUseRoot.Visible = Global.Instance.IsBlueStacksRunning && buttonRootUnlock.Visible;
-						buttonRootReconnect.Visible = Global.Instance.Debug;
-						buttonRootReconnect.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
 					}
 					else
 					{
@@ -1298,7 +1301,7 @@ namespace BlueStacksTweaker5
 			});
 		}
 
-		private void tabControlMain_SelectedIndexChanged(object sender, EventArgs e)
+		private async void tabControlMain_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			if (tabControlMain.SelectedTab == tabPageMain)
 			{
@@ -1306,7 +1309,7 @@ namespace BlueStacksTweaker5
 			}
 			else if (tabControlMain.SelectedTab == tabPageSettings)
 			{
-				TabSettings.Instance.TabPageSettings_Enter(tabPageSettings, e);
+				await TabSettings.Instance.TabPageSettings_Enter(tabPageSettings, e);
 			}
 			else if (tabControlMain.SelectedTab == tabPageHelpers)
 			{
@@ -1314,7 +1317,7 @@ namespace BlueStacksTweaker5
 			}
 			else if (tabControlMain.SelectedTab == tabPageFileCommander)
 			{
-				TabFileCommander.Instance.TabPageFileCommander_Enter(tabPageFileCommander, e);
+				await TabFileCommander.Instance.TabPageFileCommander_Enter(tabPageFileCommander, e);
 			}
 			else if (tabControlMain.SelectedTab == tabPageRoot)
 			{
@@ -1322,7 +1325,7 @@ namespace BlueStacksTweaker5
 			}
 			else if (tabControlMain.SelectedTab == tabPageConfig)
 			{
-				TabConfig.Instance.TabPageConfig_Enter(tabPageConfig, e);
+				await TabConfig.Instance.TabPageConfig_Enter(tabPageConfig, e);
 			}
 			else if (tabControlMain.SelectedTab == tabPageAbout)
 			{
@@ -1330,7 +1333,7 @@ namespace BlueStacksTweaker5
 			}
 			else if (tabControlMain.SelectedTab == tabPageUtils)
 			{
-				TabUtils.Instance.TabPageUtils_Enter(tabPageUtils, e);
+				await TabUtils.Instance.TabPageUtils_Enter(tabPageUtils, e);
 			}
 			else if (tabControlMain.SelectedTab == tabPageOem)
 			{
@@ -1340,7 +1343,7 @@ namespace BlueStacksTweaker5
 
 		public void LoadEnd(object sender, EventArgs e)
 		{
-			Logs.L_3("Ready", sender, Global.Instance.Sw.ElapsedMilliseconds, true);
+			Logs.L_3("Ready", Global.Instance.Sw.ElapsedMilliseconds, true);
 		}
 
 		public void LoadReady(object sender, EventArgs e)

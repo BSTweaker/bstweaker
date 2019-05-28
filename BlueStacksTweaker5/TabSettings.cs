@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -85,7 +84,7 @@ namespace BlueStacksTweaker5
 			});
 		}
 
-		public async void TabPageSettings_Enter(object sender, EventArgs e)
+		public async Task TabPageSettings_Enter(object sender, EventArgs e)
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
@@ -93,7 +92,7 @@ namespace BlueStacksTweaker5
 				{
 					if (Global.Instance.IsAdbConnected)
 					{
-						main.labelGoogleAdvId.Text = Info.GoogleAdvID;
+						main.labelGoogleAdvId.Text = InfoInner.Instance.GoogleAdvID;
 					}
 					main.maskedTextBoxGUID_Data.Text = Info.Guid;
 					main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
@@ -108,7 +107,7 @@ namespace BlueStacksTweaker5
 			string id = "";
 			await UniversalMethods.WorkerAsync(() =>
 			{
-				id = Info.GoogleAdvID;
+				id = InfoInner.Instance.GoogleAdvID;
 			});
 			main.labelGoogleAdvId.Text = id;
 		}
@@ -145,14 +144,14 @@ namespace BlueStacksTweaker5
 					BsGUID.HdPlusDevicesUnPatch();
 				}
 			});
-			TabPageSettings_Enter(sender, e);
+			await TabPageSettings_Enter(sender, e);
 		}
 
 		internal async void ButtonGoogleAdvIDChange_Click(object sender, EventArgs e)
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
-				Info.GoogleAdvID = "Clean";
+				InfoInner.Instance.GoogleAdvID = "Clean";
 			});
 			ButtonGoogleAdvIDRead_Click(sender, e);
 		}
@@ -215,11 +214,6 @@ namespace BlueStacksTweaker5
 			{
 				Logs.E(S.Action.ChangePhone, e2);
 			}
-		}
-
-		private void WorkerForButtonPhoneApply_DoWork(object sender, DoWorkEventArgs e)
-		{
-			Info.Phone = (string)e.Argument;
 		}
 
 		internal void ButtonGUIDApply_Click(object sender, EventArgs e)

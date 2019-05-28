@@ -8,8 +8,8 @@ using System.Runtime.CompilerServices;
 namespace bs2.Properties
 {
 	[DebuggerNonUserCode]
-	[CompilerGenerated]
 	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+	[CompilerGenerated]
 	internal class Resources
 	{
 		private static ResourceManager resourceMan;
@@ -39,6 +39,14 @@ namespace bs2.Properties
 			set
 			{
 				resourceCulture = value;
+			}
+		}
+
+		internal static byte[] game_config
+		{
+			get
+			{
+				return (byte[])ResourceManager.GetObject("game_config", resourceCulture);
 			}
 		}
 

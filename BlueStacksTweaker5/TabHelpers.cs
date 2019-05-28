@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Forms;
 using bs;
+using bs2;
 
 namespace BlueStacksTweaker5
 {
@@ -43,14 +44,12 @@ namespace BlueStacksTweaker5
 			bool onOff = Convert.ToBoolean((sender as Button).Tag);
 			await UniversalMethods.WorkerAsync(() =>
 			{
-				App app = new App
+				App app = new App("com.bluestacks.appmart")
 				{
-					PackageName = "com.bluestacks.appmart",
 					Name = "App"
 				};
-				App app2 = new App
+				App app2 = new App("com.bluestacks.bstfolder")
 				{
-					PackageName = "com.bluestacks.bstfolder",
 					Name = "App"
 				};
 				if (onOff)

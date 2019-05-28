@@ -114,57 +114,68 @@ namespace bs2
 
 		public ReturnCode CopyFileToAndroidTo(FileInfoEx_Android to)
 		{
-			ReturnCode returnCode = ReturnCode.Error;
-			EventHandler<ProgressInfoEventArgs> eventHandler = this.CopyFile_W_ProgressChanged;
-			if (eventHandler != null)
+			ReturnCode returnCode = ReturnCode.OK;
+			if (_from.Length != FileCommander.Instance.GetFileSizeInAndroid(to.FullName))
 			{
-				eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
-			}
-			FileInfoEx_Windows fileInfoEx_Windows = new FileInfoEx_Windows(_from.Type, _from.FullName);
-			string text = ".tmp." + Utils.RandomHEX(6);
-			fileInfoEx_Windows.FullName = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, text);
-			string fullPath = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, text);
-			FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath)
-			{
-				Length = _from.Length
-			};
-			try
-			{
-				if (_from.Length > FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, to.GetPathRoot()))
+				returnCode = ReturnCode.Error;
+				EventHandler<ProgressInfoEventArgs> eventHandler = this.CopyFile_W_ProgressChanged;
+				if (eventHandler != null)
 				{
-					throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
+					eventHandler(this, new ProgressInfoEventArgs(_from.Name, 0L, 0L));
 				}
-				using (new FileStream(_from.FullName, FileMode.Open, FileAccess.Read))
+				FileInfoEx_Windows fileInfoEx_Windows = new FileInfoEx_Windows(_from.Type, _from.FullName);
+				string text = ".tmp." + Utils.RandomHEX(6);
+				fileInfoEx_Windows.FullName = Path.Combine(P.DIR.BS.SharedFolder, P.DIR.Tweaker.Tmp, text);
+				string fullPath = string.Format("{0}/{1}/{2}", P.DIR.ANDROID_DIR.BstSharedFolder, P.DIR.Tweaker.Tmp, text);
+				FileInfoEx_Android fileInfoEx_Android = new FileInfoEx_Android(FileInfoEx_FolderFile_Enums.File, fullPath)
 				{
-				}
-				if (!Utils.CreateHardLink(fileInfoEx_Windows.FullName, _from.FullName) | !File.Exists(fileInfoEx_Windows.FullName))
+					Length = _from.Length
+				};
+				try
 				{
-					throw new ExceptionWithCode(ReturnCode.Link_Error);
-				}
-				FcCopyEx_Android fcCopyEx_Android = new FcCopyEx_Android(fileInfoEx_Android, _token);
-				if (this.CopyFile_W_ProgressChanged != null)
-				{
-					fcCopyEx_Android.CopyFile_A_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
+					if (_from.Length > FileCommander.Instance.GetFreeSpace(FileInfoEx_WindowsAndroid_Enums.Android, to.GetPathRoot()))
 					{
-						progressInfo.FileName = _from.Name;
-						EventHandler<ProgressInfoEventArgs> eventHandler3 = this.CopyFile_W_ProgressChanged;
-						if (eventHandler3 != null)
+						throw new ExceptionWithCode(ReturnCode.Not_Enough_Free_Space);
+					}
+					try
+					{
+						using (new FileStream(_from.FullName, FileMode.Open, FileAccess.Read))
 						{
-							eventHandler3(sender, progressInfo);
 						}
-					};
+					}
+					catch
+					{
+						throw new ExceptionWithCode(ReturnCode.Can_Not_Read);
+					}
+					if (!Utils.CreateHardLink(fileInfoEx_Windows.FullName, _from.FullName) | !File.Exists(fileInfoEx_Windows.FullName))
+					{
+						throw new ExceptionWithCode(ReturnCode.Link_Error);
+					}
+					FcCopyEx_Android fcCopyEx_Android = new FcCopyEx_Android(fileInfoEx_Android, _token);
+					if (this.CopyFile_W_ProgressChanged != null)
+					{
+						fcCopyEx_Android.CopyFile_A_ProgressChanged += (object sender, ProgressInfoEventArgs progressInfo) =>
+						{
+							progressInfo.FileName = _from.Name;
+							EventHandler<ProgressInfoEventArgs> eventHandler3 = this.CopyFile_W_ProgressChanged;
+							if (eventHandler3 != null)
+							{
+								eventHandler3(sender, progressInfo);
+							}
+						};
+					}
+					returnCode = fcCopyEx_Android.CopyFileToAndroidTo(to);
 				}
-				returnCode = fcCopyEx_Android.CopyFileToAndroidTo(to);
+				catch (ExceptionWithCode exceptionWithCode)
+				{
+					returnCode = exceptionWithCode.ErrorCode;
+				}
+				catch (Exception e)
+				{
+					Logs.E(S.Action.Copy, e);
+				}
+				fileInfoEx_Windows.Delete();
 			}
-			catch (ExceptionWithCode exceptionWithCode)
-			{
-				returnCode = exceptionWithCode.ErrorCode;
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.Copy, e);
-			}
-			fileInfoEx_Windows.Delete();
 			Logs.L_5(S.Action.COPY, _from.Name, returnCode, returnCode == ReturnCode.OK);
 			EventHandler<ReturnCodeEventArgs> eventHandler2 = this.CopyFile_W_WorkCompleted;
 			if (eventHandler2 != null)
