@@ -409,11 +409,11 @@ namespace BlueStacksTweaker5
 		{
 			IsShown = true;
 			checkBoxWriteToFile.Checked = Global.Instance.Debug;
-			if (Global.AutoCheck > 0)
+			if (Global.Instance.AutoCheck > 0)
 			{
 				int num = 0;
 				DateTime dateTime = BSTweakerReg.ReadLastCheckUpdate();
-				switch (Global.AutoCheck)
+				switch (Global.Instance.AutoCheck)
 				{
 				case 0:
 					num = 0;
@@ -561,6 +561,16 @@ namespace BlueStacksTweaker5
 		private void button3_Click(object sender, EventArgs e)
 		{
 			Stopwatch sw = new Stopwatch();
+			new CellPhone(comboBoxPhones.SelectedValue as SubPhone, comboBoxCountries.SelectedValue as SubCountry, comboBoxOperators.SelectedValue as SubOperator);
+			string text = new Http(string.Format("http://127.0.0.1:{0}/ping", Global.Instance.CurrentInstance.BstAndroidPort)).Get();
+			if (text.Length > 0)
+			{
+				Console.WriteLine(text);
+			}
+			if (text.Length == 0)
+			{
+				return;
+			}
 			StringBuilder sb = new StringBuilder();
 			string answer = "";
 			string[] cmds = new string[2] { "input text Привет", "input text Hello" };
@@ -680,10 +690,10 @@ namespace BlueStacksTweaker5
 
 		private void radioButton_CheckedChanged(object sender, EventArgs e)
 		{
-			Global.AutoCheck = Convert.ToInt32((sender as RadioButton).Tag);
+			Global.Instance.AutoCheck = Convert.ToInt32((sender as RadioButton).Tag);
 			if (IsShown)
 			{
-				BSTweakerReg.WriteCheckUpdateTimer(Global.AutoCheck.ToString());
+				BSTweakerReg.WriteCheckUpdateTimer(Global.Instance.AutoCheck.ToString());
 			}
 		}
 

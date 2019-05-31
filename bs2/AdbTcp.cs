@@ -57,12 +57,12 @@ namespace bs2
 
 		public string SendMessage(string command)
 		{
-			return SendMessageFullCmd(Global.su0 + " " + command, Device);
+			return SendMessageFullCmd(Global.Instance.su0 + " " + command, Device);
 		}
 
 		public string SendMessage(string command, bool needLog)
 		{
-			return SendMessageFullCmd(Global.su0 + " " + command, Device, needLog);
+			return SendMessageFullCmd(Global.Instance.su0 + " " + command, Device, needLog);
 		}
 
 		public string SendMessageNoRoot(string command)
@@ -118,8 +118,25 @@ namespace bs2
 		public AdbState GetState(string device)
 		{
 			Thread.Sleep(250);
+			string value = "";
+			try
+			{
+				using (TcpClient tcpClient = new TcpClient
+				{
+					ReceiveTimeout = 10000
+				})
+				{
+					tcpClient.Connect("127.0.0.1", 5037);
+					value = Send_File(tcpClient, "host-serial:" + device + ":get-state");
+					tcpClient.Close();
+				}
+			}
+			catch (Exception ex)
+			{
+				Logs.L_1(S.Action.AdbTcp, ex.Message, false);
+			}
 			AdbState result;
-			Enum.TryParse<AdbState>(Send("host-serial:" + device + ":get-state"), out result);
+			Enum.TryParse<AdbState>(value, out result);
 			return result;
 		}
 

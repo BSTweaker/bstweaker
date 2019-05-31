@@ -47,7 +47,7 @@ namespace bs2
 			}
 			if (Global.BlueStacksAdb35Locked)
 			{
-				AdbTcp.Instance.SendMessageNoRoot("wget; " + Global.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd");
+				AdbTcp.Instance.SendMessageNoRoot("wget; " + Global.Instance.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd");
 			}
 		}
 

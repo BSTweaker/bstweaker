@@ -13,32 +13,15 @@ namespace bs
 
 		private string url;
 
-		private WebProxy webProxy;
-
 		public Http(string Url, string Arguments)
 		{
 			url = Url;
 			arguments = Arguments;
 		}
 
-		public Http(string Url, string Arguments, WebProxy proxy)
-		{
-			url = Url;
-			arguments = Arguments;
-			webProxy = proxy;
-		}
-
-		public Http(string Url, WebProxy proxy)
-		{
-			url = Url;
-			arguments = string.Empty;
-			webProxy = proxy;
-		}
-
 		public Http(string Url)
+			: this(Url, "")
 		{
-			url = Url;
-			arguments = string.Empty;
 		}
 
 		public string Post(int TimeOut = 15)
@@ -54,10 +37,7 @@ namespace bs
 				request.Timeout = TimeOut * 1000;
 				request.AllowAutoRedirect = false;
 				request.Method = "POST";
-				if (webProxy != null)
-				{
-					request.Proxy = webProxy;
-				}
+				AddCommonRequestHeaders(ref request);
 				byte[] bytes = Encoding.UTF8.GetBytes(arguments);
 				request.ContentType = "application/x-www-form-urlencoded";
 				request.ContentLength = bytes.Length;
@@ -91,21 +71,38 @@ namespace bs
 				request.Method = "GET";
 				request.ContentType = "text/html; charset=utf-8";
 				request.KeepAlive = true;
-				if (webProxy != null)
-				{
-					request.Proxy = webProxy;
-				}
+				AddCommonRequestHeaders(ref request);
 				text = new StreamReader(((HttpWebResponse)request.GetResponse()).GetResponseStream(), Encoding.UTF8).ReadToEnd();
 				if (Global.Instance.Refactoring)
 				{
 					Console.WriteLine(text);
 				}
 			}
-			catch (Exception e)
+			catch (Exception ex)
 			{
-				Logs.E(S.Action.HTTP_GET, url, e);
+				Logs.E(S.Action.HTTP_GET, url, ex);
+				if (Global.Instance.Refactoring)
+				{
+					Console.WriteLine(ex.Message);
+				}
 			}
 			return text.Trim();
+		}
+
+		public static void AddCommonRequestHeaders(ref HttpWebRequest req)
+		{
+			if (req.RequestUri.Host.Contains("localhost") || req.RequestUri.Host.Contains("127.0.0.1"))
+			{
+				string apiToken = RegistryManager.Instance.ApiToken;
+				if (!string.IsNullOrEmpty(apiToken))
+				{
+					req.Headers.Set("x_api_token", apiToken);
+				}
+			}
+			else
+			{
+				req.Headers.Remove("x_api_token");
+			}
 		}
 	}
 }

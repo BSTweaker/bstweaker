@@ -63,6 +63,8 @@ namespace bs
 
 		private string version;
 
+		private string apiToken;
+
 		private string partnerExePath;
 
 		private string clientInstallDir;
@@ -141,6 +143,18 @@ namespace bs
 					version = Read(ref mBaseKey, "Version", "");
 				}
 				return version;
+			}
+		}
+
+		public string ApiToken
+		{
+			get
+			{
+				if (apiToken == null)
+				{
+					apiToken = Read(ref mBaseKey, "ApiToken", "");
+				}
+				return apiToken;
 			}
 		}
 

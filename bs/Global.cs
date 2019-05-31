@@ -24,12 +24,6 @@ namespace bs
 
 		public static CancellationTokenSource tokenSource = null;
 
-		public static int X;
-
-		public static int Y;
-
-		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
-
 		public static Global Instance
 		{
 			get
@@ -122,41 +116,31 @@ namespace bs
 
 		public bool Refactoring { get; set; }
 
-		public static string anr
+		public string anr
 		{
 			get
 			{
-				if (BlueStacksAdbLocked)
+				if (!BlueStacksAdbLocked)
 				{
-					return "/data/anr/../..";
+					return "";
 				}
-				return "";
+				return "/data/anr/../..";
 			}
 		}
 
-		public static string su0
+		public string su0
 		{
 			get
 			{
-				return anr + "/system/xbin/bstk/su 0 ";
+				return anr + "/system/xbin/bstk/su 0";
 			}
 		}
+
+		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
 
 		public static List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
 
-		private static int autoCheck = 2;
-
-		public static int AutoCheck
-		{
-			get
-			{
-				return autoCheck;
-			}
-			set
-			{
-				autoCheck = value;
-			}
-		}
+		public int AutoCheck { get; set; } = 2;
 
 		public static bool BlueStacksAdbLocked { get; set; } = false;
 
