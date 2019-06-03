@@ -22,7 +22,7 @@ namespace bs2
 				string result = string.Empty;
 				if (AdbTcp.Instance.AdbConnected)
 				{
-					result = AdbTcp.Instance.SendMessage("/system/xbin/bstk/su 0 egrep -o [0-9a-f]{8}.*[0-9a-f]{12} /data/data/com.google.android.gms/shared_prefs/adid_settings.xml");
+					result = AdbTcp.Instance.SendMessage("egrep -o [0-9a-f]{8}.*[0-9a-f]{12} /data/data/com.google.android.gms/shared_prefs/adid_settings.xml 2>/dev/null");
 				}
 				return result;
 			}

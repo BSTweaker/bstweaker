@@ -72,6 +72,8 @@ namespace bs
 
 		public PatternStateEnum PromoState { get; set; }
 
+		public bool DoAdbCheck { get; set; } = true;
+
 		public bool IsAdbConnected
 		{
 			get

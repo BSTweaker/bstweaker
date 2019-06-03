@@ -92,9 +92,9 @@ namespace bs2
 			return Send("host:devices");
 		}
 
-		public string Kill_Server()
+		public void Kill_Server()
 		{
-			return Send("host:kill");
+			Utils.ProcessStartWithRedirectStandardOutput("cmd", "/C TASKKILL /IM \"HD-Adb*\" /F");
 		}
 
 		public void Start_ADB_Server(string pathToAdb)

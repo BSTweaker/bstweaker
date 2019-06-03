@@ -99,7 +99,9 @@ namespace BlueStacksTweaker5
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
+				Global.Instance.DoAdbCheck = false;
 				Bs.FullStop();
+				Global.Instance.DoAdbCheck = true;
 			});
 		}
 
@@ -107,7 +109,9 @@ namespace BlueStacksTweaker5
 		{
 			await UniversalMethods.WorkerAsync(() =>
 			{
+				Global.Instance.DoAdbCheck = false;
 				Bs.ForceKillAll();
+				Global.Instance.DoAdbCheck = true;
 			});
 		}
 	}

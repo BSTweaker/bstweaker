@@ -62,15 +62,16 @@ namespace bs
 				Logs.E(S.Action.FULL_STOP, e);
 				flag = false;
 			}
+			Global.Instance.IsBlueStacksRunningUpdateStatus();
 			Logs.L_4(S.Action.FULL_STOP, flag);
 			return flag;
 		}
 
 		public static bool ForceKillAll()
 		{
+			FullStop();
 			try
 			{
-				FullStop();
 				BsServices.StopService(NameOfService.BstkDrv);
 				BsServices.StopService(NameOfService.BstHdDrv);
 				BsServices.StopService(NameOfService.BlueStacksDrv);

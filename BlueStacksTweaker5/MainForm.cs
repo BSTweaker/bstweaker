@@ -151,7 +151,7 @@ namespace BlueStacksTweaker5
 			timerAdb = new Timer
 			{
 				Enabled = true,
-				Interval = 1000
+				Interval = 500
 			};
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
@@ -1123,7 +1123,7 @@ namespace BlueStacksTweaker5
 
 		private void TimerAdb_Tick(object sender, EventArgs e)
 		{
-			if (Global.Instance.IsBlueStacksRunning)
+			if (Global.Instance.IsBlueStacksRunning && Global.Instance.DoAdbCheck)
 			{
 				if (!Global.WorkerAdb.IsBusy)
 				{
@@ -1153,6 +1153,10 @@ namespace BlueStacksTweaker5
 				AdbTcp.Instance.Start_ADB_Server(Path.Combine(RegistryManager.Instance.InstallDir, P.FILE.EXE.Hd_Adb));
 				AdbTcp.Instance.Devices();
 				AdbTcp.Instance.Connect(AdbTcp.Instance.Device);
+			}
+			if (!Global.Instance.DoAdbCheck)
+			{
+				AdbTcp.Instance.Kill_Server();
 			}
 		}
 

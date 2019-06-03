@@ -89,17 +89,12 @@ namespace bs
 			{
 				try
 				{
-					if (!string.IsNullOrEmpty(process.ProcessName) && process.ProcessName.Contains(ProcessName))
+					if (!string.IsNullOrEmpty(process.ProcessName) && process.ProcessName.ToUpper().Contains(ProcessName.ToUpper()) && process.Id != Process.GetCurrentProcess().Id && process.ProcessName.ToUpper() != "HD-Quit".ToUpper())
 					{
-						if (process.Id == Process.GetCurrentProcess().Id)
-						{
-							Logs.L_00(S.Action.NoNeedKill, process.ProcessName, true);
-							continue;
-						}
 						Logs.L_00(S.Action.TryToKill, process.ProcessName, true);
 						process.Kill();
 						process.WaitForExit(1000);
-						Logs.L_4(S.Action.Kill, process.ProcessName, true);
+						Logs.L_1(S.Action.Kill, process.ProcessName, true);
 					}
 				}
 				catch (Exception e)
