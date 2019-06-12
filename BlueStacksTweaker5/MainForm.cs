@@ -130,7 +130,7 @@ namespace BlueStacksTweaker5
 			}
 			if (!Global.Instance.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.90");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.100");
 			}
 			else
 			{
@@ -156,7 +156,7 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = RegistryManager.Instance.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90");
+			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90") | version.StartsWith("4.100");
 			Global.BlueStacks3N = version.StartsWith("4.");
 			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
 			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
@@ -195,7 +195,7 @@ namespace BlueStacksTweaker5
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
 			}
-			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9"))
+			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100"))
 			{
 				Global.BlueStacksAdbLocked = true;
 				Label label = labelGamingEdition;
@@ -560,31 +560,9 @@ namespace BlueStacksTweaker5
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			Stopwatch sw = new Stopwatch();
+			new Stopwatch();
 			new CellPhone(comboBoxPhones.SelectedValue as SubPhone, comboBoxCountries.SelectedValue as SubCountry, comboBoxOperators.SelectedValue as SubOperator);
-			string text = new Http(string.Format("http://127.0.0.1:{0}/ping", Global.Instance.CurrentInstance.BstAndroidPort)).Get();
-			if (text.Length > 0)
-			{
-				Console.WriteLine(text);
-			}
-			if (text.Length == 0)
-			{
-				return;
-			}
-			StringBuilder sb = new StringBuilder();
-			string answer = "";
-			string[] cmds = new string[2] { "input text Привет", "input text Hello" };
-			((Action<bool>)(s1 =>
-			{
-				sw.Restart();
-				sb.Clear();
-				for (int i = 0; i < cmds.Length; i++)
-				{
-					answer = AdbTcp.Instance.SendMessage(cmds[i % cmds.Length]).Replace("OKAY", "");
-					sb.Append(answer);
-				}
-				Console.WriteLine(sb.Length + " " + sw.ElapsedMilliseconds + " " + sb.ToString());
-			}))(true);
+			new Http(string.Format("http://127.0.0.1:{0}/ping", Global.Instance.CurrentInstance.BstAndroidPort)).Get();
 		}
 
 		private void Gz_WorkCompleted(bool obj)

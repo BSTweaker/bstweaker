@@ -106,6 +106,9 @@ namespace BlueStacksTweaker5
 				string num = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
 				vbox = new VBox(args, Redirect.RedirectStandardError, token);
 				returnCode = vbox.RunWithReturnCode();
+				args = " closemedium disk \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"";
+				vbox = new VBox(args, Redirect.RedirectStandardError, token);
+				vbox.RunWithReturnCode();
 				int bufSize = 4096;
 				byte[] buffer = new byte[bufSize];
 				Task task = new Task(() =>

@@ -74,9 +74,9 @@ namespace bs2
 				}
 				else
 				{
-					stringBuilder.AppendLine(streamReader.ReadToEnd());
+					stringBuilder.Append(streamReader.ReadToEnd().Trim());
 				}
-				stringBuilder.AppendLine(streamReader2.ReadToEnd());
+				stringBuilder.Append(streamReader2.ReadToEnd().Trim());
 				EventHandler<ProgressInfoVboxEventArgs> eventHandler2 = this.Run_PercentChanged;
 				if (eventHandler2 != null)
 				{
