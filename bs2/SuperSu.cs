@@ -127,7 +127,7 @@ namespace bs2
 
 		public string exec_nosu(string cmd)
 		{
-			return AdbTcp.Instance.SendMessageNoRoot(cmd);
+			return AdbTcp.Instance.SendMessageNoRoot(Global.Instance.anr + cmd);
 		}
 
 		public void RemoveOldFiles()

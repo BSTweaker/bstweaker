@@ -70,11 +70,6 @@ namespace bs2
 			return SendMessageFullCmd(command, Device);
 		}
 
-		public string SendMessageNoRoot(string command, bool needLog)
-		{
-			return SendMessageFullCmd(command, Device, needLog);
-		}
-
 		private string SendMessageFullCmd(string command, string device = "", bool needLog = true)
 		{
 			command = command.Replace("shell ", "");
