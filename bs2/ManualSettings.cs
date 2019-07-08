@@ -57,16 +57,14 @@ namespace bs2
 		{
 			string text = AdbTcp.Instance.SendMessage("cat /system/etc/init.sh | grep -c '" + propName + "'");
 			FileCommander.Instance.RemountSystem();
-			if (!(text == "0"))
+			switch (text)
 			{
-				if (!(text == "1"))
-				{
-				}
-				AdbTcp.Instance.SendMessage("sed -i 's/" + cmd + " " + propName + ".*/" + cmd + " " + propName + " " + value + "/g' /system/etc/init.sh");
-			}
-			else
-			{
+			case "0":
 				AdbTcp.Instance.SendMessage("sed -i '1s/^/" + cmd + " " + propName + " " + value + "\n/' /system/etc/init.sh");
+				break;
+			default:
+				AdbTcp.Instance.SendMessage("sed -i 's/" + cmd + " " + propName + ".*/" + cmd + " " + propName + " " + value + "/g' /system/etc/init.sh");
+				break;
 			}
 			return string.IsNullOrEmpty(AdbTcp.Instance.SendMessage(cmd + " " + propName + " " + value));
 		}

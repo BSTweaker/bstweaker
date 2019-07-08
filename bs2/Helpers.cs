@@ -511,7 +511,7 @@ namespace bs2
 					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
 				string input2 = Utils.ConvertByteToStringByte(ref input);
-				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8})2C.{2}17");
+				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}(6F|1928).{8})2C.{2}17");
 				Match match = regex.Match(input2);
 				if (match.Success)
 				{
@@ -545,7 +545,7 @@ namespace bs2
 					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
 				string input2 = Utils.ConvertByteToStringByte(ref input);
-				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8})000017");
+				Regex regex = new Regex("(28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}(6F|1928).{8})000017");
 				Match match = regex.Match(input2);
 				if (match.Success)
 				{
@@ -580,7 +580,7 @@ namespace bs2
 					fileStream.Read(input, 0, (int)fileStream.Length);
 				}
 				string input2 = Utils.ConvertByteToStringByte(ref input);
-				patternStateEnum = (new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}000017").Match(input2).Success ? PatternStateEnum.Patched : ((!new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}6F.{8}2C.{2}17").Match(input2).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
+				patternStateEnum = (new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}(6F|1928).{8}000017").Match(input2).Success ? PatternStateEnum.Patched : ((!new Regex("28.{8}51066F.{8}72.{8}6F.{8}2C.{2}066F.{8}72.{8}6F.{8}72.{8}(6F|1928).{8}2C.{2}17").Match(input2).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
 			}
 			catch (Exception e)
 			{
