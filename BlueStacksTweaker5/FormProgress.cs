@@ -18,17 +18,17 @@ namespace BlueStacksTweaker5
 		{
 			try
 			{
-				if (Global.WorkerFC != null && Global.WorkerFC.IsBusy)
+				if (Global.Instance.WorkerFC != null && Global.Instance.WorkerFC.IsBusy)
 				{
-					Global.WorkerFC.CancelAsync();
+					Global.Instance.WorkerFC.CancelAsync();
 				}
-				if (Global.Worker != null && Global.Worker.IsBusy)
+				if (Global.Instance.Worker != null && Global.Instance.Worker.IsBusy)
 				{
-					Global.Worker.CancelAsync();
+					Global.Instance.Worker.CancelAsync();
 				}
-				if (Global.tokenSource != null)
+				if (Global.Instance.TokenSource != null)
 				{
-					Global.tokenSource.Cancel();
+					Global.Instance.TokenSource.Cancel();
 				}
 			}
 			catch (Exception e2)

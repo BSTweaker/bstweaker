@@ -24,32 +24,32 @@ namespace BlueStacksTweaker5
 
 		internal static void WorkerUpd(DoWorkEventHandler MethodDoWork, RunWorkerCompletedEventHandler MethodRunWorkerCompleted, object ArgumentForRunWorker)
 		{
-			if (!Global.WorkerCheckUpdate.IsBusy)
+			if (!Global.Instance.WorkerCheckUpdate.IsBusy)
 			{
-				Global.WorkerCheckUpdate = new BackgroundWorker
+				Global.Instance.WorkerCheckUpdate = new BackgroundWorker
 				{
 					WorkerSupportsCancellation = true,
 					WorkerReportsProgress = true
 				};
-				Global.WorkerCheckUpdate.DoWork += MethodDoWork;
-				Global.WorkerCheckUpdate.RunWorkerCompleted += MethodRunWorkerCompleted;
-				Global.WorkerCheckUpdate.RunWorkerAsync(ArgumentForRunWorker);
+				Global.Instance.WorkerCheckUpdate.DoWork += MethodDoWork;
+				Global.Instance.WorkerCheckUpdate.RunWorkerCompleted += MethodRunWorkerCompleted;
+				Global.Instance.WorkerCheckUpdate.RunWorkerAsync(ArgumentForRunWorker);
 			}
 		}
 
 		internal static void WorkerUniversal(DoWorkEventHandler MethodDoWork, object ArgumentForRunWorker = null)
 		{
-			if (!Global.Worker.IsBusy)
+			if (!Global.Instance.Worker.IsBusy)
 			{
-				Global.Worker = new BackgroundWorker
+				Global.Instance.Worker = new BackgroundWorker
 				{
 					WorkerSupportsCancellation = true,
 					WorkerReportsProgress = true
 				};
-				Global.Worker.DoWork += MethodDoWork;
-				Global.Worker.RunWorkerCompleted += workerEnd;
+				Global.Instance.Worker.DoWork += MethodDoWork;
+				Global.Instance.Worker.RunWorkerCompleted += workerEnd;
 				Global.Instance.WorkerBusy = true;
-				Global.Worker.RunWorkerAsync(ArgumentForRunWorker);
+				Global.Instance.Worker.RunWorkerAsync(ArgumentForRunWorker);
 			}
 		}
 

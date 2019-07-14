@@ -96,49 +96,49 @@ namespace BlueStacksTweaker5
 
 		private void PictureBoxFavouriteRight_Click(object sender, EventArgs e)
 		{
-			if (Global.listFavouriteFoldersRight.IndexOf(CurrentPathFCRight.FullName) == -1)
+			if (Global.Instance.listFavouriteFoldersRight.IndexOf(CurrentPathFCRight.FullName) == -1)
 			{
-				Global.listFavouriteFoldersRight.Add(CurrentPathFCRight.FullName);
+				Global.Instance.listFavouriteFoldersRight.Add(CurrentPathFCRight.FullName);
 			}
 			else
 			{
-				Global.listFavouriteFoldersRight.Remove(CurrentPathFCRight.FullName);
+				Global.Instance.listFavouriteFoldersRight.Remove(CurrentPathFCRight.FullName);
 			}
-			Global.listFavouriteFoldersRight.Sort();
-			BSTweakerReg.WriteFavouritesDirectoryRight(Global.listFavouriteFoldersRight);
+			Global.Instance.listFavouriteFoldersRight.Sort();
+			BSTweakerReg.WriteFavouritesDirectoryRight(Global.Instance.listFavouriteFoldersRight);
 			FillFavouriteDirectoriesRight();
 			LabelFCRight_TextChanged(sender, e);
 		}
 
 		private void PictureBoxFavouriteLeft_Click(object sender, EventArgs e)
 		{
-			if (Global.listFavouriteFoldersLeft.IndexOf(CurrentPathFCLeft.FullName) == -1)
+			if (Global.Instance.listFavouriteFoldersLeft.IndexOf(CurrentPathFCLeft.FullName) == -1)
 			{
-				Global.listFavouriteFoldersLeft.Add(CurrentPathFCLeft.FullName);
+				Global.Instance.listFavouriteFoldersLeft.Add(CurrentPathFCLeft.FullName);
 			}
 			else
 			{
-				Global.listFavouriteFoldersLeft.Remove(CurrentPathFCLeft.FullName);
+				Global.Instance.listFavouriteFoldersLeft.Remove(CurrentPathFCLeft.FullName);
 			}
-			Global.listFavouriteFoldersLeft.Sort();
-			BSTweakerReg.WriteFavouritesDirectoryLeft(Global.listFavouriteFoldersLeft);
+			Global.Instance.listFavouriteFoldersLeft.Sort();
+			BSTweakerReg.WriteFavouritesDirectoryLeft(Global.Instance.listFavouriteFoldersLeft);
 			FillFavouriteDirectoriesLeft();
 			LabelFCLeft_TextChanged(sender, e);
 		}
 
 		private void FillFavouriteDirectoriesRight()
 		{
-			Global.listFavouriteFoldersRight = BSTweakerReg.ReadFavouriteDirectoriesRight();
-			if (Global.listFavouriteFoldersRight.Count == 0)
+			Global.Instance.listFavouriteFoldersRight = BSTweakerReg.ReadFavouriteDirectoriesRight();
+			if (Global.Instance.listFavouriteFoldersRight.Count == 0)
 			{
-				Global.listFavouriteFoldersRight.Add("/");
-				Global.listFavouriteFoldersRight.Add("/data/app");
-				Global.listFavouriteFoldersRight.Add("/data/data");
-				Global.listFavouriteFoldersRight.Add("/storage/sdcard/Android/data");
-				Global.listFavouriteFoldersRight.Add("/storage/sdcard/Android/obb");
+				Global.Instance.listFavouriteFoldersRight.Add("/");
+				Global.Instance.listFavouriteFoldersRight.Add("/data/app");
+				Global.Instance.listFavouriteFoldersRight.Add("/data/data");
+				Global.Instance.listFavouriteFoldersRight.Add("/storage/sdcard/Android/data");
+				Global.Instance.listFavouriteFoldersRight.Add("/storage/sdcard/Android/obb");
 			}
 			List<ToolStripMenuItem> list = new List<ToolStripMenuItem>();
-			foreach (string item in Global.listFavouriteFoldersRight)
+			foreach (string item in Global.Instance.listFavouriteFoldersRight)
 			{
 				list.Add(ToolStripMenuFavouitesCreator(item, toolStripMenuItemGoToFolderRight_Click));
 			}
@@ -150,24 +150,24 @@ namespace BlueStacksTweaker5
 
 		private void FillFavouriteDirectoriesLeft()
 		{
-			Global.listFavouriteFoldersLeft = BSTweakerReg.ReadFavouriteDirectoriesLeft();
-			if (Global.listFavouriteFoldersLeft.Count == 0)
+			Global.Instance.listFavouriteFoldersLeft = BSTweakerReg.ReadFavouriteDirectoriesLeft();
+			if (Global.Instance.listFavouriteFoldersLeft.Count == 0)
 			{
-				Global.listFavouriteFoldersLeft.Add(Path.GetPathRoot(P.DIR.BS.SharedFolder));
+				Global.Instance.listFavouriteFoldersLeft.Add(Path.GetPathRoot(P.DIR.BS.SharedFolder));
 				string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 				if (Path.GetPathRoot(P.DIR.BS.SharedFolder) == Path.GetPathRoot(folderPath))
 				{
-					Global.listFavouriteFoldersLeft.Add(folderPath);
-					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.Personal));
-					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
-					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic));
-					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
-					Global.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.Desktop));
-					Global.listFavouriteFoldersLeft.Add(KnownFolders.GetPath(KnownFolder.Downloads));
+					Global.Instance.listFavouriteFoldersLeft.Add(folderPath);
+					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.Personal));
+					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
+					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic));
+					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
+					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.Desktop));
+					Global.Instance.listFavouriteFoldersLeft.Add(KnownFolders.GetPath(KnownFolder.Downloads));
 				}
 			}
 			List<ToolStripMenuItem> list = new List<ToolStripMenuItem>();
-			foreach (string item in Global.listFavouriteFoldersLeft)
+			foreach (string item in Global.Instance.listFavouriteFoldersLeft)
 			{
 				list.Add(ToolStripMenuFavouitesCreator(item, toolStripMenuItemGoToFolderLeft_Click));
 			}
@@ -228,12 +228,12 @@ namespace BlueStacksTweaker5
 
 		private void LabelFCLeft_TextChanged(object sender, EventArgs e)
 		{
-			main.pictureBoxFavouriteLeft.Image = ((Global.listFavouriteFoldersLeft.IndexOf(CurrentPathFCLeft.FullName) == -1) ? Resources.FavouriteOff : Resources.FavouriteOn);
+			main.pictureBoxFavouriteLeft.Image = ((Global.Instance.listFavouriteFoldersLeft.IndexOf(CurrentPathFCLeft.FullName) == -1) ? Resources.FavouriteOff : Resources.FavouriteOn);
 		}
 
 		private void LabelFCRight_TextChanged(object sender, EventArgs e)
 		{
-			main.pictureBoxFavouriteRight.Image = ((Global.listFavouriteFoldersRight.IndexOf(CurrentPathFCRight.FullName) == -1) ? Resources.FavouriteOff : Resources.FavouriteOn);
+			main.pictureBoxFavouriteRight.Image = ((Global.Instance.listFavouriteFoldersRight.IndexOf(CurrentPathFCRight.FullName) == -1) ? Resources.FavouriteOff : Resources.FavouriteOn);
 		}
 
 		private void DataGridSettings(DataGridView dgv, bool IsWindows)
@@ -602,8 +602,8 @@ namespace BlueStacksTweaker5
 			{
 				return;
 			}
-			Global.tokenSource = new CancellationTokenSource();
-			CancellationToken token = Global.tokenSource.Token;
+			Global.Instance.TokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.Instance.TokenSource.Token;
 			Task<ReturnCode> task = null;
 			string selectionFileName = "";
 			foreach (FileInfoEx_Android item in listFileinfo)
@@ -669,8 +669,8 @@ namespace BlueStacksTweaker5
 			{
 				return;
 			}
-			Global.tokenSource = new CancellationTokenSource();
-			CancellationToken token = Global.tokenSource.Token;
+			Global.Instance.TokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.Instance.TokenSource.Token;
 			Task<ReturnCode> task = null;
 			string selectionFileName = "";
 			Global.Instance.Sw.Restart();

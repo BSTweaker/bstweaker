@@ -115,7 +115,7 @@ namespace bs2
 			App app = new App(S.APP.Setupwizard);
 			bool flag = false;
 			app.Stop();
-			flag = (Patch ? ((!Global.BlueStacks3N) ? app.Block() : app.Disable()) : ((!Global.BlueStacks3N) ? app.Unblock() : app.Enable()));
+			flag = (Patch ? ((!Global.Instance.BlueStacks3N) ? app.Block() : app.Disable()) : ((!Global.Instance.BlueStacks3N) ? app.Unblock() : app.Enable()));
 			Logs.L_5(S.Action.GOOGLE_SIGN_IN, Patch ? S.Action.PATCH : S.Action.UNPATCH, flag);
 			return flag;
 		}
@@ -126,7 +126,7 @@ namespace bs2
 			try
 			{
 				byte[] input;
-				using (FileStream fileStream = new FileStream(Global.BlueStacks4Pre ? Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common) : RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
+				using (FileStream fileStream = new FileStream(Global.Instance.BlueStacks4Pre ? Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common) : RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
 				{
 					input = new byte[fileStream.Length];
 					fileStream.Read(input, 0, (int)fileStream.Length);
@@ -147,7 +147,7 @@ namespace bs2
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.Instance.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -165,7 +165,7 @@ namespace bs2
 				}
 				if (list.Count > 0)
 				{
-					int index = (Global.BlueStacks4Pre ? (list.Count - 1) : 0);
+					int index = (Global.Instance.BlueStacks4Pre ? (list.Count - 1) : 0);
 					string replacement = list[index].Groups[1].Value + "17" + list[index].Groups[3].Value + "17" + list[index].Groups[5].Value;
 					input2 = regex.Replace(input2, replacement, 1, list[index].Index);
 					byte[] array = Utils.StringToByteArray(input2);
@@ -192,7 +192,7 @@ namespace bs2
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.Instance.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -503,7 +503,7 @@ namespace bs2
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.Instance.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -537,7 +537,7 @@ namespace bs2
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.Instance.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{
@@ -572,7 +572,7 @@ namespace bs2
 			try
 			{
 				string text = "";
-				text = ((!Global.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
+				text = ((!Global.Instance.BlueStacks4Pre) ? RegistryManager.Instance.PartnerExePath : Path.Combine(Info.ClientInstallDir, P.FILE.DLL.Hd_Common));
 				byte[] input;
 				using (FileStream fileStream = new FileStream(text, FileMode.Open, FileAccess.Read))
 				{

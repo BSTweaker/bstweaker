@@ -302,7 +302,7 @@ namespace bs
 			get
 			{
 				string text = Path.Combine(P.DIR.BS.Android, P.FILE.Data_vdi);
-				if (Global.BlueStacks35 | Global.BlueStacks3N)
+				if (Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N)
 				{
 					text = text.Replace(".vdi", "") + BSTweakerReg.BlueStacksAndroidNum + ".vdi";
 				}
@@ -319,7 +319,7 @@ namespace bs
 			get
 			{
 				string text = Path.Combine(P.DIR.BS.Android, P.FILE.SDCard_vdi);
-				if (Global.BlueStacks35)
+				if (Global.Instance.BlueStacks35)
 				{
 					text = text.Replace(".vdi", "") + BSTweakerReg.BlueStacksAndroidNum + ".vdi";
 				}
@@ -459,7 +459,7 @@ namespace bs
 			get
 			{
 				string empty = string.Empty;
-				if (Global.IsSystemGuidExist)
+				if (Global.Instance.IsSystemGuidExist)
 				{
 					empty = (string)BsRegistry.Read(BsRegistry.SYSTEM_GUID, false);
 					if (string.IsNullOrEmpty(empty))
@@ -477,7 +477,7 @@ namespace bs
 			set
 			{
 				bool flag = true;
-				if (Global.IsSystemGuidExist)
+				if (Global.Instance.IsSystemGuidExist)
 				{
 					try
 					{
@@ -659,27 +659,27 @@ namespace bs
 				new BsDiskInfo(P.FILE.Root_vdi, RootSize + "Mb", RootVdi),
 				new BsDiskInfo(P.FILE.Data_vdi, DataSize + "Mb", DataVdi)
 			};
-			if (!Global.BlueStacks3N)
+			if (!Global.Instance.BlueStacks3N)
 			{
 				list.Add(new BsDiskInfo(P.FILE.SDCard_vdi, SDCardSize + "Mb", SDCardVdi));
 			}
-			if (Global.ChildsRoot != null)
+			if (Global.Instance.ChildsRoot != null)
 			{
-				foreach (Child item in Global.ChildsRoot)
+				foreach (Child item in Global.Instance.ChildsRoot)
 				{
 					list.Add(new BsDiskInfo(P.FILE.Root_vdi + " child: " + Path.GetFileName(item.FullPath), getSizeSnapshot(item.FullPath) + "Mb", item.FullPath));
 				}
 			}
-			if (Global.ChildsData != null)
+			if (Global.Instance.ChildsData != null)
 			{
-				foreach (Child childsDatum in Global.ChildsData)
+				foreach (Child childsDatum in Global.Instance.ChildsData)
 				{
 					list.Add(new BsDiskInfo(P.FILE.Data_vdi + " child: " + Path.GetFileName(childsDatum.FullPath), getSizeSnapshot(childsDatum.FullPath) + "Mb", childsDatum.FullPath));
 				}
 			}
-			if (!Global.BlueStacks3N && Global.ChildsSDCard != null)
+			if (!Global.Instance.BlueStacks3N && Global.Instance.ChildsSDCard != null)
 			{
-				foreach (Child item2 in Global.ChildsSDCard)
+				foreach (Child item2 in Global.Instance.ChildsSDCard)
 				{
 					list.Add(new BsDiskInfo(P.FILE.SDCard_vdi + " child: " + Path.GetFileName(item2.FullPath), getSizeSnapshot(item2.FullPath) + "Mb", item2.FullPath));
 				}
@@ -690,7 +690,7 @@ namespace bs
 		public static List<BsGUID> GetBsGUIDInfoList()
 		{
 			List<BsGUID> list = new List<BsGUID>();
-			if (!Global.BlueStacksAdbLocked)
+			if (!Global.Instance.BlueStacksAdbLocked)
 			{
 				list.Add(new BsGUID(Lng.IMEI, GetIMEI(Guid)));
 				list.Add(new BsGUID(Lng.ANDROID_ID, GetAndroidID(Guid)));

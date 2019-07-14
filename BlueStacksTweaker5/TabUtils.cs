@@ -174,9 +174,9 @@ namespace BlueStacksTweaker5
 			main.gFormProgress = new FormProgress();
 			main.gFormProgress.customProgressBarTotal.Visible = true;
 			ReturnCode result = ReturnCode.Error;
-			Global.tokenSource = new CancellationTokenSource();
-			CancellationToken token = Global.tokenSource.Token;
-			if (Global.BlueStacks3 && !main.checkBoxWithChild.Checked)
+			Global.Instance.TokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.Instance.TokenSource.Token;
+			if (Global.Instance.BlueStacks3 && !main.checkBoxWithChild.Checked)
 			{
 				main.checkBoxWithChild.Checked = true;
 			}
@@ -191,11 +191,11 @@ namespace BlueStacksTweaker5
 					{
 						main.gFormProgress.labelTranferFile.Text = Lng.PREPARE;
 					});
-					Global.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
-					Global.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
-					if (!Global.BlueStacks3N)
+					Global.Instance.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
+					Global.Instance.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
+					if (!Global.Instance.BlueStacks3N)
 					{
-						Global.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
+						Global.Instance.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
 					}
 					List<Info.BsDiskInfo> listBsDiskInfo = Info.GetBsDiskInfoList();
 					int currentIndex = 0;
@@ -226,7 +226,7 @@ namespace BlueStacksTweaker5
 							customProgressBarTotal.Value = 100 * num / checkedPartitions.Count;
 							main.gFormProgress.labelTranferFile.Text = partitionInfo.Name;
 						});
-						if (!Global.BlueStacks35 || Info.IsRootUnlocked == RootState.Unlocked || !(partitionInfo.Name == "System"))
+						if (!Global.Instance.BlueStacks35 || Info.IsRootUnlocked == RootState.Unlocked || !(partitionInfo.Name == "System"))
 						{
 							result = ZeroAdd(partitionInfo.Partition, token);
 							if (result != ReturnCode.OK)
@@ -493,8 +493,8 @@ namespace BlueStacksTweaker5
 			if (comboBox.Items.Count >= 0 && comboBox.SelectedIndex != -1 && (path = comboBox.SelectedValue.ToString()) != null)
 			{
 				Bs.ForceKillAll();
-				Global.tokenSource = new CancellationTokenSource();
-				CancellationToken token = Global.tokenSource.Token;
+				Global.Instance.TokenSource = new CancellationTokenSource();
+				CancellationToken token = Global.Instance.TokenSource.Token;
 				GZip gzVdi = new GZip();
 				gzVdi.ProgressChanged += GzVdi_ProgressChanged;
 				gzVdi.WorkCompleted += GzVdi_WorkCompleted;
@@ -528,7 +528,7 @@ namespace BlueStacksTweaker5
 				{
 					Logs.E("Move files", e2);
 				}
-				if (Global.BlueStacks4Pre)
+				if (Global.Instance.BlueStacks4Pre)
 				{
 					new VirtualBox("storageattach Android --storagectl SATA --port 1 --device 0  --type hdd --mtype normal --medium none", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 					for (int i = 0; i < 10; i++)
@@ -562,7 +562,7 @@ namespace BlueStacksTweaker5
 				Logs.L_4("Resize + Wipe " + e.vdiEnum.ToString(), "Replacing", flag);
 				new VirtualBox("unregistervm Android", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 				flag = CreateAndroidOrig();
-				if (!Global.BlueStacks3)
+				if (!Global.Instance.BlueStacks3)
 				{
 					if (e.vdiEnum == VdiEnum.Data)
 					{
@@ -585,7 +585,7 @@ namespace BlueStacksTweaker5
 					}
 				}
 				new VirtualBox("registervm \"" + Path.Combine(RegistryManager.Instance.DataDir, "Android", "Android.bstk") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
-				if (Global.BlueStacks4Pre)
+				if (Global.Instance.BlueStacks4Pre)
 				{
 					new VirtualBox("createmedium --filename  \"" + Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_0.vdi") + "\" --diffparent \"" + text + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 					new VirtualBox("storageattach Android --storagectl SATA --port 1 --device 0  --type hdd --mtype normal --medium \"" + Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_0.vdi") + "\"", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();

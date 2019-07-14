@@ -76,5 +76,10 @@ namespace BlueStacksTweaker5
 		private void panelPermissions_Paint(object sender, PaintEventArgs e)
 		{
 		}
+
+		private void FormFolderFileDialog_Shown(object sender, EventArgs e)
+		{
+			textBoxFolderFileName.Focus();
+		}
 	}
 }

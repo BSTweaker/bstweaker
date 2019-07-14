@@ -22,8 +22,8 @@ namespace BlueStacksTweaker5
 		{
 			main = MainForm.MainFormThis;
 			main.DataGridViewSettings(main.dataGridViewServices);
-			Global.BsServicesBindingList = new BindingListEx<BsService>(Global.BsServicesList);
-			main.dataGridViewServices.DataSource = Global.BsServicesBindingList;
+			Global.Instance.BsServicesBindingList = new BindingListEx<BsService>(Global.Instance.BsServicesList);
+			main.dataGridViewServices.DataSource = Global.Instance.BsServicesBindingList;
 			main.dataGridViewServices.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				Name = "Name",
@@ -38,7 +38,7 @@ namespace BlueStacksTweaker5
 			});
 			main.dataGridViewServices.SelectionChanged += main.DataGridView_SelectionChanged;
 			main.DataGridViewSettings(main.dataGridViewDiskSize);
-			main.dataGridViewDiskSize.DataSource = Global.BsDataSizeList;
+			main.dataGridViewDiskSize.DataSource = Global.Instance.BsDataSizeList;
 			main.dataGridViewDiskSize.Columns.Add(new DataGridViewTextBoxColumn
 			{
 				Name = "Name",

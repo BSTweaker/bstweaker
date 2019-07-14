@@ -134,7 +134,7 @@ namespace BlueStacksTweaker5
 			bool onOff = Convert.ToBoolean((sender as Button).Tag);
 			await UniversalMethods.WorkerAsync(() =>
 			{
-				if (Global.BlueStacks35 | Global.BlueStacks3N)
+				if (Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N)
 				{
 					Helpers.UpdaterDisable_2(onOff);
 					if (onOff)

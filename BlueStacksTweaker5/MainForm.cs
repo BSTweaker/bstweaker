@@ -130,7 +130,7 @@ namespace BlueStacksTweaker5
 			}
 			if (!Global.Instance.Debug)
 			{
-				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.100");
+				Text = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.120");
 			}
 			else
 			{
@@ -156,12 +156,12 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = RegistryManager.Instance.Version;
-			Global.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90") | version.StartsWith("4.100");
-			Global.BlueStacks3N = version.StartsWith("4.");
-			Global.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.BlueStacks3N;
-			Global.BlueStacks3 = version.StartsWith("2.10") | Global.BlueStacks35 | Global.BlueStacks3N;
+			Global.Instance.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120");
+			Global.Instance.BlueStacks3N = version.StartsWith("4.");
+			Global.Instance.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.Instance.BlueStacks3N;
+			Global.Instance.BlueStacks3 = version.StartsWith("2.10") | Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N;
 			Logs.D(S.Action.DEBUG, "Stage 07");
-			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | Global.BlueStacks4Pre;
+			bool flag = version.StartsWith("2.5.") | version.StartsWith("2.6.") | version.StartsWith("2.7.") | version.StartsWith("2.10.") | version.StartsWith("2.50.") | version.StartsWith("2.52") | version.StartsWith("2.54") | version.StartsWith("2.55") | version.StartsWith("2.56") | version.StartsWith("2.60") | version.StartsWith("4.2.") | version.StartsWith("4.3.") | version.StartsWith("4.5.") | Global.Instance.BlueStacks4Pre;
 			if (version.StartsWith("4.3"))
 			{
 				string[] array = version.Split('.');
@@ -171,13 +171,13 @@ namespace BlueStacksTweaker5
 					int.TryParse(array[2], out result);
 					if (result > 56)
 					{
-						Global.BlueStacksAdbLocked = true;
+						Global.Instance.BlueStacksAdbLocked = true;
 					}
 				}
 			}
 			if (RegistryManager.Oem == Oems["BlueStacks 64-bit"])
 			{
-				Global.BlueStacks64 = true;
+				Global.Instance.BlueStacks64 = true;
 			}
 			if (RegistryManager.Oem == Oems["BlueStacks CN"])
 			{
@@ -187,7 +187,7 @@ namespace BlueStacksTweaker5
 			}
 			if (version.StartsWith("4.4") | version.StartsWith("4.5"))
 			{
-				Global.BlueStacksAdbLocked = true;
+				Global.Instance.BlueStacksAdbLocked = true;
 				groupBoxFactoryResetWipe.Controls.Remove(labelStopBSForUseUtilsFactoryReset);
 				labelNotSupported.Visible = true;
 				comboBoxDataSizes.Visible = false;
@@ -195,24 +195,24 @@ namespace BlueStacksTweaker5
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
 			}
-			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100"))
+			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120"))
 			{
-				Global.BlueStacksAdbLocked = true;
+				Global.Instance.BlueStacksAdbLocked = true;
 				Label label = labelGamingEdition;
 				Button button = buttonGamingEditionOn;
 				label.Visible = button.Visible = buttonGamingEditionOff.Visible = true;
 			}
 			if (version.StartsWith("2.60"))
 			{
-				Global.BlueStacksAdb35Locked = true;
+				Global.Instance.BlueStacksAdb35Locked = true;
 			}
 			if (!flag)
 			{
 				labelNotSupport.Visible = true;
-				Global.BlueStacks4Pre = true;
-				Global.BlueStacksAdbLocked = true;
+				Global.Instance.BlueStacks4Pre = true;
+				Global.Instance.BlueStacksAdbLocked = true;
 			}
-			Global.IsSystemGuidExist = Info.IsSystemGuidExist;
+			Global.Instance.IsSystemGuidExist = Info.IsSystemGuidExist;
 			Logs.D(S.Action.DEBUG, "Stage 08");
 			OnLoadInitialize(this, new EventArgs());
 			Logs.D(S.Action.DEBUG, "Stage 09");
@@ -224,17 +224,17 @@ namespace BlueStacksTweaker5
 			comboBoxOems.ValueMember = "";
 			comboBoxOems.SelectedIndex = bsMultis.IndexOf(new BsMulti("", RegistryManager.Oem));
 			P.DIR.Tweaker.Phones = (version.StartsWith("4.") ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "7.1") : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Phones", "4.4"));
-			if (Global.BlueStacks4Pre)
+			if (Global.Instance.BlueStacks4Pre)
 			{
 				groupBoxExperimental.Visible = true;
 			}
-			if (Global.BlueStacks3N)
+			if (Global.Instance.BlueStacks3N)
 			{
 				checkedListBoxCompress.Items.RemoveAt(2);
 				comboBoxSDCardSizes.Visible = false;
 				buttonWipeSDCardResize.Visible = false;
 			}
-			if (Global.BlueStacks35)
+			if (Global.Instance.BlueStacks35)
 			{
 				labelRemoveAppCenter.Visible = false;
 				buttonFindPatchMyAppsOnly.Visible = false;
@@ -244,7 +244,7 @@ namespace BlueStacksTweaker5
 				checkBoxIsWallpaperChangeAllowed.Left = 163;
 				checkBoxIsWallpaperTempHack.Left = 163;
 			}
-			if (Global.BlueStacks3)
+			if (Global.Instance.BlueStacks3)
 			{
 				dataGridViewProfiles.Visible = false;
 				Button button2 = buttonProfileLoad;
@@ -609,18 +609,18 @@ namespace BlueStacksTweaker5
 			{
 				if (IsNeedChild)
 				{
-					Global.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
-					Global.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
-					if (!Global.BlueStacks3N)
+					Global.Instance.ChildsRoot = VirtualBox.GetChildForVdi(Info.RootVdi);
+					Global.Instance.ChildsData = VirtualBox.GetChildForVdi(Info.DataVdi);
+					if (!Global.Instance.BlueStacks3N)
 					{
-						Global.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
+						Global.Instance.ChildsSDCard = VirtualBox.GetChildForVdi(Info.SDCardVdi);
 					}
 				}
 				else
 				{
-					Global.ChildsRoot = new List<Child>();
-					Global.ChildsData = new List<Child>();
-					Global.ChildsSDCard = new List<Child>();
+					Global.Instance.ChildsRoot = new List<Child>();
+					Global.Instance.ChildsData = new List<Child>();
+					Global.Instance.ChildsSDCard = new List<Child>();
 				}
 			});
 			task.Start();
@@ -1068,16 +1068,16 @@ namespace BlueStacksTweaker5
 
 		private void TimerInfo_Tick(object sender, EventArgs e)
 		{
-			if (!Global.WorkerTimer.IsBusy)
+			if (!Global.Instance.WorkerTimer.IsBusy)
 			{
-				Global.WorkerTimer = new BackgroundWorker
+				Global.Instance.WorkerTimer = new BackgroundWorker
 				{
 					WorkerSupportsCancellation = true,
 					WorkerReportsProgress = true
 				};
-				Global.WorkerTimer.DoWork += WorkerTimer_DoWork;
-				Global.WorkerTimer.RunWorkerCompleted += WorkerTimer_RunWorkerCompleted;
-				Global.WorkerTimer.RunWorkerAsync();
+				Global.Instance.WorkerTimer.DoWork += WorkerTimer_DoWork;
+				Global.Instance.WorkerTimer.RunWorkerCompleted += WorkerTimer_RunWorkerCompleted;
+				Global.Instance.WorkerTimer.RunWorkerAsync();
 			}
 		}
 
@@ -1088,10 +1088,10 @@ namespace BlueStacksTweaker5
 
 		private void WorkerTimer_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
 		{
-			Global.BsServicesBindingList.Reload(Global.BsServicesList);
+			Global.Instance.BsServicesBindingList.Reload(Global.Instance.BsServicesList);
 			if (tabControlMain.SelectedTab == tabPageMain)
 			{
-				Global.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
+				Global.Instance.BsDataSizeList.DataSource = Info.GetBsDiskInfoList();
 			}
 			if (!Global.Instance.Refactoring)
 			{
@@ -1103,16 +1103,16 @@ namespace BlueStacksTweaker5
 		{
 			if (Global.Instance.IsBlueStacksRunning && Global.Instance.DoAdbCheck)
 			{
-				if (!Global.WorkerAdb.IsBusy)
+				if (!Global.Instance.WorkerAdb.IsBusy)
 				{
-					Global.WorkerAdb = new BackgroundWorker
+					Global.Instance.WorkerAdb = new BackgroundWorker
 					{
 						WorkerSupportsCancellation = true,
 						WorkerReportsProgress = true
 					};
-					Global.WorkerAdb.DoWork += WorkerAdb_DoWork;
-					Global.WorkerAdb.RunWorkerCompleted += WorkerAdb_RunWorkerCompleted;
-					Global.WorkerAdb.RunWorkerAsync();
+					Global.Instance.WorkerAdb.DoWork += WorkerAdb_DoWork;
+					Global.Instance.WorkerAdb.RunWorkerCompleted += WorkerAdb_RunWorkerCompleted;
+					Global.Instance.WorkerAdb.RunWorkerAsync();
 				}
 			}
 			else
@@ -1162,11 +1162,11 @@ namespace BlueStacksTweaker5
 				}
 				if (tabControlMain.SelectedTab == tabPageSettings)
 				{
-					buttonPatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.NotPatched;
-					buttonUnpatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
-					buttonGUIDRandom.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
-					buttonGUIDApply.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched && maskedTextBoxGUID_Data.MaskFull;
-					maskedTextBoxGUID_Data.Enabled = !Global.Instance.IsBlueStacksRunning && Global.hHdUUIDState == BsGUID.HdUUIDState.Patched;
+					buttonPatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.hHdUUIDState == BsGUID.HdUUIDState.NotPatched;
+					buttonUnpatchGUID.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.hHdUUIDState == BsGUID.HdUUIDState.Patched;
+					buttonGUIDRandom.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.hHdUUIDState == BsGUID.HdUUIDState.Patched;
+					buttonGUIDApply.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.hHdUUIDState == BsGUID.HdUUIDState.Patched && maskedTextBoxGUID_Data.MaskFull;
+					maskedTextBoxGUID_Data.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.hHdUUIDState == BsGUID.HdUUIDState.Patched;
 					buttonPhoneApply.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
 					Button button = buttonGoogleAdvIDRead;
 					button.Enabled = buttonGoogleAdvIDChange.Enabled = Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
@@ -1179,7 +1179,7 @@ namespace BlueStacksTweaker5
 					Button button2 = buttonDPIApply;
 					button2.Enabled = buttonResolutionApply.Enabled = !Global.Instance.IsBlueStacksRunning;
 					buttonRAMApply.Enabled = !Global.Instance.IsBlueStacksRunning;
-					if (!Global.BlueStacks3)
+					if (!Global.Instance.BlueStacks3)
 					{
 						dataGridViewProfiles.Enabled = ((dataGridViewProfiles.RowCount > 0) ? true : false);
 						buttonProfileLoad.Enabled = dataGridViewProfiles.RowCount > 0 && !Global.Instance.IsBlueStacksRunning;
@@ -1191,7 +1191,7 @@ namespace BlueStacksTweaker5
 				}
 				if (tabControlMain.SelectedTab == tabPageRoot)
 				{
-					if (Global.BlueStacks35 | Global.BlueStacks3N)
+					if (Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N)
 					{
 						bool flag3 = Info.IsRootUnlocked == RootState.Unlocked;
 						buttonRootUnlock.Visible = !flag3;
@@ -1199,7 +1199,7 @@ namespace BlueStacksTweaker5
 						buttonRootLock.Enabled = !Global.Instance.IsBlueStacksRunning && flag3;
 						Button button3 = buttonRootOn;
 						button3.Enabled = buttonRootOff.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
-						buttonSuperSuUpdateBinary.Visible = !Global.BlueStacks64;
+						buttonSuperSuUpdateBinary.Visible = !Global.Instance.BlueStacks64;
 						buttonSuperSuUpdateBinary.Enabled = flag3 && Global.Instance.IsBlueStacksRunning && Global.Instance.IsAdbConnected;
 						labelStopBSForUseRoot.Visible = Global.Instance.IsBlueStacksRunning && buttonRootUnlock.Visible;
 					}
@@ -1225,14 +1225,14 @@ namespace BlueStacksTweaker5
 				}
 				if (tabControlMain.SelectedTab == tabPageHelpers)
 				{
-					if (Global.BlueStacks3)
+					if (Global.Instance.BlueStacks3)
 					{
 						buttonPremiumPatchOn.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PremiumState == PatternStateEnum.NotPatched;
 						buttonPremiumPatchOff.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PremiumState == PatternStateEnum.Patched;
 						labelStopBSForUseHelpers.Visible = Global.Instance.IsBlueStacksRunning;
 					}
 					bool enabled;
-					if (Global.BlueStacks35 | Global.BlueStacks3N)
+					if (Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N)
 					{
 						buttonPromoDisable.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PromoState == PatternStateEnum.NotPatched;
 						buttonPromoEnable.Enabled = !Global.Instance.IsBlueStacksRunning && Global.Instance.PromoState == PatternStateEnum.Patched;
@@ -1276,7 +1276,7 @@ namespace BlueStacksTweaker5
 				}
 				if (tabControlMain.SelectedTab == tabPageOem)
 				{
-					if (Global.BlueStacks3 && checkBoxIsWallpaperChangeAllowed.Checked)
+					if (Global.Instance.BlueStacks3 && checkBoxIsWallpaperChangeAllowed.Checked)
 					{
 						checkBoxIsWallpaperTempHack.Enabled = true;
 						checkBoxIsWallpaperTempHack.Checked = Convert.ToBoolean(Info.IsPremium);

@@ -171,7 +171,7 @@ namespace bs
 				Info.Kernel = Kernel;
 				Info.RootVdi = RootVdi;
 				Info.DataVdi = DataVdi;
-				if (!Global.BlueStacks3N)
+				if (!Global.Instance.BlueStacks3N)
 				{
 					Info.SDCardVdi = SDCardVdi;
 				}

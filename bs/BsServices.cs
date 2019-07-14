@@ -41,7 +41,7 @@ namespace bs
 		private void Init()
 		{
 			BsServicesList = new List<BsService>();
-			if (Global.BlueStacks3N)
+			if (Global.Instance.BlueStacks3N)
 			{
 				if (new BsService(NameOfService.BstkDrv).StatusOfService != 0)
 				{

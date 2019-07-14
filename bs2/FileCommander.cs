@@ -38,14 +38,14 @@ namespace bs2
 
 		public void UnlockAdb()
 		{
-			if (Global.BlueStacksAdbLocked)
+			if (Global.Instance.BlueStacksAdbLocked)
 			{
 				AdbTcp.Instance.SendMessage("sed -i 's/getprop,bugreport/getprop,shell,bugreport/' /data/downloads/.adbcmd", false);
 				AdbTcp.Instance.SendMessage("mkdir -p /data/downloads/.tmp", false);
 				AdbTcp.Instance.SendMessage("touch /data/downloads/.tmp/.adbconnect", false);
 				AdbTcp.Instance.SendMessage("chown 1000.1000 /data/downloads/.tmp/.adbconnect", false);
 			}
-			if (Global.BlueStacksAdb35Locked)
+			if (Global.Instance.BlueStacksAdb35Locked)
 			{
 				AdbTcp.Instance.SendMessageNoRoot("wget; " + Global.Instance.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd");
 			}
@@ -146,7 +146,7 @@ namespace bs2
 				{
 					string text = Value.Substring(Value.Length - 1);
 					string text2 = Value;
-					if (!Global.BlueStacks3N)
+					if (!Global.Instance.BlueStacks3N)
 					{
 						text2 = Value.Replace(text, "");
 					}
@@ -237,7 +237,7 @@ namespace bs2
 				}
 				else
 				{
-					string text = (Global.BlueStacks3N ? " | awk '{print $4'}" : (" | sed 's/" + path.Replace("/", "\\/") + "//' | awk '{print $3'}"));
+					string text = (Global.Instance.BlueStacks3N ? " | awk '{print $4'}" : (" | sed 's/" + path.Replace("/", "\\/") + "//' | awk '{print $3'}"));
 					string value = AdbTcp.Instance.SendMessage("df \"" + path + "\" | tail -n +2 " + text);
 					num = ConvertKMGToBytes(value);
 					Logs.L_0("Free space", string.Format("{0}MB", num / 1024 / 1024), true);
@@ -260,7 +260,7 @@ namespace bs2
 				}
 				else
 				{
-					string text = (Global.BlueStacks3N ? " | awk '{print $2'}" : (" | sed 's/" + path.Replace("/", "\\/") + "//' | awk '{print $1'}"));
+					string text = (Global.Instance.BlueStacks3N ? " | awk '{print $2'}" : (" | sed 's/" + path.Replace("/", "\\/") + "//' | awk '{print $1'}"));
 					string value = AdbTcp.Instance.SendMessage("df \"" + path + "\" | tail -n +2 " + text);
 					result = ConvertKMGToBytes(value);
 				}

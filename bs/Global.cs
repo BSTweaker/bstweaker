@@ -22,8 +22,6 @@ namespace bs
 
 		private bool isBlueStacksRunning;
 
-		public static CancellationTokenSource tokenSource = null;
-
 		public static Global Instance
 		{
 			get
@@ -118,6 +116,8 @@ namespace bs
 
 		public bool Refactoring { get; set; }
 
+		public CancellationTokenSource TokenSource { get; set; }
+
 		public string anr
 		{
 			get
@@ -138,53 +138,53 @@ namespace bs
 			}
 		}
 
-		public static List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
+		public List<string> listFavouriteFoldersLeft { get; set; } = new List<string>();
 
-		public static List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
+		public List<string> listFavouriteFoldersRight { get; set; } = new List<string>();
 
 		public int AutoCheck { get; set; } = 2;
 
-		public static bool BlueStacksAdbLocked { get; set; } = false;
+		public bool BlueStacksAdbLocked { get; set; }
 
-		public static bool BlueStacksAdb35Locked { get; set; } = false;
+		public bool BlueStacksAdb35Locked { get; set; }
 
-		public static bool BlueStacks3 { get; set; }
+		public bool BlueStacks3 { get; set; }
 
-		public static bool BlueStacks35 { get; set; }
+		public bool BlueStacks35 { get; set; }
 
-		public static bool BlueStacks64 { get; set; }
+		public bool BlueStacks64 { get; set; }
 
-		public static bool BlueStacks3N { get; set; }
+		public bool BlueStacks3N { get; set; }
 
-		public static bool BlueStacks4Pre { get; set; }
+		public bool BlueStacks4Pre { get; set; }
 
-		public static BsGUID.HdUUIDState hHdUUIDState { get; set; }
+		public BsGUID.HdUUIDState hHdUUIDState { get; set; }
 
-		public static List<Child> ChildsRoot { get; set; }
+		public List<Child> ChildsRoot { get; set; }
 
-		public static List<Child> ChildsData { get; set; }
+		public List<Child> ChildsData { get; set; }
 
-		public static List<Child> ChildsSDCard { get; set; }
+		public List<Child> ChildsSDCard { get; set; }
 
-		public static BindingListEx<BsService> BsServicesBindingList { get; set; }
+		public BindingListEx<BsService> BsServicesBindingList { get; set; }
 
-		public static List<BsService> BsServicesList { get; set; } = new List<BsService>();
+		public List<BsService> BsServicesList { get; set; } = new List<BsService>();
 
-		public static BindingSource BsDataSizeList { get; set; } = new BindingSource();
+		public BindingSource BsDataSizeList { get; set; } = new BindingSource();
 
-		public static BackgroundWorker WorkerCheckUpdate { get; set; } = new BackgroundWorker();
+		public BackgroundWorker WorkerCheckUpdate { get; set; } = new BackgroundWorker();
 
-		public static BackgroundWorker Worker { get; set; } = new BackgroundWorker();
+		public BackgroundWorker Worker { get; set; } = new BackgroundWorker();
 
-		public static BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
+		public BackgroundWorker WorkerTimer { get; set; } = new BackgroundWorker();
 
-		public static BackgroundWorker WorkerAdb { get; set; } = new BackgroundWorker();
+		public BackgroundWorker WorkerAdb { get; set; } = new BackgroundWorker();
 
-		public static BackgroundWorker WorkerFC { get; set; } = new BackgroundWorker();
+		public BackgroundWorker WorkerFC { get; set; } = new BackgroundWorker();
 
-		public static DataTable DtProfiles { get; set; }
+		public DataTable DtProfiles { get; set; }
 
-		public static bool IsSystemGuidExist { get; set; }
+		public bool IsSystemGuidExist { get; set; }
 
 		public event EventHandler<EventData> EventDataChanged;
 

@@ -80,7 +80,7 @@ namespace BlueStacksTweaker5
 			this.buttonDialogOk.Location = new System.Drawing.Point(15, 318);
 			this.buttonDialogOk.Name = "buttonDialogOk";
 			this.buttonDialogOk.Size = new System.Drawing.Size(75, 23);
-			this.buttonDialogOk.TabIndex = 0;
+			this.buttonDialogOk.TabIndex = 1;
 			this.buttonDialogOk.Text = "Yes";
 			this.buttonDialogOk.UseVisualStyleBackColor = true;
 			this.buttonDialogCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
@@ -355,7 +355,7 @@ namespace BlueStacksTweaker5
 			this.buttonDialogYesAll.Location = new System.Drawing.Point(93, 318);
 			this.buttonDialogYesAll.Name = "buttonDialogYesAll";
 			this.buttonDialogYesAll.Size = new System.Drawing.Size(75, 23);
-			this.buttonDialogYesAll.TabIndex = 1;
+			this.buttonDialogYesAll.TabIndex = 3;
 			this.buttonDialogYesAll.Text = "Yes (All)";
 			this.buttonDialogYesAll.UseVisualStyleBackColor = true;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
@@ -374,6 +374,7 @@ namespace BlueStacksTweaker5
 			base.Name = "FormFolderFileDialog";
 			base.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "Dialog";
+			base.Shown += new System.EventHandler(FormFolderFileDialog_Shown);
 			this.panelOwner.ResumeLayout(false);
 			this.panelOwner.PerformLayout();
 			this.panelPermissions.ResumeLayout(false);

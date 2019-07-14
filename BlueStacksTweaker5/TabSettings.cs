@@ -97,7 +97,7 @@ namespace BlueStacksTweaker5
 					main.maskedTextBoxGUID_Data.Text = Info.Guid;
 					main.dataGridViewGUID.DataSource = Info.GetBsGUIDInfoList();
 				});
-				Global.hHdUUIDState = (Global.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
+				Global.Instance.hHdUUIDState = (Global.Instance.IsSystemGuidExist ? BsGUID.HdCommonStateChecker : BsGUID.HdPlusDevicesStateChecker);
 			});
 			main.LoadReady(GetType().Name, e);
 		}
@@ -126,7 +126,7 @@ namespace BlueStacksTweaker5
 			{
 				if (onOff)
 				{
-					if (Global.IsSystemGuidExist)
+					if (Global.Instance.IsSystemGuidExist)
 					{
 						BsGUID.HdCommonPatch();
 					}
@@ -135,7 +135,7 @@ namespace BlueStacksTweaker5
 						BsGUID.HdPlusDevicesPatch();
 					}
 				}
-				else if (Global.IsSystemGuidExist)
+				else if (Global.Instance.IsSystemGuidExist)
 				{
 					BsGUID.HdCommonUnPatch();
 				}
@@ -179,7 +179,7 @@ namespace BlueStacksTweaker5
 				}
 				CellPhone cellPhone = new CellPhone(main.comboBoxPhones.SelectedValue as SubPhone, main.comboBoxCountries.SelectedValue as SubCountry, main.comboBoxOperators.SelectedValue as SubOperator);
 				string input = (RegistryManager.Instance.Version.StartsWith("4.") ? Resources.bluestacks_prop_default_7_1 : Resources.bluestacks_prop_default_4_4);
-				if (Global.BlueStacks64)
+				if (Global.Instance.BlueStacks64)
 				{
 					input = Resources.bluestacks_x64_prop_default_7_1;
 				}
@@ -188,7 +188,7 @@ namespace BlueStacksTweaker5
 				Global.Instance.WorkerBusy = true;
 				Task task = new Task(() =>
 				{
-					if (Global.BlueStacks4Pre)
+					if (Global.Instance.BlueStacks4Pre)
 					{
 						string url = string.Format("http://127.0.0.1:{0}/changePCode", Global.Instance.CurrentInstance.BstAndroidPort);
 						string arguments = string.Format("arg={{\"createcustomprofile\":\"true\",\"model\":\"{0}\",\"brand\":\"{1}\",\"manufacturer\":\"{2}\"}}", cellPhone.Phone.ProductModel, cellPhone.Phone.ProductBrand, cellPhone.Phone.ProductManufacturer);

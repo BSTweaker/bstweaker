@@ -95,8 +95,8 @@ namespace BlueStacksTweaker5
 		public void UnlockRoot(Instance instance)
 		{
 			bool flag = false;
-			Global.tokenSource = new CancellationTokenSource();
-			CancellationToken token = Global.tokenSource.Token;
+			Global.Instance.TokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.Instance.TokenSource.Token;
 			string args;
 			VBox vbox;
 			ReturnCode returnCode;
@@ -179,8 +179,8 @@ namespace BlueStacksTweaker5
 		public void LockRoot(Instance instance)
 		{
 			bool flag = false;
-			Global.tokenSource = new CancellationTokenSource();
-			CancellationToken token = Global.tokenSource.Token;
+			Global.Instance.TokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.Instance.TokenSource.Token;
 			try
 			{
 				new VBox("storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium " + Path.Combine(RegistryManager.Instance.DataDir, "Android", "Root.vdi"), Redirect.RedirectStandardError, token).RunWithReturnCode();
@@ -215,8 +215,8 @@ namespace BlueStacksTweaker5
 		{
 			bool flag = false;
 			Bs.ForceKillAll();
-			Global.tokenSource = new CancellationTokenSource();
-			CancellationToken token = Global.tokenSource.Token;
+			Global.Instance.TokenSource = new CancellationTokenSource();
+			CancellationToken token = Global.Instance.TokenSource.Token;
 			try
 			{
 				string text = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);

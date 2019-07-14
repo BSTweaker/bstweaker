@@ -37,8 +37,8 @@ namespace BlueStacksTweaker5
 			main.comboBoxGuestResolution.SelectedValueChanged += ComboBoxResolution_SelectedValueChanged;
 			main.comboBoxDPI.SelectedValueChanged += ComboBoxDPI_SelectedValueChanged;
 			DataGridSettings(main.dataGridViewProfiles);
-			Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
-			main.dataGridViewProfiles.DataSource = Global.DtProfiles;
+			Global.Instance.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
+			main.dataGridViewProfiles.DataSource = Global.Instance.DtProfiles;
 			main.dataGridViewProfiles.Click += DataGridViewProfiles_Click;
 			main.dataGridViewProfiles.CellValueChanged += DataGridViewProfiles_CellValueChanged;
 			main.dataGridViewProfiles.SelectionChanged += DataGridViewProfiles_SelectionChanged;
@@ -55,8 +55,8 @@ namespace BlueStacksTweaker5
 					main.numericUpDownGuestHeight.Value = resolution.GuestHeight;
 					SetIndexDPI();
 					SetRAMValues();
-					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
-					main.dataGridViewProfiles.DataSource = Global.DtProfiles;
+					Global.Instance.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
+					main.dataGridViewProfiles.DataSource = Global.Instance.DtProfiles;
 					if (Global.Instance.IsAdbConnected)
 					{
 						buttonManualSettingsRead_Click(sender, e);
@@ -190,8 +190,8 @@ namespace BlueStacksTweaker5
 						string fileName = dataGridViewProfiles[Profile.HeaderEnums.FullPathToProfile.ToString(), num].Value.ToString();
 						Directory.CreateDirectory(P.DIR.Tweaker.Profiles);
 						Serialize.SaveClass<Profile>(obj, fileName);
-						Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
-						dataGridViewProfiles.DataSource = Global.DtProfiles;
+						Global.Instance.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
+						dataGridViewProfiles.DataSource = Global.Instance.DtProfiles;
 						if (num < dataGridViewProfiles.RowCount)
 						{
 							dataGridViewProfiles.CurrentCell = dataGridViewProfiles[1, num];
@@ -211,8 +211,8 @@ namespace BlueStacksTweaker5
 					string fileName2 = Path.Combine(P.DIR.Tweaker.Profiles, profile.Name + ".xml");
 					Directory.CreateDirectory(P.DIR.Tweaker.Profiles);
 					Serialize.SaveClass<Profile>(profile, fileName2);
-					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
-					dataGridViewProfiles.DataSource = Global.DtProfiles;
+					Global.Instance.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
+					dataGridViewProfiles.DataSource = Global.Instance.DtProfiles;
 					if (num2 < dataGridViewProfiles.RowCount)
 					{
 						dataGridViewProfiles.CurrentCell = dataGridViewProfiles[1, num2];
@@ -244,8 +244,8 @@ namespace BlueStacksTweaker5
 						obj.Active = i == dataGridViewProfiles.CurrentRow.Index;
 						Serialize.SaveClass<Profile>(obj, fileName);
 					}
-					Global.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
-					dataGridViewProfiles.DataSource = Global.DtProfiles;
+					Global.Instance.DtProfiles = Profile.GetDataTableProfiles(P.DIR.Tweaker.Profiles);
+					dataGridViewProfiles.DataSource = Global.Instance.DtProfiles;
 					if (index < dataGridViewProfiles.RowCount)
 					{
 						dataGridViewProfiles.CurrentCell = dataGridViewProfiles[Profile.HeaderEnums.Active.ToString(), index];

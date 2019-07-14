@@ -31,7 +31,7 @@ namespace BlueStacksTweaker5
 			FillCheckBoxOnOff(main.checkBoxIsOnlyStopButtonToBeAddedInContextMenuOFSysTray, OemEnum.IsOnlyStopButtonToBeAddedInContextMenuOFSysTray);
 			FillCheckBoxOnOff(main.checkBoxIsGamePadEnabled, OemEnum.IsGamePadEnabled);
 			FillCheckBoxOnOff(main.checkBoxIsUseFrontendBanner, OemEnum.IsUseFrontendBanner);
-			if (Global.BlueStacks3)
+			if (Global.Instance.BlueStacks3)
 			{
 				main.checkBoxIsShowSigninScreen.Checked = Convert.ToBoolean(Info.GM.IsOneTimeSetupDone);
 			}
@@ -68,7 +68,7 @@ namespace BlueStacksTweaker5
 
 		internal void CheckBoxOnOff_Click(object sender, EventArgs e)
 		{
-			if (!Global.BlueStacks3)
+			if (!Global.Instance.BlueStacks3)
 			{
 				Oem oem = new Oem((sender as CheckBox).Name.Replace("checkBox", string.Empty));
 				oem.OnOff = (sender as CheckBox).Checked;
