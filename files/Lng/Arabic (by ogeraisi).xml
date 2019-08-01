@@ -78,6 +78,8 @@
     <WipeDataResize>تغيير حجم البيانات</WipeDataResize>
     <WipeSDCardResize>تغيير حجم بيانات بطاقة الذاكرة</WipeSDCardResize>
     <HowTo>كيف يعمل؟</HowTo>
+	<SuInstall>Install SuperSu</SuInstall>
+    <SuOpen>Open SuperSu</SuOpen>
   </Buttons>
   <Labels>
     <StopBSForUse>BlueStacks يرجى إيقاف</StopBSForUse>
