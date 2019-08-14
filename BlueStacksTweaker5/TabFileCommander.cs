@@ -163,7 +163,7 @@ namespace BlueStacksTweaker5
 					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic));
 					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures));
 					Global.Instance.listFavouriteFoldersLeft.Add(Environment.GetFolderPath(Environment.SpecialFolder.Desktop));
-					Global.Instance.listFavouriteFoldersLeft.Add(KnownFolders.GetPath(KnownFolder.Downloads));
+					Global.Instance.listFavouriteFoldersLeft.Add(NativeMethods.KnownFolders.GetPath(NativeMethods.KnownFolder.Downloads));
 				}
 			}
 			List<ToolStripMenuItem> list = new List<ToolStripMenuItem>();

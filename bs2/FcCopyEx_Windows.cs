@@ -147,7 +147,7 @@ namespace bs2
 					{
 						throw new ExceptionWithCode(ReturnCode.Can_Not_Read);
 					}
-					if (!Utils.CreateHardLink(fileInfoEx_Windows.FullName, _from.FullName) | !File.Exists(fileInfoEx_Windows.FullName))
+					if (!NativeMethods.CreateHardLink(fileInfoEx_Windows.FullName, _from.FullName) | !File.Exists(fileInfoEx_Windows.FullName))
 					{
 						throw new ExceptionWithCode(ReturnCode.Link_Error);
 					}

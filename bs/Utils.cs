@@ -5,27 +5,13 @@ using System.Data;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
-using System.Windows.Forms;
 
 namespace bs
 {
 	public class Utils
 	{
-		public class NativeMethods
-		{
-			[DllImport("USER32.DLL")]
-			internal static extern bool SetForegroundWindow(IntPtr hWnd);
-
-			[DllImport("kernel32.dll", SetLastError = true)]
-			internal static extern bool IsWow64Process(IntPtr proc, ref bool isWow);
-
-			[DllImport("Kernel32.dll", CharSet = CharSet.Unicode)]
-			internal static extern bool CreateHardLink(string lpFileName, string lpExistingFileName, IntPtr lpSecurityAttributes);
-		}
-
 		public sealed class JavaRnd
 		{
 			private long _seed;
@@ -84,27 +70,6 @@ namespace bs
 				}
 				return Environment.GetFolderPath(Environment.SpecialFolder.System);
 			}
-		}
-
-		public static bool CreateHardLink(string fileName, string existingFileName)
-		{
-			return NativeMethods.CreateHardLink(fileName, existingFileName, IntPtr.Zero);
-		}
-
-		public static bool IsOs64Bit()
-		{
-			if (IntPtr.Size != 8 && (IntPtr.Size != 4 || !Is32BitProcessOn64BitProcessor()))
-			{
-				return false;
-			}
-			return true;
-		}
-
-		private static bool Is32BitProcessOn64BitProcessor()
-		{
-			bool isWow = false;
-			NativeMethods.IsWow64Process(Process.GetCurrentProcess().Handle, ref isWow);
-			return isWow;
 		}
 
 		public static void FirstInitializeForACChanger()
@@ -506,37 +471,6 @@ namespace bs
 					Logs.E(S.Catch.Kill, process, e);
 				}
 			}
-		}
-
-		public static void ProcessClose(string ProcessName)
-		{
-			if (ProcessSwitch(ProcessName))
-			{
-				SendKeys.Send("%+{F4}");
-			}
-		}
-
-		public static bool ProcessSwitch(string ProcessName)
-		{
-			bool result = false;
-			try
-			{
-				Process[] processesByName = Process.GetProcessesByName(ProcessName);
-				if (processesByName.Length != 0)
-				{
-					IntPtr mainWindowHandle = processesByName[0].MainWindowHandle;
-					if (mainWindowHandle != IntPtr.Zero)
-					{
-						NativeMethods.SetForegroundWindow(mainWindowHandle);
-						result = true;
-					}
-				}
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.SWITCH, ProcessName, e);
-			}
-			return result;
 		}
 
 		public static byte[] StringToByteArray(string hex)

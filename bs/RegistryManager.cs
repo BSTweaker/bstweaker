@@ -7,8 +7,6 @@ namespace bs
 	{
 		public static string Oem;
 
-		private int mAgentServerPort;
-
 		private RegistryKey mBaseKey;
 
 		private string mBaseKeyPath;
@@ -25,19 +23,11 @@ namespace bs
 
 		private RegistryKey mGuestsKey;
 
-		private string mHost;
-
 		private RegistryKey mHostConfigKey;
 
 		private string mHostConfigKeyPath;
 
-		private InstallationTypes mInstallationType;
-
-		private bool mIsAdmin;
-
 		private RegistryKey mMonitorsKey;
-
-		private int mPartnerServerPort;
 
 		public string mThemeName;
 
@@ -45,15 +35,9 @@ namespace bs
 
 		private RegistryKey mUserKey;
 
-		private string sCurrentEngine;
-
-		private string sInstallDir;
-
 		private static RegistryManager sInstance = null;
 
 		private static object sLock;
-
-		private string sVersion;
 
 		public const string UPGRADE_TAG_NEW = ".new";
 
@@ -234,7 +218,7 @@ namespace bs
 			mMonitorsKey = InitKey(mBaseKeyPath + "\\Monitors");
 			if (mClientKey == null)
 			{
-				if (Utils.IsOs64Bit())
+				if (NativeMethods.IsOs64Bit())
 				{
 					mClientKey = InitKey("Software\\Wow6432Node\\BlueStacksGP");
 				}
