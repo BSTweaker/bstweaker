@@ -62,8 +62,6 @@ namespace bs
 			}
 		}
 
-		public PatternStateEnum UpdaterState { get; set; }
-
 		public PatternStateEnum ThemeState { get; set; }
 
 		public PatternStateEnum PremiumState { get; set; }

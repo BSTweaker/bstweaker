@@ -32,7 +32,6 @@ namespace BlueStacksTweaker5
 				{
 					Global.Instance.PremiumState = Helpers.GetPremiumState();
 					Global.Instance.PromoState = Helpers.GetPromoState();
-					Global.Instance.UpdaterState = Helpers.GetUpdaterState();
 					Global.Instance.ThemeState = Helpers.GetThemeState();
 				});
 			}
@@ -125,30 +124,6 @@ namespace BlueStacksTweaker5
 				else
 				{
 					Global.Instance.ThemeState = Helpers.ThemePatchOff();
-				}
-			});
-		}
-
-		internal async void ButtonDisableUpdater_Click(object sender, EventArgs e)
-		{
-			bool onOff = Convert.ToBoolean((sender as Button).Tag);
-			await UniversalMethods.WorkerAsync(() =>
-			{
-				if (Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N)
-				{
-					Helpers.UpdaterDisable_2(onOff);
-					if (onOff)
-					{
-						Global.Instance.UpdaterState = Helpers.UpdaterPatchOn();
-					}
-					else
-					{
-						Global.Instance.UpdaterState = Helpers.UpdaterPatchOff();
-					}
-				}
-				else
-				{
-					Helpers.UpdaterDisable_2(onOff);
 				}
 			});
 		}

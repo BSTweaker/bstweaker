@@ -7,8 +7,8 @@ using System.Runtime.CompilerServices;
 
 namespace bs.Properties
 {
-	[DebuggerNonUserCode]
 	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+	[DebuggerNonUserCode]
 	[CompilerGenerated]
 	internal class Resources
 	{

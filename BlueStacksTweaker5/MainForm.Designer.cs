@@ -160,11 +160,8 @@ namespace BlueStacksTweaker5
 			this.tabPageHelpers = new System.Windows.Forms.TabPage();
 			this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
 			this.groupBox10 = new System.Windows.Forms.GroupBox();
-			this.labelDisableAutoupdater = new System.Windows.Forms.Label();
 			this.buttonHowToHelpers = new System.Windows.Forms.Button();
-			this.buttonDisableUpdaterPatch = new System.Windows.Forms.Button();
 			this.labelStopBSForUseHelpers = new System.Windows.Forms.Label();
-			this.buttonDisableUpdaterUnPatch = new System.Windows.Forms.Button();
 			this.labelTheme = new System.Windows.Forms.Label();
 			this.labelDisablePromo = new System.Windows.Forms.Label();
 			this.labelPremium = new System.Windows.Forms.Label();
@@ -393,7 +390,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelLog.AutoSize = false;
 			this.toolStripStatusLabelLog.Font = new System.Drawing.Font("Segoe UI Light", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
 			this.toolStripStatusLabelLog.Name = "toolStripStatusLabelLog";
-			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(442, 17);
+			this.toolStripStatusLabelLog.Size = new System.Drawing.Size(443, 17);
 			this.toolStripStatusLabelLog.Spring = true;
 			this.toolStripStatusLabelLog.Text = "Info";
 			this.toolStripStatusLabelLog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -418,7 +415,7 @@ namespace BlueStacksTweaker5
 			this.toolStripStatusLabelBSTweaker.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
 			this.toolStripStatusLabelBSTweaker.LinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Name = "toolStripStatusLabelBSTweaker";
-			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(73, 17);
+			this.toolStripStatusLabelBSTweaker.Size = new System.Drawing.Size(72, 17);
 			this.toolStripStatusLabelBSTweaker.Text = "bstweaker.tk";
 			this.toolStripStatusLabelBSTweaker.VisitedLinkColor = System.Drawing.Color.DarkCyan;
 			this.toolStripStatusLabelBSTweaker.Click += new System.EventHandler(toolStripStatusLabelBSTweaker_Click);
@@ -464,7 +461,7 @@ namespace BlueStacksTweaker5
 			this.panelStatus.Controls.Add(this.pictureBoxBlueStacksRunning);
 			this.panelStatus.Controls.Add(this.labelBlueStacksRunning);
 			this.panelStatus.Controls.Add(this.labelAdbStatus);
-			this.panelStatus.Location = new System.Drawing.Point(567, 4);
+			this.panelStatus.Location = new System.Drawing.Point(564, 4);
 			this.panelStatus.Name = "panelStatus";
 			this.panelStatus.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
 			this.panelStatus.Size = new System.Drawing.Size(119, 18);
@@ -587,7 +584,7 @@ namespace BlueStacksTweaker5
 			this.tabPageAbout.Padding = new System.Windows.Forms.Padding(3);
 			this.tabPageAbout.Size = new System.Drawing.Size(672, 288);
 			this.tabPageAbout.TabIndex = 8;
-			this.tabPageAbout.Text = "?";
+			this.tabPageAbout.Text = "About";
 			this.groupBox7.Controls.Add(this.buttonClose);
 			this.groupBox7.Controls.Add(this.groupBoxCheckForUpdateBST);
 			this.groupBox7.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1526,11 +1523,8 @@ namespace BlueStacksTweaker5
 			this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 70f));
 			this.tableLayoutPanel2.Size = new System.Drawing.Size(666, 282);
 			this.tableLayoutPanel2.TabIndex = 17;
-			this.groupBox10.Controls.Add(this.labelDisableAutoupdater);
 			this.groupBox10.Controls.Add(this.buttonHowToHelpers);
-			this.groupBox10.Controls.Add(this.buttonDisableUpdaterPatch);
 			this.groupBox10.Controls.Add(this.labelStopBSForUseHelpers);
-			this.groupBox10.Controls.Add(this.buttonDisableUpdaterUnPatch);
 			this.groupBox10.Controls.Add(this.labelTheme);
 			this.groupBox10.Controls.Add(this.labelDisablePromo);
 			this.groupBox10.Controls.Add(this.labelPremium);
@@ -1547,13 +1541,6 @@ namespace BlueStacksTweaker5
 			this.groupBox10.Size = new System.Drawing.Size(327, 276);
 			this.groupBox10.TabIndex = 8;
 			this.groupBox10.TabStop = false;
-			this.labelDisableAutoupdater.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelDisableAutoupdater.Location = new System.Drawing.Point(6, 16);
-			this.labelDisableAutoupdater.Name = "labelDisableAutoupdater";
-			this.labelDisableAutoupdater.Size = new System.Drawing.Size(130, 41);
-			this.labelDisableAutoupdater.TabIndex = 3;
-			this.labelDisableAutoupdater.Text = "Disable Autoupdater";
-			this.labelDisableAutoupdater.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.buttonHowToHelpers.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 			this.buttonHowToHelpers.Image = BlueStacksTweaker5.Properties.Resources.Youtube;
 			this.buttonHowToHelpers.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -1565,21 +1552,6 @@ namespace BlueStacksTweaker5
 			this.buttonHowToHelpers.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
 			this.buttonHowToHelpers.UseVisualStyleBackColor = true;
 			this.buttonHowToHelpers.Click += new System.EventHandler(buttonHowTo_Click);
-			this.buttonDisableUpdaterPatch.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-			this.buttonDisableUpdaterPatch.AutoSize = true;
-			this.buttonDisableUpdaterPatch.Enabled = false;
-			this.buttonDisableUpdaterPatch.Image = BlueStacksTweaker5.Properties.Resources.Apply;
-			this.buttonDisableUpdaterPatch.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonDisableUpdaterPatch.Location = new System.Drawing.Point(146, 16);
-			this.buttonDisableUpdaterPatch.Name = "buttonDisableUpdaterPatch";
-			this.buttonDisableUpdaterPatch.Size = new System.Drawing.Size(77, 41);
-			this.buttonDisableUpdaterPatch.TabIndex = 2;
-			this.buttonDisableUpdaterPatch.Tag = "True";
-			this.buttonDisableUpdaterPatch.Text = "Patch";
-			this.buttonDisableUpdaterPatch.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonDisableUpdaterPatch.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonDisableUpdaterPatch.UseVisualStyleBackColor = true;
-			this.buttonDisableUpdaterPatch.Click += new System.EventHandler(buttonDisableUpdater_Click);
 			this.labelStopBSForUseHelpers.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.labelStopBSForUseHelpers.AutoSize = true;
 			this.labelStopBSForUseHelpers.Location = new System.Drawing.Point(8, 257);
@@ -1588,37 +1560,22 @@ namespace BlueStacksTweaker5
 			this.labelStopBSForUseHelpers.TabIndex = 6;
 			this.labelStopBSForUseHelpers.Text = "Stop BlueStacks for use!";
 			this.labelStopBSForUseHelpers.Visible = false;
-			this.buttonDisableUpdaterUnPatch.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-			this.buttonDisableUpdaterUnPatch.AutoSize = true;
-			this.buttonDisableUpdaterUnPatch.Enabled = false;
-			this.buttonDisableUpdaterUnPatch.Image = BlueStacksTweaker5.Properties.Resources.Cancel;
-			this.buttonDisableUpdaterUnPatch.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonDisableUpdaterUnPatch.Location = new System.Drawing.Point(227, 16);
-			this.buttonDisableUpdaterUnPatch.Name = "buttonDisableUpdaterUnPatch";
-			this.buttonDisableUpdaterUnPatch.Size = new System.Drawing.Size(91, 41);
-			this.buttonDisableUpdaterUnPatch.TabIndex = 2;
-			this.buttonDisableUpdaterUnPatch.Tag = "False";
-			this.buttonDisableUpdaterUnPatch.Text = "UnPatch";
-			this.buttonDisableUpdaterUnPatch.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-			this.buttonDisableUpdaterUnPatch.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-			this.buttonDisableUpdaterUnPatch.UseVisualStyleBackColor = true;
-			this.buttonDisableUpdaterUnPatch.Click += new System.EventHandler(buttonDisableUpdater_Click);
 			this.labelTheme.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelTheme.Location = new System.Drawing.Point(6, 157);
+			this.labelTheme.Location = new System.Drawing.Point(4, 110);
 			this.labelTheme.Name = "labelTheme";
 			this.labelTheme.Size = new System.Drawing.Size(130, 41);
 			this.labelTheme.TabIndex = 3;
 			this.labelTheme.Text = "Theme";
 			this.labelTheme.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.labelDisablePromo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelDisablePromo.Location = new System.Drawing.Point(6, 110);
+			this.labelDisablePromo.Location = new System.Drawing.Point(4, 63);
 			this.labelDisablePromo.Name = "labelDisablePromo";
 			this.labelDisablePromo.Size = new System.Drawing.Size(130, 41);
 			this.labelDisablePromo.TabIndex = 3;
 			this.labelDisablePromo.Text = "Promo";
 			this.labelDisablePromo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			this.labelPremium.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 204);
-			this.labelPremium.Location = new System.Drawing.Point(6, 63);
+			this.labelPremium.Location = new System.Drawing.Point(4, 16);
 			this.labelPremium.Name = "labelPremium";
 			this.labelPremium.Size = new System.Drawing.Size(130, 41);
 			this.labelPremium.TabIndex = 3;
@@ -1629,7 +1586,7 @@ namespace BlueStacksTweaker5
 			this.buttonThemePatchOn.Enabled = false;
 			this.buttonThemePatchOn.Image = BlueStacksTweaker5.Properties.Resources.Apply;
 			this.buttonThemePatchOn.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonThemePatchOn.Location = new System.Drawing.Point(146, 157);
+			this.buttonThemePatchOn.Location = new System.Drawing.Point(144, 110);
 			this.buttonThemePatchOn.Name = "buttonThemePatchOn";
 			this.buttonThemePatchOn.Size = new System.Drawing.Size(77, 41);
 			this.buttonThemePatchOn.TabIndex = 2;
@@ -1644,7 +1601,7 @@ namespace BlueStacksTweaker5
 			this.buttonPromoDisable.Enabled = false;
 			this.buttonPromoDisable.Image = BlueStacksTweaker5.Properties.Resources.Apply;
 			this.buttonPromoDisable.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPromoDisable.Location = new System.Drawing.Point(146, 110);
+			this.buttonPromoDisable.Location = new System.Drawing.Point(144, 63);
 			this.buttonPromoDisable.Name = "buttonPromoDisable";
 			this.buttonPromoDisable.Size = new System.Drawing.Size(77, 41);
 			this.buttonPromoDisable.TabIndex = 2;
@@ -1659,7 +1616,7 @@ namespace BlueStacksTweaker5
 			this.buttonPremiumPatchOn.Enabled = false;
 			this.buttonPremiumPatchOn.Image = BlueStacksTweaker5.Properties.Resources.Apply;
 			this.buttonPremiumPatchOn.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPremiumPatchOn.Location = new System.Drawing.Point(146, 63);
+			this.buttonPremiumPatchOn.Location = new System.Drawing.Point(144, 16);
 			this.buttonPremiumPatchOn.Name = "buttonPremiumPatchOn";
 			this.buttonPremiumPatchOn.Size = new System.Drawing.Size(77, 41);
 			this.buttonPremiumPatchOn.TabIndex = 2;
@@ -1674,7 +1631,7 @@ namespace BlueStacksTweaker5
 			this.buttonThemePatchOff.Enabled = false;
 			this.buttonThemePatchOff.Image = BlueStacksTweaker5.Properties.Resources.Cancel;
 			this.buttonThemePatchOff.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonThemePatchOff.Location = new System.Drawing.Point(227, 157);
+			this.buttonThemePatchOff.Location = new System.Drawing.Point(225, 110);
 			this.buttonThemePatchOff.Name = "buttonThemePatchOff";
 			this.buttonThemePatchOff.Size = new System.Drawing.Size(91, 41);
 			this.buttonThemePatchOff.TabIndex = 2;
@@ -1689,7 +1646,7 @@ namespace BlueStacksTweaker5
 			this.buttonPromoEnable.Enabled = false;
 			this.buttonPromoEnable.Image = BlueStacksTweaker5.Properties.Resources.Cancel;
 			this.buttonPromoEnable.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPromoEnable.Location = new System.Drawing.Point(227, 110);
+			this.buttonPromoEnable.Location = new System.Drawing.Point(225, 63);
 			this.buttonPromoEnable.Name = "buttonPromoEnable";
 			this.buttonPromoEnable.Size = new System.Drawing.Size(91, 41);
 			this.buttonPromoEnable.TabIndex = 2;
@@ -1704,7 +1661,7 @@ namespace BlueStacksTweaker5
 			this.buttonPremiumPatchOff.Enabled = false;
 			this.buttonPremiumPatchOff.Image = BlueStacksTweaker5.Properties.Resources.Cancel;
 			this.buttonPremiumPatchOff.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-			this.buttonPremiumPatchOff.Location = new System.Drawing.Point(227, 63);
+			this.buttonPremiumPatchOff.Location = new System.Drawing.Point(225, 16);
 			this.buttonPremiumPatchOff.Name = "buttonPremiumPatchOff";
 			this.buttonPremiumPatchOff.Size = new System.Drawing.Size(91, 41);
 			this.buttonPremiumPatchOff.TabIndex = 2;
@@ -3235,15 +3192,9 @@ namespace BlueStacksTweaker5
 
 		private GroupBox groupBox10;
 
-		internal Label labelDisableAutoupdater;
-
 		public Button buttonHowToHelpers;
 
-		internal Button buttonDisableUpdaterPatch;
-
 		internal Label labelStopBSForUseHelpers;
-
-		internal Button buttonDisableUpdaterUnPatch;
 
 		internal Label labelTheme;
 

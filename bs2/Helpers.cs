@@ -13,14 +13,6 @@ namespace bs2
 	{
 		private static int startat = 50000;
 
-		public static bool IsUpdaterDisabled_2
-		{
-			get
-			{
-				return Info.ManifestUrl == string.Empty;
-			}
-		}
-
 		public static bool PreinstalledShortcuts(bool Patch)
 		{
 			bool flag = false;
@@ -393,109 +385,6 @@ namespace bs2
 			}
 			Logs.L_00(S.Action.FIND_PATTERN, patternStateEnum, patternStateEnum == PatternStateEnum.Patched || patternStateEnum == PatternStateEnum.NotPatched);
 			return patternStateEnum;
-		}
-
-		public static PatternStateEnum UpdaterPatchOn()
-		{
-			try
-			{
-				Info.DownloadedUpdateFile = string.Empty;
-				byte[] input;
-				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
-				{
-					input = new byte[fileStream.Length];
-					fileStream.Read(input, 0, (int)fileStream.Length);
-				}
-				string input2 = Utils.ConvertByteToStringByte(ref input);
-				Regex regex = new Regex("63006800650063006B005F007500700067007200610064006500");
-				Match match = regex.Match(input2);
-				if (match.Success)
-				{
-					string replacement = "63006800650063006B002D007500700067007200610064006500";
-					input2 = regex.Replace(input2, replacement, 1, match.Index);
-					byte[] array = Utils.StringToByteArray(input2);
-					using (FileStream fileStream2 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
-					{
-						fileStream2.Write(array, 0, array.Length);
-					}
-				}
-			}
-			catch
-			{
-			}
-			PatternStateEnum updaterState = GetUpdaterState();
-			Logs.L_4(S.Action.Theme, S.Action.PATCH, updaterState == PatternStateEnum.Patched);
-			return updaterState;
-		}
-
-		public static PatternStateEnum UpdaterPatchOff()
-		{
-			try
-			{
-				byte[] input;
-				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
-				{
-					input = new byte[fileStream.Length];
-					fileStream.Read(input, 0, (int)fileStream.Length);
-				}
-				string input2 = Utils.ConvertByteToStringByte(ref input);
-				Regex regex = new Regex("63006800650063006B002D007500700067007200610064006500");
-				Match match = regex.Match(input2);
-				if (match.Success)
-				{
-					string replacement = "63006800650063006B005F007500700067007200610064006500";
-					input2 = regex.Replace(input2, replacement, 1, match.Index);
-					byte[] array = Utils.StringToByteArray(input2);
-					using (FileStream fileStream2 = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Create, FileAccess.Write))
-					{
-						fileStream2.Write(array, 0, array.Length);
-					}
-				}
-			}
-			catch
-			{
-			}
-			PatternStateEnum updaterState = GetUpdaterState();
-			Logs.L_4(S.Action.Theme, S.Action.UNPATCH, updaterState == PatternStateEnum.NotPatched);
-			return updaterState;
-		}
-
-		public static PatternStateEnum GetUpdaterState()
-		{
-			PatternStateEnum patternStateEnum = PatternStateEnum.Error;
-			try
-			{
-				byte[] input;
-				using (FileStream fileStream = new FileStream(RegistryManager.Instance.PartnerExePath, FileMode.Open, FileAccess.Read))
-				{
-					input = new byte[fileStream.Length];
-					fileStream.Read(input, 0, (int)fileStream.Length);
-				}
-				string input2 = Utils.ConvertByteToStringByte(ref input);
-				patternStateEnum = (new Regex("63006800650063006B002D007500700067007200610064006500").Match(input2).Success ? PatternStateEnum.Patched : ((!new Regex("63006800650063006B005F007500700067007200610064006500").Match(input2).Success) ? PatternStateEnum.PatternNotFound : PatternStateEnum.NotPatched));
-			}
-			catch (Exception e)
-			{
-				Logs.E(S.Action.FIND_PATTERN, e);
-			}
-			Logs.L_00(S.Action.FIND_PATTERN, patternStateEnum, patternStateEnum == PatternStateEnum.Patched || patternStateEnum == PatternStateEnum.NotPatched);
-			return patternStateEnum;
-		}
-
-		public static void UpdaterDisable_2(bool Patch)
-		{
-			if (Patch)
-			{
-				Info.ManifestUrl = string.Empty;
-				BsRegistry.Delete(BsRegistry.Forced, false);
-				Logs.L_5(S.Action.UPDATER, Patch ? S.Action.PATCH : S.Action.UNPATCH, IsUpdaterDisabled_2);
-			}
-			else
-			{
-				string text = (Info.ManifestUrl = "http://cdn.bluestacks.com/updates/manifest_2.7.320.8504_gamemanager");
-				Info.Forced = 0;
-				Logs.L_5(S.Action.UPDATER, Patch ? S.Action.PATCH : S.Action.UNPATCH, text.Equals(Info.ManifestUrl) && Info.Forced == 0);
-			}
 		}
 
 		public static PatternStateEnum ThemePatchOn()

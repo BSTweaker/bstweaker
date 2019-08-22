@@ -82,7 +82,6 @@ namespace BlueStacksTweaker5
 				labelStopBSForUseHelpers.Text = text3;
 				FillControl(main.labelGuestResolution, ref lng.Labels.GuestResolution, Load);
 				FillControl(main.labelRootForBlueStacks, ref lng.Labels.RootForBlueStacks, Load);
-				FillControl(main.labelDisableAutoupdater, ref lng.Labels.DisableUpdater, Load);
 				FillControl(main.labelDPI, ref lng.Labels.DPI, Load);
 				FillControl(main.labelDisableLogRotatorSvc, ref lng.Labels.DisableLogRotatorSvc, Load);
 				FillControl(main.labelRemoveAppCenter, ref lng.Labels.RemoveAppCenter, Load);

@@ -5,7 +5,7 @@
     <TargetFrameworkProfile>Client</TargetFrameworkProfile>
     <AssemblyName>bs2</AssemblyName>
     <RootNamespace>bs2</RootNamespace>
-    <CompilerVersion>2.2.0</CompilerVersion>
+    <CompilerVersion>3.2.1</CompilerVersion>
     <OutputPath>$(BuildRoot)DLLs\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
