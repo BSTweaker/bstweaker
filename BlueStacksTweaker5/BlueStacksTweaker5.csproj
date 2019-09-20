@@ -8,7 +8,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <CompilerVersion>2.10.0</CompilerVersion>
+    <CompilerVersion>3.2.1</CompilerVersion>
     <OutputPath>$(BuildRoot)</OutputPath>
   </PropertyGroup>
   <ItemGroup>

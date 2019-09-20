@@ -562,9 +562,10 @@ namespace BlueStacksTweaker5
 
 		private void button3_Click(object sender, EventArgs e)
 		{
-			new Stopwatch();
-			new CellPhone(comboBoxPhones.SelectedValue as SubPhone, comboBoxCountries.SelectedValue as SubCountry, comboBoxOperators.SelectedValue as SubOperator);
-			new Http(string.Format("http://127.0.0.1:{0}/ping", Global.Instance.CurrentInstance.BstAndroidPort)).Get();
+			Task.Factory.StartNew(() =>
+			{
+				new Http(string.Format("http://127.0.0.1:{0}/stopInstance", RegistryManager.Instance.PartnerServerPort)).Get();
+			});
 		}
 
 		private void Gz_WorkCompleted(bool obj)

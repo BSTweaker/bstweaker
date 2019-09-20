@@ -44,7 +44,6 @@ namespace bs2
 
 		public string Connect(string device)
 		{
-			device = device.Replace(":5555", "");
 			string text = Send("host:connect:" + device);
 			Logs.L_0(S.Action.AdbTcp, text, true);
 			return text;

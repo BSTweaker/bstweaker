@@ -98,6 +98,10 @@ namespace bs
 				{
 					req.Headers.Set("x_api_token", apiToken);
 				}
+				if (Global.Instance.Refactoring)
+				{
+					req.Headers.Set("vmname", "Android_1");
+				}
 			}
 			else
 			{
