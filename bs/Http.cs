@@ -49,7 +49,7 @@ namespace bs
 				{
 					Console.WriteLine(text);
 				}
-				Logs.L_3(S.Action.HTTP_POST, "Answer", text);
+				Logs.L_3(S.Action.HTTP_POST, "Answer", text, true);
 			}
 			catch (Exception e)
 			{

@@ -40,7 +40,7 @@ namespace bs
 			{
 				get
 				{
-					return "http://aj-bzd.1gb.ru/BSTVersion.php";
+					return "http://ca82986.tmweb.ru/BSTVersion.php";
 				}
 			}
 

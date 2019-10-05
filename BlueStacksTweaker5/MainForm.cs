@@ -107,7 +107,7 @@ namespace BlueStacksTweaker5
 			}
 			if (!Global.Instance.Debug)
 			{
-				titleText = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.130");
+				titleText = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.140");
 			}
 			else
 			{
@@ -159,7 +159,7 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = RegistryManager.Instance.Version;
-			Global.Instance.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130");
+			Global.Instance.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140");
 			Global.Instance.BlueStacks3N = version.StartsWith("4.");
 			Global.Instance.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.Instance.BlueStacks3N;
 			Global.Instance.BlueStacks3 = version.StartsWith("2.10") | Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N;
@@ -198,7 +198,7 @@ namespace BlueStacksTweaker5
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
 			}
-			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130"))
+			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140"))
 			{
 				Global.Instance.BlueStacksAdbLocked = true;
 				Label label = labelGamingEdition;
@@ -230,6 +230,7 @@ namespace BlueStacksTweaker5
 			if (Global.Instance.BlueStacks4Pre)
 			{
 				groupBoxExperimental.Visible = true;
+				groupBoxGUIDCalculated.Visible = false;
 			}
 			if (Global.Instance.BlueStacks3N)
 			{
