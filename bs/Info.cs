@@ -814,7 +814,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.Action.GET, "AndroidID Source:" + source + " Result:" + num, e);
+				Logs.E(S.Action.GET, "AndroidID Source:" + source + " Result:" + num.ToString(), e);
 				return string.Empty;
 			}
 		}
@@ -840,7 +840,7 @@ namespace bs
 						{
 							break;
 						}
-						text2 += 1 + num2 % 9;
+						text2 += (1 + num2 % 9).ToString();
 					}
 				}
 			}
@@ -880,7 +880,7 @@ namespace bs
 			}
 			catch (Exception e)
 			{
-				Logs.E(S.Action.GET, "WiFiMAC Source:" + source + " Result:" + stringBuilder, e);
+				Logs.E(S.Action.GET, "WiFiMAC Source:" + source + " Result:" + ((stringBuilder != null) ? stringBuilder.ToString() : null), e);
 				return string.Empty;
 			}
 		}

@@ -14,7 +14,7 @@ namespace bs2
 		{
 			get
 			{
-				return UID + " - " + Name;
+				return UID.ToString() + " - " + Name;
 			}
 		}
 
@@ -26,7 +26,7 @@ namespace bs2
 				{
 					return Name;
 				}
-				return "u0_a" + (UID - 10000);
+				return "u0_a" + (UID - 10000).ToString();
 			}
 			set
 			{

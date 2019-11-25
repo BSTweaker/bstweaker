@@ -716,7 +716,7 @@ namespace BlueStacksTweaker5
 					{
 						if (Global.Instance.Refactoring)
 						{
-							Console.WriteLine("Total time: " + Global.Instance.Sw.ElapsedMilliseconds);
+							Console.WriteLine("Total time: " + Global.Instance.Sw.ElapsedMilliseconds.ToString());
 						}
 						main.gFormProgress.Close();
 						DataGridView dataGridViewFCRight = main.dataGridViewFCRight;

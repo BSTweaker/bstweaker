@@ -107,7 +107,7 @@ namespace BlueStacksTweaker5
 			}
 			if (!Global.Instance.Debug)
 			{
-				titleText = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.140");
+				titleText = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.150");
 			}
 			else
 			{
@@ -159,7 +159,7 @@ namespace BlueStacksTweaker5
 			timerAdb.Tick += TimerAdb_Tick;
 			Logs.D(S.Action.DEBUG, "Stage 06");
 			string version = RegistryManager.Instance.Version;
-			Global.Instance.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140");
+			Global.Instance.BlueStacks4Pre = version.StartsWith("4.20") | version.StartsWith("4.30") | version.StartsWith("4.31") | version.StartsWith("4.32") | version.StartsWith("4.40") | version.StartsWith("4.50") | version.StartsWith("4.60") | version.StartsWith("4.70") | version.StartsWith("4.80") | version.StartsWith("4.90") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140") | version.StartsWith("4.150");
 			Global.Instance.BlueStacks3N = version.StartsWith("4.");
 			Global.Instance.BlueStacks35 = version.StartsWith("2.60") | version.StartsWith("2.56") | version.StartsWith("2.55") | version.StartsWith("2.54") | version.StartsWith("2.52") | version.StartsWith("2.50") | Global.Instance.BlueStacks3N;
 			Global.Instance.BlueStacks3 = version.StartsWith("2.10") | Global.Instance.BlueStacks35 | Global.Instance.BlueStacks3N;
@@ -198,7 +198,7 @@ namespace BlueStacksTweaker5
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
 			}
-			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140"))
+			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140") | version.StartsWith("4.150"))
 			{
 				Global.Instance.BlueStacksAdbLocked = true;
 				Label label = labelGamingEdition;
@@ -308,9 +308,11 @@ namespace BlueStacksTweaker5
 						object obj = new ManagementObjectSearcher("SELECT Caption FROM Win32_OperatingSystem").Get().Cast<ManagementObject>().Select((ManagementObject x) => x.GetPropertyValue("Caption"))
 							.FirstOrDefault();
 						obj = ((obj != null) ? obj.ToString() : "Unknown");
-						obj = string.Concat(obj, Environment.Is64BitOperatingSystem ? " x64" : " x86");
-						obj = string.Concat(obj, " ", Environment.OSVersion);
-						stringBuilder.AppendLine("WindowsVersion: " + obj);
+						obj = ((obj != null) ? obj.ToString() : null) + (Environment.Is64BitOperatingSystem ? " x64" : " x86");
+						string obj2 = ((obj != null) ? obj.ToString() : null);
+						OperatingSystem oSVersion = Environment.OSVersion;
+						obj = obj2 + " " + ((oSVersion != null) ? oSVersion.ToString() : null);
+						stringBuilder.AppendLine("WindowsVersion: " + ((obj != null) ? obj.ToString() : null));
 						stringBuilder.AppendLine("NET Version: " + Environment.Version.ToString());
 						stringBuilder.AppendLine("Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
 						stringBuilder.AppendLine("IsProcessElevated: " + IsElevated.ToString());
@@ -318,12 +320,12 @@ namespace BlueStacksTweaker5
 						stringBuilder.AppendLine("Phones db exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.MDB.Phones)).ToString());
 						stringBuilder.AppendLine("Utils exist: " + Directory.Exists(P.DIR.Tweaker.Utils).ToString());
 						stringBuilder.AppendLine("suX86 exist: " + File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)).ToString());
-						stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker);
-						stringBuilder.AppendLine("HdCommonState: " + BsGUID.HdCommonStateChecker);
-						stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked);
-						stringBuilder.AppendLine("PremiumState: " + Helpers.GetPremiumState());
-						stringBuilder.AppendLine("PromoState: " + Helpers.GetPromoState());
-						stringBuilder.AppendLine("ThemeState: " + Helpers.GetThemeState());
+						stringBuilder.AppendLine("HdPlusDevicesState: " + BsGUID.HdPlusDevicesStateChecker.ToString());
+						stringBuilder.AppendLine("HdCommonState: " + BsGUID.HdCommonStateChecker.ToString());
+						stringBuilder.AppendLine("RootState: " + Info.IsRootUnlocked.ToString());
+						stringBuilder.AppendLine("PremiumState: " + Helpers.GetPremiumState().ToString());
+						stringBuilder.AppendLine("PromoState: " + Helpers.GetPromoState().ToString());
+						stringBuilder.AppendLine("ThemeState: " + Helpers.GetThemeState().ToString());
 						string guid = Info.Guid;
 						stringBuilder.AppendLine("GUID: " + guid);
 						stringBuilder.AppendLine("IMEI: " + Info.GetIMEI(guid));
@@ -1153,7 +1155,15 @@ namespace BlueStacksTweaker5
 		{
 			if (Global.Instance.Refactoring)
 			{
-				Console.WriteLine(string.Concat("Event ", ++i, " Sender:", sender, " ", DateTime.UtcNow));
+				string[] obj = new string[6] { "Event ", null, null, null, null, null };
+				int num = ++i;
+				obj[1] = num.ToString();
+				obj[2] = " Sender:";
+				object obj2 = sender;
+				obj[3] = ((obj2 != null) ? obj2.ToString() : null);
+				obj[4] = " ";
+				obj[5] = DateTime.UtcNow.ToString();
+				Console.WriteLine(string.Concat(obj));
 			}
 			this.InvokeEx(() =>
 			{
@@ -1286,7 +1296,20 @@ namespace BlueStacksTweaker5
 				}
 				if (Global.Instance.Refactoring)
 				{
-					Console.WriteLine(string.Concat("Event End", i, " Sender:", sender, " ", DateTime.UtcNow));
+					string[] obj3 = new string[6]
+					{
+						"Event End",
+						i.ToString(),
+						" Sender:",
+						null,
+						null,
+						null
+					};
+					object obj4 = sender;
+					obj3[3] = ((obj4 != null) ? obj4.ToString() : null);
+					obj3[4] = " ";
+					obj3[5] = DateTime.UtcNow.ToString();
+					Console.WriteLine(string.Concat(obj3));
 				}
 			});
 		}

@@ -188,19 +188,23 @@ namespace BlueStacksTweaker5
 				Global.Instance.WorkerBusy = true;
 				Task task = new Task(() =>
 				{
+					string text = "";
 					if (Global.Instance.BlueStacks4Pre)
 					{
 						string url = string.Format("http://127.0.0.1:{0}/changePCode", Global.Instance.CurrentInstance.BstAndroidPort);
 						string arguments = string.Format("arg={{\"createcustomprofile\":\"true\",\"model\":\"{0}\",\"brand\":\"{1}\",\"manufacturer\":\"{2}\"}}", cellPhone.Phone.ProductModel, cellPhone.Phone.ProductBrand, cellPhone.Phone.ProductManufacturer);
-						new Http(url, arguments).Post();
+						text = new Http(url, arguments).Post();
 					}
-					result = cellPhone.CreateProp(input, file.FullName) && cellPhone.SendProp(file.FullName);
-					file.Delete();
-					if (result)
+					if (!text.Contains("error"))
 					{
-						BSTweakerReg.WritePhone(cellPhone.Phone.PhoneName);
-						BSTweakerReg.WritePhoneOperator(cellPhone.Operator.OperatorCode);
-						BSTweakerReg.WritePhoneCountry(cellPhone.Country.CountryCode);
+						result = cellPhone.CreateProp(input, file.FullName) && cellPhone.SendProp(file.FullName);
+						file.Delete();
+						if (result)
+						{
+							BSTweakerReg.WritePhone(cellPhone.Phone.PhoneName);
+							BSTweakerReg.WritePhoneOperator(cellPhone.Operator.OperatorCode);
+							BSTweakerReg.WritePhoneCountry(cellPhone.Country.CountryCode);
+						}
 					}
 					Logs.L_4(S.Action.ChangePhone, cellPhone.Phone.PhoneName, result);
 				});

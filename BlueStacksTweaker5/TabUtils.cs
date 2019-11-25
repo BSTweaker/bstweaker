@@ -533,7 +533,7 @@ namespace BlueStacksTweaker5
 					new VirtualBox("storageattach Android --storagectl SATA --port 1 --device 0  --type hdd --mtype normal --medium none", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();
 					for (int i = 0; i < 10; i++)
 					{
-						string text2 = Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_" + i + ".vdi");
+						string text2 = Path.Combine(P.DIR.BS.Android, e.vdiEnum.ToString() + "_" + i.ToString() + ".vdi");
 						if (File.Exists(text2))
 						{
 							new VirtualBox("closemedium disk  \"" + text2 + "\" --delete", VirtualBox.Redirect.RedirectStandardOutput).RunWithProgress();

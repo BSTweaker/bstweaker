@@ -271,7 +271,7 @@ namespace bs2
 				{
 					for (int i = 0; i <= countOfIteration; i++)
 					{
-						string arg = partition + "/Tmp/zero_" + i + "_" + Utils.RandomHEX(4);
+						string arg = partition + "/Tmp/zero_" + i.ToString() + "_" + Utils.RandomHEX(4);
 						answer = AdbTcp.Instance.SendMessage(string.Format("dd count=20 bs={0} if=/dev/zero of={1}", Global.Instance.DDBlockSize, arg));
 						if (answer.Contains("No space"))
 						{

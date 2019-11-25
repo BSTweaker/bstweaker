@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using bs;
 
 namespace bs2
@@ -48,6 +49,18 @@ namespace bs2
 			if (Global.Instance.BlueStacksAdb35Locked)
 			{
 				AdbTcp.Instance.SendMessageNoRoot("wget; " + Global.Instance.su0 + " sed -i 's/wget,sync/wget,shell/' /data/downloads/.adbcmd");
+			}
+			bool flag = false;
+			for (int i = 0; i < 10; i++)
+			{
+				flag = AdbTcp.Instance.AdbConnected;
+				Logs.L_0("Connect check", flag);
+				if (!flag)
+				{
+					Thread.Sleep(1000);
+					continue;
+				}
+				break;
 			}
 		}
 

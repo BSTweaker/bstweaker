@@ -217,11 +217,11 @@ namespace bs2
 			try
 			{
 				Logs.L_5(S.Action.SuUpdateBinary, "Please wait", true);
+				FileCommander.Instance.UnlockAdb();
 				if (!AdbTcp.Instance.AdbConnected)
 				{
 					throw new Exception("adb connect");
 				}
-				FileCommander.Instance.UnlockAdb();
 				if (API == 0)
 				{
 					throw new Exception("API");
@@ -324,6 +324,10 @@ namespace bs2
 			try
 			{
 				FileCommander.Instance.UnlockAdb();
+				if (!AdbTcp.Instance.AdbConnected)
+				{
+					throw new Exception("adb connect");
+				}
 				if (!File.Exists(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86)))
 				{
 					throw new Exception(Path.Combine(P.DIR.Tweaker.Utils, P.FILE.SU_X86) + " is not exist.");
@@ -359,6 +363,10 @@ namespace bs2
 			try
 			{
 				FileCommander.Instance.UnlockAdb();
+				if (!AdbTcp.Instance.AdbConnected)
+				{
+					throw new Exception("adb connect");
+				}
 				remount();
 				exec("rm -f /system/xbin/su");
 				flag = !is_exists("/system/xbin/su");
