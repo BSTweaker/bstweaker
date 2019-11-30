@@ -191,9 +191,13 @@ namespace BlueStacksTweaker5
 					string text = "";
 					if (Global.Instance.BlueStacks4Pre)
 					{
-						string url = string.Format("http://127.0.0.1:{0}/changePCode", Global.Instance.CurrentInstance.BstAndroidPort);
+						string url = string.Format("http://127.0.0.1:{0}/changeDeviceProfile", Global.Instance.CurrentInstance.BstAndroidPort);
 						string arguments = string.Format("arg={{\"createcustomprofile\":\"true\",\"model\":\"{0}\",\"brand\":\"{1}\",\"manufacturer\":\"{2}\"}}", cellPhone.Phone.ProductModel, cellPhone.Phone.ProductBrand, cellPhone.Phone.ProductManufacturer);
 						text = new Http(url, arguments).Post();
+						if (text.Contains("error"))
+						{
+							text = new Http(string.Format("http://127.0.0.1:{0}/changePCode", Global.Instance.CurrentInstance.BstAndroidPort), arguments).Post();
+						}
 					}
 					if (!text.Contains("error"))
 					{
