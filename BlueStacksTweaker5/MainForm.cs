@@ -107,7 +107,7 @@ namespace BlueStacksTweaker5
 			}
 			if (!Global.Instance.Debug)
 			{
-				titleText = string.Format("{0} ({1}.{2}.{3}) {4}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.Major, Assembly.GetExecutingAssembly().GetName().Version.Minor, Assembly.GetExecutingAssembly().GetName().Version.Build, "beta. Support BlueStacks 2.5.xx - 4.150");
+				titleText = string.Format("{0} ({1}) {2}", "BlueStacks Tweaker 5", Assembly.GetExecutingAssembly().GetName().Version.ToString(3), "beta. Support BlueStacks 2.5.xx - 4.150");
 			}
 			else
 			{
@@ -133,6 +133,11 @@ namespace BlueStacksTweaker5
 		{
 			Logs.D(S.Action.DEBUG, "Stage 01");
 			InitializeComponent();
+			Point point = BSTweakerReg.ReadStartPosition();
+			if (point != Point.Empty)
+			{
+				base.Location = point;
+			}
 			BackColor = SystemColors.Window;
 			foreach (TabPage tabPage in tabControlMain.TabPages)
 			{
@@ -567,7 +572,7 @@ namespace BlueStacksTweaker5
 		{
 			Task.Factory.StartNew(() =>
 			{
-				new Http(string.Format("http://127.0.0.1:{0}/stopInstance", RegistryManager.Instance.PartnerServerPort)).Get();
+				new Http(string.Format("http://127.0.0.1:{0}/checkADBStatus", Global.Instance.CurrentInstance.BstAndroidPort)).Get();
 			});
 		}
 
@@ -809,6 +814,7 @@ namespace BlueStacksTweaker5
 
 		private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
+			BSTweakerReg.WriteStartPosition(base.Location);
 			BSTweakerReg.WriteLastDirectoryLeft(TabFileCommander.Instance.CurrentPathFCLeft.FullName);
 			BSTweakerReg.WriteLastDirectoryRight(TabFileCommander.Instance.CurrentPathFCRight.FullName);
 		}

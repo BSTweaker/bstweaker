@@ -97,15 +97,12 @@ namespace BlueStacksTweaker5
 			bool flag = false;
 			Global.Instance.TokenSource = new CancellationTokenSource();
 			CancellationToken token = Global.Instance.TokenSource.Token;
-			string args;
-			VBox vbox;
-			ReturnCode returnCode;
 			try
 			{
-				args = "storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none";
+				string args = "storageattach " + instance.Name + " --storagectl SATA --port 0 --device 0  --type hdd --medium none";
+				VBox vbox = new VBox(args, Redirect.RedirectStandardError, token);
+				ReturnCode returnCode = vbox.RunWithReturnCode();
 				string num = (string.IsNullOrEmpty(BSTweakerReg.BlueStacksAndroidNum) ? "_0" : BSTweakerReg.BlueStacksAndroidNum);
-				vbox = new VBox(args, Redirect.RedirectStandardError, token);
-				returnCode = vbox.RunWithReturnCode();
 				args = " closemedium disk \"" + Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi") + "\"";
 				vbox = new VBox(args, Redirect.RedirectStandardError, token);
 				vbox.RunWithReturnCode();
@@ -117,9 +114,10 @@ namespace BlueStacksTweaker5
 					{
 						using (FileStream fileStream2 = new FileStream(Path.Combine(P.DIR.BS.Android, "Root" + num + ".vdi"), FileMode.Create, FileAccess.Write))
 						{
-							while (fileStream.Read(buffer, 0, bufSize) > 0)
+							int count;
+							while ((count = fileStream.Read(buffer, 0, bufSize)) > 0)
 							{
-								fileStream2.Write(buffer, 0, bufSize);
+								fileStream2.Write(buffer, 0, count);
 							}
 						}
 					}

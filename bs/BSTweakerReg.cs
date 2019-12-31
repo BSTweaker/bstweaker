@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using Microsoft.Win32;
 
@@ -114,6 +115,22 @@ namespace bs
 			get
 			{
 				return new BsRegistry.BsRegSummary(PathToBSTweaker, "FavouriteDirectoriesLeft", RegistryValueKind.MultiString);
+			}
+		}
+
+		internal static BsRegistry.BsRegSummary StartPositionX
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "StartPosX", RegistryValueKind.DWord);
+			}
+		}
+
+		internal static BsRegistry.BsRegSummary StartPositionY
+		{
+			get
+			{
+				return new BsRegistry.BsRegSummary(PathToBSTweaker, "StartPosY", RegistryValueKind.DWord);
 			}
 		}
 
@@ -268,6 +285,21 @@ namespace bs
 		public static string ReadLastDirectoryRight()
 		{
 			return (string)BsRegistry.Read(LastDirectoryRight);
+		}
+
+		public static Point ReadStartPosition()
+		{
+			int result;
+			int.TryParse(BsRegistry.Read(StartPositionX).ToString(), out result);
+			int result2;
+			int.TryParse(BsRegistry.Read(StartPositionY).ToString(), out result2);
+			return new Point(result, result2);
+		}
+
+		public static void WriteStartPosition(Point pos)
+		{
+			BsRegistry.Write(StartPositionX, pos.X, false);
+			BsRegistry.Write(StartPositionY, pos.Y, false);
 		}
 	}
 }
