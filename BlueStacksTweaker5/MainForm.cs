@@ -133,10 +133,16 @@ namespace BlueStacksTweaker5
 		{
 			Logs.D(S.Action.DEBUG, "Stage 01");
 			InitializeComponent();
-			Point point = BSTweakerReg.ReadStartPosition();
-			if (point != Point.Empty)
+			try
 			{
-				base.Location = point;
+				Point location = BSTweakerReg.ReadStartPosition();
+				if (location.X >= -MinimumSize.Width / 2 && location.Y >= -MinimumSize.Height / 2 && location.X + MinimumSize.Width / 2 < Screen.PrimaryScreen.Bounds.Width && location.Y + MinimumSize.Height / 2 < Screen.PrimaryScreen.Bounds.Height)
+				{
+					base.Location = location;
+				}
+			}
+			catch
+			{
 			}
 			BackColor = SystemColors.Window;
 			foreach (TabPage tabPage in tabControlMain.TabPages)
@@ -814,7 +820,17 @@ namespace BlueStacksTweaker5
 
 		private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
-			BSTweakerReg.WriteStartPosition(base.Location);
+			try
+			{
+				Point location = base.Location;
+				if (location.X >= -MinimumSize.Width / 2 && location.Y >= -MinimumSize.Height / 2 && location.X + MinimumSize.Width / 2 < Screen.PrimaryScreen.Bounds.Width && location.Y + MinimumSize.Height / 2 < Screen.PrimaryScreen.Bounds.Height)
+				{
+					BSTweakerReg.WriteStartPosition(location);
+				}
+			}
+			catch
+			{
+			}
 			BSTweakerReg.WriteLastDirectoryLeft(TabFileCommander.Instance.CurrentPathFCLeft.FullName);
 			BSTweakerReg.WriteLastDirectoryRight(TabFileCommander.Instance.CurrentPathFCRight.FullName);
 		}
