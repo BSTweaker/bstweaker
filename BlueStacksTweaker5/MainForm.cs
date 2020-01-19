@@ -209,7 +209,7 @@ namespace BlueStacksTweaker5
 				labelHintFactoryReset.Visible = false;
 				checkBoxLockFactoryResetWipe.Visible = false;
 			}
-			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140") | version.StartsWith("4.150") | version.StartsWith("4.150"))
+			if (version.StartsWith("4.6") | version.StartsWith("4.7") | version.StartsWith("4.8") | version.StartsWith("4.9") | version.StartsWith("4.100") | version.StartsWith("4.110") | version.StartsWith("4.120") | version.StartsWith("4.130") | version.StartsWith("4.140") | version.StartsWith("4.150") | version.StartsWith("4.160"))
 			{
 				Global.Instance.BlueStacksAdbLocked = true;
 				Label label = labelGamingEdition;
