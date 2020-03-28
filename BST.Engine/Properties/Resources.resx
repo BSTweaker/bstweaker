@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="example" xml:space="preserve">
+    <value>&lt;h3&gt;Examples:&lt;/h3&gt;&#xD;
+&lt;b&gt;Enable Premium BlueStacks: &lt;/b&gt;http://127.0.0.1:8888/api/Android/?apiKey=key&amp;command=BstkPremiumEnable &lt;br&gt;&#xD;
+&lt;b&gt;Unlock BlueStacks: &lt;/b&gt;http://127.0.0.1:8888/api/Android/?apiKey=key&amp;command=BstkRootUnlock &lt;br&gt;&#xD;
+&lt;b&gt;Install SuperSu BlueStacks_1: &lt;/b&gt;http://127.0.0.1:8888/api/Android_1/?apiKey=key&amp;command=BstkRootInstallSuperSu &lt;br&gt;&#xD;
+&lt;b&gt;Update SuperSu BlueStacks_2: &lt;/b&gt;http://127.0.0.1:8888/api/Android_2/?apiKey=key&amp;command=BstkRootUpdateSuperSu &lt;br&gt;&#xD;
+&lt;br&gt;&#xD;
+&lt;b&gt;Start MEmu: &lt;/b&gt;http://127.0.0.1:8888/api/MEmu/?apiKey=key&amp;command=StartVM &lt;br&gt;&#xD;
+&lt;b&gt;Stop LDPlayer-1: &lt;/b&gt;http://127.0.0.1:8888/api/LDPlayer-1/?apiKey=key&amp;command=StopVM &lt;br&gt;&#xD;
+&lt;b&gt;Set IMEI for BlueStacks_3: &lt;/b&gt;http://127.0.0.1:8888/api/Android_3/?apiKey=key&amp;command=DeviceSetIMEI&amp;param1=123456789012345 &lt;br&gt;&#xD;
+&lt;b&gt;Set the phone number for MEmu_4: &lt;/b&gt;http://127.0.0.1:8888/api/MEmu_4/?apiKey=key&amp;command=DeviceSetPhoneNumber&amp;param1=11234567899 &lt;br&gt;&#xD;
+&lt;b&gt;Set GPS coordinates for BlueStacks: &lt;/b&gt;http://127.0.0.1:8888/api/Android/?apiKey=key&amp;command=DeviceSetGps&amp;param1=-71.12&amp;param2=40.15 &lt;br&gt;&#xD;
+&lt;br&gt;&#xD;
+&lt;b&gt;Create BlueStacks: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=CreateVM &lt;br&gt;&#xD;
+&lt;b&gt;Create Nox Android 5.1: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=CreateVM&amp;param1=51 &lt;br&gt;&#xD;
+&lt;b&gt;Create Nox Android 7.1: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=CreateVM&amp;param1=71 &lt;br&gt;&#xD;
+&lt;b&gt;Create MEmu Android 4.4: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=CreateVM&amp;param1=44 &lt;br&gt;&#xD;
+&lt;b&gt;Create MEmu Android 5.1: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=CreateVM&amp;param1=51 &lt;br&gt;&#xD;
+&lt;b&gt;Create MEmu Android 7.1 x64: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=CreateVM&amp;param1=71&amp;param2=x64 &lt;br&gt;&#xD;
+&lt;br&gt;&#xD;
+&lt;b&gt;Delete MEmu_5: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=DeleteVM&amp;param1=MEmu_5 &lt;br&gt;&#xD;
+&lt;b&gt;Delete LDPlayer-2: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=DeleteVM&amp;param1=LDPlayer-2 &lt;br&gt;&#xD;
+&lt;br&gt;&#xD;
+&lt;b&gt;Refresh list: &lt;/b&gt;http://127.0.0.1:8888/api/&lt;b&gt;Main&lt;/b&gt;/?apiKey=key&amp;command=Reload &lt;br&gt;&#xD;
+</value>
+  </data>
+  <data name="suX86" type="System.Resources.ResXFileRef, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>..\Resources\suX86;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+</root>

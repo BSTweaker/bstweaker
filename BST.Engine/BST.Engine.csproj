@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net452</TargetFramework>
+    <AssemblyName>BST.Engine</AssemblyName>
+    <RootNamespace>Engine</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CompilerVersion>3.4.0</CompilerVersion>
+    <OutputPath>$(BuildRoot)Bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BST.FileEx\BST.FileEx.csproj" />
+    <ProjectReference Include="..\BST.Helpers\BST.Helpers.csproj" />
+    <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
+    <ProjectReference Include="..\BST.VmBlueStacks4\BST.VmBlueStacks4.csproj" />
+    <ProjectReference Include="..\BST.VmLDPlayer3\BST.VmLDPlayer3.csproj" />
+    <ProjectReference Include="..\BST.VmLDPlayer4\BST.VmLDPlayer4.csproj" />
+    <ProjectReference Include="..\BST.VmMemu7\BST.VmMemu7.csproj" />
+    <ProjectReference Include="..\BST.VmNox6\BST.VmNox6.csproj" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json" HintPath="..\files\Bin\Newtonsoft.Json.dll" />
+    <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite" HintPath="..\files\Bin\System.Data.SQLite.dll" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
+    <Resource Include="Resources\suX86" />
+  </ItemGroup>
+</Project>

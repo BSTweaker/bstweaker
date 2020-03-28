@@ -1,22 +1,66 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlueStacksTweaker5", "BlueStacksTweaker5\BlueStacksTweaker5.csproj", "{7995E0F6-C249-F5E7-0590-C75A2BB7EEEE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlueStacksTweaker", "BlueStacksTweaker\BlueStacksTweaker.csproj", "{8F9A37DD-BA11-1D31-D302-E10618A7EE19}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "bs", "bs\bs.csproj", "{01F89D7C-8A23-28BE-CAE2-675FD3166A1A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.CustomControls", "BST.CustomControls\BST.CustomControls.csproj", "{3064C6F6-BB5A-90B7-20A0-01E64337F54D}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "bs2", "bs2\bs2.csproj", "{6F1E45EE-FB45-FD51-AF5D-1D574EE43D71}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.Engine", "BST.Engine\BST.Engine.csproj", "{BCFD5D1A-2119-E06F-A3F8-87D9C0DB963C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.FileEx", "BST.FileEx\BST.FileEx.csproj", "{6B126C31-C7D6-3B39-7F18-673A25554FD5}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.FileManager", "BST.FileManager\BST.FileManager.csproj", "{8E80ECE7-DCBA-6C87-212F-A4CFE66249C1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.Helpers", "BST.Helpers\BST.Helpers.csproj", "{258616E9-472B-E35F-6621-0F6BB297E5EC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VirtualMachines", "BST.VirtualMachines\BST.VirtualMachines.csproj", "{205DEA41-DCDB-2B0C-D040-1C372CDA4906}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VmBlueStacks4", "BST.VmBlueStacks4\BST.VmBlueStacks4.csproj", "{506EF28B-EF91-3539-1B1C-3073BA27F365}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VmLDPlayer3", "BST.VmLDPlayer3\BST.VmLDPlayer3.csproj", "{38874D69-00EE-EB17-E369-3DFDE5961D33}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VmLDPlayer4", "BST.VmLDPlayer4\BST.VmLDPlayer4.csproj", "{553F03EE-6346-6B29-76D2-877864C58148}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VmLDPlayerBase", "BST.VmLDPlayerBase\BST.VmLDPlayerBase.csproj", "{7D9E5B4F-E823-9C9C-B4E7-40F5042AED90}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VmMemu7", "BST.VmMemu7\BST.VmMemu7.csproj", "{E4683527-D3BE-48F4-CF41-3230C73CE5DB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VmNox6", "BST.VmNox6\BST.VmNox6.csproj", "{F1D59865-2960-3DDC-3A20-1BFCA2ED597E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BstkTypeLib", "BstkTypeLib\BstkTypeLib.csproj", "{094AE3AB-7294-0BFC-31BE-057324CD8791}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{7995E0F6-C249-F5E7-0590-C75A2BB7EEEE}.Release|x86.ActiveCfg = Release|x86
-		{7995E0F6-C249-F5E7-0590-C75A2BB7EEEE}.Release|x86.Build.0 = Release|x86
-		{01F89D7C-8A23-28BE-CAE2-675FD3166A1A}.Release|x86.ActiveCfg = Release|x86
-		{01F89D7C-8A23-28BE-CAE2-675FD3166A1A}.Release|x86.Build.0 = Release|x86
-		{6F1E45EE-FB45-FD51-AF5D-1D574EE43D71}.Release|x86.ActiveCfg = Release|x86
-		{6F1E45EE-FB45-FD51-AF5D-1D574EE43D71}.Release|x86.Build.0 = Release|x86
+		{8F9A37DD-BA11-1D31-D302-E10618A7EE19}.Release|x86.ActiveCfg = Release|x86
+		{8F9A37DD-BA11-1D31-D302-E10618A7EE19}.Release|x86.Build.0 = Release|x86
+		{3064C6F6-BB5A-90B7-20A0-01E64337F54D}.Release|x86.ActiveCfg = Release|x86
+		{3064C6F6-BB5A-90B7-20A0-01E64337F54D}.Release|x86.Build.0 = Release|x86
+		{BCFD5D1A-2119-E06F-A3F8-87D9C0DB963C}.Release|x86.ActiveCfg = Release|x86
+		{BCFD5D1A-2119-E06F-A3F8-87D9C0DB963C}.Release|x86.Build.0 = Release|x86
+		{6B126C31-C7D6-3B39-7F18-673A25554FD5}.Release|x86.ActiveCfg = Release|x86
+		{6B126C31-C7D6-3B39-7F18-673A25554FD5}.Release|x86.Build.0 = Release|x86
+		{8E80ECE7-DCBA-6C87-212F-A4CFE66249C1}.Release|x86.ActiveCfg = Release|x86
+		{8E80ECE7-DCBA-6C87-212F-A4CFE66249C1}.Release|x86.Build.0 = Release|x86
+		{258616E9-472B-E35F-6621-0F6BB297E5EC}.Release|x86.ActiveCfg = Release|x86
+		{258616E9-472B-E35F-6621-0F6BB297E5EC}.Release|x86.Build.0 = Release|x86
+		{205DEA41-DCDB-2B0C-D040-1C372CDA4906}.Release|x86.ActiveCfg = Release|x86
+		{205DEA41-DCDB-2B0C-D040-1C372CDA4906}.Release|x86.Build.0 = Release|x86
+		{506EF28B-EF91-3539-1B1C-3073BA27F365}.Release|x86.ActiveCfg = Release|x86
+		{506EF28B-EF91-3539-1B1C-3073BA27F365}.Release|x86.Build.0 = Release|x86
+		{38874D69-00EE-EB17-E369-3DFDE5961D33}.Release|x86.ActiveCfg = Release|x86
+		{38874D69-00EE-EB17-E369-3DFDE5961D33}.Release|x86.Build.0 = Release|x86
+		{553F03EE-6346-6B29-76D2-877864C58148}.Release|x86.ActiveCfg = Release|x86
+		{553F03EE-6346-6B29-76D2-877864C58148}.Release|x86.Build.0 = Release|x86
+		{7D9E5B4F-E823-9C9C-B4E7-40F5042AED90}.Release|x86.ActiveCfg = Release|x86
+		{7D9E5B4F-E823-9C9C-B4E7-40F5042AED90}.Release|x86.Build.0 = Release|x86
+		{E4683527-D3BE-48F4-CF41-3230C73CE5DB}.Release|x86.ActiveCfg = Release|x86
+		{E4683527-D3BE-48F4-CF41-3230C73CE5DB}.Release|x86.Build.0 = Release|x86
+		{F1D59865-2960-3DDC-3A20-1BFCA2ED597E}.Release|x86.ActiveCfg = Release|x86
+		{F1D59865-2960-3DDC-3A20-1BFCA2ED597E}.Release|x86.Build.0 = Release|x86
+		{094AE3AB-7294-0BFC-31BE-057324CD8791}.Release|x86.ActiveCfg = Release|x86
+		{094AE3AB-7294-0BFC-31BE-057324CD8791}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
 EndGlobal

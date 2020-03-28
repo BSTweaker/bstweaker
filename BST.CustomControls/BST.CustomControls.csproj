@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net452</TargetFramework>
+    <AssemblyName>BST.CustomControls</AssemblyName>
+    <RootNamespace>CustomControls</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CompilerVersion>3.4.0</CompilerVersion>
+    <OutputPath>$(BuildRoot)Bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BST.Engine\BST.Engine.csproj" />
+    <ProjectReference Include="..\BST.FileEx\BST.FileEx.csproj" />
+    <ProjectReference Include="..\BST.FileManager\BST.FileManager.csproj" />
+    <ProjectReference Include="..\BST.Helpers\BST.Helpers.csproj" />
+    <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
+    <Reference Include="DevExpress.Data.v18.2" HintPath="..\files\Bin\DevExpress.Data.v18.2.dll" />
+    <Reference Include="DevExpress.Utils.v18.2" HintPath="..\files\Bin\DevExpress.Utils.v18.2.dll" />
+    <Reference Include="DevExpress.XtraBars.v18.2" HintPath="..\files\Bin\DevExpress.XtraBars.v18.2.dll" />
+    <Reference Include="DevExpress.XtraEditors.v18.2" HintPath="..\files\Bin\DevExpress.XtraEditors.v18.2.dll" />
+    <Reference Include="DevExpress.XtraGrid.v18.2" HintPath="..\files\Bin\DevExpress.XtraGrid.v18.2.dll" />
+    <Reference Include="DevExpress.XtraLayout.v18.2" HintPath="..\files\Bin\DevExpress.XtraLayout.v18.2.dll" />
+    <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BST.CustomControls.dll.licenses" LogicalName="BST.CustomControls.dll.licenses" />
+    <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
+    <Compile Update="AdbServerControl.Designer.cs" DependentUpon="AdbServerControl.cs" />
+    <EmbeddedResource Update="AdbServerControl.resx" DependentUpon="AdbServerControl.cs" />
+    <Compile Update="AnyVMControl.Designer.cs" DependentUpon="AnyVMControl.cs" />
+    <EmbeddedResource Update="AnyVMControl.resx" DependentUpon="AnyVMControl.cs" />
+    <Compile Update="AnyVMPhoneControl.Designer.cs" DependentUpon="AnyVMPhoneControl.cs" />
+    <EmbeddedResource Update="AnyVMPhoneControl.resx" DependentUpon="AnyVMPhoneControl.cs" />
+    <Compile Update="AnyVMDeviceUniversalControl.Designer.cs" DependentUpon="AnyVMDeviceUniversalControl.cs" />
+    <EmbeddedResource Update="AnyVMDeviceUniversalControl.resx" DependentUpon="AnyVMDeviceUniversalControl.cs" />
+    <Compile Update="AnyVMGpsControl.Designer.cs" DependentUpon="AnyVMGpsControl.cs" />
+    <EmbeddedResource Update="AnyVMGpsControl.resx" DependentUpon="AnyVMGpsControl.cs" />
+    <Compile Update="AnyVMInfoControl.Designer.cs" DependentUpon="AnyVMInfoControl.cs" />
+    <EmbeddedResource Update="AnyVMInfoControl.resx" DependentUpon="AnyVMInfoControl.cs" />
+    <Compile Update="AnyVMMultiControl.Designer.cs" DependentUpon="AnyVMMultiControl.cs" />
+    <EmbeddedResource Update="AnyVMMultiControl.resx" DependentUpon="AnyVMMultiControl.cs" />
+    <Compile Update="BSHiddenFeatureControl.Designer.cs" DependentUpon="BSHiddenFeatureControl.cs" />
+    <EmbeddedResource Update="BSHiddenFeatureControl.resx" DependentUpon="BSHiddenFeatureControl.cs" />
+    <Compile Update="AnyVMDeviceControl.Designer.cs" DependentUpon="AnyVMDeviceControl.cs" />
+    <EmbeddedResource Update="AnyVMDeviceControl.resx" DependentUpon="AnyVMDeviceControl.cs" />
+    <Compile Update="BSHelpersControl.Designer.cs" DependentUpon="BSHelpersControl.cs" />
+    <EmbeddedResource Update="BSHelpersControl.resx" DependentUpon="BSHelpersControl.cs" />
+    <Compile Update="BSRootControl.Designer.cs" DependentUpon="BSRootControl.cs" />
+    <EmbeddedResource Update="BSRootControl.resx" DependentUpon="BSRootControl.cs" />
+    <Compile Update="FileManagerControl.Designer.cs" DependentUpon="FileManagerControl.cs" />
+    <EmbeddedResource Update="FileManagerControl.resx" DependentUpon="FileManagerControl.cs" />
+    <Compile Update="FilePanelControl.Designer.cs" DependentUpon="FilePanelControl.cs" />
+    <EmbeddedResource Update="FilePanelControl.resx" DependentUpon="FilePanelControl.cs" />
+    <Compile Update="FMCopyForm.Designer.cs" DependentUpon="FMCopyForm.cs" />
+    <EmbeddedResource Update="FMCopyForm.resx" DependentUpon="FMCopyForm.cs" />
+    <Compile Update="FMPermissionsForm.Designer.cs" DependentUpon="FMPermissionsForm.cs" />
+    <EmbeddedResource Update="FMPermissionsForm.resx" DependentUpon="FMPermissionsForm.cs" />
+    <Compile Update="FMOwnerForm.Designer.cs" DependentUpon="FMOwnerForm.cs" />
+    <EmbeddedResource Update="FMOwnerForm.resx" DependentUpon="FMOwnerForm.cs" />
+    <Compile Update="FMNameForm.Designer.cs" DependentUpon="FMNameForm.cs" />
+    <EmbeddedResource Update="FMNameForm.resx" DependentUpon="FMNameForm.cs" />
+    <Compile Update="FMProgressForm.Designer.cs" DependentUpon="FMProgressForm.cs" />
+    <EmbeddedResource Update="FMProgressForm.resx" DependentUpon="FMProgressForm.cs" />
+    <Compile Update="WebServerControl.Designer.cs" DependentUpon="WebServerControl.cs" />
+    <EmbeddedResource Update="WebServerControl.resx" DependentUpon="WebServerControl.cs" />
+    <Compile Update="CheckUpdateControl.Designer.cs" DependentUpon="CheckUpdateControl.cs" />
+    <EmbeddedResource Update="CheckUpdateControl.resx" DependentUpon="CheckUpdateControl.cs" />
+    <Compile Update="AnyVMCompressControl.Designer.cs" DependentUpon="AnyVMCompressControl.cs" />
+    <EmbeddedResource Update="AnyVMCompressControl.resx" DependentUpon="AnyVMCompressControl.cs" />
+    <Compile Update="CustomSimpleButton.Designer.cs" DependentUpon="CustomSimpleButton.cs" />
+    <EmbeddedResource Update="CustomSimpleButton.resx" DependentUpon="CustomSimpleButton.cs" />
+    <Compile Update="LogExendControl.Designer.cs" DependentUpon="LogExendControl.cs" />
+    <EmbeddedResource Update="LogExendControl.resx" DependentUpon="LogExendControl.cs" />
+    <Compile Update="Controls\EmulatorSelectorControl.Designer.cs" DependentUpon="EmulatorSelectorControl.cs" />
+    <EmbeddedResource Update="Controls\EmulatorSelectorControl.resx" DependentUpon="EmulatorSelectorControl.cs" />
+    <Compile Update="Controls\LanguageControl.Designer.cs" DependentUpon="LanguageControl.cs" />
+    <EmbeddedResource Update="Controls\LanguageControl.resx" DependentUpon="LanguageControl.cs" />
+    <Compile Update="Controls\ThemeControl.Designer.cs" DependentUpon="ThemeControl.cs" />
+    <EmbeddedResource Update="Controls\ThemeControl.resx" DependentUpon="ThemeControl.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net452</TargetFramework>
+    <AssemblyName>BST.VmLDPlayerBase</AssemblyName>
+    <RootNamespace>VmLDPlayerBase</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CompilerVersion>2.10.0</CompilerVersion>
+    <OutputPath>$(BuildRoot)Bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BST.FileEx\BST.FileEx.csproj" />
+    <ProjectReference Include="..\BST.Helpers\BST.Helpers.csproj" />
+    <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
+    <Reference Include="Newtonsoft.Json" HintPath="..\files\Bin\Newtonsoft.Json.dll" />
+    <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+</Project>

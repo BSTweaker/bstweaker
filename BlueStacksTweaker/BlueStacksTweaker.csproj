@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net452</TargetFramework>
+    <AssemblyName>BlueStacksTweaker</AssemblyName>
+    <RootNamespace>BlueStacksTweaker</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <CompilerVersion>3.4.0</CompilerVersion>
+    <OutputPath>$(BuildRoot)</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BST.CustomControls\BST.CustomControls.csproj" />
+    <ProjectReference Include="..\BST.Engine\BST.Engine.csproj" />
+    <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
+    <Reference Include="DevExpress.Data.v18.2" HintPath="..\files\Bin\DevExpress.Data.v18.2.dll" />
+    <Reference Include="DevExpress.Utils.v18.2" HintPath="..\files\Bin\DevExpress.Utils.v18.2.dll" />
+    <Reference Include="DevExpress.XtraBars.v18.2" HintPath="..\files\Bin\DevExpress.XtraBars.v18.2.dll" />
+    <Reference Include="DevExpress.XtraEditors.v18.2" HintPath="..\files\Bin\DevExpress.XtraEditors.v18.2.dll" />
+    <Reference Include="DevExpress.XtraGrid.v18.2" HintPath="..\files\Bin\DevExpress.XtraGrid.v18.2.dll" />
+    <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
+    <EmbeddedResource Include="BlueStacksTweaker.exe.licenses" LogicalName="BlueStacksTweaker.exe.licenses" />
+    <Compile Update="FileManagerForm.Designer.cs" DependentUpon="FileManagerForm.cs" />
+    <EmbeddedResource Update="FileManagerForm.resx" DependentUpon="FileManagerForm.cs" />
+    <Compile Update="MainForm.Designer.cs" DependentUpon="MainForm.cs" />
+    <EmbeddedResource Update="MainForm.resx" DependentUpon="MainForm.cs" />
+    <Compile Update="SplashScreen1.Designer.cs" DependentUpon="SplashScreen1.cs" />
+    <EmbeddedResource Update="SplashScreen1.resx" DependentUpon="SplashScreen1.cs" />
+  </ItemGroup>
+</Project>
