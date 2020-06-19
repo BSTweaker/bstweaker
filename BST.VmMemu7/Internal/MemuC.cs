@@ -32,6 +32,7 @@ namespace VmMemu7.Internal
 			using (Process process = Process.Start(obj))
 			{
 				string text3 = process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim();
+				process.WaitForExit(10000);
 				log.Debug(text3);
 				return text3;
 			}

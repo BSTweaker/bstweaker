@@ -1,7 +1,7 @@
 using System;
 using System.IO;
+using System.Net;
 using System.Text.RegularExpressions;
-using System.Web;
 using NLog;
 
 namespace VirtualMachines
@@ -29,7 +29,7 @@ namespace VirtualMachines
 							Match match = Regex.Match(File.ReadAllText(path), pattern);
 							if (match.Success)
 							{
-								title = HttpUtility.HtmlDecode(match.Groups[1].Value ?? "");
+								title = WebUtility.HtmlDecode(match.Groups[1].Value ?? "");
 							}
 							else if (vm.Name.Length > 1)
 							{

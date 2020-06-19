@@ -39,7 +39,8 @@ namespace VmMemu7.Internal
 			operator_mnc,
 			operator_network,
 			operator_network2,
-			enable_su
+			enable_su,
+			macaddress
 		}
 
 		private Memu7VM vm;
@@ -161,14 +162,19 @@ namespace VmMemu7.Internal
 			{
 				return false;
 			}
-			operator_code.Substring(0, 3);
-			string value = operator_code.Substring(3);
+			string value = operator_code.Substring(0, 3);
+			string value2 = operator_code.Substring(3);
 			if (vm.InfoProcess.IsProcessRunning)
 			{
-				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.operator.numeric\" \"" + operator_code + "\"", out var _);
-				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.sim.operator.numeric\" \"" + operator_code + "\"", out var _);
+				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.operator.numeric\" \"" + operator_code + "\"");
+				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.sim.operator.numeric\" \"" + operator_code + "\"");
+				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.sim.operator.alpha\" \"" + operator_name + "\"");
+				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.operator.alpha\" \"" + operator_name + "\"");
+				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.network.type\" \"" + operator_name + "\"");
+				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.sim.operator.iso-country\" \"" + country_code + "\"");
+				new MemuPipeCPipe(vm.Name).SendCommand("setprop \"gsm.operator.iso-country\" \"" + country_code + "\"");
 			}
-			if (true && SetConfigVmOff(KeyOff.operator_countrycode, phone_code) && SetConfigVmOff(KeyOff.operator_mnc, value) && SetConfigVmOff(KeyOff.operator_mnc, value) && SetConfigVmOff(KeyOff.country_code, country_code) && SetConfigVmOff(KeyOff.operator_iso, country_code) && SetConfigVmOff(KeyOff.operator_network, operator_name))
+			if (true && SetConfigVmOff(KeyOff.country_code, country_code) && SetConfigVmOff(KeyOff.operator_iso, country_code) && SetConfigVmOff(KeyOff.operator_mcc, value) && SetConfigVmOff(KeyOff.operator_mnc, value2) && SetConfigVmOff(KeyOff.operator_network, operator_name))
 			{
 				return SetConfigVmOff(KeyOff.operator_network2, operator_name);
 			}
@@ -226,6 +232,7 @@ namespace VmMemu7.Internal
 
 		public void SetMacAddress(string value)
 		{
+			SetConfigVmOff(KeyOff.macaddress, value);
 		}
 
 		public bool SetGps(double latitude, double longitude)

@@ -50,6 +50,9 @@ namespace Engine
 				case Emulator.BlueStacks4_64:
 					anyVMMain = new BlueStacks4Main("_bgp64");
 					break;
+				case Emulator.BlueStacks4_msi2:
+					anyVMMain = new BlueStacks4Main("_msi2");
+					break;
 				case Emulator.LDPlayer3:
 					anyVMMain = (AnyVMMain)(object)new LDPlayer3VMMain();
 					break;

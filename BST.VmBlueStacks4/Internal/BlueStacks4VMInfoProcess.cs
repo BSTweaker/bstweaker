@@ -1,4 +1,3 @@
-using System;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -9,7 +8,7 @@ namespace VmBlueStacks4.Internal
 {
 	internal class BlueStacks4VMInfoProcess : IAnyVMInfoProcess
 	{
-		private readonly string name;
+		private readonly BlueStacks4VM vm;
 
 		private string lockName;
 
@@ -19,46 +18,26 @@ namespace VmBlueStacks4.Internal
 		{
 			get
 			{
-				Predicate<string> predicate = (string lockName) =>
-				{
-					bool createdNew;
-					using (new Mutex(true, lockName, out createdNew))
-					{
-						return !createdNew;
-					}
-				};
-				if (!predicate(GetClientInstanceLockNameBgp(name)))
-				{
-					return predicate(GetClientInstanceLockName(name));
-				}
-				return true;
+				Mutex result;
+				return Mutex.TryOpenExisting(GetClientInstanceLockName(vm.Name), out result);
 			}
 		}
 
-		public Process GetHeadlessProcess => ProcessEx.GetProcessByParam(BlueStacks4MainInfoPath.HD_Player, name + " -h");
+		public Process GetHeadlessProcess => ProcessEx.GetProcessByParam(BlueStacks4MainInfoPath.HD_Player, vm.Name + " -h");
 
-		public Process GetProcess => ProcessEx.GetProcessByParam(BlueStacks4MainInfoPath.BlueStacks, name + "$");
+		public Process GetProcess => ProcessEx.GetProcessByParam(BlueStacks4MainInfoPath.BlueStacks, vm.Name + "$");
 
-		public BlueStacks4VMInfoProcess(string name)
+		public BlueStacks4VMInfoProcess(BlueStacks4VM vm)
 		{
-			this.name = name;
+			this.vm = vm;
 		}
 
 		private string GetClientInstanceLockName(string vmName)
 		{
-			if (lockName == null)
-			{
-				lockName = string.Format("Global\\BlueStacks_Client_Instance_{0}_Lock", vmName);
-			}
-			return lockName;
-		}
-
-		private string GetClientInstanceLockNameBgp(string vmName)
-		{
 			if (lockNameBgp == null)
 			{
-				string text = Regex.Replace(RegistryManager.Oem, "_bgp", "");
-				lockNameBgp = string.Format("Global\\BlueStacks_Client_Instance_{0}{1}_Lock", vmName, "bgp" + text);
+				string arg = ((RegistryManager.Oem == "") ? "bgp" : Regex.Replace(RegistryManager.Oem, "^_", ""));
+				lockNameBgp = string.Format("Global\\BlueStacks_Client_Instance_{0}{1}_Lock", vmName, arg);
 			}
 			return lockNameBgp;
 		}

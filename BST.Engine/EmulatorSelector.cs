@@ -59,6 +59,7 @@ namespace Engine
 		{
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4, "BlueStacks"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64, "BlueStacks 64-bit"));
+			list.Add(new EmulatorSelector(Emulator.BlueStacks4_msi2, "MSI App Player"));
 			list.Add(new EmulatorSelector(Emulator.Memu7, "MEmu 7"));
 			list.Add(new EmulatorSelector(Emulator.Nox6, "Nox 6"));
 			list.Add(new EmulatorSelector(Emulator.LDPlayer3, "LDPlayer 3"));

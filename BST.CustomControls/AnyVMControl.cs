@@ -75,7 +75,7 @@ namespace CustomControls
 				imageActionStart = Resources.start_24x24.ChangeColor(0, 255, 0);
 				bool flag = Engine.Settings.Instance.Emulator == Emulator.Memu7 || Engine.Settings.Instance.Emulator == Emulator.Nox6;
 				bool flag2 = flag || Engine.Settings.Instance.Emulator == Emulator.LDPlayer3;
-				bool flag3 = flag || Engine.Settings.Instance.Emulator == Emulator.LDPlayer4 || Engine.Settings.Instance.Emulator == Emulator.BlueStacks4;
+				bool flag3 = flag || Engine.Settings.Instance.Emulator == Emulator.LDPlayer4 || Engine.Settings.Instance.Emulator == Emulator.BlueStacks4 || Engine.Settings.Instance.Emulator == Emulator.BlueStacks4_msi2;
 				bool flag4 = Engine.Settings.Instance.Emulator == Emulator.BlueStacks4_64 || Engine.Settings.Instance.Emulator == Emulator.Memu7;
 				bbiCreateVm44.Visibility = ((!flag) ? BarItemVisibility.Never : BarItemVisibility.Always);
 				bbiCreateVm51.Visibility = ((!flag2) ? BarItemVisibility.Never : BarItemVisibility.Always);
@@ -87,7 +87,7 @@ namespace CustomControls
 		private void GridView1_PopupMenuShowing(object sender, PopupMenuShowingEventArgs e)
 		{
 			bbiReloadVms.Enabled = !anyVMCollection.AnyVmsList.Any((AnyVMDataSet vm) => vm.IsBusy);
-			bool flag = Engine.Settings.Instance.Emulator <= Emulator.BlueStacks4_64;
+			bool flag = Engine.Settings.Instance.Emulator <= Emulator.BlueStacks4_msi2;
 			bbiStopAll.Visibility = ((!flag) ? BarItemVisibility.Never : BarItemVisibility.Always);
 			bbiForceKill.Visibility = ((!flag) ? BarItemVisibility.Never : BarItemVisibility.Always);
 			popupMenu1.ShowPopup(PointToScreen(new Point(e.Point.X, e.Point.Y)));

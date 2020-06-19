@@ -232,7 +232,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") alpha. Support BlueStacks 4.150 - 4.190";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 4.215";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -274,7 +274,7 @@ namespace BlueStacksTweaker
 			{
 				dockManager.RemovePanel(dpPhone);
 			}
-			if (Engine.Settings.Instance.Emulator <= Emulator.BlueStacks4_64)
+			if (Engine.Settings.Instance.Emulator <= Emulator.BlueStacks4_msi2)
 			{
 				AddBSRootControl();
 				AddBSHelperControl();

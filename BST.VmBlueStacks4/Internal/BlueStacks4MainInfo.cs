@@ -11,7 +11,7 @@ namespace VmBlueStacks4.Internal
 		{
 			get
 			{
-				string[] source = new string[5] { "4.150", "4.160", "4.170", "4.180", "4.190" };
+				string[] source = new string[9] { "4.150", "4.160", "4.170", "4.180", "4.190", "4.200", "4.205", "4.210", "4.215" };
 				string ver = Version;
 				return source.Any((string v) => ver.StartsWith(v));
 			}

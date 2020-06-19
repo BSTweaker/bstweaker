@@ -9,22 +9,22 @@ namespace VmBlueStacks4.Internal
 	{
 		private string currentVmDataDir;
 
-		private readonly string name;
+		private readonly BlueStacks4VM vm;
 
 		private int index;
 
 		public int Index => index;
 
-		public string CurrentVmDataDir => currentVmDataDir ?? (currentVmDataDir = Path.Combine(RegistryManager.Instance.DataDir, name));
+		public string CurrentVmDataDir => currentVmDataDir ?? (currentVmDataDir = Path.Combine(RegistryManager.Instance.DataDir, vm.Name));
 
-		public string CurrentVmSystemDrive => new BstkVBoxNoLock(name).Machine.GetMedium("SATA", 0, 0).Location;
+		public string CurrentVmSystemDrive => new BstkVBoxNoLock(vm.Name).Machine.GetMedium("SATA", 0, 0).Location;
 
-		public string CurrentVmDataDrive => new BstkVBoxNoLock(name).Machine.GetMedium("SATA", 1, 0).Location;
+		public string CurrentVmDataDrive => new BstkVBoxNoLock(vm.Name).Machine.GetMedium("SATA", 1, 0).Location;
 
-		public BlueStacks4VMInfoPath(string name)
+		public BlueStacks4VMInfoPath(BlueStacks4VM vm)
 		{
-			this.name = name;
-			Match match = Regex.Match(name, "_(\\d{1,3})");
+			this.vm = vm;
+			Match match = Regex.Match(vm.Name, "_(\\d{1,3})");
 			index = (match.Success ? Convert.ToInt32(match.Groups[1].Value) : 0);
 		}
 	}

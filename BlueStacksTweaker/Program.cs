@@ -23,10 +23,10 @@ namespace BlueStacksTweaker
 
 		private static Logger log = LogManager.GetCurrentClassLogger();
 
-		private static string[] LOAD_ASSEMBLIES = new string[15]
+		private static string[] LOAD_ASSEMBLIES = new string[16]
 		{
 			"BST.FileManager.dll", "BST.FileEx.dll", "BST.CustomControls.dll", "BST.Engine.dll", "BST.Helpers.dll", "BST.VirtualMachines.dll", "BST.VmBlueStacks4.dll", "BST.VmNox6.dll", "BST.VmMemu7.dll", "BST.VmLDPlayer3.dll",
-			"BST.VmLDPlayer4.dll", "BST.VmLDPlayerBase.dll", "NLog.dll", "DotNetZip.dll", "Newtonsoft.Json.dll"
+			"BST.VmLDPlayer4.dll", "BST.VmLDPlayerBase.dll", "NLog.dll", "DotNetZip.dll", "Newtonsoft.Json.dll", "Mono.Cecil.dll"
 		};
 
 		[STAThread]

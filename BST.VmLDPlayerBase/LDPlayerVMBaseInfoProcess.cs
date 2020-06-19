@@ -29,14 +29,14 @@ namespace VmLDPlayerBase
 			}
 		}
 
-		public bool IsProcessRunning => ((Predicate<string>)((string lockName) =>
+		public bool IsProcessRunning
 		{
-			bool createdNew;
-			using (new Mutex(true, lockName, out createdNew))
+			get
 			{
-				return !createdNew;
+				Mutex result;
+				return Mutex.TryOpenExisting(GetClientInstanceLockName(name), out result);
 			}
-		}))(GetClientInstanceLockName(name));
+		}
 
 		public LDPlayerVMBaseInfoProcess(string name)
 		{

@@ -7,13 +7,13 @@ namespace VmBlueStacks4.Internal
 {
 	internal class BlueStacks4VMRun : IAnyVMRun
 	{
-		private readonly string name;
+		private readonly BlueStacks4VM vm;
 
 		private readonly Logger log = LogManager.GetCurrentClassLogger();
 
-		public BlueStacks4VMRun(string name)
+		public BlueStacks4VMRun(BlueStacks4VM vm)
 		{
-			this.name = name;
+			this.vm = vm;
 		}
 
 		public bool StartVM()
@@ -21,7 +21,7 @@ namespace VmBlueStacks4.Internal
 			bool flag = false;
 			try
 			{
-				ProcessStartInfo startInfo = new ProcessStartInfo(RegistryManager.Instance.PartnerExePath, "-vmname " + name);
+				ProcessStartInfo startInfo = new ProcessStartInfo(RegistryManager.Instance.PartnerExePath, "-vmname " + vm.Name);
 				using (Process process = new Process
 				{
 					StartInfo = startInfo
@@ -29,7 +29,7 @@ namespace VmBlueStacks4.Internal
 				{
 					flag = process.Start();
 				}
-				log.Debug("Start vm {0} {1}", name, flag);
+				log.Debug("Start vm {0} {1}", vm.Name, flag);
 			}
 			catch (Exception value)
 			{
@@ -40,8 +40,8 @@ namespace VmBlueStacks4.Internal
 
 		public bool StopVM()
 		{
-			bool flag = new BlueStacks4VMHttpEx(Method.GET, PortType.PartnerServerPort, name, "stopInstance").Send().Contains("{\"success\":true}");
-			log.Debug("Stop vm {0} {1}", name, flag);
+			bool flag = new BlueStacks4VMHttpEx(Method.GET, PortType.PartnerServerPort, vm.Name, "stopInstance").Send().Contains("{\"success\":true}");
+			log.Debug("Stop vm {0} {1}", vm.Name, flag);
 			return flag;
 		}
 

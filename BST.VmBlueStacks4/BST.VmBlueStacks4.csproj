@@ -15,6 +15,7 @@
     <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
     <ProjectReference Include="..\BstkTypeLib\BstkTypeLib.csproj" />
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Mono.Cecil" HintPath="..\files\Bin\Mono.Cecil.dll" />
     <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
     <Reference Include="System" />
     <Reference Include="System.Core" />

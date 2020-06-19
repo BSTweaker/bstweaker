@@ -81,27 +81,25 @@ namespace VmBlueStacks4
 
 		public bool CreateVM(VmCreateParam vmCreateParam)
 		{
-			string name = string.Format("Android_{0}", GetVmIdToCreate());
-			return VmManager("createinstance", name);
+			string text = string.Format("Android_{0}", GetVmIdToCreate());
+			return VmManager("createinstance", "fresh", text, "Android", "{}");
 		}
 
-		private bool VmManager(string arg, string name)
+		private bool VmManager(string command, params string[] args)
 		{
 			bool result = false;
-			if (name != "Android")
+			string text = string.Join(" ", args);
+			try
 			{
-				try
-				{
-					ProcessStartInfo processStartInfo = new ProcessStartInfo(Path.Combine(AnyVMMain.Instance.InfoPath.ProgramDir, "HD-VmManager.exe"), arg + " " + name);
-					processStartInfo.SetDefault();
-					Process process = Process.Start(processStartInfo);
-					process.WaitForExit();
-					result = process.ExitCode == 0;
-				}
-				catch (Exception value)
-				{
-					log.Error(value);
-				}
+				ProcessStartInfo processStartInfo = new ProcessStartInfo(Path.Combine(AnyVMMain.Instance.InfoPath.ProgramDir, "HD-VmManager.exe"), command + " " + text);
+				processStartInfo.SetDefault();
+				Process process = Process.Start(processStartInfo);
+				process.WaitForExit();
+				result = process.ExitCode == 0;
+			}
+			catch (Exception value)
+			{
+				log.Error(value);
 			}
 			return result;
 		}
@@ -118,6 +116,10 @@ namespace VmBlueStacks4
 
 		public bool DeleteVM(string name)
 		{
+			if (name == "Android")
+			{
+				return false;
+			}
 			return VmManager("deleteinstance", name);
 		}
 
@@ -127,16 +129,8 @@ namespace VmBlueStacks4
 			{
 				ProcessStartInfo processStartInfo = new ProcessStartInfo("cmd");
 				processStartInfo.SetDefault();
-				if (RegistryManager.Oem == "")
-				{
-					processStartInfo.Arguments = "/c sc stop BlueStacksDrv";
-					Process.Start(processStartInfo);
-				}
-				if (RegistryManager.Oem == "_bgp64")
-				{
-					processStartInfo.Arguments = "/c sc stop BlueStacksDrv_bgp64";
-					Process.Start(processStartInfo);
-				}
+				processStartInfo.Arguments = "/c sc stop BlueStacksDrv" + RegistryManager.Oem;
+				Process.Start(processStartInfo);
 				ProcessEx.KillProcesses("BstkSvc");
 				ProcessEx.KillProcesses("HD-");
 				ProcessEx.KillProcesses("BlueStacks");

@@ -1,4 +1,3 @@
-using System;
 using System.Diagnostics;
 using System.Threading;
 using Helpers;
@@ -16,14 +15,14 @@ namespace VmMemu7.Internal
 
 		public Process GetProcess => ProcessEx.GetProcessByParam(Memu7VMMainInfoPath.Memu, " " + vm.Name + "\\s*$");
 
-		public bool IsProcessRunning => ((Predicate<string>)((string lockName) =>
+		public bool IsProcessRunning
 		{
-			bool createdNew;
-			using (new Mutex(true, lockName, out createdNew))
+			get
 			{
-				return !createdNew;
+				Mutex result;
+				return Mutex.TryOpenExisting(GetClientInstanceLockName(vm.Name), out result);
 			}
-		}))(GetClientInstanceLockName(vm.Name));
+		}
 
 		public Memu7VMInfoProcess(Memu7VM vm)
 		{

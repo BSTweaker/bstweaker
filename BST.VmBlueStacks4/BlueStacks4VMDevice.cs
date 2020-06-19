@@ -9,16 +9,13 @@ namespace VmBlueStacks4
 {
 	public class BlueStacks4VMDevice : IAnyVMDevice
 	{
-		private readonly string name;
-
-		private readonly IAnyVMAdb vmAdb;
+		private readonly BlueStacks4VM vm;
 
 		private readonly Logger log = LogManager.GetCurrentClassLogger();
 
-		public BlueStacks4VMDevice(string name)
+		public BlueStacks4VMDevice(BlueStacks4VM vm)
 		{
-			this.name = name;
-			vmAdb = new BlueStacks4VMAdb(name);
+			this.vm = vm;
 		}
 
 		public string GetIMEI()
@@ -47,13 +44,13 @@ namespace VmBlueStacks4
 
 		private string getProp(string propName)
 		{
-			new Actions(vmAdb).RunAsRoot("getprop " + propName, out var answer);
+			new Actions(vm.Adb).RunAsRoot("getprop " + propName, out var answer);
 			return answer;
 		}
 
 		private bool setProp(string cmd, string propName, string value)
 		{
-			Actions actions = new Actions(vmAdb);
+			Actions actions = new Actions(vm.Adb);
 			actions.RunAsRoot("cat /system/etc/init.sh | grep -c '" + propName + "'", out var answer);
 			try
 			{
@@ -81,7 +78,7 @@ namespace VmBlueStacks4
 		{
 			string text = latitude.ToString("N14", new CultureInfo("en-US"));
 			string text2 = longitude.ToString("N14", new CultureInfo("en-US"));
-			if (new Actions(vmAdb).RunAsRoot("am broadcast -a android.action.BST_LOCATION_DATA -e latitude " + text + " -e longitude " + text2, out var answer))
+			if (new Actions(vm.Adb).RunAsRoot("am broadcast -a android.action.BST_LOCATION_DATA -e latitude " + text + " -e longitude " + text2, out var answer))
 			{
 				return answer.Contains("Broadcast completed: result=0");
 			}
@@ -131,17 +128,17 @@ namespace VmBlueStacks4
 		public bool SetPhone(string model, string brand, string manufacturer)
 		{
 			string data = "arg={\"createcustomprofile\":\"true\",\"model\":\"" + model + "\",\"brand\":\"" + brand + "\",\"manufacturer\":\"" + manufacturer + "\"}";
-			return new BlueStacks4VMHttpEx(Method.POST, PortType.BstAndroidPort, name, "changeDeviceProfile", data).Send().Contains("\"result\":\"ok\"");
+			return new BlueStacks4VMHttpEx(Method.POST, PortType.BstAndroidPort, vm.Name, "changeDeviceProfile", data).Send().Contains("\"result\":\"ok\"");
 		}
 
 		public bool SetPhone(string model, string brand, string manufacturer, string country_iso, string operator_code)
 		{
 			string answer;
-			bool flag = new Actions(vmAdb).RunAsNoRoot("setprop bst.config.caCode " + country_iso, out answer);
+			bool flag = new Actions(vm.Adb).RunAsNoRoot("setprop bst.config.caCode " + country_iso, out answer);
 			if (flag)
 			{
 				string data = "arg={\"createcustomprofile\":\"true\",\"model\":\"" + model + "\",\"brand\":\"" + brand + "\",\"manufacturer\":\"" + manufacturer + "\",\"caSelector\":\"se_" + operator_code + "\"}";
-				answer = new BlueStacks4VMHttpEx(Method.POST, PortType.BstAndroidPort, name, "changeDeviceProfile", data).Send();
+				answer = new BlueStacks4VMHttpEx(Method.POST, PortType.BstAndroidPort, vm.Name, "changeDeviceProfile", data).Send();
 				flag = answer.Contains("\"result\":\"ok\"");
 			}
 			return flag;

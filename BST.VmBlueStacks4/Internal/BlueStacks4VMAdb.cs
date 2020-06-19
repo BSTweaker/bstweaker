@@ -10,7 +10,7 @@ namespace VmBlueStacks4.Internal
 {
 	internal class BlueStacks4VMAdb : IAnyVMAdb
 	{
-		private string name;
+		private readonly BlueStacks4VM vm;
 
 		private string hostname = "127.0.0.1";
 
@@ -28,7 +28,7 @@ namespace VmBlueStacks4.Internal
 		{
 			get
 			{
-				if (port == 0 && RegistryManager.Instance.Guest.TryGetValue(name, out var value))
+				if (port == 0 && RegistryManager.Instance.Guest.TryGetValue(vm.Name, out var value))
 				{
 					port = value.BstAdbPort;
 				}
@@ -50,9 +50,9 @@ namespace VmBlueStacks4.Internal
 
 		public bool IsSpecificBusybox => specificBusybox;
 
-		public BlueStacks4VMAdb(string name)
+		public BlueStacks4VMAdb(BlueStacks4VM vm)
 		{
-			this.name = name;
+			this.vm = vm;
 			specificBusybox = (AnyVMMain.Instance as BlueStacks4Main).Oem == "_bgp64";
 		}
 
@@ -87,12 +87,12 @@ namespace VmBlueStacks4.Internal
 
 		private bool GetHttpAdbState()
 		{
-			return new BlueStacks4VMHttpEx(Method.GET, PortType.BstAndroidPort, name, "checkADBStatus").Send().Contains("\"result\":\"ok\"");
+			return new BlueStacks4VMHttpEx(Method.GET, PortType.BstAndroidPort, vm.Name, "checkADBStatus").Send().Contains("\"result\":\"ok\"");
 		}
 
 		private bool ConnectHttpAdb()
 		{
-			return new BlueStacks4VMHttpEx(Method.GET, PortType.BstAndroidPort, name, "connectHost", "d=permanent").Send().Contains("\"result\":\"ok\"");
+			return new BlueStacks4VMHttpEx(Method.GET, PortType.BstAndroidPort, vm.Name, "connectHost", "d=permanent").Send().Contains("\"result\":\"ok\"");
 		}
 
 		public void OpenShell()
@@ -110,7 +110,7 @@ namespace VmBlueStacks4.Internal
 				Process p = Process.Start(startInfo);
 				SpinWait.SpinUntil(() => p.MainWindowHandle != IntPtr.Zero, 1000);
 				Thread.Sleep(100);
-				NativeMethods.SetWindowText(p.MainWindowHandle, "Terminal session: " + name);
+				NativeMethods.SetWindowText(p.MainWindowHandle, "Terminal session: " + vm.Name);
 				log.Debug("Adb.Shell");
 			}
 			catch (Exception value)

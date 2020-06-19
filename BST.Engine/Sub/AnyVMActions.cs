@@ -78,7 +78,7 @@ namespace Engine.Sub
 				foreach (string name in names)
 				{
 					StartVM(name);
-					if (name != names.Last())
+					if (names.Count() > 0 && name != names.Last())
 					{
 						Thread.Sleep(delayBetweenStart);
 					}

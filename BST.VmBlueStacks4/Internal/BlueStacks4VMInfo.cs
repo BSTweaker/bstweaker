@@ -4,7 +4,7 @@ namespace VmBlueStacks4.Internal
 {
 	internal class BlueStacks4VMInfo : IAnyVMInfo
 	{
-		private string name;
+		private readonly BlueStacks4VM vm;
 
 		private string title;
 
@@ -14,22 +14,22 @@ namespace VmBlueStacks4.Internal
 			{
 				if (title == null)
 				{
-					if (RegistryManager.Instance.Guest.TryGetValue(name, out var value))
+					if (RegistryManager.Instance.Guest.TryGetValue(vm.Name, out var value))
 					{
 						title = value.DisplayName;
 					}
 					else
 					{
-						title = name;
+						title = vm.Name;
 					}
 				}
 				return title;
 			}
 		}
 
-		public BlueStacks4VMInfo(string name)
+		public BlueStacks4VMInfo(BlueStacks4VM vm)
 		{
-			this.name = name;
+			this.vm = vm;
 		}
 	}
 }
