@@ -73,8 +73,8 @@ namespace VmMemu7.Internal
 						{
 							installDir = installDir.Substring(0, installDir.LastIndexOf("Microvirt") + "Microvirt".Length);
 						}
+						registryKey.Close();
 					}
-					registryKey.Close();
 				}
 				return installDir;
 			}

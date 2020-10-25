@@ -4,7 +4,7 @@ using VirtualMachines;
 
 namespace VmLDPlayerBase
 {
-	public class LDPlayerVMBaseRun : IAnyVMRun
+	public abstract class LDPlayerVMBaseRun : IAnyVMRun
 	{
 		private string name;
 

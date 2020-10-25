@@ -122,8 +122,6 @@ namespace BlueStacksTweaker.Lng
 
 		internal static string lcNameTitle_Text => ResourceManager.GetString("lcNameTitle.Text", resourceCulture);
 
-		internal static string lcNoWarranty_Text => ResourceManager.GetString("lcNoWarranty.Text", resourceCulture);
-
 		internal static string lcOthersTitle_Text => ResourceManager.GetString("lcOthersTitle.Text", resourceCulture);
 
 		internal static string lcOwnerTitle_Text => ResourceManager.GetString("lcOwnerTitle.Text", resourceCulture);

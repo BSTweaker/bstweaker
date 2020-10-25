@@ -8,7 +8,7 @@ namespace Engine
 {
 	internal class DbAdapter
 	{
-		private string path;
+		private readonly string path;
 
 		public DbAdapter()
 		{

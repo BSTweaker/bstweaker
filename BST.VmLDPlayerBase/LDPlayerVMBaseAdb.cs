@@ -20,6 +20,8 @@ namespace VmLDPlayerBase
 
 		private string su = "/system/bin/su 0";
 
+		protected bool specificBusybox;
+
 		private Logger log = LogManager.GetCurrentClassLogger();
 
 		public string Hostname => hostname;
@@ -65,7 +67,7 @@ namespace VmLDPlayerBase
 			}
 		}
 
-		public bool IsSpecificBusybox => false;
+		public bool IsSpecificBusybox => specificBusybox;
 
 		protected abstract string PathToLd { get; }
 
@@ -78,11 +80,19 @@ namespace VmLDPlayerBase
 
 		public bool RunAsRoot(string cmd, out string answer, bool needLog = true)
 		{
+			if (IsSpecificBusybox)
+			{
+				cmd = cmd.Replace("busybox ", "");
+			}
 			return new AdbTcp(Hostname, Port).SendMessage(Su + " " + cmd, out answer, needLog);
 		}
 
 		public virtual bool RunAsNoRoot(string cmd, out string answer, bool needLog = true)
 		{
+			if (IsSpecificBusybox)
+			{
+				cmd = cmd.Replace("busybox ", "");
+			}
 			return new AdbTcp(Hostname, Port).SendMessage(cmd ?? "", out answer, needLog);
 		}
 

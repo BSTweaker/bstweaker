@@ -1,5 +1,5 @@
 using NLog;
-using VmBlueStacks4;
+using VmBlueStacksBase;
 
 namespace Engine.Sub
 {
@@ -24,7 +24,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name))
 			{
-				flag = new BlueStacks4VMHiddenFeature(name, anyVMCollection.GetAdb(name)).IsCustomUIForNCSoftEnable();
+				flag = new BlueStacksVMBaseHiddenFeature(name, anyVMCollection.GetAdb(name)).IsCustomUIForNCSoftEnable();
 			}
 			log.Info("CustomUI.Patch:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -41,7 +41,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name))
 			{
-				flag = new BlueStacks4VMHiddenFeature(name, anyVMCollection.GetAdb(name)).IsCustomUIForNCSoftDisable();
+				flag = new BlueStacksVMBaseHiddenFeature(name, anyVMCollection.GetAdb(name)).IsCustomUIForNCSoftDisable();
 			}
 			log.Info("CustomUI.UnPatch:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -58,7 +58,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name))
 			{
-				flag = new BlueStacks4VMHiddenFeature(name, anyVMCollection.GetAdb(name)).BlueStacksHomeHide();
+				flag = new BlueStacksVMBaseHiddenFeature(name, anyVMCollection.GetAdb(name)).BlueStacksHomeHide();
 			}
 			log.Info("Launcher.Freeze:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -75,7 +75,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name))
 			{
-				flag = new BlueStacks4VMHiddenFeature(name, anyVMCollection.GetAdb(name)).BlueStacksHomeUnHide();
+				flag = new BlueStacksVMBaseHiddenFeature(name, anyVMCollection.GetAdb(name)).BlueStacksHomeUnHide();
 			}
 			log.Info("Launcher.UnFreeze:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);

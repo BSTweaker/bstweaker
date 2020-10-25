@@ -8,7 +8,7 @@ namespace VmMemu7.Internal
 {
 	public class Memu7VBoxBase
 	{
-		private Logger log = LogManager.GetCurrentClassLogger();
+		private Logger Log = LogManager.GetCurrentClassLogger();
 
 		private static object _syncLock = new object();
 
@@ -50,7 +50,7 @@ namespace VmMemu7.Internal
 				}
 				catch (Exception value)
 				{
-					log.Error(value);
+					Log.Error(value);
 				}
 			}
 		}
@@ -65,7 +65,7 @@ namespace VmMemu7.Internal
 				}
 				catch (Exception value)
 				{
-					log.Error(value);
+					Log.Error(value);
 				}
 			}
 		}
@@ -77,7 +77,7 @@ namespace VmMemu7.Internal
 			if (lockType == LockType.LockType_VM && machine.SessionPID != 0 && machine.SessionPID != uint.MaxValue)
 			{
 				Process process = Process.GetProcesses().Where((Process p) => p.Id == machine.SessionPID).FirstOrDefault();
-				log.Debug("Session is locked:{0}", process.ProcessName);
+				Log.Debug("Session is locked:{0}", process.ProcessName);
 			}
 			machine.LockMachine(Session, lockType);
 			Console = Session.Console;

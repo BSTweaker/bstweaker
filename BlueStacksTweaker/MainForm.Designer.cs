@@ -89,7 +89,6 @@ namespace BlueStacksTweaker
 			this.controlContainer2 = new DevExpress.XtraBars.Docking.ControlContainer();
 			this.tlpInfo = new System.Windows.Forms.TableLayoutPanel();
 			this.anyVMInfoControl1 = new CustomControls.AnyVMInfoControl();
-			this.lcNoWarranty = new DevExpress.XtraEditors.LabelControl();
 			this.sbFileManager = new CustomControls.CustomSimpleButton();
 			this.dpLogsExtend = new DevExpress.XtraBars.Docking.DockPanel();
 			this.dockPanel4_Container = new DevExpress.XtraBars.Docking.ControlContainer();
@@ -424,7 +423,6 @@ namespace BlueStacksTweaker
 			this.tlpInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50f));
 			this.tlpInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50f));
 			this.tlpInfo.Controls.Add(this.anyVMInfoControl1, 0, 0);
-			this.tlpInfo.Controls.Add(this.lcNoWarranty, 1, 1);
 			this.tlpInfo.Controls.Add(this.sbFileManager, 0, 1);
 			this.tlpInfo.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tlpInfo.Location = new System.Drawing.Point(0, 0);
@@ -442,27 +440,9 @@ namespace BlueStacksTweaker
 			this.anyVMInfoControl1.Location = new System.Drawing.Point(4, 18);
 			this.anyVMInfoControl1.Margin = new System.Windows.Forms.Padding(4, 18, 4, 18);
 			this.anyVMInfoControl1.Name = "anyVMInfoControl1";
-			this.anyVMInfoControl1.Size = new System.Drawing.Size(506, 280);
+			this.anyVMInfoControl1.Size = new System.Drawing.Size(506, 288);
 			this.anyVMInfoControl1.TabIndex = 0;
 			this.anyVMInfoControl1.Load += new System.EventHandler(anyVMInfoControl1_Load);
-			this.lcNoWarranty.AllowHtmlString = true;
-			this.lcNoWarranty.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.lcNoWarranty.Appearance.Font = new System.Drawing.Font("Tahoma", 9.75f, System.Drawing.FontStyle.Bold);
-			this.lcNoWarranty.Appearance.ForeColor = System.Drawing.Color.Red;
-			this.lcNoWarranty.Appearance.Options.UseFont = true;
-			this.lcNoWarranty.Appearance.Options.UseForeColor = true;
-			this.lcNoWarranty.Appearance.Options.UseTextOptions = true;
-			this.lcNoWarranty.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
-			this.lcNoWarranty.Appearance.TextOptions.Trimming = DevExpress.Utils.Trimming.EllipsisCharacter;
-			this.lcNoWarranty.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Bottom;
-			this.lcNoWarranty.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-			this.lcNoWarranty.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-			this.lcNoWarranty.Location = new System.Drawing.Point(261, 318);
-			this.lcNoWarranty.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
-			this.lcNoWarranty.Name = "lcNoWarranty";
-			this.lcNoWarranty.Size = new System.Drawing.Size(249, 41);
-			this.lcNoWarranty.TabIndex = 1;
-			this.lcNoWarranty.Text = "This version is for testers only!!!";
 			this.sbFileManager.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.sbFileManager.ImageOptions.Image = BlueStacksTweaker.Properties.Resources.column_24x24;
 			this.sbFileManager.Location = new System.Drawing.Point(4, 326);
@@ -764,7 +744,6 @@ namespace BlueStacksTweaker
 			this.dpInfo.ResumeLayout(false);
 			this.controlContainer2.ResumeLayout(false);
 			this.tlpInfo.ResumeLayout(false);
-			this.tlpInfo.PerformLayout();
 			this.dpLogsExtend.ResumeLayout(false);
 			this.dockPanel4_Container.ResumeLayout(false);
 			this.dpRoot.ResumeLayout(false);
@@ -895,8 +874,6 @@ namespace BlueStacksTweaker
 		private CheckUpdateControl checkUpdateControl1;
 
 		private PanelControl panelControl2;
-
-		private LabelControl lcNoWarranty;
 
 		private PanelControl panelControl3;
 

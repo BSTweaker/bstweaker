@@ -28,7 +28,7 @@ namespace CustomControls.Controls
 			((System.ComponentModel.ISupportInitialize)this.lueEmulatorSelector.Properties).BeginInit();
 			base.SuspendLayout();
 			this.lueEmulatorSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.lueEmulatorSelector.Location = new System.Drawing.Point(100, 0);
+			this.lueEmulatorSelector.Location = new System.Drawing.Point(86, 0);
 			this.lueEmulatorSelector.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lueEmulatorSelector.Name = "lueEmulatorSelector";
 			this.lueEmulatorSelector.Properties.AllowFocused = false;
@@ -37,23 +37,24 @@ namespace CustomControls.Controls
 			{
 				new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)
 			});
-			this.lueEmulatorSelector.Size = new System.Drawing.Size(210, 28);
+			this.lueEmulatorSelector.Properties.DropDownRows = 8;
+			this.lueEmulatorSelector.Size = new System.Drawing.Size(180, 23);
 			this.lueEmulatorSelector.TabIndex = 9;
-			this.lcEmulatorSelectorTitle.Location = new System.Drawing.Point(3, 6);
+			this.lcEmulatorSelectorTitle.Location = new System.Drawing.Point(3, 5);
 			this.lcEmulatorSelectorTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lcEmulatorSelectorTitle.Name = "lcEmulatorSelectorTitle";
-			this.lcEmulatorSelectorTitle.Size = new System.Drawing.Size(51, 16);
+			this.lcEmulatorSelectorTitle.Size = new System.Drawing.Size(42, 13);
 			this.lcEmulatorSelectorTitle.TabIndex = 10;
 			this.lcEmulatorSelectorTitle.Text = "Emulator";
 			base.Appearance.BackColor = System.Drawing.Color.Transparent;
 			base.Appearance.Options.UseBackColor = true;
-			base.AutoScaleDimensions = new System.Drawing.SizeF(7f, 16f);
+			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.Controls.Add(this.lcEmulatorSelectorTitle);
 			base.Controls.Add(this.lueEmulatorSelector);
 			base.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			base.Name = "EmulatorSelectorControl";
-			base.Size = new System.Drawing.Size(310, 28);
+			base.Size = new System.Drawing.Size(266, 23);
 			((System.ComponentModel.ISupportInitialize)this.lueEmulatorSelector.Properties).EndInit();
 			base.ResumeLayout(false);
 			base.PerformLayout();

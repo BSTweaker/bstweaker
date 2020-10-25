@@ -58,8 +58,8 @@ namespace VmNox6
 						{
 							installDir = Path.GetDirectoryName(installDir);
 						}
+						registryKey.Close();
 					}
-					registryKey.Close();
 				}
 				return installDir;
 			}

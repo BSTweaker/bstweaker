@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net452</TargetFramework>
+    <AssemblyName>BST.VmLDPlayer64</AssemblyName>
+    <RootNamespace>VmLDPlayer64</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CompilerVersion>2.10.0</CompilerVersion>
+    <OutputPath>$(BuildRoot)Bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
+    <ProjectReference Include="..\BST.VmLDPlayerBase\BST.VmLDPlayerBase.csproj" />
+    <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+</Project>

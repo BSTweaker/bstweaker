@@ -59,11 +59,14 @@ namespace Engine
 		{
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4, "BlueStacks"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64, "BlueStacks 64-bit"));
+			list.Add(new EmulatorSelector(Emulator.BlueStacks4_lollipop, "BlueStacks Lollipop"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_msi2, "MSI App Player"));
+			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64_hyperv, "BlueStacks 64-bit (Hyper-V)"));
 			list.Add(new EmulatorSelector(Emulator.Memu7, "MEmu 7"));
 			list.Add(new EmulatorSelector(Emulator.Nox6, "Nox 6"));
 			list.Add(new EmulatorSelector(Emulator.LDPlayer3, "LDPlayer 3"));
 			list.Add(new EmulatorSelector(Emulator.LDPlayer4, "LDPlayer 4"));
+			list.Add(new EmulatorSelector(Emulator.LDPlayer64, "LDPlayer 4 64-bit"));
 			return list;
 		}
 

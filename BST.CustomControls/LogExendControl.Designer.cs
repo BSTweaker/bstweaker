@@ -62,6 +62,7 @@ namespace CustomControls
 			this.teHttpRequest.Properties.AutoHeight = false;
 			this.teHttpRequest.Size = new System.Drawing.Size(284, 26);
 			this.teHttpRequest.TabIndex = 5;
+			this.teHttpRequest.ToolTip = "Direct request";
 			this.lcHttpRequest.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.lcHttpRequest.Location = new System.Drawing.Point(5, 58);
 			this.lcHttpRequest.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -69,6 +70,7 @@ namespace CustomControls
 			this.lcHttpRequest.Size = new System.Drawing.Size(44, 13);
 			this.lcHttpRequest.TabIndex = 6;
 			this.lcHttpRequest.Text = "Request:";
+			this.lcHttpRequest.ToolTip = "Direct request";
 			this.sbSendHttpRequest.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 			this.sbSendHttpRequest.Location = new System.Drawing.Point(343, 52);
 			this.sbSendHttpRequest.Name = "sbSendHttpRequest";

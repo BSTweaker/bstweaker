@@ -12,7 +12,7 @@ namespace CustomControls.Helpers
 		{
 			lookUpEdit.Properties.DataSource = ThemeSource.Instance.Source;
 			lookUpEdit.Properties.DisplayMember = "Key";
-			lookUpEdit.Properties.ValueMember = "";
+			lookUpEdit.Properties.ValueMember = "Key";
 			lookUpEdit.EditValue = Settings.Instance.Theme;
 			lookUpEdit.Properties.EditValueChanged += Lue_EditValueChanged;
 			lookUpEdit.QueryPopUp += Lue_QueryPopUp;
@@ -21,10 +21,12 @@ namespace CustomControls.Helpers
 		private void Lue_EditValueChanged(object sender, EventArgs e)
 		{
 			string text = (sender as LookUpEdit).EditValue.ToString();
-			string paletteName = ThemeSource.Instance.Source[text];
-			Settings.Instance.Theme = text;
-			UserLookAndFeel.Default.SetSkinStyle(SkinStyle.Bezier, paletteName);
-			Settings.Instance.Save();
+			if (ThemeSource.Instance.Source.TryGetValue(text, out var value))
+			{
+				Settings.Instance.Theme = text;
+				UserLookAndFeel.Default.SetSkinStyle(SkinStyle.Bezier, value);
+				Settings.Instance.Save();
+			}
 		}
 
 		private void Lue_QueryPopUp(object sender, CancelEventArgs e)

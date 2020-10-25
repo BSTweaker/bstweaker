@@ -4,7 +4,7 @@ using VirtualMachines;
 
 namespace VmLDPlayerBase
 {
-	public class LDPlayerVMBaseMainDevice : IAnyVMMainDevice
+	public abstract class LDPlayerVMBaseMainDevice : IAnyVMMainDevice
 	{
 		private Dictionary<DevicePropertyKey, DevicePropertyState> dict;
 

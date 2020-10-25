@@ -69,7 +69,7 @@ namespace CustomControls
 			device = MainEngine.Instance.AnyVMDevice;
 			if (device != null && anyVMCollection != null)
 			{
-				if (Settings.Instance.Emulator <= Emulator.BlueStacks4_64 || Settings.Instance.Emulator == Emulator.Nox6)
+				if (Settings.Instance.Emulator < Emulator.Memu7 || Settings.Instance.Emulator == Emulator.Nox6)
 				{
 					sbApplyGps.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
 					sbApplyGps.DotColor = Color.Lime;

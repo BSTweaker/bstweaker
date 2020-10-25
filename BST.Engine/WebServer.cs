@@ -70,7 +70,7 @@ namespace Engine
 
 		private enum CommandMemu
 		{
-
+			DeviceSetWiFiName
 		}
 
 		private enum CommandBstk
@@ -332,6 +332,8 @@ namespace Engine
 					stringBuilder.Append("<br><br>");
 					stringBuilder.AppendLine("<b>BlueStacks only commands: </b>" + string.Join(", ", Enum.GetNames(typeof(CommandBstk))));
 					stringBuilder.Append("<br><br>");
+					stringBuilder.AppendLine("<b>Memu only commands: </b>" + string.Join(", ", Enum.GetNames(typeof(CommandMemu))));
+					stringBuilder.Append("<br><br>");
 					stringBuilder.AppendLine("<b>BlueStacks & MEmu commands: </b>" + string.Join(", ", Enum.GetNames(typeof(CommandBstkMemu))));
 					stringBuilder.Append("<br><br>");
 					stringBuilder.AppendLine("<b>MEmu & LDPlayer commands: </b>" + string.Join(", ", Enum.GetNames(typeof(CommandMemuLdplayer))));
@@ -428,7 +430,12 @@ namespace Engine
 
 		private string DoAction(string name, CommandMemu cmd, string param1 = null, string param2 = null)
 		{
-			return false.ToString();
+			bool flag = false;
+			if (cmd == CommandMemu.DeviceSetWiFiName)
+			{
+				flag = MainEngine.Instance.AnyVMDevice.SetWifiName(name, param1);
+			}
+			return flag.ToString();
 		}
 
 		private string DoAction(string name, CommandBstkMemu cmd, string param1 = null, string param2 = null)

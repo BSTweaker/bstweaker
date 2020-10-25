@@ -2,9 +2,13 @@ using System;
 using System.ComponentModel;
 using NLog;
 using VirtualMachines;
-using VmBlueStacks4;
+using VmBlueStacks4x64;
+using VmBlueStacks4x64Hyper;
+using VmBlueStacks4x86;
+using VmBlueStacks4x86Lollipop;
 using VmLDPlayer3;
 using VmLDPlayer4;
+using VmLDPlayer64;
 using VmMemu7;
 using VmNox6;
 
@@ -45,13 +49,19 @@ namespace Engine
 					anyVMMain = new Memu7VMMain();
 					break;
 				case Emulator.BlueStacks4:
-					anyVMMain = new BlueStacks4Main("");
+					anyVMMain = new BlueStacks4x86VMMain("");
 					break;
 				case Emulator.BlueStacks4_64:
-					anyVMMain = new BlueStacks4Main("_bgp64");
+					anyVMMain = new BlueStacks4x64VMMain("_bgp64");
+					break;
+				case Emulator.BlueStacks4_64_hyperv:
+					anyVMMain = new BlueStacks4x64HyperVMMain("_bgp64_hyperv");
 					break;
 				case Emulator.BlueStacks4_msi2:
-					anyVMMain = new BlueStacks4Main("_msi2");
+					anyVMMain = new BlueStacks4x86VMMain("_msi2");
+					break;
+				case Emulator.BlueStacks4_lollipop:
+					anyVMMain = new BlueStacks4x86LollipopVMMain("_bgp_lollipop");
 					break;
 				case Emulator.LDPlayer3:
 					anyVMMain = (AnyVMMain)(object)new LDPlayer3VMMain();
@@ -59,13 +69,19 @@ namespace Engine
 				case Emulator.LDPlayer4:
 					anyVMMain = (AnyVMMain)(object)new LDPlayer4VMMain();
 					break;
+				case Emulator.LDPlayer64:
+					anyVMMain = (AnyVMMain)(object)new LDPlayer64VMMain();
+					break;
 				case Emulator.Nox6:
 					anyVMMain = new Nox6VMMain();
 					break;
 				default:
 					throw new InvalidEnumArgumentException();
 				}
-				string.IsNullOrEmpty(anyVMMain.InfoPath.ProgramDir);
+				if (string.IsNullOrEmpty(anyVMMain.InfoPath.ProgramDir))
+				{
+					throw new Exception(string.Format("Emulator {0} is not exist", emulator));
+				}
 			}
 			catch (Exception value)
 			{

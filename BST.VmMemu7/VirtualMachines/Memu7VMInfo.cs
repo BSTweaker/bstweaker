@@ -33,7 +33,7 @@ namespace VirtualMachines
 							}
 							else if (vm.Name.Length > 1)
 							{
-								title = string.Format("{0}{1}{2}", char.ToUpper(vm.Name[0]), char.ToUpper(vm.Name[1]), vm.Name.Substring(2).Replace("_", ""));
+								title = string.Format("{0}{1}{2}", char.ToUpper(vm.Name[0]), char.ToUpper(vm.Name[1]), vm.Name.Substring(2).Replace("_", " ").Trim());
 							}
 						}
 						catch (Exception value)

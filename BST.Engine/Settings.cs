@@ -89,7 +89,6 @@ namespace Engine
 			}
 		}
 
-		[JsonIgnore]
 		public int ApiPort
 		{
 			get

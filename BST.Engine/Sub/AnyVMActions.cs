@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using NLog;
-using VmBlueStacks4;
+using VmBlueStacksBase;
 
 namespace Engine.Sub
 {
@@ -136,7 +136,7 @@ namespace Engine.Sub
 
 		public void ForceKill()
 		{
-			if (!(anyVMCollection.GetMainDevice() is BlueStacks4MainDevice blueStacks4MainDevice))
+			if (!(anyVMCollection.GetMainDevice() is BlueStacksVMBaseMainDevice blueStacksVMBaseMainDevice))
 			{
 				return;
 			}
@@ -159,7 +159,7 @@ namespace Engine.Sub
 						});
 				}
 			}
-			blueStacks4MainDevice.ForceKill();
+			blueStacksVMBaseMainDevice.ForceKill();
 			log.Info("Force Kill.End");
 			anyVMCollection.SetIsBusy(false);
 		}
@@ -175,7 +175,7 @@ namespace Engine.Sub
 				if (!string.IsNullOrEmpty(input.Trim()))
 				{
 					ParseHttp(input, out var method, out var port, out var args, out var data);
-					string argument = new BlueStacks4VMHttpEx(method, port, name, args, data).Send();
+					string argument = new BlueStacksVMBaseHttpEx(method, port, name, args, data).Send();
 					log.Info("Request:{0}:{1}", name, argument);
 				}
 			}

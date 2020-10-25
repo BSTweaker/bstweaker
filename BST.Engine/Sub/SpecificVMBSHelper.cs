@@ -1,6 +1,6 @@
 using System.Linq;
 using NLog;
-using VmBlueStacks4;
+using VmBlueStacksBase;
 
 namespace Engine.Sub
 {
@@ -22,7 +22,7 @@ namespace Engine.Sub
 				return false;
 			}
 			anyVMCollection.SetIsBusy(true);
-			bool flag = new BlueStacks4MainHelpersPromo().Patch();
+			bool flag = new BlueStacksVMBaseMainHelpersPromo().Patch();
 			log.Info("Promo.Patch:{0}", flag);
 			anyVMCollection.SetIsBusy(false);
 			return flag;
@@ -35,7 +35,7 @@ namespace Engine.Sub
 				return false;
 			}
 			anyVMCollection.SetIsBusy(true);
-			bool flag = new BlueStacks4MainHelpersPromo().UnPatch();
+			bool flag = new BlueStacksVMBaseMainHelpersPromo().UnPatch();
 			log.Info("Promo.UnPatch:{0}", flag);
 			anyVMCollection.SetIsBusy(false);
 			return flag;
@@ -48,7 +48,7 @@ namespace Engine.Sub
 				return false;
 			}
 			anyVMCollection.SetIsBusy(true);
-			bool flag = new BlueStacks4MainHelpersPremium().Patch();
+			bool flag = new BlueStacksVMBaseMainHelpersPremium().Patch();
 			log.Info("Premium.Patch:{0}", flag);
 			anyVMCollection.SetIsBusy(false);
 			return flag;
@@ -61,7 +61,7 @@ namespace Engine.Sub
 				return false;
 			}
 			anyVMCollection.SetIsBusy(true);
-			bool flag = new BlueStacks4MainHelpersPremium().UnPatch();
+			bool flag = new BlueStacksVMBaseMainHelpersPremium().UnPatch();
 			log.Info("Premium.UnPatch:{0}", flag);
 			anyVMCollection.SetIsBusy(false);
 			return flag;

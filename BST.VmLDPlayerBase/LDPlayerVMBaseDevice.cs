@@ -9,7 +9,7 @@ using VirtualMachines;
 
 namespace VmLDPlayerBase
 {
-	public class LDPlayerVMBaseDevice : IAnyVMDevice
+	public abstract class LDPlayerVMBaseDevice : IAnyVMDevice
 	{
 		private enum KeyOff
 		{

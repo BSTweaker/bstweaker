@@ -2,13 +2,13 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using VirtualMachines;
-using VmBlueStacks4;
+using VmBlueStacksBase;
 
 namespace Engine.Sub
 {
 	public class BSTest
 	{
-		private BlueStacks4Test test;
+		private BlueStacksTest test;
 
 		public bool Test()
 		{

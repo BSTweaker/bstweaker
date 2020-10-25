@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using NLog;
 using VirtualMachines;
-using VmBlueStacks4;
+using VmBlueStacksBase;
 
 namespace Engine.Sub
 {
@@ -170,16 +170,16 @@ namespace Engine.Sub
 
 		public bool SetPhone(string name, string model, string brand, string manufacturer, string country_iso, string operator_code)
 		{
-			if (anyVMCollection.GetDevice(name) is BlueStacks4VMDevice blueStacks4VMDevice)
+			if (anyVMCollection.GetDevice(name) is BlueStacksVMBaseDevice blueStacksVMBaseDevice)
 			{
-				return SetProperty(blueStacks4VMDevice.SetPhone, name, model, brand, manufacturer, country_iso, operator_code, "Phone");
+				return SetProperty(blueStacksVMBaseDevice.SetPhone, name, model, brand, manufacturer, country_iso, operator_code, "Phone");
 			}
 			return false;
 		}
 
 		public bool SetPhoneOperator(string name, string country_code, string phone_code, string operator_code, string operator_name)
 		{
-			if (anyVMCollection.GetDevice(name) is BlueStacks4VMDevice)
+			if (anyVMCollection.GetDevice(name) is BlueStacksVMBaseDevice)
 			{
 				return true;
 			}
@@ -207,9 +207,9 @@ namespace Engine.Sub
 		public bool CheckUnlock(string name)
 		{
 			bool result = true;
-			if (anyVMCollection.GetDevice(name) is BlueStacks4VMDevice)
+			if (anyVMCollection.GetDevice(name) is BlueStacksVMBaseDevice)
 			{
-				result = new BlueStacks4VMRootVBox(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
+				result = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
 			}
 			return result;
 		}

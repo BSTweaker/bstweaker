@@ -3,7 +3,7 @@ using System.IO;
 using Engine.Properties;
 using Helpers;
 using NLog;
-using VmBlueStacks4;
+using VmBlueStacksBase;
 
 namespace Engine.Sub
 {
@@ -35,8 +35,8 @@ namespace Engine.Sub
 			bool flag = false;
 			if (!anyVMCollection.GetInfoProcess(name).IsProcessRunning)
 			{
-				BlueStacks4VMRootVBox blueStacks4VMRootVBox = new BlueStacks4VMRootVBox(name, anyVMCollection.GetInfoPath(name));
-				blueStacks4VMRootVBox.ProgressChanged += (object o, Helpers.EventArgsProgress e) =>
+				IBlueStacksVMRootDrive rootDrive = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name));
+				rootDrive.ProgressChanged += (object o, Helpers.EventArgsProgress e) =>
 				{
 					OnProgressChanged(o, new EventArgsVmProgress(name, e.Percent));
 					if (e.Percent < 5 || e.Percent > 95)
@@ -44,7 +44,7 @@ namespace Engine.Sub
 						log.Debug("Root.Unlock.Copy file:{0}%", e.Percent);
 					}
 				};
-				flag = blueStacks4VMRootVBox.Unlock();
+				flag = rootDrive.Unlock();
 			}
 			log.Info("Root.Unlock:{0}:{1}", name, flag);
 			OnProgressChanged(this, new EventArgsVmProgress(name, 100));
@@ -62,12 +62,12 @@ namespace Engine.Sub
 			bool flag = false;
 			if (!anyVMCollection.GetInfoProcess(name).IsProcessRunning)
 			{
-				BlueStacks4VMRootVBox blueStacks4VMRootVBox = new BlueStacks4VMRootVBox(name, anyVMCollection.GetInfoPath(name));
-				blueStacks4VMRootVBox.ProgressChanged += (object o, Helpers.EventArgsProgress e) =>
+				IBlueStacksVMRootDrive rootDrive = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name));
+				rootDrive.ProgressChanged += (object o, Helpers.EventArgsProgress e) =>
 				{
 					OnProgressChanged(o, new EventArgsVmProgress(name, e.Percent));
 				};
-				flag = blueStacks4VMRootVBox.Lock();
+				flag = rootDrive.Lock();
 			}
 			log.Info("Root.Lock:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -84,7 +84,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name) && CheckUnlock(name))
 			{
-				flag = new BlueStacks4VMRootSu(name, anyVMCollection.GetAdb(name)).Patch(Resources.suX86);
+				flag = new BlueStacksVMBaseRootSu(name, anyVMCollection.GetAdb(name)).Patch(Resources.suX86);
 			}
 			log.Info("Root.Patch:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -101,7 +101,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name) && CheckUnlock(name))
 			{
-				flag = new BlueStacks4VMRootSu(name, anyVMCollection.GetAdb(name)).UnPatch();
+				flag = new BlueStacksVMBaseRootSu(name, anyVMCollection.GetAdb(name)).UnPatch();
 			}
 			log.Info("Root.UnPatch:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -118,7 +118,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name) && CheckUnlock(name))
 			{
-				flag = new BlueStacks4VMRootSu(name, anyVMCollection.GetAdb(name)).InstallSuperSu(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils\\SuperSU_v2.79.apk"));
+				flag = new BlueStacksVMBaseRootSu(name, anyVMCollection.GetAdb(name)).InstallSuperSu(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils\\SuperSU_v2.79.apk"));
 			}
 			log.Info("Root.Install SuperSu:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -135,7 +135,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (anyVMCollection.GetIsConnected(name) && CheckUnlock(name))
 			{
-				flag = new BlueStacks4VMRootSu(name, anyVMCollection.GetAdb(name)).UpdateSuperSu(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils\\SuperSU_v2.79.apk"));
+				flag = new BlueStacksVMBaseRootSu(name, anyVMCollection.GetAdb(name)).UpdateSuperSu(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils\\SuperSU_v2.79.apk"));
 				if (flag)
 				{
 					anyVMCollection.GetRun(name)?.StopVM();
@@ -148,7 +148,7 @@ namespace Engine.Sub
 
 		private bool CheckUnlock(string name)
 		{
-			return new BlueStacks4VMRootVBox(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
+			return BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
 		}
 	}
 }

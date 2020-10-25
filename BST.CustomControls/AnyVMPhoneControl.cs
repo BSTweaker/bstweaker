@@ -163,7 +163,7 @@ namespace CustomControls
 					sbApply.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
 					sbApply.DotColor = Color.Lime;
 				}
-				if (Settings.Instance.Emulator == Emulator.LDPlayer3 || Settings.Instance.Emulator == Emulator.LDPlayer4)
+				if (Settings.Instance.Emulator == Emulator.LDPlayer3 || Settings.Instance.Emulator == Emulator.LDPlayer4 || Settings.Instance.Emulator == Emulator.LDPlayer64)
 				{
 					lcPhoneOperatorTitle.Visible = false;
 					luePhoneOperator.Visible = false;
@@ -241,7 +241,7 @@ namespace CustomControls
 					device.SetPhone(anyVMCollection.GetPrimaryVmName, PhoneModel, PhoneBrand, PhoneManufacturer);
 					device.SetPhoneOperator(anyVMCollection.GetPrimaryVmName, SubCountry.CountryCode, SubCountry.PhoneCode, SubOperator.OperatorCode, SubOperator.OperatorName);
 				}
-				else if (Settings.Instance.Emulator == Emulator.LDPlayer3 || Settings.Instance.Emulator == Emulator.LDPlayer4)
+				else if (Settings.Instance.Emulator == Emulator.LDPlayer3 || Settings.Instance.Emulator == Emulator.LDPlayer4 || Settings.Instance.Emulator == Emulator.LDPlayer4)
 				{
 					device.SetPhone(anyVMCollection.GetPrimaryVmName, PhoneModel, PhoneBrand, PhoneManufacturer);
 				}

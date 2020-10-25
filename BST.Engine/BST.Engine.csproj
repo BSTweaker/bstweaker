@@ -14,12 +14,18 @@
     <ProjectReference Include="..\BST.FileEx\BST.FileEx.csproj" />
     <ProjectReference Include="..\BST.Helpers\BST.Helpers.csproj" />
     <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
-    <ProjectReference Include="..\BST.VmBlueStacks4\BST.VmBlueStacks4.csproj" />
+    <ProjectReference Include="..\BST.VmBlueStacks4x64\BST.VmBlueStacks4x64.csproj" />
+    <ProjectReference Include="..\BST.VmBlueStacks4x64Hyper\BST.VmBlueStacks4x64Hyper.csproj" />
+    <ProjectReference Include="..\BST.VmBlueStacks4x86\BST.VmBlueStacks4x86.csproj" />
+    <ProjectReference Include="..\BST.VmBlueStacks4x86Lollipop\BST.VmBlueStacks4x86Lollipop.csproj" />
+    <ProjectReference Include="..\BST.VmBlueStacksBase\BST.VmBlueStacksBase.csproj" />
     <ProjectReference Include="..\BST.VmLDPlayer3\BST.VmLDPlayer3.csproj" />
     <ProjectReference Include="..\BST.VmLDPlayer4\BST.VmLDPlayer4.csproj" />
+    <ProjectReference Include="..\BST.VmLDPlayer64\BST.VmLDPlayer64.csproj" />
     <ProjectReference Include="..\BST.VmMemu7\BST.VmMemu7.csproj" />
     <ProjectReference Include="..\BST.VmNox6\BST.VmNox6.csproj" />
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" HintPath="$(VsInstallRoot)\Common7\IDE\PublicAssemblies\Microsoft.VisualStudio.QualityTools.UnitTestFramework.dll" />
     <Reference Include="Newtonsoft.Json" HintPath="..\files\Bin\Newtonsoft.Json.dll" />
     <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
     <Reference Include="System" />

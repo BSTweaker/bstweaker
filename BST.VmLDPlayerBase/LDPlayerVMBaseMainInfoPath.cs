@@ -69,8 +69,8 @@ namespace VmLDPlayerBase
 						{
 							installDir = Path.GetDirectoryName(installDir);
 						}
+						registryKey.Close();
 					}
-					registryKey.Close();
 				}
 				return installDir;
 			}

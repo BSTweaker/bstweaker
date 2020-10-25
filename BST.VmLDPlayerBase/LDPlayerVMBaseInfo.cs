@@ -8,7 +8,7 @@ using VirtualMachines;
 
 namespace VmLDPlayerBase
 {
-	public class LDPlayerVMBaseInfo : IAnyVMInfo
+	public abstract class LDPlayerVMBaseInfo : IAnyVMInfo
 	{
 		private string name;
 

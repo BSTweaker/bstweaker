@@ -237,9 +237,6 @@
   <data name="lcNameTitle.Text" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="lcNoWarranty.Text" xml:space="preserve">
-    <value>This version is for testers only!!!</value>
-  </data>
   <data name="lcOthersTitle.Text" xml:space="preserve">
     <value>Others</value>
   </data>
