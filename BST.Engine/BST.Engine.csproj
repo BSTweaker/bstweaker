@@ -7,7 +7,7 @@
     <UseWPF>true</UseWPF>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <CompilerVersion>3.4.0</CompilerVersion>
+    <CompilerVersion>3.11.0</CompilerVersion>
     <OutputPath>$(BuildRoot)Bin\</OutputPath>
   </PropertyGroup>
   <ItemGroup>

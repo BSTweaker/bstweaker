@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net452</TargetFramework>
+    <AssemblyName>BSTweakerConsole</AssemblyName>
+    <RootNamespace>BSTweakerConsole</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <CompilerVersion>2.10.0</CompilerVersion>
+    <OutputPath>$(BuildRoot)</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BST.Engine\BST.Engine.csproj" />
+    <Reference Include="NLog" HintPath="..\files\Bin\NLog.dll" />
+  </ItemGroup>
+</Project>

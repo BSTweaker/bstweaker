@@ -11,7 +11,7 @@ namespace Helpers.Adb
 	{
 		private string hostname = "127.0.0.1";
 
-		private const int port = 5037;
+		private int port = 5037;
 
 		private TcpClient tcpClient = new TcpClient();
 
@@ -27,7 +27,7 @@ namespace Helpers.Adb
 
 		public string Hostname => hostname;
 
-		public int Port => 5037;
+		public int Port => port;
 
 		public bool IsConnected
 		{
@@ -59,6 +59,10 @@ namespace Helpers.Adb
 
 		private AdbServer()
 		{
+			if (int.TryParse(Environment.GetEnvironmentVariable("ANDROID_ADB_SERVER_PORT"), out var result) && result > 0 && result < 65535)
+			{
+				port = result;
+			}
 		}
 
 		public void Kill(string pathToAdb)
@@ -66,7 +70,7 @@ namespace Helpers.Adb
 			try
 			{
 				ProcessEx.KillProcess(Path.GetFileNameWithoutExtension(pathToAdb).ToUpper());
-				ProcessStartInfo processStartInfo = new ProcessStartInfo("cmd", string.Format("/c for /f \"tokens=5\" %a in ('netstat -ano ^| findStr \"{0}\"') do @echo %a", 5037));
+				ProcessStartInfo processStartInfo = new ProcessStartInfo("cmd", string.Format("/c for /f \"tokens=5\" %a in ('netstat -ano ^| findStr \"{0}\"') do @echo %a", port));
 				processStartInfo.SetDefault();
 				using (Process process = Process.Start(processStartInfo))
 				{
@@ -93,7 +97,7 @@ namespace Helpers.Adb
 		{
 			try
 			{
-				ProcessStartInfo processStartInfo = new ProcessStartInfo(pathToAdb, "start-server");
+				ProcessStartInfo processStartInfo = new ProcessStartInfo(pathToAdb, string.Format("-P {0} start-server", port));
 				processStartInfo.SetDefault();
 				using (Process process = Process.Start(processStartInfo))
 				{
@@ -132,7 +136,7 @@ namespace Helpers.Adb
 					flag = IsConnected;
 					if (!flag)
 					{
-						tcpClient = new TcpClient(hostname, 5037);
+						tcpClient = new TcpClient(hostname, port);
 						flag = IsConnected;
 					}
 				}

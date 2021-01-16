@@ -12,7 +12,7 @@ namespace VmMemu7.Internal
 		{
 			get
 			{
-				string[] source = new string[2] { "7.0", "7.1" };
+				string[] source = new string[4] { "7.0", "7.1", "7.2", "7.3" };
 				string ver = Version;
 				return source.Any((string v) => ver.StartsWith(v));
 			}

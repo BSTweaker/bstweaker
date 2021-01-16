@@ -32,9 +32,8 @@ namespace CustomControls
 		private void InitializeComponent()
 		{
 			this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-			this.filePanelControl1 = new CustomControls.FilePanelControl();
-			this.filePanelControl2 = new CustomControls.FilePanelControl();
 			this.layCtrlBottomButton = new DevExpress.XtraLayout.LayoutControl();
+			this.Root = new DevExpress.XtraLayout.LayoutControlGroup();
 			this.sbFMCreateFile = new CustomControls.CustomSimpleButton();
 			this.sbFMCreateFolder = new CustomControls.CustomSimpleButton();
 			this.sbFMRename = new CustomControls.CustomSimpleButton();
@@ -42,7 +41,6 @@ namespace CustomControls
 			this.sbFMCopy = new CustomControls.CustomSimpleButton();
 			this.sbFMDelete = new CustomControls.CustomSimpleButton();
 			this.sbFMMove = new CustomControls.CustomSimpleButton();
-			this.Root = new DevExpress.XtraLayout.LayoutControlGroup();
 			this.layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
 			this.layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
 			this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -50,6 +48,8 @@ namespace CustomControls
 			this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
 			this.lcItemFile = new DevExpress.XtraLayout.LayoutControlItem();
 			this.lcItemFolder = new DevExpress.XtraLayout.LayoutControlItem();
+			this.filePanelControl1 = new CustomControls.FilePanelControl();
+			this.filePanelControl2 = new CustomControls.FilePanelControl();
 			((System.ComponentModel.ISupportInitialize)this.splitContainerControl1).BeginInit();
 			this.splitContainerControl1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)this.layCtrlBottomButton).BeginInit();
@@ -77,18 +77,6 @@ namespace CustomControls
 			this.splitContainerControl1.Size = new System.Drawing.Size(835, 530);
 			this.splitContainerControl1.SplitterPosition = 427;
 			this.splitContainerControl1.TabIndex = 0;
-			this.filePanelControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.filePanelControl1.Location = new System.Drawing.Point(0, 0);
-			this.filePanelControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-			this.filePanelControl1.Name = "filePanelControl1";
-			this.filePanelControl1.Size = new System.Drawing.Size(427, 530);
-			this.filePanelControl1.TabIndex = 0;
-			this.filePanelControl2.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.filePanelControl2.Location = new System.Drawing.Point(0, 0);
-			this.filePanelControl2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-			this.filePanelControl2.Name = "filePanelControl2";
-			this.filePanelControl2.Size = new System.Drawing.Size(398, 530);
-			this.filePanelControl2.TabIndex = 0;
 			this.layCtrlBottomButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			this.layCtrlBottomButton.AutoScroll = false;
 			this.layCtrlBottomButton.Controls.Add(this.sbFMCreateFile);
@@ -106,6 +94,13 @@ namespace CustomControls
 			this.layCtrlBottomButton.Size = new System.Drawing.Size(835, 26);
 			this.layCtrlBottomButton.TabIndex = 11;
 			this.layCtrlBottomButton.Text = "layoutControl1";
+			this.Root.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
+			this.Root.GroupBordersVisible = false;
+			this.Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[7] { this.layoutControlItem3, this.layoutControlItem5, this.layoutControlItem4, this.layoutControlItem2, this.layoutControlItem1, this.lcItemFile, this.lcItemFolder });
+			this.Root.Name = "Root";
+			this.Root.Padding = new DevExpress.XtraLayout.Utils.Padding(0, 0, 0, 0);
+			this.Root.Size = new System.Drawing.Size(835, 51);
+			this.Root.TextVisible = false;
 			this.sbFMCreateFile.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 			this.sbFMCreateFile.Location = new System.Drawing.Point(560, 27);
 			this.sbFMCreateFile.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -177,13 +172,6 @@ namespace CustomControls
 			this.sbFMMove.TabIndex = 8;
 			this.sbFMMove.Text = "F6 Move";
 			this.sbFMMove.Click += new System.EventHandler(sbFMMove_Click);
-			this.Root.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
-			this.Root.GroupBordersVisible = false;
-			this.Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[7] { this.layoutControlItem3, this.layoutControlItem5, this.layoutControlItem4, this.layoutControlItem2, this.layoutControlItem1, this.lcItemFile, this.lcItemFolder });
-			this.Root.Name = "Root";
-			this.Root.Padding = new DevExpress.XtraLayout.Utils.Padding(0, 0, 0, 0);
-			this.Root.Size = new System.Drawing.Size(835, 51);
-			this.Root.TextVisible = false;
 			this.layoutControlItem3.Control = this.sbFMCopy;
 			this.layoutControlItem3.Location = new System.Drawing.Point(278, 0);
 			this.layoutControlItem3.Name = "layoutControlItem3";
@@ -232,6 +220,18 @@ namespace CustomControls
 			this.lcItemFolder.Size = new System.Drawing.Size(138, 26);
 			this.lcItemFolder.TextSize = new System.Drawing.Size(0, 0);
 			this.lcItemFolder.TextVisible = false;
+			this.filePanelControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.filePanelControl1.Location = new System.Drawing.Point(0, 0);
+			this.filePanelControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.filePanelControl1.Name = "filePanelControl1";
+			this.filePanelControl1.Size = new System.Drawing.Size(427, 530);
+			this.filePanelControl1.TabIndex = 0;
+			this.filePanelControl2.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.filePanelControl2.Location = new System.Drawing.Point(0, 0);
+			this.filePanelControl2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.filePanelControl2.Name = "filePanelControl2";
+			this.filePanelControl2.Size = new System.Drawing.Size(398, 530);
+			this.filePanelControl2.TabIndex = 0;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(7f, 16f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.Controls.Add(this.layCtrlBottomButton);

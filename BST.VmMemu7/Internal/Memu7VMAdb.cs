@@ -18,7 +18,7 @@ namespace VmMemu7.Internal
 
 		private int port;
 
-		private string su = "/system/xbin/su 0";
+		private string su = "";
 
 		private Logger log = LogManager.GetCurrentClassLogger();
 

@@ -48,6 +48,7 @@ namespace Engine.Sub
 				return false;
 			}
 			anyVMCollection.SetIsBusy(true);
+			anyVMCollection.GetMainDevice().ForceKill();
 			bool flag = new BlueStacksVMBaseMainHelpersPremium().Patch();
 			log.Info("Premium.Patch:{0}", flag);
 			anyVMCollection.SetIsBusy(false);
@@ -61,6 +62,7 @@ namespace Engine.Sub
 				return false;
 			}
 			anyVMCollection.SetIsBusy(true);
+			anyVMCollection.GetMainDevice().ForceKill();
 			bool flag = new BlueStacksVMBaseMainHelpersPremium().UnPatch();
 			log.Info("Premium.UnPatch:{0}", flag);
 			anyVMCollection.SetIsBusy(false);

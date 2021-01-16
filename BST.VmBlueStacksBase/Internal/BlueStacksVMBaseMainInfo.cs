@@ -11,10 +11,10 @@ namespace VmBlueStacksBase.Internal
 		{
 			get
 			{
-				string[] source = new string[12]
+				string[] source = new string[14]
 				{
 					"4.150", "4.160", "4.170", "4.180", "4.190", "4.200", "4.205", "4.210", "4.215", "4.220",
-					"4.230", "4.240"
+					"4.230", "4.240", "4.250", "4.260"
 				};
 				string ver = Version;
 				return source.Any((string v) => ver.StartsWith(v));

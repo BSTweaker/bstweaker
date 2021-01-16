@@ -39,6 +39,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BST.VmNox6", "BST.VmNox6\BS
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BstkTypeLib", "BstkTypeLib\BstkTypeLib.csproj", "{094AE3AB-7294-0BFC-31BE-057324CD8791}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BSTweakerConsole", "BSTweakerConsole\BSTweakerConsole.csproj", "{E2293809-6173-ABA9-C24F-B497DB1A3B94}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Release|x86 = Release|x86
@@ -82,5 +84,7 @@ Global
 		{F1D59865-2960-3DDC-3A20-1BFCA2ED597E}.Release|x86.Build.0 = Release|x86
 		{094AE3AB-7294-0BFC-31BE-057324CD8791}.Release|x86.ActiveCfg = Release|x86
 		{094AE3AB-7294-0BFC-31BE-057324CD8791}.Release|x86.Build.0 = Release|x86
+		{E2293809-6173-ABA9-C24F-B497DB1A3B94}.Release|x86.ActiveCfg = Release|x86
+		{E2293809-6173-ABA9-C24F-B497DB1A3B94}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
 EndGlobal
