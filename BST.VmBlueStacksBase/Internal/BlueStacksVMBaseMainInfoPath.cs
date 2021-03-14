@@ -25,6 +25,8 @@ namespace VmBlueStacksBase.Internal
 
 		private string userDataDir;
 
+		private string userDefinedDir;
+
 		private string adbExe;
 
 		private string vboxMgrExe;
@@ -41,11 +43,15 @@ namespace VmBlueStacksBase.Internal
 
 		public string UserDataDir => userDataDir ?? (userDataDir = RegistryManager.Instance.DataDir);
 
+		public string UserDefinedDir => userDefinedDir ?? (userDefinedDir = RegistryManager.Instance.UserDefinedDir);
+
 		public string AdbExe => adbExe ?? (adbExe = Path.Combine(ProgramDir, Adb));
 
 		public string VboxMgrExe => vboxMgrExe ?? (vboxMgrExe = Path.Combine(ProgramDir, BstkVMMgr));
 
 		public string BlueStacksExe => blueStacksExe ?? (blueStacksExe = Path.Combine(ProgramDir, BlueStacks));
+
+		public string HdPlayerExe => blueStacksExe ?? (blueStacksExe = Path.Combine(ProgramDir, HdPlayerExe));
 
 		public string HdCommonDll => hdCommonDll ?? (hdCommonDll = Path.Combine(Path.GetDirectoryName(RegistryManager.Instance.PartnerExePath), "HD-Common.dll"));
 
@@ -54,7 +60,7 @@ namespace VmBlueStacksBase.Internal
 			get
 			{
 				Dictionary<SharedFolders, string> dictionary = new Dictionary<SharedFolders, string>();
-				ISharedFolder[] sharedFolders = new BstkVBoxNoLock("Android").Machine.SharedFolders;
+				ISharedFolder[] sharedFolders = new BstkVBoxNoLock(BlueStacksVMBaseMain.DefaultName).Machine.SharedFolders;
 				foreach (ISharedFolder sharedFolder in sharedFolders)
 				{
 					if (Enum.TryParse<SharedFolders>(sharedFolder.Name, true, out var result))
@@ -88,13 +94,13 @@ namespace VmBlueStacksBase.Internal
 			switch (key)
 			{
 			case SharedFolders.Documents:
-				return "/mnt/sdcard/windows/Documents";
+				return "/mnt/windows/Documents";
 			case SharedFolders.Pictures:
-				return "/mnt/sdcard/windows/Pictures";
+				return "/mnt/windows/Pictures";
 			case SharedFolders.InputMapper:
-				return "/mnt/sdcard/windows/InputMapper";
+				return "/mnt/windows/InputMapper";
 			case SharedFolders.BstSharedFolder:
-				return "/mnt/sdcard/windows/BstSharedFolder";
+				return "/mnt/windows/BstSharedFolder";
 			default:
 				return "";
 			}

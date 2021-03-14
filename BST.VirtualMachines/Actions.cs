@@ -50,6 +50,19 @@ namespace VirtualMachines
 			return flag;
 		}
 
+		public bool Uninstall(string packageName)
+		{
+			string answer;
+			bool flag = RunAsRoot("pm list packages -3 | grep " + packageName, out answer);
+			if (answer.Contains(packageName))
+			{
+				RunAsRoot("pm uninstall " + packageName, out answer);
+				flag = flag && answer.Contains("Success");
+			}
+			log.Debug("App.Uninstall:{0}", flag);
+			return flag;
+		}
+
 		public bool Hide(string packageName)
 		{
 			string answer;

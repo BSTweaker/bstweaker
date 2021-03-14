@@ -41,7 +41,7 @@ namespace VmBlueStacksBase
 			this.name = name;
 			this.infoPath = (BlueStacksVMBaseInfoPath)infoPath;
 			pathToVbox = AnyVMMain.Instance.InfoPath.VboxMgrExe;
-			pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, "Android", "Root.vdi");
+			pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, BlueStacksVMBaseMain.DefaultName, "Root.vdi");
 			unlockedRootVdiName = "Root_" + this.infoPath.Index.ToString() + ".vdi";
 			pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, unlockedRootVdiName);
 		}
@@ -59,6 +59,11 @@ namespace VmBlueStacksBase
 
 		public bool Unlock()
 		{
+			if (name == "Nougat32")
+			{
+				log.Fatal("Critical error. Master instance can't be unlocked");
+				return false;
+			}
 			bool flag = false;
 			BstkVBoxLock bstkVBoxLock = new BstkVBoxLock(name);
 			try

@@ -33,7 +33,7 @@ namespace VmBlueStacksBase.Internal
 			try
 			{
 				registryKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64).OpenSubKey(keyName, true);
-				val = (T)registryKey.GetValue(Parameter, DefaultValue);
+				val = ((registryKey != null) ? ((T)registryKey.GetValue(Parameter, DefaultValue)) : DefaultValue);
 			}
 			catch (Exception exception)
 			{

@@ -12,10 +12,10 @@ namespace VmLDPlayer64
 
 		protected override string PathToLd => ((LDPlayer64VMMainInfoPath)AnyVMMain.Instance.InfoPath).LDExe;
 
-		protected override string CurrentVmDir => currentVmDir ?? (currentVmDir = new LDPlayer64VM(name).InfoPath.CurrentVmDataDir);
+		protected override string CurrentVmDir => currentVmDir ?? (currentVmDir = new LDPlayer64VM(vm.Name).InfoPath.CurrentVmDataDir);
 
-		public LDPlayer64VMAdb(string name)
-			: base(name)
+		public LDPlayer64VMAdb(LDPlayerVMBase vm)
+			: base(vm)
 		{
 			specificBusybox = true;
 		}

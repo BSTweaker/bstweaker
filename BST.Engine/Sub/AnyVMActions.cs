@@ -166,7 +166,7 @@ namespace Engine.Sub
 
 		public void SendRequest(string name, string input)
 		{
-			if (!name.StartsWith("Android", StringComparison.OrdinalIgnoreCase))
+			if (!name.StartsWith(BlueStacksVMBaseMain.DefaultName, StringComparison.OrdinalIgnoreCase))
 			{
 				return;
 			}

@@ -17,6 +17,8 @@ namespace VmBlueStacksBase
 	{
 		private Dictionary<DevicePropertyKey, DevicePropertyState> dict;
 
+		private Dictionary<string, string> bluestacksConf;
+
 		private Logger log = LogManager.GetCurrentClassLogger();
 
 		private static readonly object _syncObject = new object();
@@ -81,8 +83,8 @@ namespace VmBlueStacksBase
 
 		public bool CreateVM(VmCreateParam vmCreateParam)
 		{
-			string text = string.Format("Android_{0}", GetVmIdToCreate());
-			return VmManager("createinstance", "fresh", text, "Android", "{}");
+			string text = string.Format("{0}_{1}", BlueStacksVMBaseMain.DefaultName, GetVmIdToCreate());
+			return VmManager("createinstance", "fresh", text, BlueStacksVMBaseMain.DefaultName, "{}");
 		}
 
 		private bool VmManager(string command, params string[] args)
@@ -107,7 +109,7 @@ namespace VmBlueStacksBase
 		private static int GetVmIdToCreate()
 		{
 			int i;
-			for (i = RegistryManager.Instance.VmId; Directory.Exists(Path.Combine(AnyVMMain.Instance.InfoPath.UserDataDir, string.Format("Android_{0}", i))); i++)
+			for (i = RegistryManager.Instance.VmId; Directory.Exists(Path.Combine(AnyVMMain.Instance.InfoPath.UserDataDir, string.Format("{0}_{1}", BlueStacksVMBaseMain.DefaultName, i))); i++)
 			{
 			}
 			RegistryManager.Instance.VmId = i + 1;
@@ -116,7 +118,7 @@ namespace VmBlueStacksBase
 
 		public bool DeleteVM(string name)
 		{
-			if (name == "Android")
+			if (name == BlueStacksVMBaseMain.DefaultName)
 			{
 				return false;
 			}
@@ -154,6 +156,44 @@ namespace VmBlueStacksBase
 				dict.Add(DevicePropertyKey.androidid, DevicePropertyState.on);
 			}
 			return dict;
+		}
+
+		public string GetConfigVmOff(string key)
+		{
+			string result = "";
+			UpdateBlueStacksConf();
+			if (bluestacksConf.TryGetValue(key, out var value))
+			{
+				result = value.ToString();
+			}
+			return result;
+		}
+
+		public IEnumerable<string> GetVmList()
+		{
+			UpdateBlueStacksConf();
+			return bluestacksConf.Keys.Where((string c) => c.Contains(BlueStacksVMBaseMain.DefaultName) && c.EndsWith("adb_port")).Select((string c) => c.Replace("bst.instance.", "").Replace(".adb_port", ""));
+		}
+
+		private void UpdateBlueStacksConf()
+		{
+			bluestacksConf = new Dictionary<string, string>();
+			try
+			{
+				string[] array = File.ReadAllLines(Path.Combine((AnyVMMain.Instance.InfoPath as BlueStacksVMBaseMainInfoPath).UserDefinedDir, "bluestacks.conf"));
+				foreach (string text in array)
+				{
+					if (!string.IsNullOrEmpty(text) && text.Contains("="))
+					{
+						string[] array2 = text.Split('=');
+						bluestacksConf[array2[0]] = array2[1].Trim('"');
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				log.Error(exception, "bluestacks.conf");
+			}
 		}
 
 		private bool Create(string name)

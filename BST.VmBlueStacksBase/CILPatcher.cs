@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Threading;
 using FileEx;
 using Helpers;
 using Mono.Cecil;
@@ -19,6 +20,7 @@ namespace VmBlueStacksBase
 		public bool PromoPatch(string path)
 		{
 			bool flag = false;
+			string text = string.Empty;
 			if (!File.Exists(path))
 			{
 				return false;
@@ -26,14 +28,14 @@ namespace VmBlueStacksBase
 			AssemblyDefinition assemblyDefinition = null;
 			try
 			{
-				string text = path + "." + Utils.Random09(6) + ".bak";
+				text = path + "." + Utils.Random09(6) + ".bak";
 				File.Copy(path, text, true);
 				assemblyDefinition = AssemblyDefinition.ReadAssembly(text);
 				MethodDefinition methodDefinition = assemblyDefinition.MainModule.GetTypes().FirstOrDefault((TypeDefinition n) => n.Name == "BlueStacksUIUtils").Methods.FirstOrDefault((MethodDefinition n) => n.Name == "GetHtmlHomeUrl");
 				Instruction instruction = methodDefinition.Body.Instructions.FirstOrDefault((Instruction i) => i.OpCode == OpCodes.Ldstr && i.Operand != null && i.Operand.ToString().Equals("&firstLaunchedVmName="));
 				if (instruction != null)
 				{
-					instruction.Operand = "#Library#&firstLaunchedVmName=";
+					instruction.Operand = "#Library#&1=1&firstLaunchedVmName=";
 					flag = true;
 				}
 				instruction = methodDefinition.Body.Instructions.FirstOrDefault((Instruction i) => i.OpCode == OpCodes.Ldstr && i.Operand != null && i.Operand.ToString().Equals("&vmId="));
@@ -69,7 +71,11 @@ namespace VmBlueStacksBase
 				}
 				if (flag)
 				{
-					assemblyDefinition.Write(path);
+					assemblyDefinition.Write(path, new WriterParameters());
+					Thread.Sleep(1);
+					using (File.OpenRead(path))
+					{
+					}
 				}
 				else
 				{
@@ -79,6 +85,8 @@ namespace VmBlueStacksBase
 			}
 			catch (Exception value)
 			{
+				assemblyDefinition?.Dispose();
+				Restore(text, path);
 				log.Error(value);
 				return false;
 			}
@@ -97,14 +105,14 @@ namespace VmBlueStacksBase
 				return false;
 			}
 			AssemblyDefinition assemblyDefinition = null;
-			string text = path + "." + Utils.Random09(6) + ".tmp";
+			string text = path + "." + Utils.Random09(6) + ".bak";
 			try
 			{
 				File.Copy(path, text, true);
 				using (assemblyDefinition = AssemblyDefinition.ReadAssembly(text))
 				{
 					MethodDefinition methodDefinition = assemblyDefinition.MainModule.GetTypes().FirstOrDefault((TypeDefinition n) => n.Name == "BlueStacksUIUtils").Methods.FirstOrDefault((MethodDefinition n) => n.Name == "GetHtmlHomeUrl");
-					Instruction instruction = methodDefinition.Body.Instructions.FirstOrDefault((Instruction i) => i.OpCode == OpCodes.Ldstr && i.Operand != null && i.Operand.ToString().Equals("#Library#&firstLaunchedVmName="));
+					Instruction instruction = methodDefinition.Body.Instructions.FirstOrDefault((Instruction i) => i.OpCode == OpCodes.Ldstr && i.Operand != null && i.Operand.ToString().Equals("#Library#&1=1&firstLaunchedVmName="));
 					if (instruction != null)
 					{
 						instruction.Operand = "&firstLaunchedVmName=";
@@ -145,6 +153,8 @@ namespace VmBlueStacksBase
 			}
 			catch (Exception value)
 			{
+				assemblyDefinition?.Dispose();
+				Restore(text, path);
 				log.Error(value);
 				return false;
 			}
@@ -159,6 +169,7 @@ namespace VmBlueStacksBase
 		public bool PremiumPatch(string path)
 		{
 			bool flag = false;
+			string text = string.Empty;
 			if (!File.Exists(path))
 			{
 				return false;
@@ -166,7 +177,7 @@ namespace VmBlueStacksBase
 			AssemblyDefinition assemblyDefinition = null;
 			try
 			{
-				string text = path + "." + Utils.Random09(6) + ".bak";
+				text = path + "." + Utils.Random09(6) + ".bak";
 				File.Copy(path, text, true);
 				assemblyDefinition = AssemblyDefinition.ReadAssembly(text);
 				Instruction instruction = assemblyDefinition.MainModule.GetTypes().FirstOrDefault((TypeDefinition n) => n.Name == "RegistryManager").Methods.FirstOrDefault((MethodDefinition n) => n.Name == "get_IsPremium").Body.Instructions.FirstOrDefault((Instruction i) => i.OpCode == OpCodes.Ret)?.Previous;
@@ -178,6 +189,10 @@ namespace VmBlueStacksBase
 				if (flag)
 				{
 					assemblyDefinition.Write(path);
+					Thread.Sleep(1);
+					using (File.OpenRead(path))
+					{
+					}
 				}
 				else
 				{
@@ -187,6 +202,8 @@ namespace VmBlueStacksBase
 			}
 			catch (Exception value)
 			{
+				assemblyDefinition?.Dispose();
+				Restore(text, path);
 				log.Error(value);
 				return false;
 			}
@@ -200,6 +217,7 @@ namespace VmBlueStacksBase
 		public bool PremiumUnPatch(string path)
 		{
 			bool flag = false;
+			string text = string.Empty;
 			if (!File.Exists(path))
 			{
 				return false;
@@ -207,7 +225,7 @@ namespace VmBlueStacksBase
 			AssemblyDefinition assemblyDefinition = null;
 			try
 			{
-				string text = path + "." + Utils.Random09(6) + ".bak";
+				text = path + "." + Utils.Random09(6) + ".bak";
 				File.Copy(path, text, true);
 				assemblyDefinition = AssemblyDefinition.ReadAssembly(text);
 				Instruction instruction = assemblyDefinition.MainModule.GetTypes().FirstOrDefault((TypeDefinition n) => n.Name == "RegistryManager").Methods.FirstOrDefault((MethodDefinition n) => n.Name == "get_IsPremium").Body.Instructions.FirstOrDefault((Instruction i) => i.OpCode == OpCodes.Ret)?.Previous;
@@ -228,6 +246,8 @@ namespace VmBlueStacksBase
 			}
 			catch (Exception value)
 			{
+				assemblyDefinition?.Dispose();
+				Restore(text, path);
 				log.Error(value);
 				return false;
 			}
@@ -264,6 +284,25 @@ namespace VmBlueStacksBase
 				assemblyDefinition?.Dispose();
 			}
 			return result;
+		}
+
+		private void Restore(string pathBak, string pathOriginal)
+		{
+			try
+			{
+				if (File.Exists(pathBak) && new FileInfoExW(pathBak).Length > 0)
+				{
+					File.Copy(pathBak, pathOriginal, true);
+					if (new FileInfoExW(pathBak).Length == new FileInfoExW(pathOriginal).Length)
+					{
+						FileExW.TryToDelete(pathBak);
+					}
+				}
+			}
+			catch (Exception value)
+			{
+				log.Error(value);
+			}
 		}
 	}
 }

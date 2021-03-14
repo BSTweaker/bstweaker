@@ -25,7 +25,7 @@ namespace VmBlueStacksBase
 			RegistryManager.Instance.Guest.TryGetValue(name, out var value);
 			if (value == null)
 			{
-				value = RegistryManager.Instance.Guest["Android"];
+				value = RegistryManager.Instance.Guest[BlueStacksVMBaseMain.DefaultName];
 			}
 			switch (portType)
 			{

@@ -148,7 +148,12 @@ namespace Engine.Sub
 
 		private bool CheckUnlock(string name)
 		{
-			return BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
+			bool num = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
+			if (!num)
+			{
+				log.Fatal("Critical error! Unlock!");
+			}
+			return num;
 		}
 	}
 }

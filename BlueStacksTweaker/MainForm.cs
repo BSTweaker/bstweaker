@@ -101,14 +101,14 @@ namespace BlueStacksTweaker
 			{
 				MainEngine.Instance.AnyVMMonitor.StartMonitoring(1000);
 			}
-			if (!MainEngine.Instance.CheckVersionSupport(out var version2))
-			{
-				ShowAttention(version2);
-			}
 			ceAdbAutoRestart.CheckedChanged += CeAutoConnect_CheckedChanged;
 			MainEngine.Instance.AdbServerMonitor.AutoRestart = Engine.Settings.Instance.AdbAutoRestart;
 			ceAdbAutoRestart.DataBindings.Add("Checked", MainEngine.Instance.AdbServerMonitor, "AutoRestart");
 			LanguageHelper.Instance.Refresh(this);
+			if (!MainEngine.Instance.CheckVersionSupport(out var version2))
+			{
+				ShowAttention(version2);
+			}
 			log.Info("Ready:{0:0}", (DateTime.UtcNow - Program.TimeInit).TotalMilliseconds);
 			SetPosition();
 		}
@@ -232,7 +232,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 4.250";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 4.270";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -291,6 +291,12 @@ namespace BlueStacksTweaker
 			if (Engine.Settings.Instance.Emulator >= Emulator.Nox6)
 			{
 				dockManager.RemovePanel(dpDevice);
+			}
+			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica)
+			{
+				dockManager.RemovePanel(dpPhone);
+				dockManager.RemovePanel(dpDevice);
+				dockManager.RemovePanel(dpHelpers);
 			}
 		}
 

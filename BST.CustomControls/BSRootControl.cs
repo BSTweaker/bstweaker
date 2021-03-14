@@ -30,8 +30,8 @@ namespace CustomControls
 				sbRootUnPatch.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
 				sbInstallSuperSu.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
 				sbUpdateSuperSu.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
-				sbRootUnlock.DataBindings.Add("Enabled", this, "isStopButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
-				sbRootLock.DataBindings.Add("Enabled", this, "isStopButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
+				sbRootUnlock.DataBindings.Add("Enabled", this, "IsStopButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
+				sbRootLock.DataBindings.Add("Enabled", this, "IsStopButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
 				pRootAuto.DataBindings.Add("Visible", rgRootSelector, "SelectedIndex", false, DataSourceUpdateMode.OnPropertyChanged);
 				pRootManual.DataBindings.Add("Visible", rgRootSelector, "SelectedIndex", false, DataSourceUpdateMode.OnPropertyChanged);
 				pRootAuto.DataBindings["Visible"].Format += (object o, ConvertEventArgs ev) =>

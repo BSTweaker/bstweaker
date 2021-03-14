@@ -12,10 +12,10 @@ namespace VmLDPlayer3
 
 		protected override string PathToLd => ((LDPlayer3VMMainInfoPath)AnyVMMain.Instance.InfoPath).LDExe;
 
-		protected override string CurrentVmDir => currentVmDir ?? (currentVmDir = new LDPlayer3VM(name).InfoPath.CurrentVmDataDir);
+		protected override string CurrentVmDir => currentVmDir ?? (currentVmDir = new LDPlayer3VM(vm.Name).InfoPath.CurrentVmDataDir);
 
-		public LDPlayer3VMAdb(string name)
-			: base(name)
+		public LDPlayer3VMAdb(LDPlayerVMBase vm)
+			: base(vm)
 		{
 		}
 	}

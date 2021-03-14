@@ -10,10 +10,14 @@ namespace VmBlueStacksBase
 	{
 		public string Oem { get; }
 
+		public static string DefaultName { get; protected set; }
+
 		public BlueStacksVMBaseMain(string oem)
 		{
 			Oem = oem;
 			RegistryManager.Oem = oem;
+			RegistryManager.ResetInit();
+			DefaultName = "Android";
 			FileExW.TryToDelete("BstkTypeLib.dll");
 		}
 

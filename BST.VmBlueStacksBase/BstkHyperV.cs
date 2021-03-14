@@ -28,7 +28,7 @@ namespace VmBlueStacksBase
 
 		public BstkHyperV(string name)
 		{
-			fileName = Path.Combine(AnyVMMain.Instance.InfoPath.UserDataDir, name, "Android.json");
+			fileName = Path.Combine(AnyVMMain.Instance.InfoPath.UserDataDir, name, BlueStacksVMBaseMain.DefaultName + ".json");
 			if (!File.Exists(fileName))
 			{
 				return;

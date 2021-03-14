@@ -13,9 +13,9 @@ namespace VmLDPlayer4
 
 		public override IAnyVMRun Run => run ?? (run = new LDPlayer4VMRun(base.Name));
 
-		public override IAnyVMAdb Adb => adb ?? (adb = new LDPlayer4VMAdb(base.Name));
+		public override IAnyVMAdb Adb => adb ?? (adb = new LDPlayer4VMAdb(this));
 
-		public override IAnyVMCompress Compress => compress ?? (compress = new LDPlayer4VMCompress(base.Name));
+		public override IAnyVMCompress Compress => compress ?? (compress = new LDPlayer4VMCompress(this));
 
 		public override IAnyVMDevice Device => device ?? (device = new LDPlayer4VMDevice(base.Name));
 

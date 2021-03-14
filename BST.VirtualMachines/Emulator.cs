@@ -8,6 +8,7 @@ namespace VirtualMachines
 		BlueStacks4_msi2 = 3,
 		BlueStacks4_64_hyperv = 4,
 		BlueStacks4_lollipop = 5,
+		BlueStacks5_arabica = 6,
 		Memu7 = 11,
 		LDPlayer3 = 21,
 		LDPlayer4 = 22,

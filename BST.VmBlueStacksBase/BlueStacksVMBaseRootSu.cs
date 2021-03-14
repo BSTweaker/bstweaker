@@ -100,6 +100,7 @@ namespace VmBlueStacksBase
 				FileExW.Copy(pathToSuperSuApk, text2);
 				DirectoryExA.CreateDirectory("/data/local/tmp", actions);
 				FileExA.Move(sourceFileName, text3, actions);
+				actions.Uninstall("eu.chainfire.supersu");
 				result = actions.Install(text3);
 			}
 			catch (Exception ex)

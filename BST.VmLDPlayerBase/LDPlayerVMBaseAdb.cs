@@ -12,15 +12,17 @@ namespace VmLDPlayerBase
 {
 	public abstract class LDPlayerVMBaseAdb : IAnyVMAdb
 	{
-		protected string name;
+		protected readonly LDPlayerVMBase vm;
 
 		private string hostname = "127.0.0.1";
 
 		private int port;
 
-		private string su = "/system/bin/su 0";
+		private string su = "";
 
 		protected bool specificBusybox;
+
+		private int index;
 
 		private Logger log = LogManager.GetCurrentClassLogger();
 
@@ -40,9 +42,16 @@ namespace VmLDPlayerBase
 							string input = File.ReadAllText(path);
 							string pattern = "hostport=\"(\\d{4})\".*?guestport=\"5555\"";
 							Match match = Regex.Match(input, pattern);
-							if (match.Success && int.TryParse(match.Groups[1].Value, out var result))
+							if (match.Success)
 							{
-								port = result;
+								if (int.TryParse(match.Groups[1].Value, out var result))
+								{
+									port = result;
+								}
+							}
+							else
+							{
+								port = 5555 + index * 2;
 							}
 						}
 						catch (Exception value)
@@ -73,9 +82,11 @@ namespace VmLDPlayerBase
 
 		protected abstract string CurrentVmDir { get; }
 
-		public LDPlayerVMBaseAdb(string name)
+		public LDPlayerVMBaseAdb(LDPlayerVMBase vm)
 		{
-			this.name = name;
+			this.vm = vm;
+			Match match = Regex.Match(vm.Name, "-(\\d{1,3})");
+			index = (match.Success ? Convert.ToInt32(match.Groups[1].Value) : 0);
 		}
 
 		public bool RunAsRoot(string cmd, out string answer, bool needLog = true)
@@ -98,7 +109,23 @@ namespace VmLDPlayerBase
 
 		public virtual void ConnectAdb()
 		{
+			EnableAdbInSettings();
 			new AdbTcp(Hostname, Port).Connect();
+		}
+
+		private void EnableAdbInSettings()
+		{
+			if ((vm.Device as LDPlayerVMBaseDevice).GetAdbDebug() < 1 && RunAdbd())
+			{
+				(vm.Device as LDPlayerVMBaseDevice).SetAdbDebug(1);
+			}
+		}
+
+		private bool RunAdbd()
+		{
+			LD lD = new LD(vm.Name);
+			lD.Run("setprop ctl.restart adbd");
+			return lD.Run("ps | grep adb").Contains("adbd");
 		}
 
 		public AdbState GetState()
@@ -110,7 +137,7 @@ namespace VmLDPlayerBase
 		{
 			try
 			{
-				Match match = Regex.Match(name, "-(\\d{1,3})");
+				Match match = Regex.Match(vm.Name, "-(\\d{1,3})");
 				int num = (match.Success ? Convert.ToInt32(match.Groups[1].Value) : 0);
 				ProcessStartInfo startInfo = new ProcessStartInfo("cmd", string.Format("/k \"{0}\" -s {1}", PathToLd, num))
 				{
@@ -123,7 +150,7 @@ namespace VmLDPlayerBase
 				Process p = Process.Start(startInfo);
 				SpinWait.SpinUntil(() => p.MainWindowHandle != IntPtr.Zero, 1000);
 				Thread.Sleep(100);
-				NativeMethods.SetWindowText(p.MainWindowHandle, name + " shell");
+				NativeMethods.SetWindowText(p.MainWindowHandle, vm.Name + " shell");
 				log.Debug("Adb.Shell");
 			}
 			catch (Exception value)

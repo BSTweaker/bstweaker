@@ -46,6 +46,8 @@ namespace VmBlueStacksBase.Internal
 
 		public const string UPGRADE_TAG_NEW = ".new";
 
+		private string userDefinedDir;
+
 		private string dataDir;
 
 		private string installDir;
@@ -86,8 +88,12 @@ namespace VmBlueStacksBase.Internal
 		{
 			get
 			{
-				string[] defaultValue = new string[1] { "Android" };
-				return (string[])mHostConfigKey.GetValue("VmList", defaultValue);
+				string[] array = new string[1] { BlueStacksVMBaseMain.DefaultName };
+				if (mHostConfigKey == null)
+				{
+					return array;
+				}
+				return (string[])mHostConfigKey.GetValue("VmList", array);
 			}
 			set
 			{
@@ -106,6 +112,18 @@ namespace VmBlueStacksBase.Internal
 					dataDir = Read(ref mBaseKey, "DataDir", "");
 				}
 				return dataDir;
+			}
+		}
+
+		public string UserDefinedDir
+		{
+			get
+			{
+				if (userDefinedDir == null)
+				{
+					userDefinedDir = Read(ref mBaseKey, "UserDefinedDir", "");
+				}
+				return userDefinedDir;
 			}
 		}
 

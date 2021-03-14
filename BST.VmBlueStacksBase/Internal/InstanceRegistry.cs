@@ -2,8 +2,6 @@ namespace VmBlueStacksBase.Internal
 {
 	public class InstanceRegistry : WinRegistry
 	{
-		public static string Oem = RegistryManager.Oem;
-
 		private string mAndroidKeyPath;
 
 		private string mBaseKeyPath;
@@ -151,7 +149,7 @@ namespace VmBlueStacksBase.Internal
 
 		private void Init()
 		{
-			mBaseKeyPath = "Software\\BlueStacks" + Oem;
+			mBaseKeyPath = "Software\\BlueStacks" + RegistryManager.Oem;
 			mAndroidKeyPath = mBaseKeyPath + "\\Guests\\" + mVmId;
 			mBlockDeviceKeyPath = mAndroidKeyPath + "\\BlockDevice";
 			mBlockDevice0KeyPath = mAndroidKeyPath + "\\BlockDevice\\0";

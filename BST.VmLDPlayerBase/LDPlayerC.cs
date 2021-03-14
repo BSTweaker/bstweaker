@@ -32,19 +32,27 @@ namespace VmLDPlayerBase
 
 		internal string Run(string command, params string[] args)
 		{
-			string text = string.Join(" ", args);
-			string text2 = (string.IsNullOrEmpty(name) ? "" : string.Format("--index {0} ", index));
-			ProcessStartInfo obj = new ProcessStartInfo(pathToExe, command + " " + text2 + " " + text)
+			string text = "";
+			string text2 = string.Join(" ", args);
+			try
 			{
-				WorkingDirectory = AnyVMMain.Instance.InfoPath.ProgramDir
-			};
-			obj.SetDefault();
-			using (Process process = Process.Start(obj))
-			{
-				string text3 = process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim();
-				log.Debug(text3);
-				return text3;
+				string text3 = (string.IsNullOrEmpty(name) ? "" : string.Format("--index {0} ", index));
+				ProcessStartInfo obj = new ProcessStartInfo(pathToExe, command + " " + text3 + " " + text2)
+				{
+					WorkingDirectory = AnyVMMain.Instance.InfoPath.ProgramDir
+				};
+				obj.SetDefault();
+				using (Process process = Process.Start(obj))
+				{
+					text = process.StandardOutput.ReadToEnd().Trim() + process.StandardError.ReadToEnd().Trim();
+					log.Debug(text);
+				}
 			}
+			catch (Exception value)
+			{
+				log.Error(value);
+			}
+			return text;
 		}
 	}
 }

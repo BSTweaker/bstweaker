@@ -8,11 +8,11 @@ namespace VmBlueStacksBase.Internal
 {
 	public abstract class BlueStacksVMBaseInfoProcess : IAnyVMInfoProcess
 	{
-		private readonly BlueStacksVMBase vm;
+		protected readonly BlueStacksVMBase vm;
 
 		private string lockName;
 
-		private string lockNameBgp;
+		protected string lockNameHeadless;
 
 		public bool IsProcessRunning
 		{
@@ -32,14 +32,14 @@ namespace VmBlueStacksBase.Internal
 			this.vm = vm;
 		}
 
-		private string GetClientInstanceLockName(string vmName)
+		protected virtual string GetClientInstanceLockName(string vmName)
 		{
-			if (lockNameBgp == null)
+			if (lockNameHeadless == null)
 			{
 				string arg = ((RegistryManager.Oem == "") ? "bgp" : Regex.Replace(RegistryManager.Oem, "^_", ""));
-				lockNameBgp = string.Format("Global\\BlueStacks_Client_Instance_{0}{1}_Lock", vmName, arg);
+				lockNameHeadless = string.Format("Global\\BlueStacks_Client_Instance_{0}{1}_Lock", vmName, arg);
 			}
-			return lockNameBgp;
+			return lockNameHeadless;
 		}
 	}
 }

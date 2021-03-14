@@ -7,16 +7,16 @@ namespace VmBlueStacksBase.Internal
 {
 	public abstract class BlueStacksVMBaseRun : IAnyVMRun
 	{
-		private readonly BlueStacksVMBase vm;
+		protected readonly BlueStacksVMBase vm;
 
-		private readonly Logger log = LogManager.GetCurrentClassLogger();
+		protected readonly Logger log = LogManager.GetCurrentClassLogger();
 
 		public BlueStacksVMBaseRun(BlueStacksVMBase vm)
 		{
 			this.vm = vm;
 		}
 
-		public bool StartVM()
+		public virtual bool StartVM()
 		{
 			bool flag = false;
 			try
@@ -38,7 +38,7 @@ namespace VmBlueStacksBase.Internal
 			return flag;
 		}
 
-		public bool StopVM()
+		public virtual bool StopVM()
 		{
 			bool flag = new BlueStacksVMBaseHttpEx(Method.GET, PortType.PartnerServerPort, vm.Name, "stopInstance").Send().Contains("{\"success\":true}");
 			log.Debug("Stop vm {0} {1}", vm.Name, flag);

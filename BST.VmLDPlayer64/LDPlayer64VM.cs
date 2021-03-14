@@ -13,9 +13,9 @@ namespace VmLDPlayer64
 
 		public override IAnyVMRun Run => run ?? (run = new LDPlayer64VMRun(base.Name));
 
-		public override IAnyVMAdb Adb => adb ?? (adb = new LDPlayer64VMAdb(base.Name));
+		public override IAnyVMAdb Adb => adb ?? (adb = new LDPlayer64VMAdb(this));
 
-		public override IAnyVMCompress Compress => compress ?? (compress = new LDPlayer64VMCompress(base.Name));
+		public override IAnyVMCompress Compress => compress ?? (compress = new LDPlayer64VMCompress(this));
 
 		public override IAnyVMDevice Device => device ?? (device = new LDPlayer64VMDevice(base.Name));
 

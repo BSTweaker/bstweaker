@@ -10,11 +10,11 @@ namespace VmBlueStacksBase.Internal
 {
 	public abstract class BlueStacksVMBaseAdb : IAnyVMAdb
 	{
-		private readonly BlueStacksVMBase vm;
+		protected readonly BlueStacksVMBase vm;
 
 		private string hostname = "127.0.0.1";
 
-		private int port;
+		protected int port;
 
 		private string su = "/system/xbin/bstk/su 0";
 
@@ -24,7 +24,7 @@ namespace VmBlueStacksBase.Internal
 
 		public string Hostname => hostname;
 
-		public int Port
+		public virtual int Port
 		{
 			get
 			{
@@ -71,7 +71,7 @@ namespace VmBlueStacksBase.Internal
 			return new AdbTcp(Hostname, Port).SendMessage(cmd ?? "", out answer, needLog);
 		}
 
-		public void ConnectAdb()
+		public virtual void ConnectAdb()
 		{
 			ConnectHttpAdb();
 			new AdbTcp(Hostname, Port).Connect();

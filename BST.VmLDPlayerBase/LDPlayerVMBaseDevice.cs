@@ -60,6 +60,20 @@ namespace VmLDPlayerBase
 			return GetConfigVmOff("propertySettings.phoneNumber");
 		}
 
+		public int GetAdbDebug()
+		{
+			if (!int.TryParse(GetConfigVmOff("basicSettings.adbDebug"), out var result))
+			{
+				return -1;
+			}
+			return result;
+		}
+
+		public bool SetAdbDebug(int state)
+		{
+			return SetConfigVmOffJson("basicSettings.adbDebug", state);
+		}
+
 		public bool SetAndroidId(string value)
 		{
 			return SetConfigVmOff(KeyOff.androidid, value);
@@ -105,6 +119,34 @@ namespace VmLDPlayerBase
 				result = value.ToString();
 			}
 			return result;
+		}
+
+		private bool SetConfigVmOffJson(string key, object value)
+		{
+			string text = Path.Combine(AnyVMMain.Instance.InfoPath.UserDataDir, "config", string.Format("leidian{0}.config", index));
+			Dictionary<string, object> dictionary = JsonConvert.DeserializeObject<Dictionary<string, object>>(File.ReadAllText(text));
+			dictionary[key] = value;
+			return Save(text, dictionary);
+		}
+
+		public bool Save(string fileName, Dictionary<string, object> dict)
+		{
+			try
+			{
+				using (StreamWriter textWriter = new StreamWriter(new FileStream(fileName, FileMode.Create, FileAccess.Write)))
+				{
+					JsonSerializer jsonSerializer = new JsonSerializer();
+					jsonSerializer.NullValueHandling = NullValueHandling.Ignore;
+					jsonSerializer.Formatting = Formatting.Indented;
+					jsonSerializer.Serialize(textWriter, dict);
+					return true;
+				}
+			}
+			catch (Exception value)
+			{
+				log.Error(value);
+			}
+			return false;
 		}
 
 		public string GetWifiName()

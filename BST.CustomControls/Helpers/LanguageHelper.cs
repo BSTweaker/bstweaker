@@ -63,6 +63,7 @@ namespace CustomControls.Helpers
 			this.lookUpEdit.EditValue = Settings.Instance.Language;
 			this.lookUpEdit.EditValueChanged += Lue_EditValueChanged;
 			fileName = Path.Combine(dirName, Settings.Instance.Language + ".resx");
+			Update();
 		}
 
 		private void Lue_EditValueChanged(object sender, EventArgs e)

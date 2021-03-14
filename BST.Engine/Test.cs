@@ -53,5 +53,11 @@ namespace Engine
 		{
 			Assert.IsNotNull(MainEngine.Instance.AnyVMInfoPath.CurrentVmDataDir);
 		}
+
+		[TestMethod]
+		public void BsConf()
+		{
+			(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).GetConfigVmOff("");
+		}
 	}
 }

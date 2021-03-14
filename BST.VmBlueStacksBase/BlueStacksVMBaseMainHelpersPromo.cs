@@ -16,10 +16,10 @@ namespace VmBlueStacksBase
 		public override bool Patch()
 		{
 			bool argument = new CILPatcher().PromoPatch(fileName);
-			log.Debug("Promo.CIL.Patch:{0}", argument);
+			log.Info("Promo.CIL.Patch:{0}", argument);
 			DisableAccessACL();
 			string pattern = "6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
-			string replacement = "6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
+			string replacement = "6F00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 			ApplyPattern(fileName, pattern, replacement);
 			return GetState() == PatternStateEnum.Patched;
 		}
@@ -27,9 +27,9 @@ namespace VmBlueStacksBase
 		public override bool UnPatch()
 		{
 			bool argument = new CILPatcher().PromoUnPatch(fileName);
-			log.Debug("Promo.CIL.UnPatch:{0}", argument);
+			log.Info("Promo.CIL.UnPatch:{0}", argument);
 			EnableAccessACL();
-			string pattern = "6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
+			string pattern = "6F00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 			string replacement = "6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 			ApplyPattern(fileName, pattern, replacement);
 			return GetState() == PatternStateEnum.NotPatched;
@@ -37,7 +37,7 @@ namespace VmBlueStacksBase
 
 		public override PatternStateEnum GetState()
 		{
-			string patternPatched = "6E00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
+			string patternPatched = "6F00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 			string patternNotPatched = "6D00790061007000700073005F00630072006F00730073005F00700072006F006D006F00740069006F006E00";
 			return GetPatternState(fileName, patternPatched, patternNotPatched);
 		}
