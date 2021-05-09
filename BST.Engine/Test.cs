@@ -57,7 +57,7 @@ namespace Engine
 		[TestMethod]
 		public void BsConf()
 		{
-			(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).GetConfigVmOff("");
+			(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("", out var _);
 		}
 	}
 }

@@ -13,9 +13,13 @@ namespace VmBlueStacks5Arabica
 		{
 			get
 			{
-				if (port == 0 && int.TryParse((AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).GetConfigVmOff("bst.instance." + vm.Name + ".adb_port"), out var result) && result > 0)
+				if (port == 0)
 				{
-					port = result;
+					(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".adb_port", out var value);
+					if (int.TryParse(value, out var result) && result > 0)
+					{
+						port = result;
+					}
 				}
 				return port;
 			}

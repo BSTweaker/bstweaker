@@ -6,7 +6,7 @@
     <RootNamespace>VmBlueStacks5Arabica</RootNamespace>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <CompilerVersion>2.10.0</CompilerVersion>
+    <CompilerVersion>3.4.0</CompilerVersion>
     <OutputPath>$(BuildRoot)Bin\</OutputPath>
   </PropertyGroup>
   <ItemGroup>

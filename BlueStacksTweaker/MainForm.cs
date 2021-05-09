@@ -232,7 +232,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 4.270";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 4.280";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -292,7 +292,7 @@ namespace BlueStacksTweaker
 			{
 				dockManager.RemovePanel(dpDevice);
 			}
-			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica)
+			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt)
 			{
 				dockManager.RemovePanel(dpPhone);
 				dockManager.RemovePanel(dpDevice);

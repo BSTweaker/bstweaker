@@ -67,6 +67,9 @@ namespace Engine
 				case Emulator.BlueStacks5_arabica:
 					anyVMMain = new BlueStacks5ArabicaVMMain("_arabica");
 					break;
+				case Emulator.BlueStacks5_nxt:
+					anyVMMain = new BlueStacks5ArabicaVMMain("_nxt");
+					break;
 				case Emulator.LDPlayer3:
 					anyVMMain = (AnyVMMain)(object)new LDPlayer3VMMain();
 					break;

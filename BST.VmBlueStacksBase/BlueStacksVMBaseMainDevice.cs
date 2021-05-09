@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using Helpers;
 using NLog;
@@ -17,7 +19,7 @@ namespace VmBlueStacksBase
 	{
 		private Dictionary<DevicePropertyKey, DevicePropertyState> dict;
 
-		private Dictionary<string, string> bluestacksConf;
+		private Dictionary<string, string> _bluestacksConf;
 
 		private Logger log = LogManager.GetCurrentClassLogger();
 
@@ -158,26 +160,46 @@ namespace VmBlueStacksBase
 			return dict;
 		}
 
-		public string GetConfigVmOff(string key)
+		public bool TryGetValueBlueStacksConf(string key, out string value)
 		{
-			string result = "";
+			value = string.Empty;
 			UpdateBlueStacksConf();
-			if (bluestacksConf.TryGetValue(key, out var value))
+			if (_bluestacksConf.TryGetValue(key, out var value2))
 			{
-				result = value.ToString();
+				value = value2;
+				return true;
 			}
-			return result;
+			return false;
+		}
+
+		public void SetBlueStacksConf(string key, string value)
+		{
+			try
+			{
+				_bluestacksConf[key] = value;
+				string path = Path.Combine((AnyVMMain.Instance.InfoPath as BlueStacksVMBaseMainInfoPath).UserDefinedDir, "bluestacks.conf");
+				string[] value2 = _bluestacksConf.Select((KeyValuePair<string, string> pair) => pair.Key + "=\"" + pair.Value + "\"").ToArray();
+				File.WriteAllText(path, string.Join("\n", value2), new UTF8Encoding(false));
+			}
+			catch (Exception exception)
+			{
+				log.Error(exception, "bluestacks.conf");
+			}
 		}
 
 		public IEnumerable<string> GetVmList()
 		{
 			UpdateBlueStacksConf();
-			return bluestacksConf.Keys.Where((string c) => c.Contains(BlueStacksVMBaseMain.DefaultName) && c.EndsWith("adb_port")).Select((string c) => c.Replace("bst.instance.", "").Replace(".adb_port", ""));
+			return _bluestacksConf.Keys.Select((string c) =>
+			{
+				Match match = Regex.Match(c, "bst\\.instance\\.(" + BlueStacksVMBaseMain.DefaultName + "[_0-9]*)\\.adb_port");
+				return (!match.Success) ? null : match.Groups[1].Value;
+			}).Where((string c) => c != null);
 		}
 
 		private void UpdateBlueStacksConf()
 		{
-			bluestacksConf = new Dictionary<string, string>();
+			_bluestacksConf = new Dictionary<string, string>();
 			try
 			{
 				string[] array = File.ReadAllLines(Path.Combine((AnyVMMain.Instance.InfoPath as BlueStacksVMBaseMainInfoPath).UserDefinedDir, "bluestacks.conf"));
@@ -186,7 +208,7 @@ namespace VmBlueStacksBase
 					if (!string.IsNullOrEmpty(text) && text.Contains("="))
 					{
 						string[] array2 = text.Split('=');
-						bluestacksConf[array2[0]] = array2[1].Trim('"');
+						_bluestacksConf[array2[0]] = array2[1].Trim('"');
 					}
 				}
 			}
@@ -194,6 +216,18 @@ namespace VmBlueStacksBase
 			{
 				log.Error(exception, "bluestacks.conf");
 			}
+		}
+
+		public bool IsAdbEnabled()
+		{
+			(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.enable_adb_access", out var value);
+			int.TryParse(value, out var result);
+			return result == 1;
+		}
+
+		public void SetAdbEnabled()
+		{
+			(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).SetBlueStacksConf("bst.enable_adb_access", "1");
 		}
 
 		private bool Create(string name)

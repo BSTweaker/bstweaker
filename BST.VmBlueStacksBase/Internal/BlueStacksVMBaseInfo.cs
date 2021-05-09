@@ -4,26 +4,26 @@ namespace VmBlueStacksBase.Internal
 {
 	public abstract class BlueStacksVMBaseInfo : IAnyVMInfo
 	{
-		private readonly BlueStacksVMBase vm;
+		protected readonly BlueStacksVMBase vm;
 
-		private string title;
+		protected string _title;
 
-		public string Title
+		public virtual string Title
 		{
 			get
 			{
-				if (title == null)
+				if (_title == null)
 				{
 					if (RegistryManager.Instance.Guest.TryGetValue(vm.Name, out var value))
 					{
-						title = value.DisplayName;
+						_title = value.DisplayName;
 					}
 					else
 					{
-						title = vm.Name;
+						_title = vm.Name;
 					}
 				}
-				return title;
+				return _title;
 			}
 		}
 

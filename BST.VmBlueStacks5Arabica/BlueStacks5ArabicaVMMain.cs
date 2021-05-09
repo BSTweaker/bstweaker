@@ -35,6 +35,10 @@ namespace VmBlueStacks5Arabica
 
 		public override List<string> GetList()
 		{
+			if (!(Device as BlueStacks5ArabicaVMMainDevice).IsAdbEnabled())
+			{
+				(Device as BlueStacks5ArabicaVMMainDevice).SetAdbEnabled();
+			}
 			List<string> list = new List<string>();
 			try
 			{
