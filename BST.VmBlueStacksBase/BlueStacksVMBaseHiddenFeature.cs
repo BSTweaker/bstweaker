@@ -35,12 +35,12 @@ namespace VmBlueStacksBase
 
 		public bool BlueStacksHomeHide()
 		{
-			return new Actions(vmAdb).Hide("com.bluestacks.home");
+			return new Actions(vmAdb).Hide("com.bluestacks.launcher");
 		}
 
 		public bool BlueStacksHomeUnHide()
 		{
-			return new Actions(vmAdb).UnHide("com.bluestacks.home");
+			return new Actions(vmAdb).UnHide("com.bluestacks.launcher");
 		}
 	}
 }

@@ -290,8 +290,7 @@ namespace Engine
 				});
 				return true;
 			}
-			bool flag = anyVMCollection.GetPrimaryVmName.StartsWith("Android", StringComparison.OrdinalIgnoreCase);
-			flag = anyVMCollection.GetPrimaryVmName.StartsWith("Nougat32", StringComparison.OrdinalIgnoreCase);
+			bool flag = anyVMCollection.GetPrimaryVmName.StartsWith("Android", StringComparison.OrdinalIgnoreCase) || anyVMCollection.GetPrimaryVmName.StartsWith("Nougat", StringComparison.OrdinalIgnoreCase);
 			bool flag2 = anyVMCollection.GetPrimaryVmName.StartsWith("Memu", StringComparison.OrdinalIgnoreCase);
 			bool flag3 = anyVMCollection.GetPrimaryVmName.StartsWith("LdPlayer", StringComparison.OrdinalIgnoreCase);
 			bool flag4 = anyVMCollection.GetPrimaryVmName.StartsWith("Nox", StringComparison.OrdinalIgnoreCase);

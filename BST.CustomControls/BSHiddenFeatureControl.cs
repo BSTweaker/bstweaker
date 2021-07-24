@@ -7,6 +7,7 @@ using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using Engine;
 using Engine.Sub;
+using VirtualMachines;
 
 namespace CustomControls
 {
@@ -24,8 +25,20 @@ namespace CustomControls
 			feature = MainEngine.Instance.SpecificVMBSHiddenFeature;
 			if (feature != null && anyVMCollection != null)
 			{
-				sbNCSoftPatch.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
-				sbNCSoftUnPatch.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
+				sbHomeScreenPatch.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
+				sbHomeScreentUnPatch.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
+				if (Settings.Instance.Emulator < Emulator.BlueStacks5_arabica)
+				{
+					lcSingleTabTitle.Visible = true;
+					sbHomeScreenPatch.Click += sbCustomUIUnPatch_Click;
+					sbHomeScreentUnPatch.Click += sbCustomUIPatch_Click;
+				}
+				else
+				{
+					lcBSHideLauncher.Visible = true;
+					sbHomeScreenPatch.Click += sbBlueStackHomeFreeze_Click;
+					sbHomeScreentUnPatch.Click += sbBlueStackHomeUnFreeze_Click;
+				}
 				ButtonState_Update(sender, e);
 			}
 		}

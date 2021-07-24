@@ -121,6 +121,7 @@ namespace BlueStacksTweaker
 			this.documentGroup1 = new DevExpress.XtraBars.Docking2010.Views.Tabbed.DocumentGroup(this.components);
 			this.barLinkContainerItem1 = new DevExpress.XtraBars.BarLinkContainerItem();
 			this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
+			this.flpHelpers = new System.Windows.Forms.FlowLayoutPanel();
 			((System.ComponentModel.ISupportInitialize)this.documentGroupMain).BeginInit();
 			((System.ComponentModel.ISupportInitialize)this.document1).BeginInit();
 			((System.ComponentModel.ISupportInitialize)this.document3).BeginInit();
@@ -631,6 +632,7 @@ namespace BlueStacksTweaker
 			this.controlContainer4.Name = "controlContainer4";
 			this.controlContainer4.Size = new System.Drawing.Size(514, 361);
 			this.controlContainer4.TabIndex = 0;
+			this.panelControl4.Controls.Add(this.flpHelpers);
 			this.panelControl4.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.panelControl4.Location = new System.Drawing.Point(0, 0);
 			this.panelControl4.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
@@ -717,6 +719,11 @@ namespace BlueStacksTweaker
 			base.Name = "MainForm";
 			base.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "BlueStacks Tweaker";
+			this.flpHelpers.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.flpHelpers.Location = new System.Drawing.Point(2, 17);
+			this.flpHelpers.Name = "flpHelpers";
+			this.flpHelpers.Size = new System.Drawing.Size(436, 266);
+			this.flpHelpers.TabIndex = 0;
 			((System.ComponentModel.ISupportInitialize)this.documentGroupMain).EndInit();
 			((System.ComponentModel.ISupportInitialize)this.document1).EndInit();
 			((System.ComponentModel.ISupportInitialize)this.document3).EndInit();
@@ -914,5 +921,7 @@ namespace BlueStacksTweaker
 		private AnyVMDeviceControl anyVMDeviceControl1;
 
 		private AnyVMPhoneControl anyVMPhoneControl1;
+
+		private FlowLayoutPanel flpHelpers;
 	}
 }

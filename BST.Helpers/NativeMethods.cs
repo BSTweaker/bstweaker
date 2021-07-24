@@ -71,6 +71,8 @@ namespace Helpers
 			Videos
 		}
 
+		private static uint WM_CLOSE = 16u;
+
 		[DllImport("kernel32.dll", SetLastError = true)]
 		internal static extern bool IsWow64Process(IntPtr proc, ref bool isWow);
 
@@ -103,5 +105,16 @@ namespace Helpers
 
 		[DllImport("user32.dll")]
 		public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);
+
+		[DllImport("user32.dll", CharSet = CharSet.Auto)]
+		private static extern IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+
+		public static void CloseWindow(IntPtr hWindow)
+		{
+			if (hWindow != IntPtr.Zero)
+			{
+				SendMessage(hWindow, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+			}
+		}
 	}
 }

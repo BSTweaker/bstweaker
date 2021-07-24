@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Windows.Forms;
 using BstkTypeLib;
 using FileEx;
 using Helpers;
@@ -13,21 +14,31 @@ namespace VmBlueStacksBase
 {
 	public class BlueStacksVMBaseRootDriveVBox : IBlueStacksVMRootDrive
 	{
-		protected readonly string name;
-
-		protected readonly BlueStacksVMBaseInfoPath infoPath;
-
 		private const string UUID_ROOT_VDI = "fca296ce-8268-4ed7-a57f-d32ec11ab304";
 
-		private readonly string unlockedRootVdiName;
+		private const string UUID_ROOT_VDI_64 = "8b1f5139-76fc-483d-9b6a-41afed45d21f";
 
-		private readonly string pathToUnlockedRoot;
+		private const string RU_HELP = "https://4pda.to/forum/index.php?s=&showtopic=273806&view=findpost&p=105227909";
 
-		private readonly string pathToOriginalRoot;
+		private const string EN_HELP = "https://forum.xda-developers.com/t/bluestacks-tweaker-6-tool-for-modifing-bluestacks-2-3-3n-4-4-64-bit.3622681/post-84533469";
+
+		protected readonly string _name;
+
+		protected readonly BlueStacksVMBaseInfoPath _infoPath;
+
+		protected readonly BlueStacksVMBaseInfo _info;
+
+		private readonly string _uuidRootVdi;
+
+		private readonly string _unlockedRootVdiName;
+
+		private readonly string _pathToUnlockedRoot;
+
+		private readonly string _pathToOriginalRoot;
 
 		private readonly string pathToVbox;
 
-		private readonly Logger log = LogManager.GetCurrentClassLogger();
+		private readonly Logger _log = LogManager.GetCurrentClassLogger();
 
 		public event EventHandler<EventArgsProgress> ProgressChanged;
 
@@ -36,19 +47,21 @@ namespace VmBlueStacksBase
 			this.ProgressChanged?.Invoke(sender, e);
 		}
 
-		public BlueStacksVMBaseRootDriveVBox(string name, IAnyVMInfoPath infoPath)
+		public BlueStacksVMBaseRootDriveVBox(string name, IAnyVMInfoPath infoPath, BlueStacksVMBaseInfo info)
 		{
-			this.name = name;
-			this.infoPath = (BlueStacksVMBaseInfoPath)infoPath;
+			_name = name;
+			_infoPath = (BlueStacksVMBaseInfoPath)infoPath;
+			_info = info;
 			pathToVbox = AnyVMMain.Instance.InfoPath.VboxMgrExe;
-			pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, BlueStacksVMBaseMain.DefaultName, "Root.vdi");
-			unlockedRootVdiName = "Root_" + this.infoPath.Index.ToString() + ".vdi";
-			pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, unlockedRootVdiName);
+			_pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, BlueStacksVMBaseMain.DefaultName + (name.StartsWith("Nougat") ? info.Bitness.ToString() : ""), "Root.vdi");
+			_uuidRootVdi = (name.StartsWith("Nougat64") ? "8b1f5139-76fc-483d-9b6a-41afed45d21f" : "fca296ce-8268-4ed7-a57f-d32ec11ab304");
+			_unlockedRootVdiName = "Root_" + _infoPath.Index.ToString() + ".vdi";
+			_pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, _unlockedRootVdiName);
 		}
 
 		public bool CheckStopped(out uint pid)
 		{
-			BstkVBoxNoLock bstkVBoxNoLock = new BstkVBoxNoLock(name);
+			BstkVBoxNoLock bstkVBoxNoLock = new BstkVBoxNoLock(_name);
 			pid = bstkVBoxNoLock.GetSessionPid;
 			if (pid != 0)
 			{
@@ -57,50 +70,60 @@ namespace VmBlueStacksBase
 			return true;
 		}
 
+		private bool ShowCriticalMessage(string message)
+		{
+			return MessageBox.Show(message, "Warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Asterisk, MessageBoxDefaultButton.Button2) == DialogResult.OK;
+		}
+
 		public bool Unlock()
 		{
-			if (name == "Nougat32")
+			if (_name == "Nougat32" || _name == "Nougat64")
 			{
-				log.Fatal("Critical error. Master instance can't be unlocked");
-				return false;
+				string message = "Unlocking the Master instance at your own risk!";
+				_log.Fatal(message);
+				if (!ShowCriticalMessage(message))
+				{
+					return false;
+				}
 			}
 			bool flag = false;
-			BstkVBoxLock bstkVBoxLock = new BstkVBoxLock(name);
+			BstkVBoxLock bstkVBoxLock = new BstkVBoxLock(_name);
 			try
 			{
-				log.Info("Root.Unlock.Start:{0}", name);
-				log.Info("Root.Unlock.Unmount old:{0}", name);
+				(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).CloseMultiManager();
+				_log.Info("Root.Unlock.Start:{0}", _name);
+				_log.Info("Root.Unlock.Unmount old:{0}", _name);
 				IMediumAttachment mediumAttachment = bstkVBoxLock.Machine.GetMediumAttachmentsOfController("SATA").FirstOrDefault((IMediumAttachment m) => m.Port == 0);
 				if (mediumAttachment != null)
 				{
 					bstkVBoxLock.Machine.DetachDevice("SATA", 0, mediumAttachment.Device);
 					bstkVBoxLock.Machine.SaveSettings();
 				}
-				log.Info("Root.Unlock.Clear old:{0}", name);
-				bstkVBoxLock.VirtualBox.HardDisks.FirstOrDefault((IMedium m) => m.Name == unlockedRootVdiName)?.Close();
-				FileExW.TryToDelete(pathToUnlockedRoot);
-				IMedium medium = bstkVBoxLock.VirtualBox.OpenMedium(pathToOriginalRoot, (DeviceType)3, (AccessMode)1, 0);
-				log.Info("Root.Unlock.Create new:{0}", name);
-				IMedium medium2 = bstkVBoxLock.VirtualBox.CreateMedium("vdi", pathToUnlockedRoot, (AccessMode)2, (DeviceType)3);
-				log.Info("Root.Unlock.Copy file:{0}", name);
+				_log.Info("Root.Unlock.Clear old:{0}", _name);
+				bstkVBoxLock.VirtualBox.HardDisks.FirstOrDefault((IMedium m) => m.Name == _unlockedRootVdiName)?.Close();
+				FileExW.TryToDelete(_pathToUnlockedRoot);
+				IMedium medium = bstkVBoxLock.VirtualBox.OpenMedium(_pathToOriginalRoot, (DeviceType)3, (AccessMode)1, 0);
+				_log.Info("Root.Unlock.Create new:{0}", _name);
+				IMedium medium2 = bstkVBoxLock.VirtualBox.CreateMedium("vdi", _pathToUnlockedRoot, (AccessMode)2, (DeviceType)3);
+				_log.Info("Root.Unlock.Copy file:{0}", _name);
 				IProgress progress = medium.CloneToBase(medium2, new MediumVariant[1]);
 				WaitProgress(progress);
-				log.Info("Root.Unlock.Attach:{0}", name);
+				_log.Info("Root.Unlock.Attach:{0}", _name);
 				bstkVBoxLock.Machine.AttachDevice("SATA", 0, 0, (DeviceType)3, medium2);
 				bstkVBoxLock.Machine.SaveSettings();
-				log.Info("Root.Unlock.Check:{0}", name);
+				_log.Info("Root.Unlock.Check:{0}", _name);
 				flag = medium2.Id == bstkVBoxLock.Machine.GetMedium("SATA", 0, 0).Id;
 			}
 			catch (Exception ex)
 			{
-				log.Error(ex);
-				log.Fatal(ex.Message);
+				_log.Error(ex);
+				_log.Fatal(ex.Message);
 			}
 			finally
 			{
 				bstkVBoxLock?.InternalCloseMachine();
 			}
-			log.Debug("Root.Unlock:{0}", flag);
+			_log.Debug("Root.Unlock:{0}", flag);
 			return flag;
 		}
 
@@ -111,7 +134,7 @@ namespace VmBlueStacksBase
 			{
 				if (progress.Percent != num)
 				{
-					log.Debug("Percent:{0}", progress.Percent);
+					_log.Debug("Percent:{0}", progress.Percent);
 					num = (int)progress.Percent;
 					OnProgressChanged(this, new EventArgsProgress(num));
 				}
@@ -125,36 +148,37 @@ namespace VmBlueStacksBase
 			BstkVBoxLock bstkVBoxLock = null;
 			try
 			{
-				bstkVBoxLock = new BstkVBoxLock(name);
-				log.Info("Root.Lock.Start:{0}", name);
-				log.Info("Root.Lock.Unmount old:{0}", name);
+				(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).CloseMultiManager();
+				bstkVBoxLock = new BstkVBoxLock(_name);
+				_log.Info("Root.Lock.Start:{0}", _name);
+				_log.Info("Root.Lock.Unmount old:{0}", _name);
 				IMediumAttachment mediumAttachment = bstkVBoxLock.Machine.GetMediumAttachmentsOfController("SATA").FirstOrDefault((IMediumAttachment m) => m.Port == 0);
 				if (mediumAttachment != null)
 				{
 					bstkVBoxLock.Machine.DetachDevice("SATA", 0, mediumAttachment.Device);
 					bstkVBoxLock.Machine.SaveSettings();
 				}
-				log.Info("Root.Lock.Mount original:{0}", name);
-				IMedium medium = bstkVBoxLock.VirtualBox.OpenMedium(pathToOriginalRoot, (DeviceType)3, (AccessMode)1, 0);
+				_log.Info("Root.Lock.Mount original:{0}", _name);
+				IMedium medium = bstkVBoxLock.VirtualBox.OpenMedium(_pathToOriginalRoot, (DeviceType)3, (AccessMode)1, 0);
 				medium.Type = (MediumType)4;
 				bstkVBoxLock.Machine.AttachDevice("SATA", 0, 0, (DeviceType)3, medium);
 				bstkVBoxLock.Machine.SaveSettings();
-				log.Info("Root.Lock.Remove old:{0}", name);
-				bstkVBoxLock.VirtualBox.HardDisks.FirstOrDefault((IMedium m) => m.Name == unlockedRootVdiName)?.Close();
-				FileExW.TryToDelete(pathToUnlockedRoot);
-				log.Info("Root.Lock.Check:{0}", name);
-				flag = "fca296ce-8268-4ed7-a57f-d32ec11ab304" == bstkVBoxLock.Machine.GetMedium("SATA", 0, 0).Id;
+				_log.Info("Root.Lock.Remove old:{0}", _name);
+				bstkVBoxLock.VirtualBox.HardDisks.FirstOrDefault((IMedium m) => m.Name == _unlockedRootVdiName)?.Close();
+				FileExW.TryToDelete(_pathToUnlockedRoot);
+				_log.Info("Root.Lock.Check:{0}", _name);
+				flag = _uuidRootVdi == bstkVBoxLock.Machine.GetMedium("SATA", 0, 0).Id;
 			}
 			catch (Exception ex)
 			{
-				log.Error(ex);
-				log.Fatal(ex.Message);
+				_log.Error(ex);
+				_log.Fatal(ex.Message);
 			}
 			finally
 			{
 				bstkVBoxLock?.InternalCloseMachine();
 			}
-			log.Debug("Root.Lock:{0}", flag);
+			_log.Debug("Root.Lock:{0}", flag);
 			return flag;
 		}
 
@@ -163,15 +187,15 @@ namespace VmBlueStacksBase
 			bool flag = false;
 			try
 			{
-				string id = new BstkVBoxNoLock(name).Machine.GetMedium("SATA", 0, 0).Id;
-				flag = "fca296ce-8268-4ed7-a57f-d32ec11ab304" != id;
+				string id = new BstkVBoxNoLock(_name).Machine.GetMedium("SATA", 0, 0).Id;
+				flag = _uuidRootVdi != id;
 			}
 			catch (Exception ex)
 			{
-				log.Error(ex);
-				log.Fatal(ex.Message);
+				_log.Error(ex);
+				_log.Fatal(ex.Message);
 			}
-			log.Debug("Root.IsUnlocked:{0}", flag);
+			_log.Debug("Root.IsUnlocked:{0}", flag);
 			return flag;
 		}
 	}

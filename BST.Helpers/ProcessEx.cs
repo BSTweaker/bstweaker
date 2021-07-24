@@ -80,5 +80,57 @@ namespace Helpers
 			}
 			return process.HasExited;
 		}
+
+		public static void CloseWindowNative(string processName)
+		{
+			Process process = Process.GetProcesses().Where((Process p) => !string.IsNullOrEmpty(p.ProcessName) && p.ProcessName.Equals(processName, StringComparison.OrdinalIgnoreCase) && p.Id != Process.GetCurrentProcess().Id).FirstOrDefault();
+			try
+			{
+				if (process != null)
+				{
+					_ = process.MainWindowHandle;
+					NativeMethods.CloseWindow(process.MainWindowHandle);
+				}
+			}
+			catch
+			{
+			}
+		}
+
+		public static void KillProcessWithChild(string processName)
+		{
+			Process process = Process.GetProcesses().Where((Process p) => !string.IsNullOrEmpty(p.ProcessName) && p.ProcessName.Equals(processName, StringComparison.OrdinalIgnoreCase) && p.Id != Process.GetCurrentProcess().Id).FirstOrDefault();
+			if (process != null)
+			{
+				KillChildProcesses(process.Id, process.ProcessName);
+			}
+		}
+
+		private static void KillChildProcesses(int parentPid, string parentName = "")
+		{
+			using (ManagementObjectSearcher managementObjectSearcher = new ManagementObjectSearcher("select ProcessId, Name from Win32_Process where ParentProcessId=" + parentPid.ToString()))
+			{
+				using (ManagementObjectCollection managementObjectCollection = managementObjectSearcher.Get())
+				{
+					foreach (ManagementObject item in managementObjectCollection)
+					{
+						int parentPid2 = Convert.ToInt32(item["ProcessID"]);
+						string parentName2 = item["Name"].ToString();
+						KillChildProcesses(parentPid2, parentName2);
+					}
+				}
+			}
+			try
+			{
+				if (Process.GetProcesses().Any((Process x) => x.Id == parentPid))
+				{
+					log.Debug(string.Format("Try to Kill process:{0}:{1}", parentPid, parentName));
+					KillProcess(parentPid);
+				}
+			}
+			catch (ArgumentException)
+			{
+			}
+		}
 	}
 }

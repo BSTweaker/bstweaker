@@ -102,6 +102,10 @@ namespace BlueStacksTweaker.Lng
 
 		internal static string lcAdbServerState_Text => ResourceManager.GetString("lcAdbServerState.Text", resourceCulture);
 
+		internal static string lcBSHideLauncher_Text => ResourceManager.GetString("lcBSHideLauncher.Text", resourceCulture);
+
+		internal static string lcBSHideLauncher_ToolTip => ResourceManager.GetString("lcBSHideLauncher.ToolTip", resourceCulture);
+
 		internal static string lcCompressDriveTitle_Text => ResourceManager.GetString("lcCompressDriveTitle.Text", resourceCulture);
 
 		internal static string lcCopyToLabel_Text => ResourceManager.GetString("lcCopyToLabel.Text", resourceCulture);

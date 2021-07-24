@@ -408,4 +408,10 @@
   <data name="sbOpenTerminal.Text" xml:space="preserve">
     <value>Terminal</value>
   </data>
+  <data name="lcBSHideLauncher.Text" xml:space="preserve">
+    <value>Hide Launcher *</value>
+  </data>
+  <data name="lcBSHideLauncher.ToolTip" xml:space="preserve">
+    <value>Install any Launcher before the patch</value>
+  </data>
 </root>

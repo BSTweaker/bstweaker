@@ -4,6 +4,7 @@ using System.Globalization;
 using NLog;
 using VirtualMachines;
 using VmBlueStacksBase;
+using VmBlueStacksBase.Internal;
 
 namespace Engine.Sub
 {
@@ -209,7 +210,7 @@ namespace Engine.Sub
 			bool result = true;
 			if (anyVMCollection.GetDevice(name) is BlueStacksVMBaseDevice)
 			{
-				result = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
+				result = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name), anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo).CheckUnlock();
 			}
 			return result;
 		}

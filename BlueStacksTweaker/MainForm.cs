@@ -232,7 +232,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 4.280";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.1";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -277,7 +277,10 @@ namespace BlueStacksTweaker
 			if (Engine.Settings.Instance.Emulator < Emulator.Memu7)
 			{
 				AddBSRootControl();
-				AddBSHelperControl();
+				if (Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_arabica && Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_nxt)
+				{
+					AddBSHelperControl();
+				}
 				if (Engine.Settings.Instance.Emulator != Emulator.BlueStacks4_64_hyperv)
 				{
 					AddCompressorControl();
@@ -296,7 +299,7 @@ namespace BlueStacksTweaker
 			{
 				dockManager.RemovePanel(dpPhone);
 				dockManager.RemovePanel(dpDevice);
-				dockManager.RemovePanel(dpHelpers);
+				AddBSHiddenFeatureControl();
 			}
 		}
 
@@ -318,9 +321,9 @@ namespace BlueStacksTweaker
 			bsHelpersControl1.Location = new Point(3, 18);
 			bsHelpersControl1.Margin = new Padding(3, 2, 3, 2);
 			bsHelpersControl1.Name = "bsHelpersControl1";
-			bsHelpersControl1.Size = new Size(panelControl4.Width, 70);
+			bsHelpersControl1.Size = new Size(flpHelpers.Width, 70);
 			bsHelpersControl1.TabIndex = 0;
-			panelControl4.Controls.Add(bsHelpersControl1);
+			flpHelpers.Controls.Add(bsHelpersControl1);
 		}
 
 		private void AddBSHiddenFeatureControl()
@@ -329,20 +332,20 @@ namespace BlueStacksTweaker
 			bsHiddenFeatureControl1.Location = new Point(3, 100);
 			bsHiddenFeatureControl1.Margin = new Padding(3, 2, 3, 2);
 			bsHiddenFeatureControl1.Name = "bsHiddenFeatureControl1";
-			bsHiddenFeatureControl1.Size = new Size(panelControl4.Width, 39);
+			bsHiddenFeatureControl1.Size = new Size(flpHelpers.Width, 39);
 			bsHiddenFeatureControl1.TabIndex = 1;
-			panelControl4.Controls.Add(bsHiddenFeatureControl1);
+			flpHelpers.Controls.Add(bsHiddenFeatureControl1);
 		}
 
 		private void AddCompressorControl()
 		{
 			compressorControl1 = new AnyVMCompressControl();
 			compressorControl1.Location = new Point(3, 140);
-			compressorControl1.Margin = new Padding(3, 21, 3, 21);
+			compressorControl1.Margin = new Padding(3, 2, 3, 2);
 			compressorControl1.Name = "compressorControl1";
-			compressorControl1.Size = new Size(panelControl4.Width, 59);
+			compressorControl1.Size = new Size(flpHelpers.Width, 39);
 			compressorControl1.TabIndex = 2;
-			panelControl4.Controls.Add(compressorControl1);
+			flpHelpers.Controls.Add(compressorControl1);
 		}
 
 		private void Subscribe()

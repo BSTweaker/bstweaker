@@ -7,6 +7,7 @@ using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using Engine;
 using Engine.Sub;
+using VirtualMachines;
 
 namespace CustomControls
 {
@@ -26,49 +27,60 @@ namespace CustomControls
 		private void InitializeComponent()
 		{
 			this.lcSingleTabTitle = new DevExpress.XtraEditors.LabelControl();
-			this.sbNCSoftUnPatch = new CustomControls.CustomSimpleButton();
-			this.sbNCSoftPatch = new CustomControls.CustomSimpleButton();
+			this.sbHomeScreentUnPatch = new CustomControls.CustomSimpleButton();
+			this.sbHomeScreenPatch = new CustomControls.CustomSimpleButton();
+			this.lcBSHideLauncher = new DevExpress.XtraEditors.LabelControl();
 			base.SuspendLayout();
-			this.lcSingleTabTitle.Location = new System.Drawing.Point(3, 6);
+			this.lcSingleTabTitle.Location = new System.Drawing.Point(3, 5);
 			this.lcSingleTabTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lcSingleTabTitle.Name = "lcSingleTabTitle";
-			this.lcSingleTabTitle.Size = new System.Drawing.Size(97, 16);
+			this.lcSingleTabTitle.Size = new System.Drawing.Size(78, 13);
 			this.lcSingleTabTitle.TabIndex = 1;
 			this.lcSingleTabTitle.Text = "Single Tab mode";
-			this.sbNCSoftUnPatch.DotColor = System.Drawing.Color.Lime;
-			this.sbNCSoftUnPatch.Location = new System.Drawing.Point(233, 0);
-			this.sbNCSoftUnPatch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-			this.sbNCSoftUnPatch.Name = "sbNCSoftUnPatch";
-			this.sbNCSoftUnPatch.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
-			this.sbNCSoftUnPatch.Size = new System.Drawing.Size(87, 28);
-			this.sbNCSoftUnPatch.TabIndex = 7;
-			this.sbNCSoftUnPatch.Text = "UnPatch";
-			this.sbNCSoftUnPatch.Click += new System.EventHandler(sbCustomUIUnPatch_Click);
-			this.sbNCSoftPatch.DotColor = System.Drawing.Color.Lime;
-			this.sbNCSoftPatch.Location = new System.Drawing.Point(140, 0);
-			this.sbNCSoftPatch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-			this.sbNCSoftPatch.Name = "sbNCSoftPatch";
-			this.sbNCSoftPatch.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
-			this.sbNCSoftPatch.Size = new System.Drawing.Size(87, 28);
-			this.sbNCSoftPatch.TabIndex = 2;
-			this.sbNCSoftPatch.Text = "Patch";
-			this.sbNCSoftPatch.Click += new System.EventHandler(sbCustomUIPatch_Click);
-			base.AutoScaleDimensions = new System.Drawing.SizeF(7f, 16f);
+			this.lcSingleTabTitle.Visible = false;
+			this.sbHomeScreentUnPatch.DotColor = System.Drawing.Color.Lime;
+			this.sbHomeScreentUnPatch.Location = new System.Drawing.Point(200, 0);
+			this.sbHomeScreentUnPatch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.sbHomeScreentUnPatch.Name = "sbHomeScreentUnPatch";
+			this.sbHomeScreentUnPatch.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
+			this.sbHomeScreentUnPatch.Size = new System.Drawing.Size(75, 23);
+			this.sbHomeScreentUnPatch.TabIndex = 7;
+			this.sbHomeScreentUnPatch.Text = "UnPatch";
+			this.sbHomeScreenPatch.DotColor = System.Drawing.Color.Lime;
+			this.sbHomeScreenPatch.Location = new System.Drawing.Point(120, 0);
+			this.sbHomeScreenPatch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.sbHomeScreenPatch.Name = "sbHomeScreenPatch";
+			this.sbHomeScreenPatch.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
+			this.sbHomeScreenPatch.Size = new System.Drawing.Size(75, 23);
+			this.sbHomeScreenPatch.TabIndex = 2;
+			this.sbHomeScreenPatch.Text = "Patch";
+			this.lcBSHideLauncher.Location = new System.Drawing.Point(3, 5);
+			this.lcBSHideLauncher.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.lcBSHideLauncher.Name = "lcBSHideLauncher";
+			this.lcBSHideLauncher.Size = new System.Drawing.Size(68, 13);
+			this.lcBSHideLauncher.TabIndex = 8;
+			this.lcBSHideLauncher.Text = "Hide Launcher";
+			this.lcBSHideLauncher.ToolTip = "Install any Launcher before the patch";
+			this.lcBSHideLauncher.Visible = false;
+			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			base.Controls.Add(this.lcBSHideLauncher);
 			base.Controls.Add(this.lcSingleTabTitle);
-			base.Controls.Add(this.sbNCSoftUnPatch);
-			base.Controls.Add(this.sbNCSoftPatch);
+			base.Controls.Add(this.sbHomeScreentUnPatch);
+			base.Controls.Add(this.sbHomeScreenPatch);
 			base.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			base.Name = "BSHiddenFeatureControl";
-			base.Size = new System.Drawing.Size(325, 31);
+			base.Size = new System.Drawing.Size(279, 25);
 			base.ResumeLayout(false);
 			base.PerformLayout();
 		}
 
-		private CustomSimpleButton sbNCSoftPatch;
+		private CustomSimpleButton sbHomeScreenPatch;
 
 		private LabelControl lcSingleTabTitle;
 
-		private CustomSimpleButton sbNCSoftUnPatch;
+		private CustomSimpleButton sbHomeScreentUnPatch;
+
+		private LabelControl lcBSHideLauncher;
 	}
 }

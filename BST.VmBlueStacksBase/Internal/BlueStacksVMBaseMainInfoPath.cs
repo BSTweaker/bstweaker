@@ -60,7 +60,7 @@ namespace VmBlueStacksBase.Internal
 			get
 			{
 				Dictionary<SharedFolders, string> dictionary = new Dictionary<SharedFolders, string>();
-				ISharedFolder[] sharedFolders = new BstkVBoxNoLock(BlueStacksVMBaseMain.DefaultName).Machine.SharedFolders;
+				ISharedFolder[] sharedFolders = new BstkVBoxNoLock(BlueStacksVMBaseMain.DefaultName.StartsWith("Nougat") ? (BlueStacksVMBaseMain.DefaultName + 32.ToString()) : BlueStacksVMBaseMain.DefaultName).Machine.SharedFolders;
 				foreach (ISharedFolder sharedFolder in sharedFolders)
 				{
 					if (Enum.TryParse<SharedFolders>(sharedFolder.Name, true, out var result))

@@ -127,6 +127,11 @@ namespace VmBlueStacksBase
 			return VmManager("deleteinstance", name);
 		}
 
+		public void CloseMultiManager()
+		{
+			ProcessEx.CloseWindowNative("HD-MultiInstanceManager");
+		}
+
 		public void ForceKill()
 		{
 			try
@@ -189,10 +194,11 @@ namespace VmBlueStacksBase
 
 		public IEnumerable<string> GetVmList()
 		{
+			(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).CloseMultiManager();
 			UpdateBlueStacksConf();
 			return _bluestacksConf.Keys.Select((string c) =>
 			{
-				Match match = Regex.Match(c, "bst\\.instance\\.(" + BlueStacksVMBaseMain.DefaultName + "[_0-9]*)\\.adb_port");
+				Match match = Regex.Match(c, "bst\\.instance\\.(" + BlueStacksVMBaseMain.DefaultName + "(32|64)[_0-9]*)\\.adb_port");
 				return (!match.Success) ? null : match.Groups[1].Value;
 			}).Where((string c) => c != null);
 		}

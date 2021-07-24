@@ -19,7 +19,7 @@ namespace VmBlueStacks5Arabica
 		public BlueStacks5ArabicaVMMain(string oem)
 			: base(oem)
 		{
-			BlueStacksVMBaseMain.DefaultName = "Nougat32";
+			BlueStacksVMBaseMain.DefaultName = "Nougat";
 		}
 
 		public override void InitAsm()

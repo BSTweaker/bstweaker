@@ -119,6 +119,10 @@ namespace CustomControls
 				{
 					control.Text = value;
 				}
+				else if (control is BaseControl baseControl && property.Equals("ToolTip", StringComparison.OrdinalIgnoreCase))
+				{
+					baseControl.ToolTip = value;
+				}
 			}
 		}
 

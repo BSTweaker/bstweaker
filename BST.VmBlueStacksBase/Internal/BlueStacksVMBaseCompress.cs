@@ -111,11 +111,11 @@ namespace VmBlueStacksBase.Internal
 		private long GetTotalLength()
 		{
 			IMedium medium = new BstkVBoxNoLock(vm.Name).Machine.GetMedium("SATA", 1, 0);
-			long num = 0L;
+			long num = medium.Size;
 			while (medium.Parent != null)
 			{
-				num += medium.Size;
 				medium = medium.Parent;
+				num += medium.Size;
 			}
 			return num;
 		}
@@ -138,18 +138,17 @@ namespace VmBlueStacksBase.Internal
 			long totalLength = GetTotalLength();
 			Actions actions = new Actions(vm.Adb);
 			long usedSpace = new DriveInfoExA("/data", actions).UsedSpace;
-			long num = totalLength - usedSpace;
 			string text = "/data/.zeroTmp";
 			DirectoryExA.CreateDirectory(text, actions);
-			int num2 = (int)Math.Floor((decimal)num / 16777216m);
-			log.Debug(string.Format("Block count = {0} {1} {2}", usedSpace, totalLength, num2));
+			int num = (int)Math.Floor((decimal)totalLength / 16777216m);
+			log.Debug(string.Format("Block count = {0} {1} {2}", usedSpace, totalLength, num));
 			log.Info("Zerofill.Start:{0}", vm.Name);
-			for (int i = 0; i < num2; i++)
+			for (int i = 0; i < num; i++)
 			{
 				string arg = ".zeroBlock_" + Utils.RandomHEX(8);
-				log.Debug(string.Format("{0}/{1}", i, num2));
+				log.Debug(string.Format("{0}/{1}", i, num));
 				actions.RunAsRoot(string.Format("dd if=dev/zero of=\"{0}/{1}\" count=1 bs={2}", text, arg, 16777216), out var _);
-				OnProgressChanged(this, new EventArgsProgress(i * 100 / num2));
+				OnProgressChanged(this, new EventArgsProgress(i * 100 / num));
 			}
 			log.Info("Zerofill.End:{0}", vm.Name);
 			DirectoryExA.Delete(text, actions);

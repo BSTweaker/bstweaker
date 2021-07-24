@@ -207,6 +207,12 @@
   <data name="lcAdbServerState.Text" xml:space="preserve">
     <value>ADB Сервер</value>
   </data>
+  <data name="lcBSHideLauncher.Text" xml:space="preserve">
+    <value>Скрыть лончер *</value>
+  </data>
+  <data name="lcBSHideLauncher.ToolTip" xml:space="preserve">
+    <value>Установите любой лончер перед патчем (например, Nova Launcher)</value>
+  </data>
   <data name="lcCompressDriveTitle.Text" xml:space="preserve">
     <value>Сжатие дисков</value>
   </data>

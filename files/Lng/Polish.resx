@@ -207,6 +207,12 @@
   <data name="lcAdbServerState.Text" xml:space="preserve">
     <value>ADB Server</value>
   </data>
+  <data name="lcBSHideLauncher.Text" xml:space="preserve">
+    <value>Hide Launcher *</value>
+  </data>
+  <data name="lcBSHideLauncher.ToolTip" xml:space="preserve">
+    <value>Install any Launcher before the patch</value>
+  </data>
   <data name="lcCompressDriveTitle.Text" xml:space="preserve">
     <value>Kompresuj dyski</value>
   </data>

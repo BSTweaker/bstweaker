@@ -1,22 +1,57 @@
+using System;
 using System.IO;
 using System.Text.RegularExpressions;
+using NLog;
 using VirtualMachines;
 
 namespace VmMemu7.Internal
 {
 	internal class Memu7VMInfoPath : IAnyVMInfoPath
 	{
-		private string currentVmDataDir;
+		private string _currentVmDataDir;
 
-		private Memu7VM vm;
+		private string _currentVmConfigFile;
 
-		public string CurrentVmDataDir => currentVmDataDir ?? (currentVmDataDir = Path.Combine(((Memu7VMMainInfoPath)AnyVMMain.Instance.InfoPath).MemuHypervVMsDir, vm.Name));
+		private Memu7VM _vm;
+
+		private readonly Logger _log = LogManager.GetCurrentClassLogger();
+
+		public string CurrentVmDataDir
+		{
+			get
+			{
+				if (_currentVmDataDir == null && CurrentVmConfigFile != null && File.Exists(CurrentVmConfigFile))
+				{
+					_currentVmDataDir = Path.GetDirectoryName(CurrentVmConfigFile);
+				}
+				return _currentVmDataDir;
+			}
+		}
+
+		public string CurrentVmConfigFile => _currentVmConfigFile ?? (_currentVmConfigFile = GetConfigPath);
+
+		private string GetConfigPath
+		{
+			get
+			{
+				Memu7VBoxNoLock memu7VBoxNoLock = new Memu7VBoxNoLock(_vm.Name);
+				try
+				{
+					return memu7VBoxNoLock.Machine?.SettingsFilePath;
+				}
+				catch (Exception value)
+				{
+					_log.Error(value);
+				}
+				return null;
+			}
+		}
 
 		public string CurrentVmSystemDrive
 		{
 			get
 			{
-				string path = Path.Combine(CurrentVmDataDir, vm.Name + ".memu");
+				string path = Path.Combine(CurrentVmDataDir, _vm.Name + ".memu");
 				string path2 = "";
 				if (File.Exists(path))
 				{
@@ -35,7 +70,7 @@ namespace VmMemu7.Internal
 		{
 			get
 			{
-				string path = Path.Combine(CurrentVmDataDir, vm.Name + ".memu");
+				string path = Path.Combine(CurrentVmDataDir, _vm.Name + ".memu");
 				string path2 = "";
 				if (File.Exists(path))
 				{
@@ -52,7 +87,7 @@ namespace VmMemu7.Internal
 
 		public Memu7VMInfoPath(Memu7VM vm)
 		{
-			this.vm = vm;
+			_vm = vm;
 		}
 	}
 }

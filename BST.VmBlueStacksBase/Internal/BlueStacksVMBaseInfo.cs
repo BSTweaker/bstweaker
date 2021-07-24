@@ -8,6 +8,10 @@ namespace VmBlueStacksBase.Internal
 
 		protected string _title;
 
+		protected int _bitness = 32;
+
+		public virtual int Bitness { get; }
+
 		public virtual string Title
 		{
 			get

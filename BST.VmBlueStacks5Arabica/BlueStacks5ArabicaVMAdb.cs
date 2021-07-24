@@ -7,7 +7,9 @@ namespace VmBlueStacks5Arabica
 {
 	internal class BlueStacks5ArabicaVMAdb : BlueStacksVMBaseAdb
 	{
-		public override bool IsSpecificBusybox => false;
+		private readonly bool _isSpecificBusybox;
+
+		public override bool IsSpecificBusybox => _isSpecificBusybox;
 
 		public override int Port
 		{
@@ -28,6 +30,7 @@ namespace VmBlueStacks5Arabica
 		public BlueStacks5ArabicaVMAdb(BlueStacksVMBase vm)
 			: base(vm)
 		{
+			_isSpecificBusybox = (vm.Info as BlueStacksVMBaseInfo).Bitness == 64;
 		}
 
 		public override void ConnectAdb()

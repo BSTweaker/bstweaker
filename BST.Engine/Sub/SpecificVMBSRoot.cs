@@ -4,6 +4,7 @@ using Engine.Properties;
 using Helpers;
 using NLog;
 using VmBlueStacksBase;
+using VmBlueStacksBase.Internal;
 
 namespace Engine.Sub
 {
@@ -35,7 +36,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (!anyVMCollection.GetInfoProcess(name).IsProcessRunning)
 			{
-				IBlueStacksVMRootDrive rootDrive = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name));
+				IBlueStacksVMRootDrive rootDrive = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name), anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo);
 				rootDrive.ProgressChanged += (object o, Helpers.EventArgsProgress e) =>
 				{
 					OnProgressChanged(o, new EventArgsVmProgress(name, e.Percent));
@@ -62,7 +63,7 @@ namespace Engine.Sub
 			bool flag = false;
 			if (!anyVMCollection.GetInfoProcess(name).IsProcessRunning)
 			{
-				IBlueStacksVMRootDrive rootDrive = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name));
+				IBlueStacksVMRootDrive rootDrive = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name), anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo);
 				rootDrive.ProgressChanged += (object o, Helpers.EventArgsProgress e) =>
 				{
 					OnProgressChanged(o, new EventArgsVmProgress(name, e.Percent));
@@ -148,7 +149,7 @@ namespace Engine.Sub
 
 		private bool CheckUnlock(string name)
 		{
-			bool num = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name)).CheckUnlock();
+			bool num = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name), anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo).CheckUnlock();
 			if (!num)
 			{
 				log.Fatal("Critical error! Unlock!");

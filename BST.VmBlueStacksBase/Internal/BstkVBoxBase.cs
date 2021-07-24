@@ -73,15 +73,24 @@ namespace VmBlueStacksBase.Internal
 		protected void InternalOpenMachine(string vmName, LockType lockType)
 		{
 			Session = VirtualBoxClient.Session;
-			IMachine machine = VirtualBox.FindMachine(vmName);
-			if (lockType == (LockType)3 && machine.SessionPID != 0 && machine.SessionPID != uint.MaxValue)
+			IMachine machine = null;
+			try
 			{
-				Process process = Process.GetProcesses().Where((Process p) => p.Id == machine.SessionPID).FirstOrDefault();
-				log.Debug("Session is locked:{0}", process.ProcessName);
+				machine = VirtualBox.FindMachine(vmName);
+				if (lockType == (LockType)3 && machine.SessionPID != 0 && machine.SessionPID != uint.MaxValue)
+				{
+					Process process = Process.GetProcesses().Where((Process p) => p.Id == machine.SessionPID).FirstOrDefault();
+					log.Debug("Session is locked:{0}", process.ProcessName);
+				}
+				machine.LockMachine(Session, lockType);
+				Console = Session.Console;
+				Machine = Console.Machine;
 			}
-			machine.LockMachine(Session, lockType);
-			Console = Session.Console;
-			Machine = Console.Machine;
+			catch (Exception value)
+			{
+				log.Info("Critical. Restart BSTweaker!");
+				log.Error(value);
+			}
 		}
 
 		protected void SetMachine(string vmName)

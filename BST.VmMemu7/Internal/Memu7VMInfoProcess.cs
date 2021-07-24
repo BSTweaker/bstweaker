@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using System.Threading;
 using Helpers;
@@ -20,7 +21,10 @@ namespace VmMemu7.Internal
 			get
 			{
 				Mutex result;
-				return Mutex.TryOpenExisting(GetClientInstanceLockName(vm.Name), out result);
+				bool flag = Mutex.TryOpenExisting(GetClientInstanceLockName(vm.Name), out result);
+				result?.Dispose();
+				Console.WriteLine(string.Format("{0}. {1}. Lock name: {2}={3}", DateTime.UtcNow.ToLongTimeString(), vm.Name, lockNameHeadless, flag));
+				return flag;
 			}
 		}
 
