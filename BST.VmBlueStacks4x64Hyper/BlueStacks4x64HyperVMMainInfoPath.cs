@@ -13,7 +13,7 @@ namespace VmBlueStacks4x64Hyper
 			get
 			{
 				Dictionary<SharedFolders, string> dictionary = new Dictionary<SharedFolders, string>();
-				BstkHyperV bstkHyperV = new BstkHyperV(BlueStacksVMBaseMain.DefaultName);
+				BstkHyperV bstkHyperV = new BstkHyperV("Android");
 				if (bstkHyperV.VirtualMachine != null)
 				{
 					Share[] shares = bstkHyperV.VirtualMachine.Devices.Plan9.Shares;

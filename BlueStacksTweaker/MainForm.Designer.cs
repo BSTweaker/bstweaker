@@ -351,8 +351,8 @@ namespace BlueStacksTweaker
 			this.dpMain.Location = new System.Drawing.Point(0, 0);
 			this.dpMain.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
 			this.dpMain.Name = "dpMain";
-			this.dpMain.OriginalSize = new System.Drawing.Size(300, 200);
-			this.dpMain.Size = new System.Drawing.Size(300, 395);
+			this.dpMain.OriginalSize = new System.Drawing.Size(310, 200);
+			this.dpMain.Size = new System.Drawing.Size(310, 395);
 			this.dpMain.Text = "Main";
 			this.dockPanel2_Container.Controls.Add(this.tlpAnyVm);
 			this.dockPanel2_Container.Location = new System.Drawing.Point(3, 30);

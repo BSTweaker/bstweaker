@@ -198,7 +198,7 @@ namespace VmBlueStacksBase
 			UpdateBlueStacksConf();
 			return _bluestacksConf.Keys.Select((string c) =>
 			{
-				Match match = Regex.Match(c, "bst\\.instance\\.(" + BlueStacksVMBaseMain.DefaultName + "(32|64)[_0-9]*)\\.adb_port");
+				Match match = Regex.Match(c, "bst\\.instance\\.(.*)\\.android_id");
 				return (!match.Success) ? null : match.Groups[1].Value;
 			}).Where((string c) => c != null);
 		}

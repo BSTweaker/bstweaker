@@ -14,9 +14,11 @@ namespace VmBlueStacksBase
 {
 	public class BlueStacksVMBaseRootDriveVBox : IBlueStacksVMRootDrive
 	{
-		private const string UUID_ROOT_VDI = "fca296ce-8268-4ed7-a57f-d32ec11ab304";
+		private const string UUID_ROOT_VDI_NOUGAT_32 = "fca296ce-8268-4ed7-a57f-d32ec11ab304";
 
-		private const string UUID_ROOT_VDI_64 = "8b1f5139-76fc-483d-9b6a-41afed45d21f";
+		private const string UUID_ROOT_VDI_NOUGAT_64 = "8b1f5139-76fc-483d-9b6a-41afed45d21f";
+
+		private const string UUID_ROOT_VDI_PIE = "8e0166f0-8566-4448-a32b-b7142ff58539";
 
 		private const string RU_HELP = "https://4pda.to/forum/index.php?s=&showtopic=273806&view=findpost&p=105227909";
 
@@ -53,8 +55,22 @@ namespace VmBlueStacksBase
 			_infoPath = (BlueStacksVMBaseInfoPath)infoPath;
 			_info = info;
 			pathToVbox = AnyVMMain.Instance.InfoPath.VboxMgrExe;
-			_pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, BlueStacksVMBaseMain.DefaultName + (name.StartsWith("Nougat") ? info.Bitness.ToString() : ""), "Root.vdi");
-			_uuidRootVdi = (name.StartsWith("Nougat64") ? "8b1f5139-76fc-483d-9b6a-41afed45d21f" : "fca296ce-8268-4ed7-a57f-d32ec11ab304");
+			string path = "Android";
+			if (name.StartsWith("Nougat"))
+			{
+				path = "Nougat" + info.Bitness.ToString();
+				_uuidRootVdi = ((info.Bitness == 32) ? "fca296ce-8268-4ed7-a57f-d32ec11ab304" : "8b1f5139-76fc-483d-9b6a-41afed45d21f");
+			}
+			else if (name.StartsWith("Pie"))
+			{
+				path = "Pie64";
+				_uuidRootVdi = "8e0166f0-8566-4448-a32b-b7142ff58539";
+			}
+			else
+			{
+				_uuidRootVdi = "fca296ce-8268-4ed7-a57f-d32ec11ab304";
+			}
+			_pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, path, "Root.vdi");
 			_unlockedRootVdiName = "Root_" + _infoPath.Index.ToString() + ".vdi";
 			_pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, _unlockedRootVdiName);
 		}
@@ -77,7 +93,7 @@ namespace VmBlueStacksBase
 
 		public bool Unlock()
 		{
-			if (_name == "Nougat32" || _name == "Nougat64")
+			if (_name == "Nougat32" || _name == "Nougat64" || _name == "Pie64")
 			{
 				string message = "Unlocking the Master instance at your own risk!";
 				_log.Fatal(message);

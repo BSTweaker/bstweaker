@@ -101,7 +101,15 @@ namespace VmBlueStacksBase
 				DirectoryExA.CreateDirectory("/data/local/tmp", actions);
 				FileExA.Move(sourceFileName, text3, actions);
 				actions.Uninstall("eu.chainfire.supersu");
-				result = actions.Install(text3);
+				if (name.StartsWith("Pie"))
+				{
+					int size = (int)new FileInfoExA(text3, actions).Length;
+					result = actions.InstallS(text3, size);
+				}
+				else
+				{
+					result = actions.Install(text3);
+				}
 			}
 			catch (Exception ex)
 			{

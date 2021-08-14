@@ -29,7 +29,7 @@ namespace CustomControls.Controls
 			((System.ComponentModel.ISupportInitialize)this.lueLanguage.Properties).BeginInit();
 			base.SuspendLayout();
 			this.lueLanguage.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.lueLanguage.Location = new System.Drawing.Point(100, 0);
+			this.lueLanguage.Location = new System.Drawing.Point(72, 0);
 			this.lueLanguage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lueLanguage.Name = "lueLanguage";
 			this.lueLanguage.Properties.AllowFocused = false;
@@ -40,23 +40,23 @@ namespace CustomControls.Controls
 				new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)
 			});
 			this.lueLanguage.Properties.DropDownRows = 10;
-			this.lueLanguage.Size = new System.Drawing.Size(227, 28);
+			this.lueLanguage.Size = new System.Drawing.Size(207, 23);
 			this.lueLanguage.TabIndex = 10;
-			this.lcLanguageSelectorTitle.Location = new System.Drawing.Point(3, 6);
+			this.lcLanguageSelectorTitle.Location = new System.Drawing.Point(3, 5);
 			this.lcLanguageSelectorTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lcLanguageSelectorTitle.Name = "lcLanguageSelectorTitle";
-			this.lcLanguageSelectorTitle.Size = new System.Drawing.Size(55, 16);
+			this.lcLanguageSelectorTitle.Size = new System.Drawing.Size(47, 13);
 			this.lcLanguageSelectorTitle.TabIndex = 11;
 			this.lcLanguageSelectorTitle.Text = "Language";
 			base.Appearance.BackColor = System.Drawing.Color.Transparent;
 			base.Appearance.Options.UseBackColor = true;
-			base.AutoScaleDimensions = new System.Drawing.SizeF(7f, 16f);
+			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.Controls.Add(this.lcLanguageSelectorTitle);
 			base.Controls.Add(this.lueLanguage);
 			base.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			base.Name = "LanguageControl";
-			base.Size = new System.Drawing.Size(327, 28);
+			base.Size = new System.Drawing.Size(280, 23);
 			((System.ComponentModel.ISupportInitialize)this.lueLanguage.Properties).EndInit();
 			base.ResumeLayout(false);
 			base.PerformLayout();

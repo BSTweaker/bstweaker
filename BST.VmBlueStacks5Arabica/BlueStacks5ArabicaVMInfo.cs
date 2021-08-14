@@ -8,6 +8,8 @@ namespace VmBlueStacks5Arabica
 {
 	internal class BlueStacks5ArabicaVMInfo : BlueStacksVMBaseInfo
 	{
+		private string _displayName;
+
 		public override int Bitness => _bitness;
 
 		public override string Title
@@ -18,7 +20,7 @@ namespace VmBlueStacks5Arabica
 				{
 					if ((AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".display_name", out var value))
 					{
-						_title = string.Format("{0} {1}bit", value, Bitness);
+						_title = value + " " + (vm.Name.Contains("Nougat") ? ("N " + Bitness.ToString()) : "Pie");
 					}
 					else
 					{
@@ -29,10 +31,29 @@ namespace VmBlueStacks5Arabica
 			}
 		}
 
+		public string DisplayName
+		{
+			get
+			{
+				if (_displayName == null)
+				{
+					if ((AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".display_name", out var value))
+					{
+						_displayName = value;
+					}
+					else
+					{
+						_displayName = vm.Name;
+					}
+				}
+				return _displayName;
+			}
+		}
+
 		public BlueStacks5ArabicaVMInfo(BlueStacksVMBase vm)
 			: base(vm)
 		{
-			Match match = Regex.Match(vm.Name, BlueStacksVMBaseMain.DefaultName + "(\\d+)");
+			Match match = Regex.Match(vm.Name, "(?<=Nougat|Pie)(\\d+)");
 			_bitness = (match.Success ? Convert.ToInt32(match.Groups[1].Value) : 32);
 		}
 	}

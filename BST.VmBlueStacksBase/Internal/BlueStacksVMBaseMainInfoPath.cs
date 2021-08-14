@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using BstkTypeLib;
 using NLog;
 using VirtualMachines;
@@ -60,12 +61,16 @@ namespace VmBlueStacksBase.Internal
 			get
 			{
 				Dictionary<SharedFolders, string> dictionary = new Dictionary<SharedFolders, string>();
-				ISharedFolder[] sharedFolders = new BstkVBoxNoLock(BlueStacksVMBaseMain.DefaultName.StartsWith("Nougat") ? (BlueStacksVMBaseMain.DefaultName + 32.ToString()) : BlueStacksVMBaseMain.DefaultName).Machine.SharedFolders;
-				foreach (ISharedFolder sharedFolder in sharedFolders)
+				IMachine machine = new BstkVBox().VirtualBox.Machines.FirstOrDefault();
+				if (machine != null)
 				{
-					if (Enum.TryParse<SharedFolders>(sharedFolder.Name, true, out var result))
+					ISharedFolder[] sharedFolders = machine.SharedFolders;
+					foreach (ISharedFolder sharedFolder in sharedFolders)
 					{
-						dictionary[result] = sharedFolder.HostPath;
+						if (Enum.TryParse<SharedFolders>(sharedFolder.Name, true, out var result))
+						{
+							dictionary[result] = sharedFolder.HostPath;
+						}
 					}
 				}
 				return dictionary;

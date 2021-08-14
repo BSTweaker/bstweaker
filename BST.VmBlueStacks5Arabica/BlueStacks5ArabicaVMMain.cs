@@ -10,6 +10,14 @@ namespace VmBlueStacks5Arabica
 {
 	public class BlueStacks5ArabicaVMMain : BlueStacksVMBaseMain
 	{
+		private class TitleComparer : IComparer<string>
+		{
+			public int Compare(string x, string y)
+			{
+				return (new BlueStacks5ArabicaVM(x).Info as BlueStacks5ArabicaVMInfo).DisplayName.CompareTo((new BlueStacks5ArabicaVM(y).Info as BlueStacks5ArabicaVMInfo).DisplayName);
+			}
+		}
+
 		public override IAnyVMMainInfoPath InfoPath => anyVMMainInfoPath ?? (anyVMMainInfoPath = new BlueStacks5ArabicaVMMainInfoPath());
 
 		public override IAnyVMMainInfo Info => anyVMMainInfo ?? (anyVMMainInfo = new BlueStacks5ArabicaVMMainInfo());
@@ -43,7 +51,7 @@ namespace VmBlueStacks5Arabica
 			try
 			{
 				list = (AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).GetVmList().ToList();
-				list.Sort();
+				list.Sort(new TitleComparer());
 			}
 			catch (Exception value)
 			{

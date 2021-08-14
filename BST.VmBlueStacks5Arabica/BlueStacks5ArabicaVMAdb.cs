@@ -17,7 +17,7 @@ namespace VmBlueStacks5Arabica
 			{
 				if (port == 0)
 				{
-					(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".adb_port", out var value);
+					(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".status.adb_port", out var value);
 					if (int.TryParse(value, out var result) && result > 0)
 					{
 						port = result;
@@ -30,11 +30,12 @@ namespace VmBlueStacks5Arabica
 		public BlueStacks5ArabicaVMAdb(BlueStacksVMBase vm)
 			: base(vm)
 		{
-			_isSpecificBusybox = (vm.Info as BlueStacksVMBaseInfo).Bitness == 64;
+			_isSpecificBusybox = (vm.Info as BlueStacksVMBaseInfo).Bitness == 64 && !vm.Name.StartsWith("Pie");
 		}
 
 		public override void ConnectAdb()
 		{
+			port = 0;
 			new AdbTcp(base.Hostname, Port).Connect();
 		}
 	}

@@ -36,7 +36,7 @@ namespace VmBlueStacksBase
 		{
 			this.name = name;
 			this.infoPath = (BlueStacksVMBaseInfoPath)infoPath;
-			pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, BlueStacksVMBaseMain.DefaultName, "Root.vhdx");
+			pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, "Android", "Root.vhdx");
 			unlockedRootVdiName = "Root_" + this.infoPath.Index.ToString() + ".vhdx";
 			pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, unlockedRootVdiName);
 		}

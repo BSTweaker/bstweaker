@@ -50,6 +50,14 @@ namespace VirtualMachines
 			return flag;
 		}
 
+		public bool InstallS(string fileName, int size)
+		{
+			string answer;
+			bool flag = RunAsRoot(string.Format("cat {0} | pm install -S {1}", fileName, size), out answer) && answer.Contains("Success");
+			log.Debug("App.Install:{0}", flag);
+			return flag;
+		}
+
 		public bool Uninstall(string packageName)
 		{
 			string answer;

@@ -28,7 +28,7 @@ namespace CustomControls.Controls
 			((System.ComponentModel.ISupportInitialize)this.lueEmulatorSelector.Properties).BeginInit();
 			base.SuspendLayout();
 			this.lueEmulatorSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.lueEmulatorSelector.Location = new System.Drawing.Point(86, 0);
+			this.lueEmulatorSelector.Location = new System.Drawing.Point(72, 0);
 			this.lueEmulatorSelector.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lueEmulatorSelector.Name = "lueEmulatorSelector";
 			this.lueEmulatorSelector.Properties.AllowFocused = false;
@@ -38,7 +38,7 @@ namespace CustomControls.Controls
 				new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)
 			});
 			this.lueEmulatorSelector.Properties.DropDownRows = 8;
-			this.lueEmulatorSelector.Size = new System.Drawing.Size(180, 23);
+			this.lueEmulatorSelector.Size = new System.Drawing.Size(194, 23);
 			this.lueEmulatorSelector.TabIndex = 9;
 			this.lcEmulatorSelectorTitle.Location = new System.Drawing.Point(3, 5);
 			this.lcEmulatorSelectorTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);

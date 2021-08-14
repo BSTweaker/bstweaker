@@ -28,7 +28,7 @@ namespace CustomControls.Controls
 			((System.ComponentModel.ISupportInitialize)this.lueSkinSelector.Properties).BeginInit();
 			base.SuspendLayout();
 			this.lueSkinSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.lueSkinSelector.Location = new System.Drawing.Point(100, 0);
+			this.lueSkinSelector.Location = new System.Drawing.Point(72, 0);
 			this.lueSkinSelector.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lueSkinSelector.Name = "lueSkinSelector";
 			this.lueSkinSelector.Properties.AllowFocused = false;
@@ -39,23 +39,23 @@ namespace CustomControls.Controls
 				new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)
 			});
 			this.lueSkinSelector.Properties.DropDownRows = 20;
-			this.lueSkinSelector.Size = new System.Drawing.Size(269, 28);
+			this.lueSkinSelector.Size = new System.Drawing.Size(245, 23);
 			this.lueSkinSelector.TabIndex = 6;
-			this.lcThemeSelectorTitle.Location = new System.Drawing.Point(3, 6);
+			this.lcThemeSelectorTitle.Location = new System.Drawing.Point(3, 5);
 			this.lcThemeSelectorTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lcThemeSelectorTitle.Name = "lcThemeSelectorTitle";
-			this.lcThemeSelectorTitle.Size = new System.Drawing.Size(40, 16);
+			this.lcThemeSelectorTitle.Size = new System.Drawing.Size(32, 13);
 			this.lcThemeSelectorTitle.TabIndex = 11;
 			this.lcThemeSelectorTitle.Text = "Theme";
 			base.Appearance.BackColor = System.Drawing.Color.Transparent;
 			base.Appearance.Options.UseBackColor = true;
-			base.AutoScaleDimensions = new System.Drawing.SizeF(7f, 16f);
+			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.Controls.Add(this.lcThemeSelectorTitle);
 			base.Controls.Add(this.lueSkinSelector);
 			base.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			base.Name = "ThemeControl";
-			base.Size = new System.Drawing.Size(369, 28);
+			base.Size = new System.Drawing.Size(316, 23);
 			((System.ComponentModel.ISupportInitialize)this.lueSkinSelector.Properties).EndInit();
 			base.ResumeLayout(false);
 			base.PerformLayout();
