@@ -1,6 +1,7 @@
 using System.Linq;
 using NLog;
 using VmBlueStacksBase;
+using VmBlueStacksBase.Internal;
 
 namespace Engine.Sub
 {
@@ -67,6 +68,50 @@ namespace Engine.Sub
 			log.Info("Premium.UnPatch:{0}", flag);
 			anyVMCollection.SetIsBusy(false);
 			return flag;
+		}
+
+		public bool XposedPatch(string name)
+		{
+			if (anyVMCollection.GetIsBusy(name))
+			{
+				return false;
+			}
+			anyVMCollection.SetIsBusy(name, true);
+			bool flag = false;
+			if (anyVMCollection.GetIsConnected(name))
+			{
+				flag = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name)).Patch();
+			}
+			log.Info("Xposed.Patch:{0}:{1}", name, flag);
+			anyVMCollection.SetIsBusy(name, false);
+			return flag;
+		}
+
+		public bool XposedUnPatch(string name)
+		{
+			if (anyVMCollection.GetIsBusy(name))
+			{
+				return false;
+			}
+			anyVMCollection.SetIsBusy(name, true);
+			bool flag = false;
+			if (anyVMCollection.GetIsConnected(name))
+			{
+				flag = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name)).UnPatch();
+			}
+			log.Info("Xposed.UnPatch:{0}:{1}", name, flag);
+			anyVMCollection.SetIsBusy(name, false);
+			return flag;
+		}
+
+		private bool CheckUnlock(string name)
+		{
+			bool num = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name), anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo).CheckUnlock();
+			if (!num)
+			{
+				log.Fatal("Critical error! Unlock!");
+			}
+			return num;
 		}
 	}
 }

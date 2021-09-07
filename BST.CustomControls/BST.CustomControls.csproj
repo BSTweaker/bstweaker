@@ -29,9 +29,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="BST.CustomControls.dll.licenses" LogicalName="BST.CustomControls.dll.licenses" />
     <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
     <EmbeddedResource Update="BlueStacksTweaker\FileManagerForm.resx" LogicalName="BlueStacksTweaker.FileManagerForm.resources" />
+    <EmbeddedResource Include="BST.CustomControls.dll.licenses" LogicalName="BST.CustomControls.dll.licenses" />
     <Compile Update="BlueStacksTweaker\FileManagerForm.Designer.cs" DependentUpon="FileManagerForm.cs" />
     <Compile Update="AdbServerControl.Designer.cs" DependentUpon="AdbServerControl.cs" />
     <EmbeddedResource Update="AdbServerControl.resx" DependentUpon="AdbServerControl.cs" />
@@ -47,6 +47,8 @@
     <EmbeddedResource Update="AnyVMInfoControl.resx" DependentUpon="AnyVMInfoControl.cs" />
     <Compile Update="AnyVMMultiControl.Designer.cs" DependentUpon="AnyVMMultiControl.cs" />
     <EmbeddedResource Update="AnyVMMultiControl.resx" DependentUpon="AnyVMMultiControl.cs" />
+    <Compile Update="BSXposedControl.Designer.cs" DependentUpon="BSXposedControl.cs" />
+    <EmbeddedResource Update="BSXposedControl.resx" DependentUpon="BSXposedControl.cs" />
     <Compile Update="BSHiddenFeatureControl.Designer.cs" DependentUpon="BSHiddenFeatureControl.cs" />
     <EmbeddedResource Update="BSHiddenFeatureControl.resx" DependentUpon="BSHiddenFeatureControl.cs" />
     <Compile Update="AnyVMDeviceControl.Designer.cs" DependentUpon="AnyVMDeviceControl.cs" />

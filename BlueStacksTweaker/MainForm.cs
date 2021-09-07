@@ -40,6 +40,8 @@ namespace BlueStacksTweaker
 
 		private BSHelpersControl bsHelpersControl1;
 
+		private BSXposedControl bsXposedControl1;
+
 		private BSHiddenFeatureControl bsHiddenFeatureControl1;
 
 		private AnyVMCompressControl compressorControl1;
@@ -232,7 +234,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.2";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.3";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -285,6 +287,7 @@ namespace BlueStacksTweaker
 				{
 					AddCompressorControl();
 				}
+				AddBSXposedControl();
 			}
 			if (Engine.Settings.Instance.Emulator >= Emulator.Memu7)
 			{
@@ -324,6 +327,17 @@ namespace BlueStacksTweaker
 			bsHelpersControl1.Size = new Size(flpHelpers.Width, 70);
 			bsHelpersControl1.TabIndex = 0;
 			flpHelpers.Controls.Add(bsHelpersControl1);
+		}
+
+		private void AddBSXposedControl()
+		{
+			bsXposedControl1 = new BSXposedControl();
+			bsXposedControl1.Location = new Point(3, 18);
+			bsXposedControl1.Margin = new Padding(3, 2, 3, 2);
+			bsXposedControl1.Name = "bsXposedControl1";
+			bsXposedControl1.Size = new Size(flpHelpers.Width, 39);
+			bsXposedControl1.TabIndex = 0;
+			flpHelpers.Controls.Add(bsXposedControl1);
 		}
 
 		private void AddBSHiddenFeatureControl()

@@ -28,8 +28,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="BlueStacksTweaker.exe.licenses" LogicalName="BlueStacksTweaker.exe.licenses" />
     <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
+    <EmbeddedResource Include="BlueStacksTweaker.exe.licenses" LogicalName="BlueStacksTweaker.exe.licenses" />
     <Compile Update="MainForm.Designer.cs" DependentUpon="MainForm.cs" />
     <EmbeddedResource Update="MainForm.resx" DependentUpon="MainForm.cs" />
     <Compile Update="SplashScreen1.Designer.cs" DependentUpon="SplashScreen1.cs" />
