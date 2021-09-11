@@ -22,5 +22,17 @@ namespace Helpers
 			}
 			zipFile.Dispose();
 		}
+
+		public void Extract(string sourceFile, string outputFolder)
+		{
+			ZipFile zipFile = ZipFile.Read(sourceFile);
+			zipFile.FlattenFoldersOnExtract = false;
+			Directory.CreateDirectory(outputFolder);
+			foreach (ZipEntry item in zipFile.ToList())
+			{
+				item.Extract(outputFolder, ExtractExistingFileAction.OverwriteSilently);
+			}
+			zipFile.Dispose();
+		}
 	}
 }

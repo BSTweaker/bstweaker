@@ -94,7 +94,7 @@ namespace VmBlueStacksBase.Internal
 			return dictSharedFolders[key];
 		}
 
-		public string GetSharedFolderAndroid(SharedFolders key)
+		public virtual string GetSharedFolderAndroid(SharedFolders key)
 		{
 			switch (key)
 			{

@@ -20,7 +20,7 @@ namespace VmBlueStacks5Arabica
 				{
 					if ((AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".display_name", out var value))
 					{
-						_title = value + " " + (vm.Name.Contains("Nougat") ? ("N " + Bitness.ToString()) : "Pie");
+						_title = value + " " + (vm.Name.Contains("Nougat") ? ("N " + Bitness.ToString()) : "Pie") + ((vm.Name == "Nougat" + Bitness.ToString() || vm.Name == "Pie" + Bitness.ToString()) ? " *" : "");
 					}
 					else
 					{

@@ -29,9 +29,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
     <EmbeddedResource Update="BlueStacksTweaker\FileManagerForm.resx" LogicalName="BlueStacksTweaker.FileManagerForm.resources" />
     <EmbeddedResource Include="BST.CustomControls.dll.licenses" LogicalName="BST.CustomControls.dll.licenses" />
+    <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
     <Compile Update="BlueStacksTweaker\FileManagerForm.Designer.cs" DependentUpon="FileManagerForm.cs" />
     <Compile Update="AdbServerControl.Designer.cs" DependentUpon="AdbServerControl.cs" />
     <EmbeddedResource Update="AdbServerControl.resx" DependentUpon="AdbServerControl.cs" />

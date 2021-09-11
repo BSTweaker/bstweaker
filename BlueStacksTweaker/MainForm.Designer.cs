@@ -122,6 +122,7 @@ namespace BlueStacksTweaker
 			this.barLinkContainerItem1 = new DevExpress.XtraBars.BarLinkContainerItem();
 			this.barEditItem1 = new DevExpress.XtraBars.BarEditItem();
 			this.flpHelpers = new System.Windows.Forms.FlowLayoutPanel();
+			this.flpRoot = new System.Windows.Forms.FlowLayoutPanel();
 			((System.ComponentModel.ISupportInitialize)this.documentGroupMain).BeginInit();
 			((System.ComponentModel.ISupportInitialize)this.document1).BeginInit();
 			((System.ComponentModel.ISupportInitialize)this.document3).BeginInit();
@@ -492,6 +493,7 @@ namespace BlueStacksTweaker
 			this.controlContainer1.Name = "controlContainer1";
 			this.controlContainer1.Size = new System.Drawing.Size(514, 361);
 			this.controlContainer1.TabIndex = 0;
+			this.panelControl3.Controls.Add(this.flpRoot);
 			this.panelControl3.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.panelControl3.Location = new System.Drawing.Point(0, 0);
 			this.panelControl3.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
@@ -704,6 +706,11 @@ namespace BlueStacksTweaker
 			this.barEditItem1.Edit = this.repositoryItemHyperLinkEdit2;
 			this.barEditItem1.Id = 11;
 			this.barEditItem1.Name = "barEditItem1";
+			this.flpRoot.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.flpRoot.Location = new System.Drawing.Point(2, 2);
+			this.flpRoot.Name = "flpRoot";
+			this.flpRoot.Size = new System.Drawing.Size(427, 281);
+			this.flpRoot.TabIndex = 0;
 			base.Appearance.Options.UseFont = true;
 			base.AutoScaleDimensions = new System.Drawing.SizeF(7f, 16f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -923,5 +930,7 @@ namespace BlueStacksTweaker
 		private AnyVMPhoneControl anyVMPhoneControl1;
 
 		private FlowLayoutPanel flpHelpers;
+
+		private FlowLayoutPanel flpRoot;
 	}
 }

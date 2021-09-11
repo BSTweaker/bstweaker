@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Linq;
 using NLog;
 using VmBlueStacksBase;
@@ -78,9 +80,9 @@ namespace Engine.Sub
 			}
 			anyVMCollection.SetIsBusy(name, true);
 			bool flag = false;
-			if (anyVMCollection.GetIsConnected(name))
+			if (anyVMCollection.GetIsConnected(name) && CheckUnlockXposed(name))
 			{
-				flag = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name)).Patch();
+				flag = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name)).Patch((anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo).Bitness);
 			}
 			log.Info("Xposed.Patch:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
@@ -95,17 +97,62 @@ namespace Engine.Sub
 			}
 			anyVMCollection.SetIsBusy(name, true);
 			bool flag = false;
-			if (anyVMCollection.GetIsConnected(name))
+			if (anyVMCollection.GetIsConnected(name) && CheckUnlockXposed(name))
 			{
-				flag = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name)).UnPatch();
+				flag = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name)).UnPatch((anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo).Bitness);
 			}
 			log.Info("Xposed.UnPatch:{0}:{1}", name, flag);
 			anyVMCollection.SetIsBusy(name, false);
 			return flag;
 		}
 
-		private bool CheckUnlock(string name)
+		public bool XposedFlash(string name)
 		{
+			if (anyVMCollection.GetIsBusy(name))
+			{
+				return false;
+			}
+			anyVMCollection.SetIsBusy(name, true);
+			bool flag = false;
+			if (anyVMCollection.GetIsConnected(name) && CheckUnlockXposed(name))
+			{
+				BlueStacksVMXposed blueStacksVMXposed = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name));
+				flag = (((anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo).Bitness != 64) ? blueStacksVMXposed.FlashXposed(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils\\xposed-v89-sdk25-x86.zip")) : blueStacksVMXposed.FlashXposed(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils\\xposed-v89-sdk25-x86_64.zip")));
+			}
+			log.Info("Xposed.Flash:{0}:{1}", name, flag);
+			anyVMCollection.SetIsBusy(name, false);
+			return flag;
+		}
+
+		public bool XposedInstallXposed(string name)
+		{
+			if (anyVMCollection.GetIsBusy(name))
+			{
+				return false;
+			}
+			anyVMCollection.SetIsBusy(name, true);
+			bool flag = false;
+			if (anyVMCollection.GetIsConnected(name) && CheckUnlockXposed(name))
+			{
+				flag = new BlueStacksVMXposed(name, anyVMCollection.GetAdb(name)).InstallXposed(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Utils\\XposedInstaller_3.1.5.apk"));
+			}
+			log.Info("Xposed.Install:{0}:{1}", name, flag);
+			anyVMCollection.SetIsBusy(name, false);
+			return flag;
+		}
+
+		private bool CheckUnlockXposed(string name)
+		{
+			if (name.StartsWith("Pie"))
+			{
+				log.Fatal("Critical error! Pie is not supported!");
+				return false;
+			}
+			if (name.StartsWith("Pie"))
+			{
+				log.Fatal("Critical error! Pie is not supported!");
+				return false;
+			}
 			bool num = BlueStacksVMRootDrive.GetRootDrive(name, anyVMCollection.GetInfoPath(name), anyVMCollection.GetInfo(name) as BlueStacksVMBaseInfo).CheckUnlock();
 			if (!num)
 			{

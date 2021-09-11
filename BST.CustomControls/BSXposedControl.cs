@@ -17,6 +17,10 @@ namespace CustomControls
 		public BSXposedControl()
 		{
 			InitializeComponent();
+			sbXposedPatch.Click += sbXposedPatch_Click;
+			sbXposedUnPatch.Click += sbXposedUnPatch_Click;
+			sbXposedInstall.Click += SbXposedInstall_Click;
+			sbXposedFlash.Click += SbXposedFlash_Click;
 		}
 
 		protected override void OnLoad(object sender, EventArgs e)
@@ -26,6 +30,8 @@ namespace CustomControls
 			{
 				sbXposedPatch.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
 				sbXposedUnPatch.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
+				sbXposedInstall.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
+				sbXposedFlash.DataBindings.Add("Enabled", this, "IsAdbButtonsEnabled", false, DataSourceUpdateMode.OnPropertyChanged);
 			}
 		}
 
@@ -37,6 +43,16 @@ namespace CustomControls
 		private void sbXposedUnPatch_Click(object sender, EventArgs e)
 		{
 			Task.Factory.StartNew(() => helper.XposedUnPatch(anyVMCollection.GetPrimaryVmName));
+		}
+
+		private void SbXposedFlash_Click(object sender, EventArgs e)
+		{
+			Task.Factory.StartNew(() => helper.XposedFlash(anyVMCollection.GetPrimaryVmName));
+		}
+
+		private void SbXposedInstall_Click(object sender, EventArgs e)
+		{
+			Task.Factory.StartNew(() => helper.XposedInstallXposed(anyVMCollection.GetPrimaryVmName));
 		}
 	}
 }

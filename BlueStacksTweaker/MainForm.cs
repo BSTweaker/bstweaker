@@ -274,7 +274,13 @@ namespace BlueStacksTweaker
 		{
 			if (Engine.Settings.Instance.Emulator >= Emulator.Nox6)
 			{
-				dockManager.RemovePanel(dpPhone);
+				dpPhone.Visibility = DockVisibility.Hidden;
+			}
+			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt)
+			{
+				dpPhone.Visibility = DockVisibility.Hidden;
+				dpDevice.Visibility = DockVisibility.Hidden;
+				AddBSHiddenFeatureControl();
 			}
 			if (Engine.Settings.Instance.Emulator < Emulator.Memu7)
 			{
@@ -291,18 +297,12 @@ namespace BlueStacksTweaker
 			}
 			if (Engine.Settings.Instance.Emulator >= Emulator.Memu7)
 			{
-				dockManager.RemovePanel(dpRoot);
-				dockManager.RemovePanel(dpHelpers);
+				dpRoot.Visibility = DockVisibility.Hidden;
+				dpHelpers.Visibility = DockVisibility.Hidden;
 			}
 			if (Engine.Settings.Instance.Emulator >= Emulator.Nox6)
 			{
-				dockManager.RemovePanel(dpDevice);
-			}
-			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt)
-			{
-				dockManager.RemovePanel(dpPhone);
-				dockManager.RemovePanel(dpDevice);
-				AddBSHiddenFeatureControl();
+				dpDevice.Visibility = DockVisibility.Hidden;
 			}
 		}
 
@@ -313,9 +313,9 @@ namespace BlueStacksTweaker
 			bsRootControl1.Location = new Point(3, 18);
 			bsRootControl1.Margin = new Padding(3, 21, 3, 21);
 			bsRootControl1.Name = "bsRootControl1";
-			bsRootControl1.Size = new Size(panelControl3.Width, 100);
+			bsRootControl1.Size = new Size(flpRoot.Width, 70);
 			bsRootControl1.TabIndex = 0;
-			panelControl3.Controls.Add(bsRootControl1);
+			flpRoot.Controls.Add(bsRootControl1);
 		}
 
 		private void AddBSHelperControl()
@@ -332,12 +332,11 @@ namespace BlueStacksTweaker
 		private void AddBSXposedControl()
 		{
 			bsXposedControl1 = new BSXposedControl();
-			bsXposedControl1.Location = new Point(3, 18);
+			bsXposedControl1.Location = new Point(3, 2);
 			bsXposedControl1.Margin = new Padding(3, 2, 3, 2);
 			bsXposedControl1.Name = "bsXposedControl1";
-			bsXposedControl1.Size = new Size(flpHelpers.Width, 39);
 			bsXposedControl1.TabIndex = 0;
-			flpHelpers.Controls.Add(bsXposedControl1);
+			flpRoot.Controls.Add(bsXposedControl1);
 		}
 
 		private void AddBSHiddenFeatureControl()
