@@ -151,7 +151,7 @@
     <value>Létrehozás</value>
   </data>
   <data name="ceAdbAutoRestart.Text" xml:space="preserve">
-    <value>ADB Szerver Automatikus újraindítás</value>
+    <value>ADB Szerver automatikus újraindítás</value>
   </data>
   <data name="ceDontSetExecute.Text" xml:space="preserve">
     <value>Ne alkalmazza a(z) (X) parancsot gyermekfájlokra</value>
@@ -208,10 +208,10 @@
     <value>ADB Szerver</value>
   </data>
   <data name="lcBSHideLauncher.Text" xml:space="preserve">
-    <value>Hide Launcher *</value>
+    <value>Indítóalkalm. rejtése *</value>
   </data>
   <data name="lcBSHideLauncher.ToolTip" xml:space="preserve">
-    <value>Install any Launcher before the patch</value>
+    <value>A patchelés előtt telepíteni kell egy tetszőleges indítóalkalmazást</value>
   </data>
   <data name="lcCompressDriveTitle.Text" xml:space="preserve">
     <value>Meghajtók tömörítése</value>
@@ -235,7 +235,7 @@
     <value>Nyelv</value>
   </data>
   <data name="lcLatitudeTitle.Text" xml:space="preserve">
-    <value>Szélességi kör</value>
+    <value>Szélességi fok</value>
   </data>
   <data name="lcLongitudeTitle.Text" xml:space="preserve">
     <value>Hosszúsági fok</value>
@@ -301,7 +301,7 @@
     <value>havonta</value>
   </data>
   <data name="rGroupUpdate.3.Description" xml:space="preserve">
-    <value>Letiltás</value>
+    <value>soha</value>
   </data>
   <data name="sbApply.Text" xml:space="preserve">
     <value>Alkalmaz</value>

@@ -42,6 +42,8 @@ namespace VmBlueStacksBase
 
 		private readonly Logger _log = LogManager.GetCurrentClassLogger();
 
+		private readonly string _rootExtension;
+
 		public event EventHandler<EventArgsProgress> ProgressChanged;
 
 		protected void OnProgressChanged(object sender, EventArgsProgress e)
@@ -70,8 +72,10 @@ namespace VmBlueStacksBase
 			{
 				_uuidRootVdi = "fca296ce-8268-4ed7-a57f-d32ec11ab304";
 			}
-			_pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, path, "Root.vdi");
-			_unlockedRootVdiName = "Root_" + _infoPath.Index.ToString() + ".vdi";
+			string path2 = Directory.GetFiles(Path.Combine(RegistryManager.Instance.DataDir, path), "Root.*", SearchOption.TopDirectoryOnly).FirstOrDefault();
+			_rootExtension = Path.GetExtension(path2).Replace(".", "");
+			_pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, path, "Root." + _rootExtension);
+			_unlockedRootVdiName = string.Format("Root_{0}.{1}", _infoPath.Index, _rootExtension);
 			_pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, _unlockedRootVdiName);
 		}
 
@@ -120,7 +124,7 @@ namespace VmBlueStacksBase
 				FileExW.TryToDelete(_pathToUnlockedRoot);
 				IMedium medium = bstkVBoxLock.VirtualBox.OpenMedium(_pathToOriginalRoot, (DeviceType)3, (AccessMode)1, 0);
 				_log.Info("Root.Unlock.Create new:{0}", _name);
-				IMedium medium2 = bstkVBoxLock.VirtualBox.CreateMedium("vdi", _pathToUnlockedRoot, (AccessMode)2, (DeviceType)3);
+				IMedium medium2 = bstkVBoxLock.VirtualBox.CreateMedium(_rootExtension, _pathToUnlockedRoot, (AccessMode)2, (DeviceType)3);
 				_log.Info("Root.Unlock.Copy file:{0}", _name);
 				IProgress progress = medium.CloneToBase(medium2, new MediumVariant[1]);
 				WaitProgress(progress);
