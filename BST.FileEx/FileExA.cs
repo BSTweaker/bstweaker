@@ -6,7 +6,7 @@ namespace FileEx
 {
 	public static class FileExA
 	{
-		public const int BLOCK_SIZE_DEFAULT = 16777216;
+		public const int BLOCK_SIZE_DEFAULT = 67108864;
 
 		private static Logger log = LogManager.GetCurrentClassLogger();
 
@@ -76,7 +76,7 @@ namespace FileEx
 
 		public static void Copy(string sourceFileName, string destFileName, Actions actions, out string answer)
 		{
-			if (!actions.RunAsRoot(string.Format("dd if=\"{0}\" of=\"{1}\" bs={2}", sourceFileName, destFileName, 16777216), out answer))
+			if (!actions.RunAsRoot(string.Format("dd if=\"{0}\" of=\"{1}\" bs={2}", sourceFileName, destFileName, 67108864), out answer))
 			{
 				throw new Exception("Copy error");
 			}

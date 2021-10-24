@@ -56,14 +56,14 @@ namespace VmLDPlayerBase
 			long num = length - usedSpace;
 			string text = "/data/.zeroTmp";
 			DirectoryExA.CreateDirectory(text, actions);
-			int num2 = (int)Math.Floor((decimal)num / 16777216m);
+			int num2 = (int)Math.Floor((decimal)num / 67108864m);
 			log.Debug(string.Format("Block count = {0} {1} {2}", usedSpace, length, num2));
 			log.Info("Zerofill.Start:{0}", vm.Name);
 			for (int i = 0; i < num2; i++)
 			{
 				string arg = ".zeroBlock_" + Utils.RandomHEX(8);
 				log.Debug(string.Format("{0}/{1}", i, num2));
-				actions.RunAsRoot(string.Format("dd if=dev/zero of=\"{0}/{1}\" count=1 bs={2}", text, arg, 16777216), out var _);
+				actions.RunAsRoot(string.Format("dd if=dev/zero of=\"{0}/{1}\" count=1 bs={2}", text, arg, 67108864), out var _);
 				OnProgressChanged(this, new EventArgsProgress(i * 100 / num2));
 			}
 			log.Info("Zerofill.End:{0}", vm.Name);
