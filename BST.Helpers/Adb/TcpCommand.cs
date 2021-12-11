@@ -11,12 +11,22 @@ namespace Helpers.Adb
 
 		protected bool Send(out string output, params string[] commands)
 		{
+			return Send(0, out output, commands);
+		}
+
+		protected bool Send(int receiveTimeout, out string output, params string[] commands)
+		{
 			bool result = false;
 			StringBuilder stringBuilder = new StringBuilder();
 			TcpClient tcpClient = null;
 			try
 			{
-				using (tcpClient = new TcpClient())
+				TcpClient obj = new TcpClient
+				{
+					ReceiveTimeout = receiveTimeout
+				};
+				tcpClient = obj;
+				using (obj)
 				{
 					tcpClient.Connect(AdbServer.Instance.Hostname, AdbServer.Instance.Port);
 					foreach (string command in commands)

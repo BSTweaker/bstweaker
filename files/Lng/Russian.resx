@@ -225,6 +225,9 @@
   <data name="lcEmulatorSelectorTitle.Text" xml:space="preserve">
     <value>Эмулятор</value>
   </data>
+  <data name="lcFactoryResetTitle.Text" xml:space="preserve">
+    <value>Полный сброс</value>
+  </data>
   <data name="lcGroupTitle.Text" xml:space="preserve">
     <value>Группа</value>
   </data>

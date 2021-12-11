@@ -13,10 +13,10 @@ namespace VmBlueStacks4x64Hyper
 			get
 			{
 				Dictionary<SharedFolders, string> dictionary = new Dictionary<SharedFolders, string>();
-				BstkHyperV bstkHyperV = new BstkHyperV("Android");
-				if (bstkHyperV.VirtualMachine != null)
+				Bstk4HyperV bstk4HyperV = new Bstk4HyperV("Android");
+				if (bstk4HyperV.VirtualMachine != null)
 				{
-					Share[] shares = bstkHyperV.VirtualMachine.Devices.Plan9.Shares;
+					Share[] shares = bstk4HyperV.VirtualMachine.Devices.Plan9.Shares;
 					foreach (Share share in shares)
 					{
 						if (Enum.TryParse<SharedFolders>(share.Name, true, out var result))

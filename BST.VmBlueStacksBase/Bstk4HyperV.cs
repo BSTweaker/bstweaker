@@ -6,7 +6,7 @@ using VirtualMachines;
 
 namespace VmBlueStacksBase
 {
-	public class BstkHyperV
+	public class Bstk4HyperV : IBstkHyperV, IHcsSystem
 	{
 		private string fileName;
 
@@ -22,11 +22,11 @@ namespace VmBlueStacksBase
 
 		public bool ShouldTerminateOnLastHandleClosed { get; set; }
 
-		public BstkHyperV()
+		public Bstk4HyperV()
 		{
 		}
 
-		public BstkHyperV(string name)
+		public Bstk4HyperV(string name)
 		{
 			fileName = Path.Combine(AnyVMMain.Instance.InfoPath.UserDataDir, name, "Android.json");
 			if (!File.Exists(fileName))
@@ -35,12 +35,12 @@ namespace VmBlueStacksBase
 			}
 			lock (_sLock)
 			{
-				BstkHyperV json = JsonConvert.DeserializeObject<BstkHyperV>(File.ReadAllText(fileName));
+				Bstk4HyperV json = JsonConvert.DeserializeObject<Bstk4HyperV>(File.ReadAllText(fileName));
 				Deserialize(json);
 			}
 		}
 
-		private void Deserialize(BstkHyperV json)
+		private void Deserialize(Bstk4HyperV json)
 		{
 			if (json == null)
 			{
@@ -59,7 +59,7 @@ namespace VmBlueStacksBase
 			}
 		}
 
-		public void Save()
+		public void Save(string manualFileName = null)
 		{
 			lock (_sLock)
 			{
@@ -69,7 +69,7 @@ namespace VmBlueStacksBase
 				}
 				try
 				{
-					using (StreamWriter textWriter = new StreamWriter(new FileStream(fileName, FileMode.Create, FileAccess.Write)))
+					using (StreamWriter textWriter = new StreamWriter(new FileStream(manualFileName ?? fileName, FileMode.Create, FileAccess.Write)))
 					{
 						JsonSerializer jsonSerializer = new JsonSerializer();
 						jsonSerializer.NullValueHandling = NullValueHandling.Ignore;

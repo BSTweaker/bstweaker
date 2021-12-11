@@ -19,6 +19,7 @@
     <ProjectReference Include="..\BST.VmBlueStacks4x86\BST.VmBlueStacks4x86.csproj" />
     <ProjectReference Include="..\BST.VmBlueStacks4x86Lollipop\BST.VmBlueStacks4x86Lollipop.csproj" />
     <ProjectReference Include="..\BST.VmBlueStacks5Arabica\BST.VmBlueStacks5Arabica.csproj" />
+    <ProjectReference Include="..\BST.VmBlueStacks5x64Hyper\BST.VmBlueStacks5x64Hyper.csproj" />
     <ProjectReference Include="..\BST.VmBlueStacksBase\BST.VmBlueStacksBase.csproj" />
     <ProjectReference Include="..\BST.VmLDPlayer3\BST.VmLDPlayer3.csproj" />
     <ProjectReference Include="..\BST.VmLDPlayer4\BST.VmLDPlayer4.csproj" />

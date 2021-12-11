@@ -114,6 +114,8 @@ namespace BlueStacksTweaker.Lng
 
 		internal static string lcEmulatorSelectorTitle_Text => ResourceManager.GetString("lcEmulatorSelectorTitle.Text", resourceCulture);
 
+		internal static string lcFactoryResetTitle_Text => ResourceManager.GetString("lcFactoryResetTitle.Text", resourceCulture);
+
 		internal static string lcGroupTitle_Text => ResourceManager.GetString("lcGroupTitle.Text", resourceCulture);
 
 		internal static string lcHttpRequest_Text => ResourceManager.GetString("lcHttpRequest.Text", resourceCulture);

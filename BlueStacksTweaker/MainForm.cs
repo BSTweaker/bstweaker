@@ -48,6 +48,8 @@ namespace BlueStacksTweaker
 
 		private ProgressPanel progressPanel1;
 
+		private BSFactoryResetControl bSFactoryResetControl1;
+
 		public MainForm()
 		{
 			try
@@ -234,7 +236,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.3";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.4";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -276,20 +278,21 @@ namespace BlueStacksTweaker
 			{
 				dpPhone.Visibility = DockVisibility.Hidden;
 			}
-			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt)
+			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt_hyperv)
 			{
 				dpPhone.Visibility = DockVisibility.Hidden;
 				dpDevice.Visibility = DockVisibility.Hidden;
 				AddBSHiddenFeatureControl();
+				AddBSFactoryResetControl();
 			}
 			if (Engine.Settings.Instance.Emulator < Emulator.Memu7)
 			{
 				AddBSRootControl();
-				if (Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_arabica && Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_nxt)
+				if (Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_arabica && Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_nxt && Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_nxt_hyperv)
 				{
 					AddBSHelperControl();
 				}
-				if (Engine.Settings.Instance.Emulator != Emulator.BlueStacks4_64_hyperv)
+				if (Engine.Settings.Instance.Emulator != Emulator.BlueStacks4_64_hyperv && Engine.Settings.Instance.Emulator != Emulator.BlueStacks5_nxt_hyperv)
 				{
 					AddCompressorControl();
 				}
@@ -348,6 +351,17 @@ namespace BlueStacksTweaker
 			bsHiddenFeatureControl1.Size = new Size(flpHelpers.Width, 39);
 			bsHiddenFeatureControl1.TabIndex = 1;
 			flpHelpers.Controls.Add(bsHiddenFeatureControl1);
+		}
+
+		private void AddBSFactoryResetControl()
+		{
+			bSFactoryResetControl1 = new BSFactoryResetControl();
+			bSFactoryResetControl1.Location = new Point(3, 100);
+			bSFactoryResetControl1.Margin = new Padding(3, 2, 3, 2);
+			bSFactoryResetControl1.Name = "bsHiddenFeatureControl1";
+			bSFactoryResetControl1.Size = new Size(flpHelpers.Width, 39);
+			bSFactoryResetControl1.TabIndex = 1;
+			flpHelpers.Controls.Add(bSFactoryResetControl1);
 		}
 
 		private void AddCompressorControl()

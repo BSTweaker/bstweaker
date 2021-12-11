@@ -160,5 +160,18 @@ namespace Engine.Sub
 			}
 			return num;
 		}
+
+		public bool FactoryReset(string name, int size)
+		{
+			if (anyVMCollection.GetIsBusy(name))
+			{
+				return false;
+			}
+			anyVMCollection.SetIsBusy(name, true);
+			bool flag = new BlueStacks5VMFactoryReset(name, anyVMCollection.GetInfoPath(name)).ReplaceDrive(size);
+			log.Info("Factory Reset:{0}", flag);
+			anyVMCollection.SetIsBusy(name, false);
+			return flag;
+		}
 	}
 }

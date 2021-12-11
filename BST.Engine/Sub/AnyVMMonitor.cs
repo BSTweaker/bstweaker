@@ -89,10 +89,10 @@ namespace Engine.Sub
 							{
 								Actions actions = new Actions(vmds.Adb);
 								flag = vmds.Adb.GetState() == AdbState.device && actions.RunAsNoRoot("echo chk", out var answer, false);
-								if (!flag)
+								if (!flag && vmds.IsRunning)
 								{
 									vmds.Adb.ConnectAdb();
-									flag = vmds.Adb.GetState() == AdbState.device && actions.RunAsNoRoot("echo chk", out answer, false);
+									flag = vmds.IsRunning && vmds.Adb.GetState() == AdbState.device && actions.RunAsNoRoot("echo chk", out answer, false);
 								}
 								actions = null;
 							}

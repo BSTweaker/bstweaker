@@ -194,7 +194,6 @@ namespace VmBlueStacksBase
 
 		public IEnumerable<string> GetVmList()
 		{
-			(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).CloseMultiManager();
 			UpdateBlueStacksConf();
 			return _bluestacksConf.Keys.Select((string c) =>
 			{

@@ -225,6 +225,9 @@
   <data name="lcEmulatorSelectorTitle.Text" xml:space="preserve">
     <value>Emulador</value>
   </data>
+  <data name="lcFactoryResetTitle.Text" xml:space="preserve">
+    <value>Factory Reset</value>
+  </data>
   <data name="lcGroupTitle.Text" xml:space="preserve">
     <value>Grupo</value>
   </data>

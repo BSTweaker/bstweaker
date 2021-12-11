@@ -25,13 +25,13 @@ namespace Helpers.Adb
 		public string Connect()
 		{
 			Cports.CloseByPort(hostname, port);
-			Send(out var output, "host:connect:" + device);
+			Send(1000, out var output, "host:connect:" + device);
 			return output;
 		}
 
 		public string Disconnect()
 		{
-			Send(out var output, "host:disconnect:" + device);
+			Send(1000, out var output, "host:disconnect:" + device);
 			return output;
 		}
 
@@ -54,7 +54,7 @@ namespace Helpers.Adb
 			{
 				using (TcpClient tcpClient = new TcpClient
 				{
-					ReceiveTimeout = 10000
+					ReceiveTimeout = 1000
 				})
 				{
 					tcpClient.Connect(AdbServer.Instance.Hostname, AdbServer.Instance.Port);

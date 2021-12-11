@@ -7,9 +7,9 @@ using System.Runtime.CompilerServices;
 
 namespace VmBlueStacksBase.Properties
 {
-	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
-	[DebuggerNonUserCode]
 	[CompilerGenerated]
+	[DebuggerNonUserCode]
+	[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
 	internal class Resources
 	{
 		private static ResourceManager resourceMan;

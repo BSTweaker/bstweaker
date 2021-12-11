@@ -1,3 +1,4 @@
+using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using VirtualMachines;
 using VmBlueStacksBase;
@@ -16,21 +17,24 @@ namespace Engine
 		[TestMethod]
 		public void LoadSave()
 		{
-			BstkHyperV obj = new BstkHyperV("Android")
+			Bstk5HyperV obj = new Bstk5HyperV("Nougat64")
 			{
-				VirtualMachine = 
+				HcsSystem = 
 				{
-					Devices = 
+					VirtualMachine = 
 					{
-						Scsi = 
+						Devices = 
 						{
-							BootDiskController = 
+							Scsi = 
 							{
-								Attachments = 
+								BootDiskController = 
 								{
-									Port_0 = 
+									Attachments = 
 									{
-										ReadOnly = false
+										Port_0 = 
+										{
+											ReadOnly = true
+										}
 									}
 								}
 							}
@@ -38,8 +42,9 @@ namespace Engine
 					}
 				}
 			};
-			Assert.AreEqual(obj.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly, false);
-			obj.Save();
+			Assert.AreEqual(obj.HcsSystem.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly, true);
+			string fileNameManual = Path.Combine(AnyVMMain.Instance.InfoPath.UserDataDir, "Nougat64", "HypervVm_2.json");
+			obj.Save(fileNameManual);
 		}
 
 		[TestMethod]

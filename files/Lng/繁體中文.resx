@@ -414,4 +414,7 @@
   <data name="lcBSHideLauncher.ToolTip" xml:space="preserve">
     <value>Install any Launcher before the patch</value>
   </data>
+  <data name="lcFactoryResetTitle.Text" xml:space="preserve">
+    <value>Factory Reset</value>
+  </data>
 </root>

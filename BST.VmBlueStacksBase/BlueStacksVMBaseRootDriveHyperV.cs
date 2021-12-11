@@ -46,7 +46,7 @@ namespace VmBlueStacksBase
 			bool flag = false;
 			try
 			{
-				BstkHyperV bstkHyperV = new BstkHyperV(name);
+				Bstk4HyperV bstk4HyperV = new Bstk4HyperV(name);
 				log.Info("Root.Unlock.Start:{0}", name);
 				log.Info("Root.Unlock.Clear old:{0}", name);
 				FileExW.TryToDelete(pathToUnlockedRoot);
@@ -62,9 +62,9 @@ namespace VmBlueStacksBase
 					throw new Exception("Copy file. Something wrong");
 				}
 				log.Info("Root.Unlock.Attach:{0}", name);
-				bstkHyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly = false;
-				bstkHyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.Path = pathToUnlockedRoot;
-				bstkHyperV.Save();
+				bstk4HyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly = false;
+				bstk4HyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.Path = pathToUnlockedRoot;
+				bstk4HyperV.Save();
 				log.Info("Root.Unlock.Check:{0}", name);
 				flag = CheckUnlock();
 			}
@@ -82,15 +82,15 @@ namespace VmBlueStacksBase
 			bool flag = false;
 			try
 			{
-				BstkHyperV bstkHyperV = new BstkHyperV(name);
+				Bstk4HyperV bstk4HyperV = new Bstk4HyperV(name);
 				log.Info("Root.Lock.Start:{0}", name);
 				log.Info("Root.Lock.Mount original:{0}", name);
-				bstkHyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly = true;
-				bstkHyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.Path = pathToOriginalRoot;
+				bstk4HyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly = true;
+				bstk4HyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.Path = pathToOriginalRoot;
 				log.Info("Root.Lock.Remove old:{0}", name);
 				FileExW.TryToDelete(pathToUnlockedRoot);
 				log.Info("Root.Lock.Check:{0}", name);
-				bstkHyperV.Save();
+				bstk4HyperV.Save();
 				flag = !CheckUnlock();
 			}
 			catch (Exception ex)
@@ -107,8 +107,8 @@ namespace VmBlueStacksBase
 			bool flag = false;
 			try
 			{
-				BstkHyperV bstkHyperV = new BstkHyperV(name);
-				flag = File.Exists(pathToUnlockedRoot) && !bstkHyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly;
+				Bstk4HyperV bstk4HyperV = new Bstk4HyperV(name);
+				flag = File.Exists(pathToUnlockedRoot) && !bstk4HyperV.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly;
 			}
 			catch (Exception ex)
 			{

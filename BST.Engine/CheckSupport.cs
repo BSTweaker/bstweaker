@@ -7,6 +7,7 @@ using VmBlueStacks4x64Hyper;
 using VmBlueStacks4x86;
 using VmBlueStacks4x86Lollipop;
 using VmBlueStacks5Arabica;
+using VmBlueStacks5x64Hyper;
 using VmLDPlayer3;
 using VmLDPlayer4;
 using VmLDPlayer64;
@@ -69,6 +70,10 @@ namespace Engine
 					break;
 				case Emulator.BlueStacks5_nxt:
 					anyVMMain = new BlueStacks5ArabicaVMMain("_nxt");
+					break;
+				case Emulator.BlueStacks5_nxt_hyperv:
+					anyVMMain = new BlueStacks5x64HyperVMMain("_nxt");
+					anyVMMain = null;
 					break;
 				case Emulator.LDPlayer3:
 					anyVMMain = (AnyVMMain)(object)new LDPlayer3VMMain();

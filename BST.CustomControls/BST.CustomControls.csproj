@@ -29,14 +29,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Update="BlueStacksTweaker\FileManagerForm.resx" LogicalName="BlueStacksTweaker.FileManagerForm.resources" />
     <EmbeddedResource Include="BST.CustomControls.dll.licenses" LogicalName="BST.CustomControls.dll.licenses" />
     <Compile Update="Properties\Resources.Designer.cs" DependentUpon="Resources.resx" />
+    <EmbeddedResource Update="BlueStacksTweaker\FileManagerForm.resx" LogicalName="BlueStacksTweaker.FileManagerForm.resources" />
     <Compile Update="BlueStacksTweaker\FileManagerForm.Designer.cs" DependentUpon="FileManagerForm.cs" />
     <Compile Update="AdbServerControl.Designer.cs" DependentUpon="AdbServerControl.cs" />
     <EmbeddedResource Update="AdbServerControl.resx" DependentUpon="AdbServerControl.cs" />
     <Compile Update="AnyVMControl.Designer.cs" DependentUpon="AnyVMControl.cs" />
     <EmbeddedResource Update="AnyVMControl.resx" DependentUpon="AnyVMControl.cs" />
+    <Compile Update="BSFactoryResetControl.Designer.cs" DependentUpon="BSFactoryResetControl.cs" />
+    <EmbeddedResource Update="BSFactoryResetControl.resx" DependentUpon="BSFactoryResetControl.cs" />
     <Compile Update="AnyVMPhoneControl.Designer.cs" DependentUpon="AnyVMPhoneControl.cs" />
     <EmbeddedResource Update="AnyVMPhoneControl.resx" DependentUpon="AnyVMPhoneControl.cs" />
     <Compile Update="AnyVMDeviceUniversalControl.Designer.cs" DependentUpon="AnyVMDeviceUniversalControl.cs" />

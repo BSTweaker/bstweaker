@@ -10,8 +10,6 @@ namespace VmBlueStacksBase.Internal
 	{
 		protected readonly BlueStacksVMBase vm;
 
-		private string lockName;
-
 		protected string lockNameHeadless;
 
 		public bool IsProcessRunning

@@ -9,6 +9,10 @@ namespace VmBlueStacksBase
 		{
 			if (AnyVMMain.Instance.GetType().Name.ToUpper().Contains("HYPER"))
 			{
+				if (!name.StartsWith("Android"))
+				{
+					return new BlueStacks5VMRootDriveHyperV(name, infoPath);
+				}
 				return new BlueStacksVMBaseRootDriveHyperV(name, infoPath);
 			}
 			return new BlueStacksVMBaseRootDriveVBox(name, infoPath, info);

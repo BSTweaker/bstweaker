@@ -57,13 +57,12 @@ namespace Engine
 
 		public List<EmulatorSelector> GetList()
 		{
+			list.Add(new EmulatorSelector(Emulator.BlueStacks5_nxt, "BlueStacks 5"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4, "BlueStacks 4"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64, "BlueStacks 4 64-bit"));
+			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64_hyperv, "BlueStacks 4 64-bit (Hyper-V)"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_lollipop, "BlueStacks 4 Lollipop"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_msi2, "MSI App Player"));
-			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64_hyperv, "BlueStacks 4 64-bit (Hyper-V)"));
-			list.Add(new EmulatorSelector(Emulator.BlueStacks5_arabica, "BlueStacks 5 (arabica)"));
-			list.Add(new EmulatorSelector(Emulator.BlueStacks5_nxt, "BlueStacks 5 (nxt)"));
 			list.Add(new EmulatorSelector(Emulator.Memu7, "MEmu 7"));
 			list.Add(new EmulatorSelector(Emulator.Nox6, "Nox 6"));
 			list.Add(new EmulatorSelector(Emulator.LDPlayer3, "LDPlayer 3"));

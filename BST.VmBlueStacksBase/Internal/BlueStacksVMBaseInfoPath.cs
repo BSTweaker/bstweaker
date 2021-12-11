@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
+using BstkTypeLib;
 using VirtualMachines;
 
 namespace VmBlueStacksBase.Internal
@@ -17,9 +19,31 @@ namespace VmBlueStacksBase.Internal
 
 		public string CurrentVmDataDir => currentVmDataDir ?? (currentVmDataDir = Path.Combine(RegistryManager.Instance.DataDir, vm.Name));
 
-		public string CurrentVmSystemDrive => new BstkVBoxNoLock(vm.Name).Machine.GetMedium("SATA", 0, 0).Location;
+		public string CurrentVmSystemDrive
+		{
+			get
+			{
+				IMedium medium = new BstkVBoxNoLock(vm.Name).Machine.GetMediumAttachmentsOfController("SATA").FirstOrDefault((IMediumAttachment m) => m.Port == 0)?.Medium;
+				if (medium != null)
+				{
+					return medium.Location;
+				}
+				return string.Empty;
+			}
+		}
 
-		public string CurrentVmDataDrive => new BstkVBoxNoLock(vm.Name).Machine.GetMedium("SATA", 1, 0).Location;
+		public string CurrentVmDataDrive
+		{
+			get
+			{
+				IMedium medium = new BstkVBoxNoLock(vm.Name).Machine.GetMediumAttachmentsOfController("SATA").FirstOrDefault((IMediumAttachment m) => m.Port == 1)?.Medium;
+				if (medium != null)
+				{
+					return medium.Location;
+				}
+				return string.Empty;
+			}
+		}
 
 		public BlueStacksVMBaseInfoPath(BlueStacksVMBase vm)
 		{
