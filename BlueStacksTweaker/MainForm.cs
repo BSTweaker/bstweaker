@@ -236,7 +236,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.4";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.5";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -281,7 +281,6 @@ namespace BlueStacksTweaker
 			if (Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_arabica || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt || Engine.Settings.Instance.Emulator == Emulator.BlueStacks5_nxt_hyperv)
 			{
 				dpPhone.Visibility = DockVisibility.Hidden;
-				dpDevice.Visibility = DockVisibility.Hidden;
 				AddBSHiddenFeatureControl();
 				AddBSFactoryResetControl();
 			}

@@ -124,7 +124,7 @@
     <value>更改權限</value>
   </data>
   <data name="bbiCreateFile.Caption" xml:space="preserve">
-    <value>建立文件</value>
+    <value>建立檔案</value>
   </data>
   <data name="bbiCreateFolder.Caption" xml:space="preserve">
     <value>新增資料夾</value>
@@ -193,13 +193,13 @@
     <value>日誌</value>
   </data>
   <data name="dpMain.Text" xml:space="preserve">
-    <value>主要選項</value>
+    <value>選擇要操作的模擬器引擎</value>
   </data>
   <data name="dpPhone.Text" xml:space="preserve">
     <value>手機</value>
   </data>
   <data name="dpRoot.Text" xml:space="preserve">
-    <value>Root</value>
+    <value>超級使用者</value>
   </data>
   <data name="dpSettings.Text" xml:space="preserve">
     <value>設定</value>
@@ -219,11 +219,14 @@
   <data name="lcEmulatorSelectorTitle.Text" xml:space="preserve">
     <value>模擬器</value>
   </data>
+  <data name="lcFactoryResetTitle.Text" xml:space="preserve">
+    <value>還原到出廠設定</value>
+  </data>
   <data name="lcGroupTitle.Text" xml:space="preserve">
     <value>組織</value>
   </data>
   <data name="lcHttpRequest.Text" xml:space="preserve">
-    <value>呼叫:</value>
+    <value>請求：</value>
   </data>
   <data name="lcLanguageSelectorTitle.Text" xml:space="preserve">
     <value>語言</value>
@@ -277,7 +280,7 @@
     <value>推薦應用</value>
   </data>
   <data name="lcSelectedDataDirTitle.Text" xml:space="preserve">
-    <value>引擎文件</value>
+    <value>引擎檔案路徑</value>
   </data>
   <data name="lcSingleTabTitle.Text" xml:space="preserve">
     <value>單分頁模式</value>
@@ -286,7 +289,7 @@
     <value>主題</value>
   </data>
   <data name="lcVersionTitle.Text" xml:space="preserve">
-    <value>版本號</value>
+    <value>產品版本號</value>
   </data>
   <data name="rGroupUpdate.0.Description" xml:space="preserve">
     <value>每天一次</value>
@@ -298,7 +301,7 @@
     <value>每一個月</value>
   </data>
   <data name="rGroupUpdate.3.Description" xml:space="preserve">
-    <value>停用檢查更新</value>
+    <value>關閉檢查更新</value>
   </data>
   <data name="sbApply.Text" xml:space="preserve">
     <value>套用</value>
@@ -360,6 +363,9 @@
   <data name="sbOpenLogFile.Text" xml:space="preserve">
     <value>開啟 debug 日誌</value>
   </data>
+  <data name="sbOpenTerminal.Text" xml:space="preserve">
+    <value>終端機</value>
+  </data>
   <data name="sbReadProperty.Text" xml:space="preserve">
     <value>讀取</value>
   </data>
@@ -406,15 +412,15 @@
     <value>篩選</value>
   </data>
   <data name="sbOpenTerminal.Text" xml:space="preserve">
-    <value>Terminal</value>
+    <value>終端機</value>
   </data>
   <data name="lcBSHideLauncher.Text" xml:space="preserve">
-    <value>Hide Launcher *</value>
+    <value>隱藏Android啟動器 *</value>
   </data>
   <data name="lcBSHideLauncher.ToolTip" xml:space="preserve">
-    <value>Install any Launcher before the patch</value>
+    <value>在套用修補程式之前安裝其他的Android啟動器</value>
   </data>
   <data name="lcFactoryResetTitle.Text" xml:space="preserve">
-    <value>Factory Reset</value>
+    <value>還原到出廠設定</value>
   </data>
 </root>

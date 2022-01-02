@@ -9,33 +9,33 @@ namespace VmBlueStacksBase
 {
 	public abstract class BlueStacksVMBaseDevice : IAnyVMDevice
 	{
-		private readonly BlueStacksVMBase vm;
+		protected readonly BlueStacksVMBase vm;
 
-		private readonly Logger log = LogManager.GetCurrentClassLogger();
+		protected readonly Logger log = LogManager.GetCurrentClassLogger();
 
 		public BlueStacksVMBaseDevice(BlueStacksVMBase vm)
 		{
 			this.vm = vm;
 		}
 
-		public string GetIMEI()
+		public virtual string GetIMEI()
 		{
 			return getProp("persist.sys.devId");
 		}
 
-		public bool SetIMEI(string value)
+		public virtual bool SetIMEI(string value)
 		{
 			bool flag = !string.IsNullOrEmpty(value) && setProp("setprop", "persist.sys.devId", value);
 			log.Debug("Set IMEI:{0}:{1}", value, flag);
 			return flag;
 		}
 
-		public string GetAndroidId()
+		public virtual string GetAndroidId()
 		{
 			return getProp("ro.bst.device.android_id");
 		}
 
-		public bool SetAndroidId(string value)
+		public virtual bool SetAndroidId(string value)
 		{
 			bool flag = !string.IsNullOrEmpty(value) && setProp("settings put secure", "android_id", value) && setProp("setprop", "ro.bst.device.android_id", value);
 			log.Debug("Set Android Id:{0}:{1}", value, flag);
@@ -76,7 +76,7 @@ namespace VmBlueStacksBase
 			return string.IsNullOrEmpty(answer3);
 		}
 
-		public bool SetGps(double latitude, double longitude)
+		public virtual bool SetGps(double latitude, double longitude)
 		{
 			string text = latitude.ToString("N14", new CultureInfo("en-US"));
 			string text2 = longitude.ToString("N14", new CultureInfo("en-US"));

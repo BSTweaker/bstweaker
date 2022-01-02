@@ -10,6 +10,7 @@
     <OutputPath>$(BuildRoot)Bin\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BST.FileEx\BST.FileEx.csproj" />
     <ProjectReference Include="..\BST.Helpers\BST.Helpers.csproj" />
     <ProjectReference Include="..\BST.VirtualMachines\BST.VirtualMachines.csproj" />
     <ProjectReference Include="..\BST.VmBlueStacksBase\BST.VmBlueStacksBase.csproj" />
