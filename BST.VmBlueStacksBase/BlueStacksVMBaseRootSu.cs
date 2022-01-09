@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading;
 using FileEx;
 using Helpers;
 using NLog;
@@ -22,8 +23,69 @@ namespace VmBlueStacksBase
 			this.vmAdb = vmAdb;
 		}
 
+		public bool PatchPie()
+		{
+			bool flag = false;
+			Actions actions = new Actions(vmAdb);
+			try
+			{
+				actions.RunAsNoRoot("setprop bst.config.bindmount 1", out var _, false);
+				for (int i = 0; i < 10; i++)
+				{
+					actions.RunAsNoRoot("/system/xbin/su -c 'ls -l /system/xbin/su'", out var answer2);
+					flag = answer2.Contains("root");
+					if (!flag)
+					{
+						Thread.Sleep(100);
+						continue;
+					}
+					break;
+				}
+			}
+			catch (Exception ex)
+			{
+				log.Error(ex);
+				log.Fatal(ex.Message);
+			}
+			return flag;
+		}
+
+		public bool UnPatchPie()
+		{
+			bool flag = false;
+			string fileName = "/system/xbin/su";
+			Actions actions = new Actions(vmAdb);
+			try
+			{
+				actions.RunAsNoRoot("setprop bst.config.bindmount 0", out var _, false);
+				log.Info("Unpatch. Please wait...");
+				for (int i = 0; i < 10; i++)
+				{
+					actions.RunAsNoRoot("ls -la /system/xbin/su", out var answer2);
+					new FileInfoExA(fileName, actions);
+					flag = answer2.Contains("No such file");
+					if (!flag)
+					{
+						Thread.Sleep(1000);
+						continue;
+					}
+					break;
+				}
+			}
+			catch (Exception ex)
+			{
+				log.Error(ex);
+				log.Fatal(ex.Message);
+			}
+			return flag;
+		}
+
 		public bool Patch(dynamic suX86Source)
 		{
+			if (name.StartsWith("Pie"))
+			{
+				return PatchPie();
+			}
 			bool result = false;
 			string text = ".tmp.bst." + Utils.RandomHEX(6);
 			string text2 = Path.Combine(AnyVMMain.Instance.InfoPath.GetSharedFolderWindows(SharedFolders.BstSharedFolder), text);
@@ -56,6 +118,10 @@ namespace VmBlueStacksBase
 
 		public bool UnPatch()
 		{
+			if (name.StartsWith("Pie"))
+			{
+				return UnPatchPie();
+			}
 			bool result = false;
 			string fileName = "/system/xbin/su";
 			Actions actions = new Actions(vmAdb);
