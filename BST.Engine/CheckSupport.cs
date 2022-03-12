@@ -73,7 +73,6 @@ namespace Engine
 					break;
 				case Emulator.BlueStacks5_nxt_hyperv:
 					anyVMMain = new BlueStacks5x64HyperVMMain("_nxt");
-					anyVMMain = null;
 					break;
 				case Emulator.LDPlayer3:
 					anyVMMain = (AnyVMMain)(object)new LDPlayer3VMMain();

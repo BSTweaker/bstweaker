@@ -282,6 +282,9 @@
   <data name="lcPromoTitle.Text" xml:space="preserve">
     <value>Promo</value>
   </data>
+  <data name="lcRootHyperVAttention.Text" xml:space="preserve">
+    <value>You should use modified HD-Player.exe for additional instances</value>
+  </data>
   <data name="lcSelectedDataDirTitle.Text" xml:space="preserve">
     <value>Wybrana instancja</value>
   </data>

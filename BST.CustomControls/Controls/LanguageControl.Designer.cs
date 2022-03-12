@@ -29,7 +29,7 @@ namespace CustomControls.Controls
 			((System.ComponentModel.ISupportInitialize)this.lueLanguage.Properties).BeginInit();
 			base.SuspendLayout();
 			this.lueLanguage.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.lueLanguage.Location = new System.Drawing.Point(72, 0);
+			this.lueLanguage.Location = new System.Drawing.Point(68, 0);
 			this.lueLanguage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lueLanguage.Name = "lueLanguage";
 			this.lueLanguage.Properties.AllowFocused = false;
@@ -40,7 +40,7 @@ namespace CustomControls.Controls
 				new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)
 			});
 			this.lueLanguage.Properties.DropDownRows = 10;
-			this.lueLanguage.Size = new System.Drawing.Size(207, 23);
+			this.lueLanguage.Size = new System.Drawing.Size(211, 23);
 			this.lueLanguage.TabIndex = 10;
 			this.lcLanguageSelectorTitle.Location = new System.Drawing.Point(3, 5);
 			this.lcLanguageSelectorTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);

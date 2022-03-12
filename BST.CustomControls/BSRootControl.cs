@@ -8,6 +8,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using Engine;
 using Engine.Sub;
+using VirtualMachines;
 
 namespace CustomControls
 {
@@ -43,6 +44,7 @@ namespace CustomControls
 					ev.Value = (int)ev.Value == 1;
 				};
 				rgRootSelector.Height = 0;
+				lcRootHyperVAttention.Visible = Settings.Instance.Emulator == Emulator.BlueStacks5_nxt_hyperv;
 			}
 		}
 

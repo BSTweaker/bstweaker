@@ -28,7 +28,7 @@ namespace CustomControls.Controls
 			((System.ComponentModel.ISupportInitialize)this.lueSkinSelector.Properties).BeginInit();
 			base.SuspendLayout();
 			this.lueSkinSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-			this.lueSkinSelector.Location = new System.Drawing.Point(72, 0);
+			this.lueSkinSelector.Location = new System.Drawing.Point(68, 0);
 			this.lueSkinSelector.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.lueSkinSelector.Name = "lueSkinSelector";
 			this.lueSkinSelector.Properties.AllowFocused = false;
@@ -39,7 +39,7 @@ namespace CustomControls.Controls
 				new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)
 			});
 			this.lueSkinSelector.Properties.DropDownRows = 20;
-			this.lueSkinSelector.Size = new System.Drawing.Size(245, 23);
+			this.lueSkinSelector.Size = new System.Drawing.Size(249, 23);
 			this.lueSkinSelector.TabIndex = 6;
 			this.lcThemeSelectorTitle.Location = new System.Drawing.Point(3, 5);
 			this.lcThemeSelectorTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);

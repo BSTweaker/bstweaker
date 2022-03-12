@@ -39,6 +39,10 @@ namespace VmBlueStacks5x64Hyper
 
 		public override List<string> GetList()
 		{
+			if (!(Device as BlueStacksVMBaseMainDevice).IsAdbEnabled())
+			{
+				(Device as BlueStacksVMBaseMainDevice).SetAdbEnabled();
+			}
 			List<string> list = new List<string>();
 			try
 			{

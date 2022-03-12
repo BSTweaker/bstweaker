@@ -411,16 +411,13 @@
   <data name="teFilter.NullValuePrompt" xml:space="preserve">
     <value>篩選</value>
   </data>
-  <data name="sbOpenTerminal.Text" xml:space="preserve">
-    <value>終端機</value>
-  </data>
   <data name="lcBSHideLauncher.Text" xml:space="preserve">
     <value>隱藏Android啟動器 *</value>
   </data>
   <data name="lcBSHideLauncher.ToolTip" xml:space="preserve">
     <value>在套用修補程式之前安裝其他的Android啟動器</value>
   </data>
-  <data name="lcFactoryResetTitle.Text" xml:space="preserve">
-    <value>還原到出廠設定</value>
+  <data name="lcRootHyperVAttention.Text" xml:space="preserve">
+    <value>You should use modified HD-Player.exe for additional instances</value>
   </data>
 </root>

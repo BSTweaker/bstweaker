@@ -282,6 +282,9 @@
   <data name="lcPromoTitle.Text" xml:space="preserve">
     <value>Промо</value>
   </data>
+  <data name="lcRootHyperVAttention.Text" xml:space="preserve">
+    <value>Необходимо использовать модифицированный HD-Player.exe для дополнительных экземпляров</value>
+  </data>
   <data name="lcSelectedDataDirTitle.Text" xml:space="preserve">
     <value>Выбранный экземпляр</value>
   </data>

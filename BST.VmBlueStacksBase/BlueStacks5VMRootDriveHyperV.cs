@@ -23,6 +23,8 @@ namespace VmBlueStacksBase
 
 		private readonly string pathToOriginalRoot;
 
+		private readonly string pathToOriginalRootBak;
+
 		private readonly Logger log = LogManager.GetCurrentClassLogger();
 
 		public event EventHandler<EventArgsProgress> ProgressChanged;
@@ -38,8 +40,8 @@ namespace VmBlueStacksBase
 			this.infoPath = (BlueStacksVMBaseInfoPath)infoPath;
 			string text = ".vhd";
 			pathToOriginalRoot = Path.Combine(RegistryManager.Instance.DataDir, BlueStacksVMBaseMain.DefaultName, "Root" + text);
-			unlockedRootVdiName = "Root_" + this.infoPath.Index.ToString() + text;
-			pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, unlockedRootVdiName);
+			pathToOriginalRootBak = Path.Combine(RegistryManager.Instance.DataDir, BlueStacksVMBaseMain.DefaultName, "Root" + text + ".bak");
+			pathToUnlockedRoot = Path.Combine(RegistryManager.Instance.DataDir, name, "Root" + text);
 		}
 
 		public bool Unlock()
@@ -50,18 +52,36 @@ namespace VmBlueStacksBase
 				Bstk5HyperV bstk5HyperV = new Bstk5HyperV(name);
 				HcsSystem hcsSystem = bstk5HyperV.HcsSystem;
 				log.Info("Root.Unlock.Start:{0}", name);
-				log.Info("Root.Unlock.Clear old:{0}", name);
-				FileExW.TryToDelete(pathToUnlockedRoot);
-				log.Info("Root.Unlock.Copy file:{0}", name);
-				FileMonitor fileMonitor = new FileMonitor();
-				fileMonitor.ProgressChanged += (object o, EventArgsProgress e) =>
+				bool flag2 = false;
+				if (!File.Exists(pathToOriginalRootBak))
 				{
-					OnProgressChanged(this, e);
-				};
-				fileMonitor.Copy(new FileInfoExW(pathToOriginalRoot), new FileInfoExW(pathToUnlockedRoot), CancellationToken.None);
-				if (!File.Exists(pathToUnlockedRoot))
+					FileMonitor fileMonitor = new FileMonitor();
+					fileMonitor.ProgressChanged += (object o, EventArgsProgress e) =>
+					{
+						OnProgressChanged(this, e);
+					};
+					fileMonitor.Copy(new FileInfoExW(pathToOriginalRoot), new FileInfoExW(pathToOriginalRootBak), CancellationToken.None);
+					if (!File.Exists(pathToOriginalRootBak))
+					{
+						throw new Exception("Copy file to bak. Something wrong");
+					}
+					flag2 = true;
+				}
+				if (pathToOriginalRoot != pathToUnlockedRoot || !flag2)
 				{
-					throw new Exception("Copy file. Something wrong");
+					log.Info("Root.Unlock.Clear old:{0}", name);
+					FileExW.TryToDelete(pathToUnlockedRoot);
+					log.Info("Root.Unlock.Copy file:{0}", name);
+					FileMonitor fileMonitor2 = new FileMonitor();
+					fileMonitor2.ProgressChanged += (object o, EventArgsProgress e) =>
+					{
+						OnProgressChanged(this, e);
+					};
+					fileMonitor2.Copy(new FileInfoExW(pathToOriginalRootBak), new FileInfoExW(pathToUnlockedRoot), CancellationToken.None);
+					if (!File.Exists(pathToUnlockedRoot))
+					{
+						throw new Exception("Copy file. Something wrong");
+					}
 				}
 				log.Info("Root.Unlock.Attach:{0}", name);
 				hcsSystem.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly = false;
@@ -87,11 +107,31 @@ namespace VmBlueStacksBase
 				Bstk5HyperV bstk5HyperV = new Bstk5HyperV(name);
 				HcsSystem hcsSystem = bstk5HyperV.HcsSystem;
 				log.Info("Root.Lock.Start:{0}", name);
+				if (pathToOriginalRoot == pathToUnlockedRoot)
+				{
+					if (!File.Exists(pathToOriginalRootBak))
+					{
+						throw new Exception("Root.bak is not exist");
+					}
+					FileMonitor fileMonitor = new FileMonitor();
+					fileMonitor.ProgressChanged += (object o, EventArgsProgress e) =>
+					{
+						OnProgressChanged(this, e);
+					};
+					fileMonitor.Copy(new FileInfoExW(pathToOriginalRootBak), new FileInfoExW(pathToOriginalRoot), CancellationToken.None);
+					if (!File.Exists(pathToOriginalRoot))
+					{
+						throw new Exception("Copy file to bak. Something wrong");
+					}
+				}
+				else
+				{
+					log.Info("Root.Lock.Remove old:{0}", name);
+					FileExW.TryToDelete(pathToUnlockedRoot);
+				}
 				log.Info("Root.Lock.Mount original:{0}", name);
 				hcsSystem.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly = true;
 				hcsSystem.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.Path = pathToOriginalRoot;
-				log.Info("Root.Lock.Remove old:{0}", name);
-				FileExW.TryToDelete(pathToUnlockedRoot);
 				log.Info("Root.Lock.Check:{0}", name);
 				bstk5HyperV.Save();
 				flag = !CheckUnlock();
@@ -111,7 +151,7 @@ namespace VmBlueStacksBase
 			try
 			{
 				HcsSystem hcsSystem = new Bstk5HyperV(name).HcsSystem;
-				flag = File.Exists(pathToUnlockedRoot) && !hcsSystem.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly;
+				flag = Path.GetFullPath(hcsSystem.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.Path) == Path.GetFullPath(pathToUnlockedRoot) && !hcsSystem.VirtualMachine.Devices.Scsi.BootDiskController.Attachments.Port_0.ReadOnly;
 			}
 			catch (Exception ex)
 			{

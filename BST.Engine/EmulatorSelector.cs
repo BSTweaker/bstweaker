@@ -58,6 +58,7 @@ namespace Engine
 		public List<EmulatorSelector> GetList()
 		{
 			list.Add(new EmulatorSelector(Emulator.BlueStacks5_nxt, "BlueStacks 5"));
+			list.Add(new EmulatorSelector(Emulator.BlueStacks5_nxt_hyperv, "BlueStacks 5 (Hyper-V)"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4, "BlueStacks 4"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64, "BlueStacks 4 64-bit"));
 			list.Add(new EmulatorSelector(Emulator.BlueStacks4_64_hyperv, "BlueStacks 4 64-bit (Hyper-V)"));

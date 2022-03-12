@@ -236,7 +236,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.5";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.6";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{
@@ -315,7 +315,7 @@ namespace BlueStacksTweaker
 			bsRootControl1.Location = new Point(3, 18);
 			bsRootControl1.Margin = new Padding(3, 21, 3, 21);
 			bsRootControl1.Name = "bsRootControl1";
-			bsRootControl1.Size = new Size(flpRoot.Width, 70);
+			bsRootControl1.Size = new Size(flpRoot.Width, 110);
 			bsRootControl1.TabIndex = 0;
 			flpRoot.Controls.Add(bsRootControl1);
 		}
