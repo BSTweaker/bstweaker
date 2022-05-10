@@ -236,7 +236,7 @@ namespace BlueStacksTweaker
 
 		private void TitleInit(string version)
 		{
-			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.6";
+			Text = "BlueStacks Tweaker 6 (" + version + ") beta. Support BlueStacks 4.150 - 5.7";
 			BaseDocument baseDocument = tabbedView1.Documents.FirstOrDefault((BaseDocument d) => d.ControlName == "dpInfo");
 			if (baseDocument != null)
 			{

@@ -49,16 +49,22 @@ namespace VmNox6
 			{
 				if (string.IsNullOrEmpty(installDir))
 				{
-					string text = ((!NativeMethods.IsOs64Bit()) ? "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\" : "SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\");
-					RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(text + "Nox");
-					if (registryKey != null)
+					try
 					{
-						installDir = registryKey.GetValue("DisplayIcon", "") as string;
-						if (File.Exists(installDir))
+						string text = ((!NativeMethods.IsOs64Bit()) ? "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\" : "SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\");
+						RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(text + "Nox");
+						if (registryKey != null)
 						{
-							installDir = Path.GetDirectoryName(installDir);
+							installDir = registryKey.GetValue("DisplayIcon", "") as string;
+							if (File.Exists(installDir))
+							{
+								installDir = Path.GetDirectoryName(installDir);
+							}
+							registryKey.Close();
 						}
-						registryKey.Close();
+					}
+					catch
+					{
 					}
 				}
 				return installDir;
