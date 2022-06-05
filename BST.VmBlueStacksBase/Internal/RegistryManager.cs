@@ -317,7 +317,16 @@ namespace VmBlueStacksBase.Internal
 
 		private static RegistryKey InitKey(string keyName)
 		{
-			return RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64).OpenSubKey(keyName, true);
+			RegistryKey registryKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
+			RegistryKey registryKey2 = null;
+			try
+			{
+				return registryKey.OpenSubKey(keyName, true);
+			}
+			catch
+			{
+				return registryKey.OpenSubKey(keyName, false);
+			}
 		}
 	}
 }

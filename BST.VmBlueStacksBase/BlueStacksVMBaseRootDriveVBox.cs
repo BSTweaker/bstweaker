@@ -110,7 +110,6 @@ namespace VmBlueStacksBase
 			BstkVBoxLock bstkVBoxLock = new BstkVBoxLock(_name);
 			try
 			{
-				(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).CloseMultiManager();
 				_log.Info("Root.Unlock.Start:{0}", _name);
 				_log.Info("Root.Unlock.Unmount old:{0}", _name);
 				IMediumAttachment mediumAttachment = bstkVBoxLock.Machine.GetMediumAttachmentsOfController("SATA").FirstOrDefault((IMediumAttachment m) => m.Port == 0);
@@ -168,7 +167,6 @@ namespace VmBlueStacksBase
 			BstkVBoxLock bstkVBoxLock = null;
 			try
 			{
-				(AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).CloseMultiManager();
 				bstkVBoxLock = new BstkVBoxLock(_name);
 				_log.Info("Root.Lock.Start:{0}", _name);
 				_log.Info("Root.Lock.Unmount old:{0}", _name);
