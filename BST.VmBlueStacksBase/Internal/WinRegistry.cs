@@ -13,7 +13,7 @@ namespace VmBlueStacksBase.Internal
 			T val = DefaultValue;
 			try
 			{
-				val = (T)regKey.GetValue(Parameter, DefaultValue);
+				val = (T)(regKey?.GetValue(Parameter, DefaultValue));
 			}
 			catch (Exception exception)
 			{

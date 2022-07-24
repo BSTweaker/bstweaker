@@ -152,8 +152,8 @@ namespace CustomControls
 			this.colProgress.FieldName = "Progress";
 			this.colProgress.MinWidth = 27;
 			this.colProgress.Name = "colProgress";
-			this.colProgress.Visible = true;
-			this.colProgress.VisibleIndex = 3;
+			this.colProgress.Visible = false;
+			this.colProgress.VisibleIndex = -1;
 			this.colProgress.Width = 86;
 			this.repoItemProgressEmpty.EndColor = System.Drawing.Color.Transparent;
 			this.repoItemProgressEmpty.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;

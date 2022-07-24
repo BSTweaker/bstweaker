@@ -55,7 +55,7 @@ namespace VmNox6
 						RegistryKey registryKey = Registry.LocalMachine.OpenSubKey(text + "Nox");
 						if (registryKey != null)
 						{
-							installDir = registryKey.GetValue("DisplayIcon", "") as string;
+							installDir = (registryKey.GetValue("DisplayIcon", "") as string)?.Trim('"');
 							if (File.Exists(installDir))
 							{
 								installDir = Path.GetDirectoryName(installDir);

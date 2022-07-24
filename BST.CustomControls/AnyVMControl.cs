@@ -81,6 +81,7 @@ namespace CustomControls
 				bbiCreateVm51.Visibility = ((!flag2) ? BarItemVisibility.Never : BarItemVisibility.Always);
 				bbiCreateVm71.Visibility = ((!flag3) ? BarItemVisibility.Never : BarItemVisibility.Always);
 				bbiCreateVm76.Visibility = ((!flag4) ? BarItemVisibility.Never : BarItemVisibility.Always);
+				gridView1.BestFitColumns();
 			}
 		}
 
@@ -209,6 +210,16 @@ namespace CustomControls
 		{
 			this.InvokeEx(() =>
 			{
+				if ((e.Value == 0 || e.Value == 100) && colProgress.Visible)
+				{
+					colProgress.VisibleIndex = -1;
+					colProgress.Visible = false;
+				}
+				else if (e.Value > 0 && e.Value < 100 && !colProgress.Visible)
+				{
+					colProgress.VisibleIndex = 3;
+					colProgress.Visible = true;
+				}
 				gridView1.RefreshData();
 			});
 		}
