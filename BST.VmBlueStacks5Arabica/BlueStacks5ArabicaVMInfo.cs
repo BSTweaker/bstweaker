@@ -20,7 +20,7 @@ namespace VmBlueStacks5Arabica
 				{
 					if ((AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".display_name", out var value))
 					{
-						_title = value + " " + (vm.Name.Contains("Nougat") ? ("N " + Bitness.ToString()) : "Pie") + ((vm.Name == "Nougat" + Bitness.ToString() || vm.Name == "Pie" + Bitness.ToString()) ? " *" : "");
+						_title = value + " " + (vm.Name.Contains("Nougat") ? ("N " + Bitness.ToString()) : (vm.Name.Contains("Pie") ? "Pie" : "(R)")) + ((vm.Name == "Nougat" + Bitness.ToString() || vm.Name == "Pie" + Bitness.ToString() || vm.Name == "Rvc" + Bitness.ToString()) ? " *" : "");
 					}
 					else
 					{
@@ -53,7 +53,7 @@ namespace VmBlueStacks5Arabica
 		public BlueStacks5ArabicaVMInfo(BlueStacksVMBase vm)
 			: base(vm)
 		{
-			Match match = Regex.Match(vm.Name, "(?<=Nougat|Pie)(\\d+)");
+			Match match = Regex.Match(vm.Name, "(?<=Nougat|Pie|Rvc)(\\d+)");
 			_bitness = (match.Success ? Convert.ToInt32(match.Groups[1].Value) : 32);
 		}
 	}

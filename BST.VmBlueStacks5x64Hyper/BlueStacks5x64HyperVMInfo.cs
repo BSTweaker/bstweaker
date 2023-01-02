@@ -18,7 +18,7 @@ namespace VmBlueStacks5x64Hyper
 				{
 					if ((AnyVMMain.Instance.Device as BlueStacksVMBaseMainDevice).TryGetValueBlueStacksConf("bst.instance." + vm.Name + ".display_name", out var value))
 					{
-						_title = value + " " + (vm.Name.Contains("Nougat") ? ("N " + Bitness.ToString()) : "Pie") + ((vm.Name == "Nougat" + Bitness.ToString() || vm.Name == "Pie" + Bitness.ToString()) ? " *" : "");
+						_title = value + " " + (vm.Name.Contains("Nougat") ? ("N " + Bitness.ToString()) : (vm.Name.Contains("Pie") ? "Pie" : "(R)")) + ((vm.Name == "Nougat" + Bitness.ToString() || vm.Name == "Pie" + Bitness.ToString() || vm.Name == "Rvc" + Bitness.ToString()) ? " *" : "");
 					}
 					else
 					{

@@ -30,7 +30,7 @@ namespace VmBlueStacks5Arabica
 		public BlueStacks5ArabicaVMAdb(BlueStacksVMBase vm)
 			: base(vm)
 		{
-			_isSpecificBusybox = (vm.Info as BlueStacksVMBaseInfo).Bitness == 64 && !vm.Name.StartsWith("Pie");
+			_isSpecificBusybox = (vm.Info as BlueStacksVMBaseInfo).Bitness == 64 && !vm.Name.StartsWith("Pie") && !vm.Name.StartsWith("Rvc");
 		}
 
 		public override void ConnectAdb()

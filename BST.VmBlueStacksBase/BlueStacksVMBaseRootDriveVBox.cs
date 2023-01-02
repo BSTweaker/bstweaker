@@ -20,6 +20,8 @@ namespace VmBlueStacksBase
 
 		private const string UUID_ROOT_VDI_PIE = "8e0166f0-8566-4448-a32b-b7142ff58539";
 
+		private const string UUID_ROOT_VDI_RVC = "85c80f25-92fb-4c74-9a21-d7527e3eedcf";
+
 		private const string RU_HELP = "https://4pda.to/forum/index.php?s=&showtopic=273806&view=findpost&p=105227909";
 
 		private const string EN_HELP = "https://forum.xda-developers.com/t/bluestacks-tweaker-6-tool-for-modifing-bluestacks-2-3-3n-4-4-64-bit.3622681/post-84533469";
@@ -68,6 +70,11 @@ namespace VmBlueStacksBase
 				path = "Pie64";
 				_uuidRootVdi = "8e0166f0-8566-4448-a32b-b7142ff58539";
 			}
+			else if (name.StartsWith("Rvc"))
+			{
+				path = "Rvc64";
+				_uuidRootVdi = "85c80f25-92fb-4c74-9a21-d7527e3eedcf";
+			}
 			else
 			{
 				_uuidRootVdi = "fca296ce-8268-4ed7-a57f-d32ec11ab304";
@@ -97,7 +104,7 @@ namespace VmBlueStacksBase
 
 		public bool Unlock()
 		{
-			if (_name == "Nougat32" || _name == "Nougat64" || _name == "Pie64")
+			if (_name == "Nougat32" || _name == "Nougat64" || _name == "Pie64" || _name == "Rvc64")
 			{
 				string message = "Unlocking the Master instance at your own risk!";
 				_log.Fatal(message);

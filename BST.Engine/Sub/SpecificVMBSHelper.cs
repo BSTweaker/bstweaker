@@ -143,9 +143,9 @@ namespace Engine.Sub
 
 		private bool CheckUnlockXposed(string name)
 		{
-			if (name.StartsWith("Pie"))
+			if (name.StartsWith("Rvc"))
 			{
-				log.Fatal("Critical error! Pie is not supported!");
+				log.Fatal("Critical error! Rvc is not supported!");
 				return false;
 			}
 			if (name.StartsWith("Pie"))

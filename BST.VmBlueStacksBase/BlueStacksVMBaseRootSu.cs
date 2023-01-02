@@ -82,7 +82,7 @@ namespace VmBlueStacksBase
 
 		public bool Patch(dynamic suX86Source)
 		{
-			if (name.StartsWith("Pie"))
+			if (name.StartsWith("Pie") || name.StartsWith("Rvc"))
 			{
 				return PatchPie();
 			}
@@ -118,7 +118,7 @@ namespace VmBlueStacksBase
 
 		public bool UnPatch()
 		{
-			if (name.StartsWith("Pie"))
+			if (name.StartsWith("Pie") || name.StartsWith("Rvc"))
 			{
 				return UnPatchPie();
 			}
@@ -167,7 +167,7 @@ namespace VmBlueStacksBase
 				DirectoryExA.CreateDirectory("/data/local/tmp", actions);
 				FileExA.Move(sourceFileName, text3, actions);
 				actions.Uninstall("eu.chainfire.supersu");
-				if (name.StartsWith("Pie"))
+				if (name.StartsWith("Pie") || name.StartsWith("Rvc"))
 				{
 					int size = (int)new FileInfoExA(text3, actions).Length;
 					result = actions.InstallS(text3, size);
